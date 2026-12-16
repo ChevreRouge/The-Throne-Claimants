@@ -3293,3 +3293,31 @@ i2{
 
 tc1{display: block; width: fit-content; margin: 0 auto; text-transform:uppercase; font-size: 15px; border-bottom: 1px solid var(--accent1); padding:6px 10px;}
 b{color: var(--textColor)}
+
+
+/* =========================================================
+   THE THRONE CLAIMANTS — COMPATIBILITÉ PAGE D'ACCUEIL
+   Règles strictement limitées à #ttc-pa : aucun effet sur
+   les catégories, sujets, fiches ou autres pages du forum.
+========================================================= */
+#ttc-pa,
+#ttc-pa * {
+  box-sizing: border-box;
+}
+#ttc-pa .ttc-staff-member,
+#ttc-pa .ttc-actor-card {
+  padding: 0 !important;
+}
+#ttc-pa .ttc-staff-member {
+  background: transparent !important;
+  border-radius: 0;
+}
+#ttc-pa .ttc-actor-card {
+  border-radius: 6px;
+}
+#ttc-pa .ttc-panel > h2 {
+  margin: 0;
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
