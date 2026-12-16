@@ -1,169 +1,184 @@
-<!--   =====================================================
- THE THRONE CLAIMANTS — NOUVELLE PAGE D'ACCUEIL
-=====================================================   --><link href="https://raw.githubusercontent.com/ChevreRouge/The-Throne-Claimants/main/ttc-page-accueil.css" rel="stylesheet" />
+<!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
+<link rel="stylesheet" href="https://raw.githubusercontent.com/ChevreRouge/The-Throne-Claimants/main/ttc-page-accueil.css">
+
 <div id="ttc-pa">
-	     
-	<!--   BANDEAU SUPERIEUR   -->  <header class="ttc-header">     <a class="ttc-brand" href="/" aria-label="Accueil du forum"></a>      <img class="ttc-crest" src="https://i.pinimg.com/736x/ab/95/b3/ab95b38fb6aa0a8b18937757d7b2d6bd.jpg" alt="" />      <span class="ttc-brand-text"></span>        <strong></strong>THE THRONE CLAIMANTS        <span style="font-size: smaller;"></span>MEDIEVAL ZOMBIES & DRAGONS RPG               </header> 
-	<div class="ttc-date" style="">
-		       <span class="ttc-moon">☾</span>      <span>        <strong>LUNE 12 AN 134 A.C</strong>        <span style="font-size: smaller;">HIVER — ENTRE -10° ET 12°C</span>      </span>     
-	</div><header class="ttc-header">     <nav class="ttc-nav">      <a href="https://the-throne-claimants.forumactif.com/t2-1-le-reglement">Règlement</a>      <a href="https://the-throne-claimants.forumactif.com/f4-les-annexes">Annexes</a>      <a href="https://the-throne-claimants.forumactif.com/f5-les-bottins">Bottins</a>      <a href="https://the-throne-claimants.forumactif.com/f13-presentations-des-scenarios">Scénarios</a>      <a href="A_RENSEIGNER_LIEN_INVITES">Invités</a>      <a href="https://discord.gg/CEpBnNB4uS" target="_blank" rel="noopener">Discord</a>    </nav>   </header>    
-	<!--   CONTEXTE ET STAFF   -->  <section class="ttc-top-grid">      
-		<!--   CONTEXTE   -->    <article class="ttc-panel ttc-context">       </article></section> 
-	<h2 style="">
-		 Chronique & contexte du royaume 
-	</h2><section class="ttc-top-grid"><article class="ttc-panel ttc-context">       </article></section> 
-	<div class="ttc-context-content" style="">
-		           
-		<div class="ttc-story-scroll">
-			             
-			<p class="ttc-intro">
-				             <span class="ttc-dropcap">A</span>ffaibli par la maladie mais déterminé à préserver l'unité de sa famille et du royaume, le roi <strong>Viserys Ier Targaryen</strong> convoqua la reine <strong>Alicent Hightower</strong>, la princesse <strong>Rhaenyra Targaryen</strong> et le prince <strong>Jacaerys Velaryon</strong> au Conseil.             Conscient que les tensions entre les deux branches de la maison Targaryen menaçaient de plonger les Sept Couronnes dans la guerre, il proposa une alliance destinée à les réconcilier : le mariage de <strong>Jacaerys et Helaena Targaryen</strong>.             <br /><br />             Après réflexion, Alicent accepta cette union, y voyant un moyen de protéger ses enfants tout en garantissant la stabilité du royaume. Rhaenyra accueillit également favorablement l'accord, qui rapprochait leurs descendances et semblait enfin offrir une issue pacifique aux querelles familiales.             <br /><br />             Mais cette paix demeure fragile. Partout en Westeros, les ambitions persistent et les alliances se recomposent déjà. <strong>Jacaerys, Daemon, Aemond, les maisons Aurion et Belaerys</strong> : nombreux sont ceux qui pourraient encore prétendre au pouvoir.             <br /><br />             <strong>Car si la guerre semble avoir été évitée, la question demeure : qui finira réellement par s'asseoir sur le Trône de Fer ?</strong>           
-			</p>
-			           
-		</div>
-		           
-		<div class="ttc-tags-scroll">
-			            
-			<div class="ttc-tags">
-				             <span>✦ Uchronie Danse des Dragons</span>            <span>▣ Inspiration livre et série</span>            <span>◈ Forum +18 — interdit aux mineurs</span>            <span>♨ Pas de minimum de lignes</span>            <span>▤ 1 RP mensuel pour le recensement</span>            <span>♜ Quêtes et intrigues régulières</span>            <span>✥ Groupe violet +100 PT.</span>            <a href="https://discord.gg/CEpBnNB4uS">◉ Discord TTC</a>           
-			</div>
-			          
-		</div>
-		         
-	</div><section class="ttc-top-grid"><article class="ttc-panel ttc-context"></article>          
-		<!--   STAFF   -->    <aside class="ttc-panel ttc-staff-panel">       </aside></section> 
-	<h2 style="">
-		         Conseil restreint · Staff         <span style="font-size: smaller;">Cliquer sur un membre pour le contacter</span>       
-	</h2><section class="ttc-top-grid"><aside class="ttc-panel ttc-staff-panel">       </aside></section> 
-	<div class="ttc-staff-list" style="">
-		           
-		<button class="ttc-staff-member" type="button" data-name="Fluo" data-role="Fondatrice & administratrice" data-avatar="https://i.pinimg.com/736x/85/a6/6d/85a66d1dad87080893b2b51627869bee.jpg" data-profile="/u2" data-contact="/privmsg?mode=post&u=2">
-			            <img src="https://i.pinimg.com/736x/85/a6/6d/85a66d1dad87080893b2b51627869bee.jpg" alt="" />          <span>            <strong>FLUO</strong>            <span style="font-size: smaller;">ADMIN · FONDATRICE</span>          </span>         
-		</button>
-		           
-		<button class="ttc-staff-member reverse" type="button" data-name="Midnight" data-role="Administratrice" data-avatar="https://64.media.tumblr.com/fa4069775bc8f4067cd633145d7762b2/f5eaa8690e186511-7b/s500x750/73c1771e317a731c1d55b0f67cf029ca38eb85b9.pnj" data-profile="/u17" data-contact="/privmsg?mode=post&u=17">
-			            <img src="https://64.media.tumblr.com/fa4069775bc8f4067cd633145d7762b2/f5eaa8690e186511-7b/s500x750/73c1771e317a731c1d55b0f67cf029ca38eb85b9.pnj" alt="" />          <span>            <strong>MIDNIGHT</strong>            <span style="font-size: smaller;">ADMIN · ADMINISTRATRICE</span>          </span>         
-		</button>
-		           
-		<button class="ttc-staff-member" type="button" data-name="Speedy" data-role="Administrateur" data-avatar="https://64.media.tumblr.com/577defd4b8af2e8ae4ae55df3f292add/391a4713fd38238a-e4/s500x750/e9560d71f614247a233a6d916c38a45ba5b5d472.jpg" data-profile="/u52" data-contact="/privmsg?mode=post&u=52">
-			            <img src="https://64.media.tumblr.com/577defd4b8af2e8ae4ae55df3f292add/391a4713fd38238a-e4/s500x750/e9560d71f614247a233a6d916c38a45ba5b5d472.jpg" alt="" />          <span>            <strong>SPEEDY</strong>            <span style="font-size: smaller;">ADMIN · ADMINISTRATEUR</span>          </span>         
-		</button>
-		           
-		<button class="ttc-staff-member reverse" type="button" data-name="Rose Blanche" data-role="Modératrice" data-avatar="https://64.media.tumblr.com/7f9450e7aceb272cc6b4b0b74d0fc670/649f88b7b6df0c6d-75/s500x750/ec8ffcd3be586d0e36edf16c136b0db17c1a448c.pnj" data-profile="/u48" data-contact="/privmsg?mode=post&u=48">
-			            <img src="https://64.media.tumblr.com/7f9450e7aceb272cc6b4b0b74d0fc670/649f88b7b6df0c6d-75/s500x750/ec8ffcd3be586d0e36edf16c136b0db17c1a448c.pnj" alt="" />          <span>            <strong>ROSE BLANCHE</strong>            <span style="font-size: smaller;">MODO · MODÉRATRICE</span>          </span>         
-		</button>
-		           
-		<button class="ttc-staff-member" type="button" data-name="Rhada" data-role="Modérateur" data-avatar="https://64.media.tumblr.com/cfd7173b4119f23a0327092f472da0c8/5404422a9be8c6f6-4f/s500x750/bda0dcfa681356355fdca7e5c39e387ba68c431d.pnj" data-profile="/u48" data-contact="/privmsg?mode=post&u=48">
-			            <img src="https://64.media.tumblr.com/cfd7173b4119f23a0327092f472da0c8/5404422a9be8c6f6-4f/s500x750/bda0dcfa681356355fdca7e5c39e387ba68c431d.pnj" alt="" />          <span>            <strong>RHADA</strong>            <span style="font-size: smaller;">MODO · MODÉRATEUR</span>          </span>         
-		</button>
-		         
-	</div><section class="ttc-top-grid"><aside class="ttc-panel ttc-staff-panel"></aside>          
-		<!--   FICHE STAFF DYNAMIQUE   -->    <aside class="ttc-staff-detail" aria-live="polite" hidden="">       </aside></section> 
-	<button class="ttc-detail-close" type="button" aria-label="Fermer" style="">
-		 × 
-	</button><section class="ttc-top-grid"><aside class="ttc-staff-detail" aria-live="polite" hidden="">       </aside></section> 
-	<div class="ttc-detail-portrait" style="">
-		         <img src="" alt="" />       
-	</div><section class="ttc-top-grid"><aside class="ttc-staff-detail" aria-live="polite" hidden="">       </aside></section> 
-	<div class="ttc-detail-name" style="">
-		 
-	</div><section class="ttc-top-grid"><aside class="ttc-staff-detail" aria-live="polite" hidden="">      </aside></section> 
-	<div class="ttc-detail-role" style="">
-		 
-	</div><section class="ttc-top-grid"><aside class="ttc-staff-detail" aria-live="polite" hidden="">       </aside></section> 
-	<div class="ttc-detail-actions" style="">
-		         <a class="ttc-profile-link" href="#">Profil</a>        <a class="ttc-contact-link" href="#">Contacter</a>       
-	</div><section class="ttc-top-grid"><aside class="ttc-staff-detail" aria-live="polite" hidden="">     </aside>   </section>    
-	<!--   ACTEURS DU ROYAUME ET NOUVEAUTES   -->  <section class="ttc-bottom-grid">     <article class="ttc-panel ttc-actors">       </article></section> 
-	<h2 style="">
-		 Les acteurs du royaume 
-	</h2><section class="ttc-bottom-grid"><article class="ttc-panel ttc-actors">       </article></section> 
-	<div class="ttc-actors-content" style="">
-		           
-		<!--   MEMBRES DU MOIS   -->         
-		<div class="ttc-actor-group">
-			             
-			<h3>
-				             Nos membres et scénario du mois             <span style="font-size: smaller;">Cliquer sur un portrait pour consulter le profil et la fiche</span>           
-			</h3>
-			             
-			<div class="ttc-actor-grid">
-				               
-				<button class="ttc-actor-card laureate" type="button" data-name="Daeron Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" data-profile="A_RENSEIGNER_PROFIL_DAERON" data-sheet="A_RENSEIGNER_FICHE_DAERON">
-					                <img class="ttc-actor-photo" src="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" alt="Daeron Targaryen" />              <span class="ttc-laurel">❧ ❧</span>              <span class="ttc-ribbon">Membre du mois</span>             
-				</button>
-				               
-				<button class="ttc-actor-card laureate" type="button" data-name="Aemond Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" data-profile="A_RENSEIGNER_PROFIL_AEMOND" data-sheet="A_RENSEIGNER_FICHE_AEMOND">
-					                <img class="ttc-actor-photo" src="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" alt="Aemond Targaryen" />              <span class="ttc-laurel">❧ ❧</span>              <span class="ttc-ribbon">Plume d'or</span>             
-				</button>
-				               
-				<button class="ttc-actor-card laureate" type="button" data-name="Aelynor Belaerys" data-role="Scénario du mois" data-avatar="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" data-profile="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282" data-sheet="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282">
-					                <img class="ttc-actor-photo" src="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" alt="Aelynor Belaerys" />              <span class="ttc-laurel">❧ ❧</span>              <span class="ttc-ribbon">Scénario phare</span>             
-				</button>
-				             
-			</div>
-			          
-		</div>
-		           
-		<!--   POSTES VACANTS   -->         
-		<div class="ttc-actor-group ttc-vacancies">
-			             
-			<h3>
-				 Nos postes vacants 
-			</h3>
-			             
-			<div class="ttc-actor-grid">
-				              <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t154-01-les-scenarios-du-camps-rouge#289">              <img class="ttc-actor-photo" src="https://i.pinimg.com/736x/56/9a/12/569a12100ca42a7595a99c4923cff4b1.jpg" alt="Joffrey Velaryon" />              <span class="ttc-ribbon">Poste vacant</span>            </a>             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t153-02-les-scenarios-du-camps-vert#298">              <img class="ttc-actor-photo" src="https://64.media.tumblr.com/d2e2d3cac808b4c6e379f19440c20e0b/29381ff617e5e10c-24/s500x750/9577dd9a39b87db30bafd209562b669a73b03c48.pnj" alt="Otto Hightower" />              <span class="ttc-ribbon">Poste vacant</span>            </a>             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t155-03-les-scenarios-du-camps-bleu#303">              <img class="ttc-actor-photo" src="https://64.media.tumblr.com/58504ed267f900a06dad0472852980a1/4ba3c31324eb3c5c-7d/s500x750/8b83fbe5393122455bad464a02b6a5d1a1269a15.jpg" alt="Corlys Velaryon" />              <span class="ttc-ribbon">Poste vacant</span>            </a>             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282">              <img class="ttc-actor-photo" src="https://64.media.tumblr.com/6de246cca4f2a75e6fd610191f8f3288/4cdf02972ea064bf-bd/s500x750/a9df859ff62b34eb6074bbf16300d9cdba20b4bf.jpg" alt="Aelynor Belaerys" />              <span class="ttc-ribbon">Poste vacant</span>            </a>             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t157-05-les-scenarios-du-camps-rose#5745">              <img class="ttc-actor-photo" src="https://64.media.tumblr.com/4ac7961bb8ea548abc9c15c4101947db/697ff0f83de267e5-47/s500x750/d70a7c9e05bf50e82da323ddfee5e44f5ca8bb30.pnj" alt="Alliandra Martell" />              <span class="ttc-ribbon">Poste recherché</span>            </a>            
-			</div>
-			          
-		</div>
-		           
-		<!--   FICHE ACTEUR DYNAMIQUE   -->         
-		<div class="ttc-actor-detail" aria-live="polite" hidden="">
-			             
-			<button class="ttc-actor-close" type="button" aria-label="Fermer">
-				 × 
-			</button>
-			            <img class="ttc-actor-detail-photo" src="" alt="" />           
-			<div class="ttc-actor-detail-name">
-				 
-			</div>
-			            
-			<div class="ttc-actor-detail-role">
-				 
-			</div>
-			             
-			<div class="ttc-detail-actions">
-				             <a class="ttc-actor-profile" href="#">Profil</a>            <a class="ttc-actor-sheet" href="#">Fiche</a>           
-			</div>
-			           
-		</div>
-		         
-	</div><section class="ttc-bottom-grid"><article class="ttc-panel ttc-actors"></article>          
-		<!--   ACTUALITES ET TOP SITES   -->    </section> 
-	<div class="ttc-side-stack" style="">
-		        <article class="ttc-panel ttc-news">         </article> 
-		<h2 style="">
-			 Annales et nouveautés 
-		</h2><article class="ttc-panel ttc-news">         </article> 
-		<div class="ttc-news-scroll" style="">
-			            <a href="#">            <time>15.12.2026</time>            <span>Design/codage n°3 signé Tyra</span>          </a>           <a href="#">            <time>17.10.2026</time>            <span>Design/codage n°2 signé Fluo & Tyra</span>          </a>           <a href="#">            <time>01.09.2026</time>            <span>Début de la première intrigue</span>          </a>           <a href="#">            <time>15.07.2026</time>            <span>Ouverture du forum</span>          </a>           <a href="#">            <time>10.07.2026</time>            <span>Design n°1 signé Fluo</span>          </a>           <a href="#">            <time>03.07.2026</time>            <span>Création du projet et du Discord</span>          </a>            
-			<!--   Ajouter les nouveautés les plus récentes en haut   -->          
-		</div><article class="ttc-panel ttc-news">      </article>        
-		<!--   TOP SITES   -->      <article class="ttc-panel ttc-topsites">         </article> 
-		<h2 style="">
-			 Top-sites 
-		</h2><article class="ttc-panel ttc-topsites">         </article> 
-		<div class="ttc-topsite-grid" style="">
-			            <a href="http://www.root-top.com/topsite/obsession27/in.php?ID=27621" target="_blank" rel="noopener">            <img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Obsession" />          </a>           <a href="http://www.root-top.com/topsite/pubrpgdesign/in.php?ID=3581" target="_blank" rel="noopener">            <img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Pub RPG Design" />          </a>           <a href="http://www.root-top.com/topsite/melu/in.php?ID=5375" target="_blank" rel="noopener">            <img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Melu" />          </a>           <a href="http://www.root-top.com/topsite/justmarried/in.php?ID=1289" target="_blank" rel="noopener">            <img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Just Married" />          </a>           <a href="http://www.root-top.com/topsite/toppg/in.php?ID=271" target="_blank" rel="noopener">            <img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Top PG" />          </a>           <a href="http://www.root-top.com/topsite/virtu4lhunt3r/in.php?ID=3189" target="_blank" rel="noopener">            <img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Virtu4l Hunt3r" />          </a>          
-		</div><article class="ttc-panel ttc-topsites">      </article>      
-	</div><section class="ttc-bottom-grid">   </section>    
-	<!--   PARTENAIRES   -->  <footer class="ttc-partners">     <strong class="ttc-partners-label"></strong>      Nos top<br />partenaires         </footer> 
-	<div class="ttc-partner-window" style="">
-		         
-		<div class="ttc-partner-track">
-			          <a href="https://thelastrepublic.forumactif.com/" target="_blank" rel="noopener">          <img src="https://i.servimg.com/u/f51/20/60/27/40/100_3510.png" alt="The Last Republic" />        </a>         <a href="https://lostinthesea.forumactif.com/" target="_blank" rel="noopener">          <img src="https://i.ibb.co/YQXSsM3/xT0JgpK.png" alt="Lost in the Sea" />        </a>         <a href="https://busanrising.forumactif.com/" target="_blank" rel="noopener">          <img src="https://i.postimg.cc/g26XkKV1/partenariat-88-X31-1.png" alt="Busan Rising" />        </a>         <a href="https://gundamglobalconflict.forumactif.com/" target="_blank" rel="noopener">          <img src="https://i.servimg.com/u/f39/15/19/63/34/parten10.png" alt="Gundam Global Conflict" />        </a>         <a href="https://ouat-thedarkchapter.forumactif.com/" target="_blank" rel="noopener">          <img src="https://i.postimg.cc/1RT7Sy1L/l-Wo-FUus.png" alt="Once Upon a Time" />        </a>         <a href="https://thesalesmen.forumactif.com/" target="_blank" rel="noopener">          <img src="https://i.ibb.co/yFbNVsV7/bouton100x35.png" alt="The Salesmen" />        </a>        
-		</div>
-		      
-	</div><footer class="ttc-partners">   </footer> 
+
+  <header class="ttc-header">
+    <a class="ttc-brand" href="/" aria-label="Accueil du forum">
+      <img class="ttc-crest" src="https://i.pinimg.com/736x/ab/95/b3/ab95b38fb6aa0a8b18937757d7b2d6bd.jpg" alt="">
+      <span class="ttc-brand-text">
+        <strong>THE THRONE CLAIMANTS</strong>
+        <small>MEDIEVAL ZOMBIES &amp; DRAGONS RPG</small>
+      </span>
+    </a>
+
+    <div class="ttc-date">
+      <span class="ttc-moon" aria-hidden="true">☾</span>
+      <span>
+        <strong>LUNE 12 AN 134 A.C</strong>
+        <small>HIVER — ENTRE -10° ET 12°C</small>
+      </span>
+    </div>
+
+    <nav class="ttc-nav" aria-label="Navigation principale">
+      <a href="https://the-throne-claimants.forumactif.com/t2-1-le-reglement">Règlement</a>
+      <a href="https://the-throne-claimants.forumactif.com/f4-les-annexes">Annexes</a>
+      <a href="https://the-throne-claimants.forumactif.com/f5-les-bottins">Bottins</a>
+      <a href="https://the-throne-claimants.forumactif.com/f13-presentations-des-scenarios">Scénarios</a>
+      <a href="A_RENSEIGNER_LIEN_INVITES">Invités</a>
+      <a href="https://discord.gg/CEpBnNB4uS" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <section class="ttc-top-grid">
+    <article class="ttc-panel ttc-context">
+      <h2>Chronique &amp; contexte du royaume</h2>
+      <div class="ttc-context-content">
+        <div class="ttc-story-scroll">
+          <p class="ttc-intro"><span class="ttc-dropcap">A</span>ffaibli par la maladie mais déterminé à préserver l'unité de sa famille et du royaume, le roi <strong>Viserys Ier Targaryen</strong> convoqua la reine <strong>Alicent Hightower</strong>, la princesse <strong>Rhaenyra Targaryen</strong> et le prince <strong>Jacaerys Velaryon</strong> au Conseil. Conscient que les tensions entre les deux branches de la maison Targaryen menaçaient de plonger les Sept Couronnes dans la guerre, il proposa une alliance destinée à les réconcilier : le mariage de <strong>Jacaerys et Helaena Targaryen</strong>.<br><br>
+          Après réflexion, Alicent accepta cette union, y voyant un moyen de protéger ses enfants tout en garantissant la stabilité du royaume. Rhaenyra accueillit également favorablement l'accord, qui rapprochait leurs descendances et semblait enfin offrir une issue pacifique aux querelles familiales.<br><br>
+          Mais cette paix demeure fragile. Partout en Westeros, les ambitions persistent et les alliances se recomposent déjà. <strong>Jacaerys, Daemon, Aemond, les maisons Aurion et Belaerys</strong> : nombreux sont ceux qui pourraient encore prétendre au pouvoir.<br><br>
+          <strong>Car si la guerre semble avoir été évitée, la question demeure : qui finira réellement par s'asseoir sur le Trône de Fer ?</strong></p>
+        </div>
+
+        <div class="ttc-tags-scroll">
+          <div class="ttc-tags">
+            <span>✦ Uchronie Danse des Dragons</span>
+            <span>▣ Inspiration livre et série</span>
+            <span>◈ Forum +18 — interdit aux mineurs</span>
+            <span>♨ Pas de minimum de lignes</span>
+            <span>▤ 1 RP mensuel pour le recensement</span>
+            <span>♜ Quêtes et intrigues régulières</span>
+            <span>✥ Groupe violet +100 PT.</span>
+            <a href="https://discord.gg/CEpBnNB4uS">◉ Discord TTC</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <aside class="ttc-panel ttc-staff-panel">
+      <h2>Conseil restreint · Staff<small>Cliquer sur un membre pour consulter sa fiche et le contacter</small></h2>
+      <div class="ttc-staff-list">
+        <button class="ttc-staff-member" type="button" data-name="Fluo" data-role="Fondatrice &amp; administratrice" data-avatar="https://i.pinimg.com/736x/85/a6/6d/85a66d1dad87080893b2b51627869bee.jpg" data-profile="/u2" data-contact="/privmsg?mode=post&amp;u=2">
+          <img src="https://i.pinimg.com/736x/85/a6/6d/85a66d1dad87080893b2b51627869bee.jpg" alt="">
+          <span><strong>FLUO</strong><small>ADMIN · FONDATRICE</small></span>
+        </button>
+        <button class="ttc-staff-member reverse" type="button" data-name="Midnight" data-role="Administratrice" data-avatar="https://64.media.tumblr.com/fa4069775bc8f4067cd633145d7762b2/f5eaa8690e186511-7b/s500x750/73c1771e317a731c1d55b0f67cf029ca38eb85b9.pnj" data-profile="/u17" data-contact="/privmsg?mode=post&amp;u=17">
+          <img src="https://64.media.tumblr.com/fa4069775bc8f4067cd633145d7762b2/f5eaa8690e186511-7b/s500x750/73c1771e317a731c1d55b0f67cf029ca38eb85b9.pnj" alt="">
+          <span><strong>MIDNIGHT</strong><small>ADMIN · ADMINISTRATRICE</small></span>
+        </button>
+        <button class="ttc-staff-member" type="button" data-name="Speedy" data-role="Administrateur" data-avatar="https://64.media.tumblr.com/577defd4b8af2e8ae4ae55df3f292add/391a4713fd38238a-e4/s500x750/e9560d71f614247a233a6d916c38a45ba5b5d472.jpg" data-profile="/u52" data-contact="/privmsg?mode=post&amp;u=52">
+          <img src="https://64.media.tumblr.com/577defd4b8af2e8ae4ae55df3f292add/391a4713fd38238a-e4/s500x750/e9560d71f614247a233a6d916c38a45ba5b5d472.jpg" alt="">
+          <span><strong>SPEEDY</strong><small>ADMIN · ADMINISTRATEUR</small></span>
+        </button>
+        <button class="ttc-staff-member reverse" type="button" data-name="Rose Blanche" data-role="Modératrice" data-avatar="https://64.media.tumblr.com/7f9450e7aceb272cc6b4b0b74d0fc670/649f88b7b6df0c6d-75/s500x750/ec8ffcd3be586d0e36edf16c136b0db17c1a448c.pnj" data-profile="/u48" data-contact="/privmsg?mode=post&amp;u=48">
+          <img src="https://64.media.tumblr.com/7f9450e7aceb272cc6b4b0b74d0fc670/649f88b7b6df0c6d-75/s500x750/ec8ffcd3be586d0e36edf16c136b0db17c1a448c.pnj" alt="">
+          <span><strong>ROSE BLANCHE</strong><small>MODO · MODÉRATRICE</small></span>
+        </button>
+        <button class="ttc-staff-member" type="button" data-name="Rhada" data-role="Modérateur" data-avatar="https://64.media.tumblr.com/cfd7173b4119f23a0327092f472da0c8/5404422a9be8c6f6-4f/s500x750/bda0dcfa681356355fdca7e5c39e387ba68c431d.pnj" data-profile="/u48" data-contact="/privmsg?mode=post&amp;u=48">
+          <img src="https://64.media.tumblr.com/cfd7173b4119f23a0327092f472da0c8/5404422a9be8c6f6-4f/s500x750/bda0dcfa681356355fdca7e5c39e387ba68c431d.pnj" alt="">
+          <span><strong>RHADA</strong><small>MODO · MODÉRATEUR</small></span>
+        </button>
+      </div>
+    </aside>
+
+    <aside class="ttc-staff-detail" aria-live="polite" hidden>
+      <button class="ttc-detail-close" type="button" aria-label="Fermer">×</button>
+      <div class="ttc-detail-portrait"><img src="" alt=""></div>
+      <div class="ttc-detail-name"></div>
+      <div class="ttc-detail-role"></div>
+      <div class="ttc-detail-actions">
+        <a class="ttc-profile-link" href="#">Profil</a>
+        <a class="ttc-contact-link" href="#">Contacter</a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="ttc-bottom-grid">
+    <article class="ttc-panel ttc-actors">
+      <h2>Les acteurs du royaume</h2>
+      <div class="ttc-actors-content">
+        <div class="ttc-actor-group">
+          <h3>Nos membres et scénario du mois<small>Cliquer sur un portrait pour consulter le profil et la fiche</small></h3>
+          <div class="ttc-actor-grid">
+            <button class="ttc-actor-card laureate" type="button" data-name="Daeron Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" data-profile="A_RENSEIGNER_PROFIL_DAERON" data-sheet="A_RENSEIGNER_FICHE_DAERON">
+              <img class="ttc-actor-photo" src="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" alt="Daeron Targaryen">
+              <span class="ttc-laurel">❧ ❧</span><span class="ttc-ribbon">Membre du mois</span>
+            </button>
+            <button class="ttc-actor-card laureate" type="button" data-name="Aemond Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" data-profile="A_RENSEIGNER_PROFIL_AEMOND" data-sheet="A_RENSEIGNER_FICHE_AEMOND">
+              <img class="ttc-actor-photo" src="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" alt="Aemond Targaryen">
+              <span class="ttc-laurel">❧ ❧</span><span class="ttc-ribbon">Plume d'or</span>
+            </button>
+            <button class="ttc-actor-card laureate" type="button" data-name="Aelynor Belaerys" data-role="Scénario du mois" data-avatar="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" data-profile="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282" data-sheet="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282">
+              <img class="ttc-actor-photo" src="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" alt="Aelynor Belaerys">
+              <span class="ttc-laurel">❧ ❧</span><span class="ttc-ribbon">Scénario phare</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ttc-actor-group ttc-vacancies">
+          <h3>Nos postes vacants</h3>
+          <div class="ttc-actor-grid">
+            <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t154-01-les-scenarios-du-camps-rouge#289"><img class="ttc-actor-photo" src="https://i.pinimg.com/736x/56/9a/12/569a12100ca42a7595a99c4923cff4b1.jpg" alt="Joffrey Velaryon"><span class="ttc-ribbon">Poste vacant</span></a>
+            <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t153-02-les-scenarios-du-camps-vert#298"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/d2e2d3cac808b4c6e379f19440c20e0b/29381ff617e5e10c-24/s500x750/9577dd9a39b87db30bafd209562b669a73b03c48.pnj" alt="Otto Hightower"><span class="ttc-ribbon">Poste vacant</span></a>
+            <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t155-03-les-scenarios-du-camps-bleu#303"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/58504ed267f900a06dad0472852980a1/4ba3c31324eb3c5c-7d/s500x750/8b83fbe5393122455bad464a02b6a5d1a1269a15.jpg" alt="Corlys Velaryon"><span class="ttc-ribbon">Poste vacant</span></a>
+            <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/6de246cca4f2a75e6fd610191f8f3288/4cdf02972ea064bf-bd/s500x750/a9df859ff62b34eb6074bbf16300d9cdba20b4bf.jpg" alt="Aelynor Belaerys"><span class="ttc-ribbon">Poste vacant</span></a>
+            <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t157-05-les-scenarios-du-camps-rose#5745"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/4ac7961bb8ea548abc9c15c4101947db/697ff0f83de267e5-47/s500x750/d70a7c9e05bf50e82da323ddfee5e44f5ca8bb30.pnj" alt="Alliandra Martell"><span class="ttc-ribbon">Poste recherché</span></a>
+          </div>
+        </div>
+
+        <div class="ttc-actor-detail" aria-live="polite" hidden>
+          <button class="ttc-actor-close" type="button" aria-label="Fermer">×</button>
+          <img class="ttc-actor-detail-photo" src="" alt="">
+          <div class="ttc-actor-detail-name"></div>
+          <div class="ttc-actor-detail-role"></div>
+          <div class="ttc-detail-actions">
+            <a class="ttc-actor-profile" href="#">Profil</a>
+            <a class="ttc-actor-sheet" href="#">Fiche</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="ttc-side-stack">
+      <article class="ttc-panel ttc-news">
+        <h2>Annales et nouveautés</h2>
+        <div class="ttc-news-scroll">
+          <a href="#"><time>15.12.2026</time><span>Design/codage n°3 signé Tyra</span></a>
+          <a href="#"><time>17.10.2026</time><span>Design/codage n°2 signé Fluo &amp; Tyra</span></a>
+          <a href="#"><time>01.09.2026</time><span>Début de la première intrigue</span></a>
+          <a href="#"><time>15.07.2026</time><span>Ouverture du forum</span></a>
+          <a href="#"><time>10.07.2026</time><span>Design n°1 signé Fluo</span></a>
+          <a href="#"><time>03.07.2026</time><span>Création du projet et du Discord</span></a>
+        </div>
+      </article>
+
+      <article class="ttc-panel ttc-topsites">
+        <h2>Top-sites</h2>
+        <div class="ttc-topsite-grid">
+          <a href="http://www.root-top.com/topsite/obsession27/in.php?ID=27621" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Obsession"></a>
+          <a href="http://www.root-top.com/topsite/pubrpgdesign/in.php?ID=3581" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Pub RPG Design"></a>
+          <a href="http://www.root-top.com/topsite/melu/in.php?ID=5375" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Melu"></a>
+          <a href="http://www.root-top.com/topsite/justmarried/in.php?ID=1289" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Just Married"></a>
+          <a href="http://www.root-top.com/topsite/toppg/in.php?ID=271" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Top PG"></a>
+          <a href="http://www.root-top.com/topsite/virtu4lhunt3r/in.php?ID=3189" target="_blank" rel="noopener"><img src="https://i.pinimg.com/1200x/e2/75/3c/e2753cfdfa66c22adb0e327baad66e20.jpg" alt="Virtu4l Hunt3r"></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="ttc-partners">
+    <strong class="ttc-partners-label">Nos top<br>partenaires</strong>
+    <div class="ttc-partner-window">
+      <div class="ttc-partner-track">
+        <a href="https://thelastrepublic.forumactif.com/" target="_blank" rel="noopener"><img src="https://i.servimg.com/u/f51/20/60/27/40/100_3510.png" alt="The Last Republic"></a>
+        <a href="https://lostinthesea.forumactif.com/" target="_blank" rel="noopener"><img src="https://i.ibb.co/YQXSsM3/xT0JgpK.png" alt="Lost in the Sea"></a>
+        <a href="https://busanrising.forumactif.com/" target="_blank" rel="noopener"><img src="https://i.postimg.cc/g26XkKV1/partenariat-88-X31-1.png" alt="Busan Rising"></a>
+        <a href="https://gundamglobalconflict.forumactif.com/" target="_blank" rel="noopener"><img src="https://i.servimg.com/u/f39/15/19/63/34/parten10.png" alt="Gundam Global Conflict"></a>
+        <a href="https://ouat-thedarkchapter.forumactif.com/" target="_blank" rel="noopener"><img src="https://i.postimg.cc/1RT7Sy1L/l-Wo-FUus.png" alt="Once Upon a Time"></a>
+        <a href="https://thesalesmen.forumactif.com/" target="_blank" rel="noopener"><img src="https://i.ibb.co/yFbNVsV7/bouton100x35.png" alt="The Salesmen"></a>
+      </div>
+    </div>
+  </footer>
+
 </div>
