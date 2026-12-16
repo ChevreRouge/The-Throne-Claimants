@@ -528,3 +528,45 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Compatibilité avec les règles globales du thème Forumactif */
+#ttc-pa .ttc-staff-member,
+#ttc-pa .ttc-actor-card {
+  padding: 0 !important;
+  font-family: inherit;
+}
+#ttc-pa .ttc-staff-member {
+  background: transparent !important;
+  color: var(--pa-text);
+}
+#ttc-pa .ttc-staff-member:hover,
+#ttc-pa .ttc-staff-member:focus-visible {
+  background: transparent !important;
+}
+#ttc-pa .ttc-actor-card {
+  background: var(--pa-bg);
+  color: var(--pa-text);
+}
+#ttc-pa .ttc-actor-card:hover {
+  background: var(--pa-bg);
+}
+#ttc-pa .ttc-brand-text strong,
+#ttc-pa .ttc-brand-text small {
+  display: block;
+}
+#ttc-pa .ttc-date small {
+  display: block;
+}
+#ttc-pa .ttc-panel > h2 {
+  color: var(--pa-text);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+#ttc-pa .ttc-actor-group h3 {
+  color: var(--pa-text);
+}
+#ttc-pa .ttc-staff-detail,
+#ttc-pa .ttc-actor-detail {
+  min-width: 0;
+}
