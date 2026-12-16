@@ -573,92 +573,33 @@
 \n
 
 
-/* TTC — Carrousel des postes vacants : fenêtre fixe de trois cartes */
+/* TTC — Positionnement des flèches dans la fenêtre des postes vacants */
 #ttc-pa .ttc-vacancy-carousel {
   position: relative !important;
   width: 100% !important;
   min-width: 0 !important;
-  overflow: visible !important;
 }
 #ttc-pa .ttc-vacancy-viewport {
-  display: block !important;
   position: relative !important;
   width: 100% !important;
   min-width: 0 !important;
   overflow: hidden !important;
 }
-#ttc-pa .ttc-vacancies .ttc-vacancy-track.ttc-actor-grid {
-  display: flex !important;
-  flex-flow: row nowrap !important;
-  align-items: stretch !important;
-  justify-content: flex-start !important;
-  grid-template-columns: none !important;
-  gap: 10px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  transform: translate3d(0, 0, 0);
-  transition: transform .45s ease !important;
-  will-change: transform;
-}
-#ttc-pa .ttc-vacancies .ttc-vacancy-track > .ttc-actor-card {
-  display: block !important;
-  position: relative !important;
-  flex: 0 0 calc((100% - 20px) / 3) !important;
-  width: calc((100% - 20px) / 3) !important;
-  min-width: 0 !important;
-  max-width: calc((100% - 20px) / 3) !important;
-  box-sizing: border-box !important;
-}
-#ttc-pa .ttc-vacancy-prev {
-  display: flex !important;
-  position: absolute !important;
-  z-index: 20 !important;
-  top: 50% !important;
-  left: -9px !important;
-  transform: translateY(-50%) !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 30px !important;
-  height: 42px !important;
-  min-width: 30px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 1px solid var(--pa-gold) !important;
-  border-radius: 6px !important;
-  background: var(--pa-panel-deep, #241a32) !important;
-  color: var(--pa-gold, #e4c16b) !important;
-  font: 30px/1 Georgia, serif !important;
-  cursor: pointer !important;
-  box-shadow: 0 2px 8px #0008 !important;
-}
-#ttc-pa .ttc-vacancy-prev:hover {
-  background: var(--pa-gold, #e4c16b) !important;
-  color: var(--pa-panel-deep, #241a32) !important;
-}
-#ttc-pa .ttc-vacancy-prev:disabled {
-  opacity: .7 !important;
-  cursor: wait !important;
-}
-#ttc-pa .ttc-vacancy-prev[hidden] {
-  display: none !important;
-}
+#ttc-pa .ttc-vacancy-prev,
 #ttc-pa .ttc-vacancy-next {
-  display: flex !important;
   position: absolute !important;
-  z-index: 20 !important;
+  z-index: 30 !important;
   top: 50% !important;
-  right: -9px !important;
   transform: translateY(-50%) !important;
-  align-items: center !important;
-  justify-content: center !important;
   width: 30px !important;
   height: 42px !important;
   min-width: 30px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border: 1px solid var(--pa-gold) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--pa-gold, #e4c16b) !important;
   border-radius: 6px !important;
   background: var(--pa-panel-deep, #241a32) !important;
   color: var(--pa-gold, #e4c16b) !important;
@@ -666,14 +607,20 @@
   cursor: pointer !important;
   box-shadow: 0 2px 8px #0008 !important;
 }
+#ttc-pa .ttc-vacancy-prev { left: 0 !important; }
+#ttc-pa .ttc-vacancy-next { right: 0 !important; }
+#ttc-pa .ttc-vacancy-prev:hover,
 #ttc-pa .ttc-vacancy-next:hover {
   background: var(--pa-gold, #e4c16b) !important;
   color: var(--pa-panel-deep, #241a32) !important;
 }
+#ttc-pa .ttc-vacancy-prev:disabled,
 #ttc-pa .ttc-vacancy-next:disabled {
   opacity: .7 !important;
   cursor: wait !important;
 }
+/* L'ID #ttc-pa est volontaire : il garantit que hidden n'est pas écrasé par display:flex. */
+#ttc-pa .ttc-vacancy-prev[hidden],
 #ttc-pa .ttc-vacancy-next[hidden] {
   display: none !important;
 }
