@@ -1,0 +1,155 @@
+/* THE THRONE CLAIMANTS — INTERACTIONS DE LA PA */
+(function () {
+  "use strict";
+
+  function initTTCPageAccueil() {
+    var root = document.getElementById("ttc-pa");
+    if (!root || root.dataset.ttcReady === "1") return;
+    root.dataset.ttcReady = "1";
+
+    /* Fiche staff */
+    var topGrid = root.querySelector(".ttc-top-grid");
+    var staffDetail = root.querySelector(".ttc-staff-detail");
+    var staffPortrait = staffDetail && staffDetail.querySelector(".ttc-detail-portrait img");
+    var staffName = staffDetail && staffDetail.querySelector(".ttc-detail-name");
+    var staffRole = staffDetail && staffDetail.querySelector(".ttc-detail-role");
+    var staffProfile = staffDetail && staffDetail.querySelector(".ttc-profile-link");
+    var staffContact = staffDetail && staffDetail.querySelector(".ttc-contact-link");
+    var staffButtons = Array.prototype.slice.call(
+      root.querySelectorAll(".ttc-staff-member")
+    );
+
+    function showStaff(button) {
+      if (!staffDetail || !topGrid) return;
+
+      staffButtons.forEach(function (item) {
+        var active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      staffDetail.hidden = false;
+      topGrid.classList.add("has-staff-open");
+
+      staffPortrait.src = button.dataset.avatar || "";
+      staffPortrait.alt = button.dataset.name || "Membre du staff";
+      staffName.textContent = button.dataset.name || "";
+      staffRole.textContent = button.dataset.role || "";
+      staffProfile.href = button.dataset.profile || "#";
+      staffContact.href = button.dataset.contact || "#";
+
+      staffDetail.classList.remove("ttc-refresh");
+      void staffDetail.offsetWidth;
+      staffDetail.classList.add("ttc-refresh");
+    }
+
+    function closeStaff() {
+      if (!staffDetail || !topGrid) return;
+
+      staffDetail.hidden = true;
+      topGrid.classList.remove("has-staff-open");
+
+      staffButtons.forEach(function (item) {
+        item.classList.remove("is-active");
+        item.setAttribute("aria-pressed", "false");
+      });
+    }
+
+    staffButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", "false");
+
+      button.addEventListener("click", function () {
+        showStaff(button);
+      });
+    });
+
+    var closeStaffButton = root.querySelector(".ttc-detail-close");
+
+    if (closeStaffButton) {
+      closeStaffButton.addEventListener("click", closeStaff);
+    }
+
+    /* Fiche des membres du mois */
+    var actorDetail = root.querySelector(".ttc-actor-detail");
+    var actorPortrait = actorDetail && actorDetail.querySelector(".ttc-actor-detail-photo");
+    var actorName = actorDetail && actorDetail.querySelector(".ttc-actor-detail-name");
+    var actorRole = actorDetail && actorDetail.querySelector(".ttc-actor-detail-role");
+    var actorProfile = actorDetail && actorDetail.querySelector(".ttc-actor-profile");
+    var actorSheet = actorDetail && actorDetail.querySelector(".ttc-actor-sheet");
+
+    root.querySelectorAll(".ttc-actor-card[data-name]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (!actorDetail) return;
+
+        actorDetail.hidden = false;
+        actorPortrait.src = button.dataset.avatar || "";
+        actorPortrait.alt = button.dataset.name || "";
+        actorName.textContent = button.dataset.name || "";
+        actorRole.textContent = button.dataset.role || "";
+        actorProfile.href = button.dataset.profile || "#";
+        actorSheet.href = button.dataset.sheet || "#";
+
+        actorDetail.classList.remove("ttc-refresh");
+        void actorDetail.offsetWidth;
+        actorDetail.classList.add("ttc-refresh");
+      });
+    });
+
+    var closeActorButton = root.querySelector(".ttc-actor-close");
+
+    if (closeActorButton) {
+      closeActorButton.addEventListener("click", function () {
+        actorDetail.hidden = true;
+      });
+    }
+
+    /* Défilement des partenaires */
+    var track = root.querySelector(".ttc-partner-track");
+    var partnerWindow = root.querySelector(".ttc-partner-window");
+
+    function setupPartners() {
+      if (!track || !partnerWindow) return;
+      if (track.dataset.cloned === "1") return;
+
+      var originals = Array.prototype.slice.call(track.children);
+
+      if (!originals.length) return;
+
+      var totalWidth = track.scrollWidth;
+
+      if (totalWidth > partnerWindow.clientWidth) {
+        originals.forEach(function (item) {
+          var clone = item.cloneNode(true);
+
+          clone.setAttribute("aria-hidden", "true");
+
+          clone.querySelectorAll("img").forEach(function (img) {
+            img.alt = "";
+          });
+
+          track.appendChild(clone);
+        });
+
+        track.classList.add("is-overflow");
+      }
+
+      track.dataset.cloned = "1";
+    }
+
+    setupPartners();
+
+    window.addEventListener("load", setupPartners, {
+      once: true
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initTTCPageAccueil
+    );
+  } else {
+    initTTCPageAccueil();
+  }
+
+})();
