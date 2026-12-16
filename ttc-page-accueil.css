@@ -696,3 +696,110 @@
 #ttc-pa .ttc-vacancy-next {
   z-index: 100 !important;
 }
+
+
+/* TTC — Correctif bandeau supérieur : cases étanches et libellés sur une ligne */
+#ttc-pa .ttc-header {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr) minmax(0, 1.8fr);
+  width: 100%;
+}
+#ttc-pa .ttc-brand,
+#ttc-pa .ttc-date {
+  min-width: 0;
+  gap: 7px;
+  padding: 8px;
+  overflow: hidden;
+}
+#ttc-pa .ttc-crest {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 44px;
+}
+#ttc-pa .ttc-brand-text,
+#ttc-pa .ttc-date > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+}
+#ttc-pa .ttc-brand-text strong {
+  font-size: clamp(11px, 1.35vw, 19px);
+  letter-spacing: .4px;
+  white-space: nowrap;
+}
+#ttc-pa .ttc-brand-text small {
+  font-size: 9px;
+  letter-spacing: .4px;
+  white-space: nowrap;
+}
+#ttc-pa .ttc-date strong {
+  font-size: clamp(11px, 1.25vw, 17px);
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+#ttc-pa .ttc-date small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+#ttc-pa .ttc-moon {
+  flex: 0 0 auto;
+  font-size: 29px;
+}
+#ttc-pa .ttc-nav {
+  min-width: 0;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+#ttc-pa .ttc-nav a {
+  min-width: 0;
+  padding: 8px 2px;
+  font-size: clamp(7px, .78vw, 10px);
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Le bandeau conserve une seule ligne sur les largeurs intermédiaires. */
+@media (min-width: 761px) and (max-width: 900px) {
+  #ttc-pa .ttc-header {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr) minmax(0, 1.8fr);
+  }
+  #ttc-pa .ttc-nav {
+    grid-column: auto;
+    min-height: 0;
+    border-top: 0;
+  }
+}
+
+/* Sur tablette étroite, la navigation passe dessous, mais ses intitulés restent sur une ligne. */
+@media (max-width: 760px) {
+  #ttc-pa .ttc-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #ttc-pa .ttc-nav {
+    grid-column: 1 / -1;
+    min-height: 42px;
+    border-top: 1px solid var(--pa-line);
+  }
+}
+
+/* Sur mobile, les trois zones s'empilent sans couper les intitulés. */
+@media (max-width: 620px) {
+  #ttc-pa .ttc-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ttc-pa .ttc-brand {
+    justify-content: center;
+  }
+  #ttc-pa .ttc-date {
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid var(--pa-line);
+    border-bottom: 1px solid var(--pa-line);
+  }
+  #ttc-pa .ttc-nav {
+    grid-column: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #ttc-pa .ttc-nav a {
+    min-height: 38px;
+    white-space: nowrap;
+  }
+}
