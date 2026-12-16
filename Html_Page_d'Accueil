@@ -59,8 +59,8 @@
     <aside class="ttc-panel ttc-staff-panel">
       <h2>Conseil restreint · Staff<small>Cliquer sur un membre pour consulter sa fiche et le contacter</small></h2>
       <div class="ttc-staff-list">
-        <button class="ttc-staff-member" type="button" data-name="Fluo" data-role="Fondatrice &amp; administratrice" data-avatar="https://i.pinimg.com/736x/85/a6/6d/85a66d1dad87080893b2b51627869bee.jpg" data-profile="/u2" data-contact="/privmsg?mode=post&amp;u=2">
-          <img src="https://i.pinimg.com/736x/85/a6/6d/85a66d1dad87080893b2b51627869bee.jpg" alt="">
+        <button class="ttc-staff-member" type="button" data-name="Fluo" data-role="Fondatrice &amp; administratrice" data-avatar="https://i.postimg.cc/WpCtGyC1/searys11.png" data-profile="/u2" data-contact="/privmsg?mode=post&amp;u=2">
+          <img src="https://i.postimg.cc/3rVWXqVr/fluo-PA.png" alt="">
           <span><strong>FLUO</strong><small>ADMIN · FONDATRICE</small></span>
         </button>
         <button class="ttc-staff-member reverse" type="button" data-name="Midnight" data-role="Administratrice" data-avatar="https://64.media.tumblr.com/fa4069775bc8f4067cd633145d7762b2/f5eaa8690e186511-7b/s500x750/73c1771e317a731c1d55b0f67cf029ca38eb85b9.pnj" data-profile="/u17" data-contact="/privmsg?mode=post&amp;u=17">
