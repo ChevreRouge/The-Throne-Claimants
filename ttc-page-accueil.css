@@ -628,3 +628,33 @@
 #ttc-pa .ttc-vacancy-next[hidden] {
   display: none !important;
 }
+
+
+/* TTC — Carrousel postes vacants : une seule rangée de trois cartes */
+#ttc-pa .ttc-vacancy-viewport {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+#ttc-pa .ttc-vacancies .ttc-vacancy-track {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  clip-path: inset(0) !important;
+  transition: transform .45s ease !important;
+}
+#ttc-pa .ttc-vacancies .ttc-vacancy-track > .ttc-actor-card {
+  display: block !important;
+  flex: 0 0 calc((100% - 20px) / 3) !important;
+  width: calc((100% - 20px) / 3) !important;
+  min-width: 0 !important;
+  max-width: calc((100% - 20px) / 3) !important;
+}
