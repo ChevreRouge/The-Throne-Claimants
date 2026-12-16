@@ -637,8 +637,8 @@
   cursor: pointer !important;
   box-shadow: 0 2px 8px #0008 !important;
 }
-#ttc-pa .ttc-vacancy-prev { left: 0 !important; }
-#ttc-pa .ttc-vacancy-next { right: 0 !important; }
+#ttc-pa .ttc-vacancy-prev { left: -20px !important; }
+#ttc-pa .ttc-vacancy-next { right: -20px !important; }
 #ttc-pa .ttc-vacancy-prev:hover,
 #ttc-pa .ttc-vacancy-next:hover {
   background: var(--pa-gold, #e4c16b) !important;
