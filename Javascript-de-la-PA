@@ -103,66 +103,59 @@
       });
     }
 
-    /* Carrousel des postes vacants : avance d'un personnage à chaque clic */
+    /* Carrousel des postes vacants : navigation réversible, une carte à la fois */
     var vacancyTrack = root.querySelector(".ttc-vacancy-track");
-    var vacancyButton = root.querySelector(".ttc-vacancy-next");
+    var vacancyNext = root.querySelector(".ttc-vacancy-next");
+    var vacancyPrev = root.querySelector(".ttc-vacancy-prev");
 
-    if (vacancyTrack && vacancyButton && vacancyTrack.dataset.ready !== "1") {
+    if (vacancyTrack && vacancyNext && vacancyPrev && vacancyTrack.dataset.ready !== "1") {
       vacancyTrack.dataset.ready = "1";
 
       var vacancyCards = Array.prototype.slice.call(vacancyTrack.children);
-      var vacancyCount = vacancyCards.length;
       var vacancyIndex = 0;
+      var vacancyVisible = 3;
       var vacancyBusy = false;
+      var vacancyMaxIndex = Math.max(0, vacancyCards.length - vacancyVisible);
 
-      if (vacancyCount <= 3) {
-        vacancyButton.hidden = true;
-      } else {
-        /* Deux clones permettent de terminer le défilement sans espace vide. */
-        vacancyCards.slice(0, 2).forEach(function (card) {
-          var clone = card.cloneNode(true);
-          clone.setAttribute("aria-hidden", "true");
-          clone.querySelectorAll("a").forEach(function (link) {
-            link.setAttribute("tabindex", "-1");
-          });
-          clone.querySelectorAll("img").forEach(function (img) {
-            img.alt = "";
-          });
-          vacancyTrack.appendChild(clone);
-        });
-
-        vacancyButton.addEventListener("click", function () {
-          if (vacancyBusy) return;
-
-          var firstCard = vacancyTrack.children[0];
-          if (!firstCard) return;
-
-          var gap = parseFloat(window.getComputedStyle(vacancyTrack).columnGap) || 
-                    parseFloat(window.getComputedStyle(vacancyTrack).gap) || 0;
-          var step = firstCard.getBoundingClientRect().width + gap;
-
-          vacancyBusy = true;
-          vacancyButton.disabled = true;
-          vacancyIndex += 1;
-          vacancyTrack.style.transform =
-            "translate3d(-" + (vacancyIndex * step) + "px, 0, 0)";
-        });
-
-        vacancyTrack.addEventListener("transitionend", function (event) {
-          if (event.target !== vacancyTrack || event.propertyName !== "transform") return;
-
-          if (vacancyIndex >= vacancyCount) {
-            vacancyTrack.style.transition = "none";
-            vacancyIndex = 0;
-            vacancyTrack.style.transform = "translate3d(0, 0, 0)";
-            vacancyTrack.offsetHeight;
-            vacancyTrack.style.transition = "";
-          }
-
-          vacancyBusy = false;
-          vacancyButton.disabled = false;
-        });
+      function updateVacancyButtons() {
+        vacancyPrev.hidden = vacancyIndex === 0;
+        vacancyNext.hidden = vacancyIndex >= vacancyMaxIndex;
+        vacancyPrev.disabled = vacancyBusy;
+        vacancyNext.disabled = vacancyBusy;
       }
+
+      function moveVacancyCarousel(nextIndex) {
+        if (vacancyBusy) return;
+
+        vacancyIndex = Math.max(0, Math.min(vacancyMaxIndex, nextIndex));
+        var firstCard = vacancyTrack.children[0];
+        if (!firstCard) return;
+
+        var styles = window.getComputedStyle(vacancyTrack);
+        var gap = parseFloat(styles.columnGap) || parseFloat(styles.gap) || 0;
+        var step = firstCard.getBoundingClientRect().width + gap;
+
+        vacancyBusy = true;
+        updateVacancyButtons();
+        vacancyTrack.style.transform =
+          "translate3d(-" + (vacancyIndex * step) + "px, 0, 0)";
+      }
+
+      vacancyNext.addEventListener("click", function () {
+        moveVacancyCarousel(vacancyIndex + 1);
+      });
+
+      vacancyPrev.addEventListener("click", function () {
+        moveVacancyCarousel(vacancyIndex - 1);
+      });
+
+      vacancyTrack.addEventListener("transitionend", function (event) {
+        if (event.target !== vacancyTrack || event.propertyName !== "transform") return;
+        vacancyBusy = false;
+        updateVacancyButtons();
+      });
+
+      updateVacancyButtons();
     }
 
     /* Défilement des partenaires */
