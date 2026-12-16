@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ea28e93bd28136969a0c82b86a5cd439df706f9c/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@247cc5dcca232f1563e7d56bfcd26f3a43d492c1/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -127,9 +127,9 @@
             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/6de246cca4f2a75e6fd610191f8f3288/4cdf02972ea064bf-bd/s500x750/a9df859ff62b34eb6074bbf16300d9cdba20b4bf.jpg" alt="Aelynor Belaerys"><span class="ttc-ribbon">Poste vacant</span></a>
             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t157-05-les-scenarios-du-camps-rose#5745"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/4ac7961bb8ea548abc9c15c4101947db/697ff0f83de267e5-47/s500x750/d70a7c9e05bf50e82da323ddfee5e44f5ca8bb30.pnj" alt="Alliandra Martell"><span class="ttc-ribbon">Poste recherché</span></a>
           </div>
+              <button class="ttc-vacancy-prev" type="button" aria-label="Afficher le personnage précédent" hidden>‹</button>
+              <button class="ttc-vacancy-next" type="button" aria-label="Afficher le personnage suivant">›</button>
             </div>
-            <button class="ttc-vacancy-prev" type="button" aria-label="Afficher le personnage précédent" hidden>‹</button>
-            <button class="ttc-vacancy-next" type="button" aria-label="Afficher le personnage suivant">›</button>
           </div>
         </div>
 
