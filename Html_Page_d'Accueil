@@ -118,12 +118,17 @@
 
         <div class="ttc-actor-group ttc-vacancies">
           <h3>Nos postes vacants</h3>
-          <div class="ttc-actor-grid">
+          <div class="ttc-vacancy-carousel">
+            <div class="ttc-vacancy-viewport">
+              <div class="ttc-actor-grid ttc-vacancy-track">
             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t154-01-les-scenarios-du-camps-rouge#289"><img class="ttc-actor-photo" src="https://i.pinimg.com/736x/56/9a/12/569a12100ca42a7595a99c4923cff4b1.jpg" alt="Joffrey Velaryon"><span class="ttc-ribbon">Poste vacant</span></a>
             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t153-02-les-scenarios-du-camps-vert#298"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/d2e2d3cac808b4c6e379f19440c20e0b/29381ff617e5e10c-24/s500x750/9577dd9a39b87db30bafd209562b669a73b03c48.pnj" alt="Otto Hightower"><span class="ttc-ribbon">Poste vacant</span></a>
             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t155-03-les-scenarios-du-camps-bleu#303"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/58504ed267f900a06dad0472852980a1/4ba3c31324eb3c5c-7d/s500x750/8b83fbe5393122455bad464a02b6a5d1a1269a15.jpg" alt="Corlys Velaryon"><span class="ttc-ribbon">Poste vacant</span></a>
             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/6de246cca4f2a75e6fd610191f8f3288/4cdf02972ea064bf-bd/s500x750/a9df859ff62b34eb6074bbf16300d9cdba20b4bf.jpg" alt="Aelynor Belaerys"><span class="ttc-ribbon">Poste vacant</span></a>
             <a class="ttc-actor-card" href="https://the-throne-claimants.forumactif.com/t157-05-les-scenarios-du-camps-rose#5745"><img class="ttc-actor-photo" src="https://64.media.tumblr.com/4ac7961bb8ea548abc9c15c4101947db/697ff0f83de267e5-47/s500x750/d70a7c9e05bf50e82da323ddfee5e44f5ca8bb30.pnj" alt="Alliandra Martell"><span class="ttc-ribbon">Poste recherché</span></a>
+          </div>
+            </div>
+            <button class="ttc-vacancy-next" type="button" aria-label="Afficher le personnage suivant">›</button>
           </div>
         </div>
 
