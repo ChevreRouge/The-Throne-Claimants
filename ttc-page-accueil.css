@@ -573,52 +573,24 @@
 \n
 
 
-/* TTC — Carrousel des postes vacants : une piste horizontale de trois cartes */
+/* TTC — Flèches superposées au cadre, hors de la fenêtre qui masque les portraits */
 #ttc-pa .ttc-vacancy-carousel {
   position: relative !important;
-  display: block !important;
-  width: 100% !important;
-  min-width: 0 !important;
+  z-index: 20 !important;
+  overflow: visible !important;
 }
 #ttc-pa .ttc-vacancy-viewport {
   position: relative !important;
+  z-index: 1 !important;
   display: block !important;
   width: 100% !important;
   min-width: 0 !important;
   overflow: hidden !important;
 }
-#ttc-pa .ttc-vacancies .ttc-vacancy-track,
-#ttc-pa .ttc-vacancies .ttc-vacancy-track.ttc-actor-grid {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  justify-content: flex-start !important;
-  align-items: stretch !important;
-  grid-template-columns: none !important;
-  grid-auto-flow: unset !important;
-  gap: 10px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  transition: transform .45s ease !important;
-  will-change: transform;
-}
-#ttc-pa .ttc-vacancies .ttc-vacancy-track > .ttc-actor-card {
-  display: block !important;
-  position: relative !important;
-  flex: 0 0 calc((100% - 20px) / 3) !important;
-  width: calc((100% - 20px) / 3) !important;
-  min-width: 0 !important;
-  max-width: calc((100% - 20px) / 3) !important;
-  height: 116px !important;
-  box-sizing: border-box !important;
-}
 #ttc-pa .ttc-vacancy-prev,
 #ttc-pa .ttc-vacancy-next {
   position: absolute !important;
-  z-index: 30 !important;
+  z-index: 100 !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
   width: 30px !important;
