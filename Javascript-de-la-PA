@@ -103,6 +103,68 @@
       });
     }
 
+    /* Carrousel des postes vacants : avance d'un personnage à chaque clic */
+    var vacancyTrack = root.querySelector(".ttc-vacancy-track");
+    var vacancyButton = root.querySelector(".ttc-vacancy-next");
+
+    if (vacancyTrack && vacancyButton && vacancyTrack.dataset.ready !== "1") {
+      vacancyTrack.dataset.ready = "1";
+
+      var vacancyCards = Array.prototype.slice.call(vacancyTrack.children);
+      var vacancyCount = vacancyCards.length;
+      var vacancyIndex = 0;
+      var vacancyBusy = false;
+
+      if (vacancyCount <= 3) {
+        vacancyButton.hidden = true;
+      } else {
+        /* Deux clones permettent de terminer le défilement sans espace vide. */
+        vacancyCards.slice(0, 2).forEach(function (card) {
+          var clone = card.cloneNode(true);
+          clone.setAttribute("aria-hidden", "true");
+          clone.querySelectorAll("a").forEach(function (link) {
+            link.setAttribute("tabindex", "-1");
+          });
+          clone.querySelectorAll("img").forEach(function (img) {
+            img.alt = "";
+          });
+          vacancyTrack.appendChild(clone);
+        });
+
+        vacancyButton.addEventListener("click", function () {
+          if (vacancyBusy) return;
+
+          var firstCard = vacancyTrack.children[0];
+          if (!firstCard) return;
+
+          var gap = parseFloat(window.getComputedStyle(vacancyTrack).columnGap) || 
+                    parseFloat(window.getComputedStyle(vacancyTrack).gap) || 0;
+          var step = firstCard.getBoundingClientRect().width + gap;
+
+          vacancyBusy = true;
+          vacancyButton.disabled = true;
+          vacancyIndex += 1;
+          vacancyTrack.style.transform =
+            "translate3d(-" + (vacancyIndex * step) + "px, 0, 0)";
+        });
+
+        vacancyTrack.addEventListener("transitionend", function (event) {
+          if (event.target !== vacancyTrack || event.propertyName !== "transform") return;
+
+          if (vacancyIndex >= vacancyCount) {
+            vacancyTrack.style.transition = "none";
+            vacancyIndex = 0;
+            vacancyTrack.style.transform = "translate3d(0, 0, 0)";
+            vacancyTrack.offsetHeight;
+            vacancyTrack.style.transition = "";
+          }
+
+          vacancyBusy = false;
+          vacancyButton.disabled = false;
+        });
+      }
+    }
+
     /* Défilement des partenaires */
     var track = root.querySelector(".ttc-partner-track");
     var partnerWindow = root.querySelector(".ttc-partner-window");
