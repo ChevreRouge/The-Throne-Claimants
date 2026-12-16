@@ -573,7 +573,7 @@
 \n
 
 
-/* TTC — Flèches superposées au cadre, hors de la fenêtre qui masque les portraits */
+/* TTC — Flèches à leur position initiale, simplement au premier plan */
 #ttc-pa .ttc-vacancy-carousel {
   position: relative !important;
   z-index: 20 !important;
@@ -585,7 +585,10 @@
   display: block !important;
   width: 100% !important;
   min-width: 0 !important;
-  overflow: hidden !important;
+  overflow: visible !important;
+}
+#ttc-pa .ttc-vacancies .ttc-vacancy-track {
+  clip-path: inset(0) !important;
 }
 #ttc-pa .ttc-vacancy-prev,
 #ttc-pa .ttc-vacancy-next {
