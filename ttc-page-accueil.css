@@ -1731,6 +1731,10 @@
   opacity: 1 !important;
   transform: scaleX(0) !important;
   transform-origin: left center !important;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 72%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, #000 0%, #000 72%, transparent 100%) !important;
+  -webkit-mask-size: 100% 100% !important;
+  mask-size: 100% 100% !important;
   transition: transform .55s cubic-bezier(.2,.7,.2,1) !important;
   pointer-events: none !important;
 }
@@ -1764,6 +1768,8 @@
 }
 #ttc-pa .ttc-staff-member.reverse::before {
   transform-origin: right center !important;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 72%, transparent 100%) !important;
+  mask-image: linear-gradient(to left, #000 0%, #000 72%, transparent 100%) !important;
 }
 #ttc-pa .ttc-staff-member:hover::before,
 #ttc-pa .ttc-staff-member:focus-visible::before,
