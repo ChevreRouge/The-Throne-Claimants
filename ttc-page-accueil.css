@@ -1970,3 +1970,57 @@
 #ttc-pa .ttc-staff-member:nth-child(6)::before { background-image: url("https://i.postimg.cc/pdjpN23c/fondelyriana.png") !important; }
 #ttc-pa .ttc-staff-member:nth-child(7)::after,
 #ttc-pa .ttc-staff-member:nth-child(7)::before { background-image: url("https://i.postimg.cc/QdwHnBYv/fondcain.png") !important; }
+
+
+/* TTC — Correction : aucune image de fond n'est retournée ou déformée.
+   Seuls le dégradé fixe et le masque de révélation suivent le côté du portrait.
+   L'image conserve exactement le même sens et le même cadrage sur toutes les cases. */
+#ttc-pa .ttc-staff-member::after,
+#ttc-pa .ttc-staff-member::before {
+  transform: none !important;
+  background-position: center 42% !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Cases impaires : portrait à gauche, texte à droite.
+   Dégradé et révélation progressent de gauche (portrait) vers droite (texte). */
+#ttc-pa .ttc-staff-member:not(.reverse)::after,
+#ttc-pa .ttc-staff-member:not(.reverse)::before {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 18%, rgba(0,0,0,.92) 35%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.15) 68%, transparent 82%) !important;
+  mask-image: linear-gradient(to right, #000 0%, #000 18%, rgba(0,0,0,.92) 35%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.15) 68%, transparent 82%) !important;
+}
+#ttc-pa .ttc-staff-member:not(.reverse)::before {
+  clip-path: inset(0 100% 0 0) !important;
+}
+#ttc-pa .ttc-staff-member:not(.reverse):hover::before,
+#ttc-pa .ttc-staff-member:not(.reverse):focus-visible::before,
+#ttc-pa .ttc-staff-member:not(.reverse).is-active::before {
+  clip-path: inset(0 0 0 0) !important;
+}
+
+/* Cases paires : portrait à droite, texte à gauche.
+   Dégradé et révélation progressent de droite (portrait) vers gauche (texte).
+   Le visuel de fond lui-même n'est jamais inversé. */
+#ttc-pa .ttc-staff-member.reverse::after,
+#ttc-pa .ttc-staff-member.reverse::before {
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 18%, rgba(0,0,0,.92) 35%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.15) 68%, transparent 82%) !important;
+  mask-image: linear-gradient(to left, #000 0%, #000 18%, rgba(0,0,0,.92) 35%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.15) 68%, transparent 82%) !important;
+}
+#ttc-pa .ttc-staff-member.reverse::before {
+  clip-path: inset(0 0 0 100%) !important;
+}
+#ttc-pa .ttc-staff-member.reverse:hover::before,
+#ttc-pa .ttc-staff-member.reverse:focus-visible::before,
+#ttc-pa .ttc-staff-member.reverse.is-active::before {
+  clip-path: inset(0 0 0 0) !important;
+}
+
+/* Le calque noir et blanc reste immobile ; seul le calque couleur est animé. */
+#ttc-pa .ttc-staff-member::after {
+  transition: none !important;
+}
+#ttc-pa .ttc-staff-member::before {
+  transition: clip-path .75s cubic-bezier(.22,.61,.36,1) !important;
+  will-change: clip-path !important;
+}
