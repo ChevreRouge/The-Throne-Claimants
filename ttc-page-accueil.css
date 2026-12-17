@@ -1614,25 +1614,36 @@
   background-size: contain;
 }
 
-/* TTC — Couronnes de laurier au premier plan, sans rognage */
+/* TTC — Couronnes de laurier au premier plan, sans aucun rognage */
+#ttc-pa .ttc-columns,
+#ttc-pa .ttc-right-column,
+#ttc-pa .ttc-side-stack,
 #ttc-pa .ttc-actors,
 #ttc-pa .ttc-actors-content,
 #ttc-pa .ttc-actor-group,
 #ttc-pa .ttc-actor-grid {
   overflow: visible !important;
 }
+#ttc-pa .ttc-actors {
+  position: relative !important;
+  z-index: 999 !important;
+}
 #ttc-pa .ttc-actor-card {
   overflow: visible !important;
   position: relative !important;
-  z-index: 30 !important;
-}
-#ttc-pa .ttc-actor-photo {
-  border-radius: 5px !important;
+  z-index: 1000 !important;
+  isolation: auto !important;
 }
 #ttc-pa .ttc-laurel-image-slot {
-  z-index: 100 !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+  background-color: transparent !important;
   background-image: url("https://i.postimg.cc/tT0PBF3x/couronne-de-lauriers.png") !important;
   background-repeat: no-repeat !important;
   background-position: center calc(50% + 30px) !important;
-  background-size: 115% auto !important;
+  background-size: 110% auto !important;
 }
