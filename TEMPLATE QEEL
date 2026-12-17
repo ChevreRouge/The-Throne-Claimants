@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1ddd46e71ae9e65ee581b3ebf38e83a54ff1c018/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b45d5a6c4f5ccf51b3eed9dc8b7c2e6a34c7e86b/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -92,7 +92,7 @@
 
   <!-- Partie droite : activité, statistiques et factions -->
   <main class="ttc-qeel-main">
-    <a class="ttc-qeel-title" href="{U_VIEWONLINE}" rel="nofollow">Qui est en ligne ? • Activité du royaume des morts &amp; dragons</a>
+    <a class="ttc-qeel-title" href="{U_VIEWONLINE}" rel="nofollow">Qui est en ligne ? • Activité autour de Westeros et Essos</a>
 
     <section class="ttc-qeel-activity">
       <div class="ttc-qeel-activity-current">
@@ -125,7 +125,7 @@
       </div>
 
       <section class="ttc-qeel-panel ttc-qeel-factions">
-        <h3>Factions &amp; groupes du royaume (matrice)</h3>
+        <h3>Factions &amp; groupes</h3>
         <div class="ttc-qeel-faction-grid">
           <a class="ttc-qeel-faction ttc-qeel-blue" href="https://the-throne-claimants.forumactif.com/g2-les-bleu"><span class="ttc-qeel-faction-count" id="count-bleus">00</span><span>Bleus</span></a>
           <a class="ttc-qeel-faction ttc-qeel-pink" href="https://the-throne-claimants.forumactif.com/g10-les-roses"><span class="ttc-qeel-faction-count" id="count-roses">00</span><span>Roses</span></a>
@@ -166,6 +166,7 @@
   var todayHtml = $birthdayToday.html();
 
   if (/Aucun membre ne fête son anniversaire aujourd'hui/i.test(todayHtml)) {
+    $birthdayToday.addClass("ttc-qeel-birthday-empty");
     todayHtml = todayHtml.replace(
       /Aucun membre ne fête son anniversaire aujourd'hui/i,
       "Aucun anniversaire aujourd’hui. Nous souhaitons malgré tout une excellente journée à tous nos membres !"
@@ -181,6 +182,9 @@
 
   var $birthdayWeek = $("#qeel-birthday-week");
   var weekHtml = $birthdayWeek.html();
+  if (/Aucun membre ne fête son anniversaire dans les 7 prochains jours/i.test(weekHtml)) {
+    $birthdayWeek.addClass("ttc-qeel-birthday-empty");
+  }
   weekHtml = weekHtml.replace(
     /Membres fêtant leur anniversaire dans les (\d+) prochains jours\s*:/i,
     "Anniversaires à venir dans les $1 prochains jours :"
