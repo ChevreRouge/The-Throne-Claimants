@@ -1704,11 +1704,10 @@
   font-size: 9.6px !important;
 }
 
-/* TTC — Fonds illustrés du staff : couche dédiée, indépendante du dégradé ::before */
-#ttc-pa .ttc-staff-member {
-  position: relative !important;
-  isolation: isolate !important;
-  overflow: hidden !important;
+/* TTC — Le fond illustré reprend l'animation de révélation du dégradé, sans couleur ajoutée. */
+#ttc-pa .ttc-staff-member::before {
+  content: none !important;
+  display: none !important;
 }
 #ttc-pa .ttc-staff-member::after {
   content: "" !important;
@@ -1720,37 +1719,46 @@
   background-size: cover !important;
   background-position: center 42% !important;
   filter: grayscale(1) !important;
-  opacity: .68 !important;
-  transform: none !important;
-  transition: filter .5s ease, opacity .5s ease !important;
+  opacity: .78 !important;
+  transform: scaleX(0) !important;
+  transform-origin: left center !important;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .5s ease, opacity .5s ease !important;
   pointer-events: none !important;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 100%) !important;
+  mask-image: linear-gradient(90deg, #000 0%, #000 48%, transparent 100%) !important;
 }
 #ttc-pa .ttc-staff-member:nth-child(1)::after {
-  background-image: linear-gradient(90deg, rgba(10,6,16,.10) 0%, rgba(10,6,16,.82) 100%), url("https://i.postimg.cc/d0CLMqgp/fondsaerys.png") !important;
+  background-image: url("https://i.postimg.cc/d0CLMqgp/fondsaerys.png") !important;
 }
 #ttc-pa .ttc-staff-member:nth-child(2)::after {
-  background-image: linear-gradient(270deg, rgba(10,6,16,.10) 0%, rgba(10,6,16,.82) 100%), url("https://i.postimg.cc/25WVpzgK/fondoce.png") !important;
+  background-image: url("https://i.postimg.cc/25WVpzgK/fondoce.png") !important;
 }
 #ttc-pa .ttc-staff-member:nth-child(3)::after {
-  background-image: linear-gradient(90deg, rgba(10,6,16,.10) 0%, rgba(10,6,16,.82) 100%), url("https://i.postimg.cc/1zFfx9bd/fondjacaerys.png") !important;
+  background-image: url("https://i.postimg.cc/1zFfx9bd/fondjacaerys.png") !important;
 }
 #ttc-pa .ttc-staff-member:nth-child(4)::after {
-  background-image: linear-gradient(270deg, rgba(10,6,16,.10) 0%, rgba(10,6,16,.82) 100%), url("https://i.postimg.cc/pdjpN23c/fondelyriana.png") !important;
+  background-image: url("https://i.postimg.cc/pdjpN23c/fondelyriana.png") !important;
 }
 #ttc-pa .ttc-staff-member:nth-child(5)::after {
-  background-image: linear-gradient(90deg, rgba(10,6,16,.10) 0%, rgba(10,6,16,.82) 100%), url("https://i.postimg.cc/QdwHnBYv/fondcain.png") !important;
+  background-image: url("https://i.postimg.cc/QdwHnBYv/fondcain.png") !important;
 }
 #ttc-pa .ttc-staff-member:nth-child(6)::after {
-  background-image: linear-gradient(270deg, rgba(10,6,16,.10) 0%, rgba(10,6,16,.82) 100%), url("https://i.postimg.cc/QM7HLXvP/fondoscar5.png") !important;
+  background-image: url("https://i.postimg.cc/QM7HLXvP/fondoscar5.png") !important;
 }
 #ttc-pa .ttc-staff-member:nth-child(7)::after {
-  background-image: linear-gradient(90deg, rgba(10,6,16,.10) 0%, rgba(10,6,16,.82) 100%), url("https://i.postimg.cc/xdmcr0BF/fondedwin2.png") !important;
+  background-image: url("https://i.postimg.cc/xdmcr0BF/fondedwin2.png") !important;
+}
+#ttc-pa .ttc-staff-member.reverse::after {
+  transform-origin: right center !important;
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 48%, transparent 100%) !important;
+  mask-image: linear-gradient(270deg, #000 0%, #000 48%, transparent 100%) !important;
 }
 #ttc-pa .ttc-staff-member:hover::after,
 #ttc-pa .ttc-staff-member:focus-visible::after,
 #ttc-pa .ttc-staff-member.is-active::after {
   filter: grayscale(0) !important;
-  opacity: .92 !important;
+  opacity: 1 !important;
+  transform: scaleX(1) !important;
 }
 #ttc-pa .ttc-staff-member > img {
   position: absolute !important;
