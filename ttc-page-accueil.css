@@ -889,7 +889,7 @@
   margin-bottom: -3px !important;
 }
 
-/* TTC — Staff : portraits débordants, cases opaques et alternance image/texte */
+/* TTC — Staff : alternance stricte, masquage opaque des portraits et dégradés directionnels */
 #ttc-pa .ttc-staff-list {
   position: relative;
   isolation: isolate;
@@ -899,36 +899,61 @@
   position: relative !important;
   overflow: visible !important;
   isolation: isolate;
-  background: var(--pa-panel) !important;
+  background: #241a36 !important;
   color: var(--pa-text);
 }
-/* Les rangées suivantes recouvrent le bas du portrait précédent. */
+
+/* Empilement fixe : chaque rangée recouvre le débordement de la précédente,
+   y compris lorsque la souris survole une rangée inférieure. */
 #ttc-pa .ttc-staff-member:nth-child(1) { z-index: 1; }
 #ttc-pa .ttc-staff-member:nth-child(2) { z-index: 2; }
 #ttc-pa .ttc-staff-member:nth-child(3) { z-index: 3; }
 #ttc-pa .ttc-staff-member:nth-child(4) { z-index: 4; }
 #ttc-pa .ttc-staff-member:nth-child(5) { z-index: 5; }
-#ttc-pa .ttc-staff-member::before {
+
+/* Rangées impaires : image à gauche, texte à droite, dégradé et animation
+   qui partent de la gauche. */
+#ttc-pa .ttc-staff-member:not(.reverse)::before {
   z-index: 0;
-  background: linear-gradient(100deg, color-mix(in srgb, var(--staff-tint) 68%, transparent), transparent 82%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--staff-tint) 78%, transparent), transparent 88%);
+  transform-origin: left center;
 }
-#ttc-pa .ttc-staff-member.reverse::before {
-  background: linear-gradient(260deg, color-mix(in srgb, var(--staff-tint) 68%, transparent), transparent 82%);
-}
-#ttc-pa .ttc-staff-member img {
-  bottom: -12px;
+#ttc-pa .ttc-staff-member:not(.reverse) img {
+  left: 10px;
+  right: auto;
+  bottom: -16px;
   z-index: 1;
 }
-#ttc-pa .ttc-staff-member > span {
+#ttc-pa .ttc-staff-member:not(.reverse) > span {
   position: relative;
   z-index: 2;
   flex: 1 1 auto;
   min-width: 0;
-  margin-left: 78px;
-  text-align: left;
+  margin: 0 0 0 78px;
+  text-align: right;
+  align-items: flex-end;
+}
+
+/* Rangées paires : image à droite, texte à gauche, dégradé et animation
+   qui partent de la droite vers la gauche. */
+#ttc-pa .ttc-staff-member.reverse::before {
+  z-index: 0;
+  background: linear-gradient(270deg, color-mix(in srgb, var(--staff-tint) 78%, transparent), transparent 88%);
+  transform-origin: right center;
+}
+#ttc-pa .ttc-staff-member.reverse img {
+  left: auto;
+  right: 10px;
+  bottom: -16px;
+  z-index: 1;
 }
 #ttc-pa .ttc-staff-member.reverse > span {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-width: 0;
   width: auto;
   margin: 0 78px 0 0;
   text-align: left;
+  align-items: flex-start;
 }
