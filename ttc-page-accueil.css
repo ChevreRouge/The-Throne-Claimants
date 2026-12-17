@@ -402,10 +402,18 @@
 #ttc-pa .ttc-actor-detail .ttc-detail-actions { margin-top: 8px; }
 
 /* Annales et top-sites */
-#ttc-pa .ttc-side-stack { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 18px; }
+#ttc-pa .ttc-side-stack {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 14px;
+  padding-top: 18px;
+}
 #ttc-pa .ttc-news { min-height: 0; flex: 0 0 auto; }
 #ttc-pa .ttc-news-scroll {
-  max-height: 104px;
+  max-height: 132px;
   min-height: 0;
   overflow: auto;
   padding: 5px 8px;
@@ -906,7 +914,7 @@
 
 /* TTC — Staff : portraits plus grands, survol en avant-plan et panneau sans vide inférieur */
 #ttc-pa .ttc-staff-panel {
-  min-height: 400px !important;
+  min-height: 410px !important;
   padding-bottom: 0 !important;
 }
 #ttc-pa .ttc-staff-list {
@@ -1014,3 +1022,9 @@
   align-items: flex-start;
 }
 #ttc-pa .ttc-staff-member > span { gap: 1px; }
+
+
+/* Les liens de profil/contact restent masqués tant qu'ils ne sont pas renseignés. */
+#ttc-pa .ttc-staff-detail .ttc-detail-actions a[href=""] {
+  display: none;
+}
