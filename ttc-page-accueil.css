@@ -1410,11 +1410,10 @@
 
 /* TTC — Équilibrage vertical de la page d'accueil (desktop) */
 @media (min-width: 900px) {
-  /* Les rangées du staff gagnent uniquement en hauteur.
-     61px au lieu de 53px : +56px sur les sept membres. */
+  /* Rangées du staff : retour à la hauteur précédente. */
   #ttc-pa .ttc-staff-member {
-    height: 61px !important;
-    flex: 0 0 61px !important;
+    height: 58px !important;
+    flex: 0 0 58px !important;
   }
 
   /* Le contexte accompagne la hauteur du staff et comble le vide n°1. */
