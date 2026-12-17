@@ -403,21 +403,24 @@
 
 /* Annales et top-sites */
 #ttc-pa .ttc-side-stack { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-#ttc-pa .ttc-news { min-height: 0; flex: 1 1 auto; }
+#ttc-pa .ttc-news { min-height: 0; flex: 0 0 auto; }
 #ttc-pa .ttc-news-scroll {
-  max-height: 180px;
-  min-height: 135px;
+  max-height: 92px;
+  min-height: 0;
   overflow: auto;
-  padding: 9px 10px;
+  padding: 4px 7px;
 }
 #ttc-pa .ttc-news-scroll a {
   display: grid;
-  grid-template-columns: 82px minmax(0, 1fr);
-  gap: 8px;
-  align-items: baseline;
-  padding: 4px 5px;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+  padding: 1px 3px;
   border-radius: 3px;
-  font-size: 11px;
+  font-size: 9px;
+  line-height: 1.25;
+  white-space: nowrap;
   transition: background .2s, color .2s, padding .2s;
 }
 #ttc-pa .ttc-news-scroll a::before {
@@ -427,9 +430,24 @@
   grid-row: 1;
   margin-right: 2px;
 }
-#ttc-pa .ttc-news-scroll time { grid-column: 1; padding-left: 9px; opacity: .8; white-space: nowrap; }
-#ttc-pa .ttc-news-scroll span { grid-column: 2; }
-#ttc-pa .ttc-news-scroll a:hover { background: color-mix(in srgb, var(--pa-gold) 18%, transparent); color: var(--pa-gold); padding-left: 9px; }
+#ttc-pa .ttc-news-scroll time {
+  grid-column: 1;
+  padding-left: 8px;
+  opacity: .8;
+  white-space: nowrap;
+}
+#ttc-pa .ttc-news-scroll span {
+  grid-column: 2;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#ttc-pa .ttc-news-scroll a:hover {
+  background: color-mix(in srgb, var(--pa-gold) 18%, transparent);
+  color: var(--pa-gold);
+  padding-left: 6px;
+}
 #ttc-pa .ttc-topsites { flex: 0 0 auto; }
 #ttc-pa .ttc-topsite-grid {
   display: grid;
@@ -891,7 +909,7 @@
 
 /* TTC — Staff : portraits plus grands, survol en avant-plan et panneau sans vide inférieur */
 #ttc-pa .ttc-staff-panel {
-  min-height: 0 !important;
+  min-height: 395px !important;
   padding-bottom: 0 !important;
 }
 #ttc-pa .ttc-staff-list {
@@ -916,11 +934,7 @@
 
 /* En repos, chaque rangée suivante masque les portraits qui débordent
    de la rangée précédente. */
-#ttc-pa .ttc-staff-member:nth-child(1) { z-index: 1 !important; }
-#ttc-pa .ttc-staff-member:nth-child(2) { z-index: 2 !important; }
-#ttc-pa .ttc-staff-member:nth-child(3) { z-index: 3 !important; }
-#ttc-pa .ttc-staff-member:nth-child(4) { z-index: 4 !important; }
-#ttc-pa .ttc-staff-member:nth-child(5) { z-index: 5 !important; }
+#ttc-pa .ttc-staff-member:nth-child(n) { z-index: 1 !important; }
 
 /* Au survol, la rangée active passe devant celle du dessus :
    le portrait peut remonter et recouvrir son titre comme demandé. */
