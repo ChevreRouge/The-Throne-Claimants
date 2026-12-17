@@ -1837,6 +1837,8 @@
   transform: none !important;
   clip-path: inset(0 100% 0 0) !important;
   transition: clip-path .75s cubic-bezier(.22,.61,.36,1) !important;
+  will-change: clip-path !important;
+  backface-visibility: hidden !important;
   -webkit-mask-image: linear-gradient(to right, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
   mask-image: linear-gradient(to right, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
   -webkit-mask-size: 100% 100% !important;
