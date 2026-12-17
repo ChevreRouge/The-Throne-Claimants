@@ -1419,7 +1419,7 @@
   /* Le contexte accompagne la hauteur du staff et comble le vide n°1. */
   #ttc-pa .ttc-top-grid {
     align-items: stretch !important;
-    margin-bottom: 0 !important;
+    margin-bottom: 12px !important;
   }
   #ttc-pa .ttc-context {
     height: auto !important;
