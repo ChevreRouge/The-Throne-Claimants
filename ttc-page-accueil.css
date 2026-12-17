@@ -2497,9 +2497,12 @@
   }
 }
 
-/* TTC — Titre du forum : casse normale et taille renforcée. */
+/* TTC — Agrandir le titre de 5px et le sous-titre de 4px. */
 #ttc-pa .ttc-brand-text strong {
-  font-size: clamp(15px, 1.5vw, 18px) !important;
+  font-size: clamp(20px, calc(1.5vw + 5px), 23px) !important;
   letter-spacing: .2px !important;
   text-transform: none !important;
+}
+#ttc-pa .ttc-brand-text small {
+  font-size: 13px !important;
 }
