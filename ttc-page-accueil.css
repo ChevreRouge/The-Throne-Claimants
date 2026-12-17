@@ -322,6 +322,7 @@
 #ttc-pa .ttc-actors-content { padding: 10px 12px 12px; }
 #ttc-pa .ttc-actor-group h3 {
   margin: 0 0 7px;
+  text-align: center;
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
