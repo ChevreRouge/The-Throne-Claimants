@@ -122,29 +122,29 @@
           <img src="https://i.postimg.cc/3rVWXqVr/fluo-PA.png" alt="">
           <span><strong>FLUO</strong><small>ADMIN · FONDATRICE</small></span>
         </button>
-        <button class="ttc-staff-member reverse" type="button" data-name="Midnight" data-role="Administratrice" data-avatar="https://64.media.tumblr.com/fa4069775bc8f4067cd633145d7762b2/f5eaa8690e186511-7b/s500x750/73c1771e317a731c1d55b0f67cf029ca38eb85b9.pnj" data-profile="/u17" data-contact="/privmsg?mode=post&amp;u=17">
-          <img src="https://64.media.tumblr.com/fa4069775bc8f4067cd633145d7762b2/f5eaa8690e186511-7b/s500x750/73c1771e317a731c1d55b0f67cf029ca38eb85b9.pnj" alt="">
-          <span><strong>MIDNIGHT</strong><small>ADMIN · ADMINISTRATRICE</small></span>
+        <button class="ttc-staff-member reverse" type="button" data-name="Océane Noctis" data-role="Administratrice" data-avatar="https://i.servimg.com/u/f52/20/60/71/02/oce10.png" data-profile="" data-contact="">
+          <img src="https://i.postimg.cc/VN91m367/test-oceane.png" alt="">
+          <span><strong>MIDNIGHT</strong><small>ADMIN</small></span>
         </button>
-        <button class="ttc-staff-member" type="button" data-name="Speedy" data-role="Administrateur" data-avatar="https://64.media.tumblr.com/577defd4b8af2e8ae4ae55df3f292add/391a4713fd38238a-e4/s500x750/e9560d71f614247a233a6d916c38a45ba5b5d472.jpg" data-profile="/u52" data-contact="/privmsg?mode=post&amp;u=52">
-          <img src="https://64.media.tumblr.com/577defd4b8af2e8ae4ae55df3f292add/391a4713fd38238a-e4/s500x750/e9560d71f614247a233a6d916c38a45ba5b5d472.jpg" alt="">
-          <span><strong>SPEEDY</strong><small>ADMIN · ADMINISTRATEUR</small></span>
+        <button class="ttc-staff-member" type="button" data-name="Jaecarys Targaryen" data-role="Administrateur" data-avatar="https://2img.net/i.imgur.com/EkNGioT.jpeg" data-profile="" data-contact="">
+          <img src="https://i.postimg.cc/cCP4rfNF/test-jacaerys.png" alt="">
+          <span><strong>FEYN</strong><small>ADMIN</small></span>
         </button>
-        <button class="ttc-staff-member reverse" type="button" data-name="Rose Blanche" data-role="Modératrice" data-avatar="https://64.media.tumblr.com/7f9450e7aceb272cc6b4b0b74d0fc670/649f88b7b6df0c6d-75/s500x750/ec8ffcd3be586d0e36edf16c136b0db17c1a448c.pnj" data-profile="/u48" data-contact="/privmsg?mode=post&amp;u=48">
-          <img src="https://64.media.tumblr.com/7f9450e7aceb272cc6b4b0b74d0fc670/649f88b7b6df0c6d-75/s500x750/ec8ffcd3be586d0e36edf16c136b0db17c1a448c.pnj" alt="">
-          <span><strong>ROSE BLANCHE</strong><small>MODO · MODÉRATRICE</small></span>
+        <button class="ttc-staff-member reverse" type="button" data-name="Elyriana Elyriax" data-role="Modératrice" data-avatar="https://i.postimg.cc/50nXNHyf/a4b4fa42d16ce18fd8fa6f36cdc76b76.jpg" data-profile="" data-contact="">
+          <img src="https://i.postimg.cc/90myL54N/test-elyriana.png" alt="">
+          <span><strong>ROSE BLANCHE</strong><small>MODO</small></span>
         </button>
-        <button class="ttc-staff-member" type="button" data-name="Rhada" data-role="Modérateur" data-avatar="https://64.media.tumblr.com/cfd7173b4119f23a0327092f472da0c8/5404422a9be8c6f6-4f/s500x750/bda0dcfa681356355fdca7e5c39e387ba68c431d.pnj" data-profile="/u48" data-contact="/privmsg?mode=post&amp;u=48">
-          <img src="https://64.media.tumblr.com/cfd7173b4119f23a0327092f472da0c8/5404422a9be8c6f6-4f/s500x750/bda0dcfa681356355fdca7e5c39e387ba68c431d.pnj" alt="">
-          <span><strong>RHADA</strong><small>MODO · MODÉRATEUR</small></span>
+        <button class="ttc-staff-member" type="button" data-name="Caïn Celtigar" data-role="Modérateur" data-avatar="https://i.servimg.com/u/f39/15/19/63/34/cain10.jpg" data-profile="" data-contact="">
+          <img src="https://i.postimg.cc/WbMPMBmP/test-cain.png" alt="">
+          <span><strong>RHADAMAN</strong><small>MODO</small></span>
         </button>
         <button class="ttc-staff-member reverse" type="button" data-name="Oscar Tully" data-role="Modérateur" data-avatar="https://i.postimg.cc/gk6yD6Dw/Oscar-Tully.webp" data-profile="" data-contact="">
           <img src="https://i.postimg.cc/bY5HkR10/test-oscar.png" alt="">
-          <span><strong>OSCAR</strong><small>MODO · MODÉRATEUR</small></span>
+          <span><strong>GHOSTLYCHEF</strong><small>MODO</small></span>
         </button>
         <button class="ttc-staff-member" type="button" data-name="Edwin, le Brasier Cendré" data-role="Administrateur" data-avatar="https://i.postimg.cc/k4BwPYxN/Guerrier-blond-sous-un-ciel-d-orage.png" data-profile="" data-contact="">
           <img src="https://i.postimg.cc/HkgS82CF/test-edwin.png" alt="">
-          <span><strong>TIMING</strong><small>ADMIN · ADMINISTRATEUR</small></span>
+          <span><strong>TIMING</strong><small>ADMIN</small></span>
         </button>
       </div>
     </aside>
