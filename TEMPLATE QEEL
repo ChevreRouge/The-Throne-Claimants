@@ -115,7 +115,7 @@
 
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
           <h3>Anniversaires :</h3>
-          <div>{L_WHOSBIRTHDAY_TODAY}{L_WHOSBIRTHDAY_WEEK}</div>
+          <div id="qeel-birthday-message">{L_WHOSBIRTHDAY_TODAY}</div>
         </section>
       </div>
 
@@ -146,6 +146,24 @@
   $("#online_users").html($("#online_users").html().replace("Utilisateurs enregistrés :", ""));
   $("#newest_user").html($("#newest_user").html().replace("L'utilisateur enregistré le plus récent est", ""));
   $("#last_connected").html($("#last_connected").html().replace("Membres connectés au cours des 24 dernières heures :", "Connectés récemment :"));
+  // Message personnalisé pour les anniversaires du jour
+  var $birthday = $("#qeel-birthday-message");
+  var birthdayHtml = $birthday.html();
+
+  if (/Aucun membre ne fête son anniversaire aujourd'hui/i.test(birthdayHtml)) {
+    birthdayHtml = birthdayHtml.replace(
+      /Aucun membre ne fête son anniversaire aujourd'hui/i,
+      "Aucun anniversaire aujourd’hui. Nous souhaitons malgré tout une excellente journée à tous nos membres !"
+    );
+  } else if (/Membres? fêtant leur anniversaire aujourd'hui\s*:/i.test(birthdayHtml)) {
+    birthdayHtml = birthdayHtml.replace(
+      /Membres? fêtant leur anniversaire aujourd'hui\s*:/i,
+      "Joyeux anniversaire à "
+    );
+    birthdayHtml += " ! Nous vous souhaitons une merveilleuse journée !";
+  }
+
+  $birthday.html(birthdayHtml);
 </script>
 
 <!-- Conteneur des infos CB -->
