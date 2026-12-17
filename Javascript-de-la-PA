@@ -8,7 +8,7 @@
     root.dataset.ttcReady = "1";
 
     /* Fiche staff */
-    var topGrid = root.querySelector(".ttc-columns");
+    var topGrid = root.querySelector(".ttc-top-grid");
     var staffDetail = root.querySelector(".ttc-staff-detail");
     var staffPortrait = staffDetail && staffDetail.querySelector(".ttc-detail-portrait img");
     var staffName = staffDetail && staffDetail.querySelector(".ttc-detail-name");
