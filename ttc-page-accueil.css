@@ -838,3 +838,38 @@
   overflow: hidden;
   text-overflow: clip;
 }
+
+/* TTC — Neige discrète, confinée à la case de la date */
+#ttc-pa .ttc-date {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#ttc-pa .ttc-date > * {
+  position: relative;
+  z-index: 1;
+}
+#ttc-pa .ttc-date::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -18px 0 0;
+  pointer-events: none;
+  opacity: .58;
+  background-image:
+    radial-gradient(2px 2px at 12px 18px, rgba(235, 244, 255, .9) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 42px 54px, rgba(220, 235, 255, .8) 98%, transparent),
+    radial-gradient(2px 2px at 78px 12px, rgba(255, 255, 255, .85) 98%, transparent),
+    radial-gradient(1px 1px at 105px 38px, rgba(220, 235, 255, .8) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 145px 66px, rgba(255, 255, 255, .75) 98%, transparent);
+  background-size: 155px 82px;
+  background-repeat: repeat;
+  animation: ttcDateSnow 12s linear infinite;
+}
+@keyframes ttcDateSnow {
+  from { background-position: 0 -82px; }
+  to { background-position: 38px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ttc-pa .ttc-date::before { animation: none; }
+}
