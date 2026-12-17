@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@528fe6b1cdcbeb261517abffcec3c0813888f42a/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6b180606a11f167a7739ccbb7cce323c7d0da794/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -57,8 +57,7 @@
     </article>
       <aside class="ttc-staff-detail" aria-live="polite" hidden>
       <button class="ttc-detail-close" type="button" aria-label="Fermer">×</button>
-      <div class="ttc-detail-portrait"><img src="" alt=""></div>
-      <div class="ttc-detail-name"></div>
+      <div class="ttc-detail-portrait"><img src="" alt=""><div class="ttc-detail-name"></div></div>
       <div class="ttc-detail-role"></div>
       <div class="ttc-detail-actions">
         <a class="ttc-profile-link" href="#">Profil</a>
