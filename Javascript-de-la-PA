@@ -7,7 +7,7 @@
     if (!root || root.dataset.ttcReady === "1") return;
     root.dataset.ttcReady = "1";
 
-    /* Fiche staff */
+    /* Fenêtre avatar commune au staff et aux membres/scénarios du mois */
     var columns = root.querySelector(".ttc-columns");
     var staffDetail = root.querySelector(".ttc-staff-detail");
     var staffPortrait = staffDetail && staffDetail.querySelector(".ttc-detail-portrait img");
@@ -15,14 +15,14 @@
     var staffRole = staffDetail && staffDetail.querySelector(".ttc-detail-role");
     var staffProfile = staffDetail && staffDetail.querySelector(".ttc-profile-link");
     var staffContact = staffDetail && staffDetail.querySelector(".ttc-contact-link");
-    var staffButtons = Array.prototype.slice.call(
-      root.querySelectorAll(".ttc-staff-member")
-    );
+    var staffButtons = Array.prototype.slice.call(root.querySelectorAll(".ttc-staff-member"));
+    var laureateButtons = Array.prototype.slice.call(root.querySelectorAll(".ttc-actor-card.laureate[data-name]"));
+    var selectableButtons = staffButtons.concat(laureateButtons);
 
-    function showStaff(button) {
+    function showAvatar(button) {
       if (!staffDetail || !columns) return;
 
-      staffButtons.forEach(function (item) {
+      selectableButtons.forEach(function (item) {
         var active = item === button;
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", active ? "true" : "false");
@@ -32,12 +32,13 @@
       columns.classList.add("has-staff-open");
 
       staffPortrait.src = button.dataset.avatar || "";
-      staffPortrait.alt = button.dataset.name || "Membre du staff";
+      staffPortrait.alt = button.dataset.name || "Membre";
       staffName.textContent = button.dataset.detailName || button.dataset.name || "";
       staffName.classList.toggle("ttc-long-name", /edwin/i.test(button.dataset.name || ""));
       staffRole.textContent = button.dataset.detailRole || button.dataset.role || "";
       staffProfile.href = button.dataset.profile || "#";
-      staffContact.href = button.dataset.contact || "#";
+      staffContact.href = button.dataset.contact || button.dataset.sheet || "#";
+      staffContact.textContent = button.classList.contains("laureate") ? "Fiche" : "Contacter";
 
       staffDetail.classList.remove("ttc-refresh");
       void staffDetail.offsetWidth;
@@ -50,59 +51,22 @@
       staffDetail.hidden = true;
       columns.classList.remove("has-staff-open");
 
-      staffButtons.forEach(function (item) {
+      selectableButtons.forEach(function (item) {
         item.classList.remove("is-active");
         item.setAttribute("aria-pressed", "false");
       });
+      staffContact.textContent = "Contacter";
     }
 
-    staffButtons.forEach(function (button) {
+    selectableButtons.forEach(function (button) {
       button.setAttribute("aria-pressed", "false");
-
       button.addEventListener("click", function () {
-        showStaff(button);
+        showAvatar(button);
       });
     });
 
     var closeStaffButton = root.querySelector(".ttc-detail-close");
-
-    if (closeStaffButton) {
-      closeStaffButton.addEventListener("click", closeStaff);
-    }
-
-    /* Fiche des membres du mois */
-    var actorDetail = root.querySelector(".ttc-actor-detail");
-    var actorPortrait = actorDetail && actorDetail.querySelector(".ttc-actor-detail-photo");
-    var actorName = actorDetail && actorDetail.querySelector(".ttc-actor-detail-name");
-    var actorRole = actorDetail && actorDetail.querySelector(".ttc-actor-detail-role");
-    var actorProfile = actorDetail && actorDetail.querySelector(".ttc-actor-profile");
-    var actorSheet = actorDetail && actorDetail.querySelector(".ttc-actor-sheet");
-
-    root.querySelectorAll(".ttc-actor-card[data-name]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        if (!actorDetail) return;
-
-        actorDetail.hidden = false;
-        actorPortrait.src = button.dataset.avatar || "";
-        actorPortrait.alt = button.dataset.name || "";
-        actorName.textContent = button.dataset.name || "";
-        actorRole.textContent = button.dataset.role || "";
-        actorProfile.href = button.dataset.profile || "#";
-        actorSheet.href = button.dataset.sheet || "#";
-
-        actorDetail.classList.remove("ttc-refresh");
-        void actorDetail.offsetWidth;
-        actorDetail.classList.add("ttc-refresh");
-      });
-    });
-
-    var closeActorButton = root.querySelector(".ttc-actor-close");
-
-    if (closeActorButton) {
-      closeActorButton.addEventListener("click", function () {
-        actorDetail.hidden = true;
-      });
-    }
+    if (closeStaffButton) closeStaffButton.addEventListener("click", closeStaff);
 
     /* Carrousel des postes vacants : navigation réversible, une carte à la fois */
     var vacancyTrack = root.querySelector(".ttc-vacancy-track");
