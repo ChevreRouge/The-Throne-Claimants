@@ -2530,37 +2530,16 @@
 }
 
 
-/* TTC — Correction ferme du logo et centrage du sous-titre sur le titre. */
+
+
+/* TTC — Augmentation réelle de 10% de la hauteur du logo. */
 #ttc-pa .ttc-crest {
+  display: block !important;
   flex: 0 0 auto !important;
   width: auto !important;
-  height: 24.2px !important;
-  transform: scale(1.1) !important;
-  transform-origin: left center !important;
-}
-
-#ttc-pa .ttc-brand-text {
-  flex: 0 0 auto !important;
-  width: max-content !important;
-  min-width: 0 !important;
-  overflow: visible !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-}
-
-#ttc-pa .ttc-brand-text strong {
-  display: block !important;
-  width: max-content !important;
-  max-width: none !important;
-  text-align: center !important;
-  white-space: nowrap !important;
-}
-
-#ttc-pa .ttc-brand-text small {
-  display: block !important;
-  width: 100% !important;
-  align-self: stretch !important;
-  text-align: center !important;
-  white-space: nowrap !important;
+  height: 26.62px !important;
+  min-height: 26.62px !important;
+  max-height: none !important;
+  transform: none !important;
+  object-fit: contain !important;
 }
