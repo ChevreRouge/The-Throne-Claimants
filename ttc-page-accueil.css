@@ -1881,3 +1881,27 @@
 }
 #ttc-pa .ttc-staff-member > img { position: absolute !important; z-index: 2 !important; }
 #ttc-pa .ttc-staff-member > span { position: relative !important; z-index: 3 !important; }
+
+
+/* Correctif définitif : neutralise les anciennes animations scaleX au survol.
+   Le noir et blanc ne bouge jamais ; seul le calque couleur est révélé par clip-path. */
+#ttc-pa .ttc-staff-member:hover::after,
+#ttc-pa .ttc-staff-member:focus-visible::after,
+#ttc-pa .ttc-staff-member.is-active::after {
+  transform: none !important;
+  transition: none !important;
+}
+#ttc-pa .ttc-staff-member:hover::before,
+#ttc-pa .ttc-staff-member:focus-visible::before,
+#ttc-pa .ttc-staff-member.is-active::before {
+  transform: none !important;
+  clip-path: inset(0 0 0 0) !important;
+  transition: clip-path .75s cubic-bezier(.22,.61,.36,1) !important;
+}
+#ttc-pa .ttc-staff-member.reverse:hover::before,
+#ttc-pa .ttc-staff-member.reverse:focus-visible::before,
+#ttc-pa .ttc-staff-member.reverse.is-active::before {
+  transform: none !important;
+  clip-path: inset(0 0 0 0) !important;
+  transition: clip-path .75s cubic-bezier(.22,.61,.36,1) !important;
+}
