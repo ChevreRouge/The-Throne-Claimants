@@ -38,7 +38,7 @@
 .ttc-qeel-welcome-heading {
   text-align: center;
   font-family: var(--titlefont, "Cinzel", serif);
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.5px;
   line-height: 1.35;
@@ -47,7 +47,7 @@
 .ttc-qeel-welcome-subtitle {
   margin: 3px 0 12px;
   text-align: center;
-  font-size: 11px;
+  font-size: 17px;
   letter-spacing: 3px;
   opacity: 0.8;
 }
@@ -100,7 +100,7 @@
   padding: 0 0 7px;
   border-bottom: 1px solid var(--muted);
   font-family: var(--titlefont, "Cinzel", serif);
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -137,7 +137,7 @@
   text-align: center;
   text-decoration: none !important;
   font-family: var(--titlefont, "Cinzel", serif);
-  font-size: clamp(14px, 1.55vw, 20px);
+  font-size: clamp(19px, calc(1.55vw + 5px), 25px);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -266,6 +266,9 @@
 }
 .ttc-qeel-birthdays-upcoming td { font-size: 11px; line-height: 1.4; }
 
+.ttc-qeel-birthday-table.ttc-qeel-birthday-empty td { font-size: 17px; }
+.ttc-qeel-birthday-table.ttc-qeel-birthday-empty.ttc-qeel-birthdays-upcoming td { font-size: 14px; }
+
 .ttc-qeel-birthdays-upcoming {
   margin-top: 8px;
   padding-top: 7px;
@@ -301,6 +304,8 @@
   font-weight: 700;
   transition: filter 0.2s ease, transform 0.2s ease;
 }
+
+.ttc-qeel-faction > span:not(.ttc-qeel-faction-count) { font-size: 17px; }
 
 .ttc-qeel-faction:hover { filter: brightness(1.25); transform: translateY(-1px); }
 
