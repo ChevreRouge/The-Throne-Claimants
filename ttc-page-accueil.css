@@ -2545,34 +2545,36 @@
 }
 
 
-/* TTC — Correctif final du logo et de l'axe de centrage du titre. */
+/* TTC — Dimensions explicites du logo (+10% par rapport au format 32 × 44px)
+   et centrage commun du titre et du sous-titre. */
 #ttc-pa .ttc-crest {
   display: block !important;
-  flex: 0 0 auto !important;
-  height: 29.3px !important;
-  width: auto !important;
-  min-height: 29.3px !important;
-  max-height: 29.3px !important;
+  flex: 0 0 35.2px !important;
+  width: 35.2px !important;
+  height: 48.4px !important;
+  min-width: 35.2px !important;
+  min-height: 48.4px !important;
+  max-width: 35.2px !important;
+  max-height: 48.4px !important;
   transform: none !important;
   object-fit: contain !important;
 }
 
 #ttc-pa .ttc-brand-text {
-  display: grid !important;
-  grid-template-columns: max-content !important;
-  justify-items: center !important;
-  align-content: center !important;
-  flex: 0 0 auto !important;
-  width: max-content !important;
-  min-width: max-content !important;
+  display: flex !important;
+  flex: 1 1 0 !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 0 !important;
+  min-width: 0 !important;
   overflow: visible !important;
 }
 
 #ttc-pa .ttc-brand-text strong,
 #ttc-pa .ttc-brand-text small {
   display: block !important;
-  justify-self: center !important;
-  width: auto !important;
+  width: max-content !important;
   max-width: none !important;
   text-align: center !important;
 }
