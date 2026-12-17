@@ -2337,3 +2337,24 @@
     object-fit: contain !important;
   }
 }
+
+
+/* TTC — Hauteur de référence conservée à l'ouverture : contexte et fiche avatar. */
+@media (min-width: 900px) {
+  /* La hauteur de référence du contexte fermé est de 302px.
+     La fiche avatar s'aligne sur cette hauteur au lieu de la réduire. */
+  #ttc-pa .ttc-columns.has-staff-open .ttc-context {
+    height: 302px !important;
+    min-height: 302px !important;
+    max-height: 302px !important;
+    flex: 0 0 302px !important;
+    box-sizing: border-box !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail {
+    height: 302px !important;
+    min-height: 302px !important;
+    max-height: 302px !important;
+    box-sizing: border-box !important;
+  }
+}
