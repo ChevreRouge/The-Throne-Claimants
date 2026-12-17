@@ -839,7 +839,7 @@
   text-overflow: clip;
 }
 
-/* TTC — Neige discrète, confinée à la case de la date */
+/* TTC — Neige discrète et fluide, confinée à la case de la date */
 #ttc-pa .ttc-date {
   position: relative;
   isolation: isolate;
@@ -866,9 +866,11 @@
   background-repeat: repeat;
   animation: ttcDateSnow 12s linear infinite;
 }
+/* Le déplacement correspond exactement à la tuile répétée :
+   le raccord de fin de boucle est donc invisible. */
 @keyframes ttcDateSnow {
-  from { background-position: 0 -82px; }
-  to { background-position: 38px 0; }
+  from { background-position: 0 0; }
+  to { background-position: 0 82px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #ttc-pa .ttc-date::before { animation: none; }
