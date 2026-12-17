@@ -1,0 +1,19 @@
+// LES SUJETS VERROUILLES
+    $(document).ready(function(){
+    $('a#lsdlf_btn_reply[alt="Ce sujet est verrouillé, vous ne pouvez pas éditer les messages ou faire de réponses."]').attr('id','lsdlf_btn_post').html('Verrouillé');
+    $('a#lsdlf_btn_reply_bis[alt="Ce sujet est verrouillé, vous ne pouvez pas éditer les messages ou faire de réponses."]').attr('id','lsdlf_btn_post').html('Verrouillé');
+    });
+    //UN FORUM VERROUILLE
+     $(document).ready(function(){
+    $('a#lsdlf_btn_new[alt="Ce forum est verrouillé, vous ne pouvez pas poster, ni répondre, ni éditer les sujets."]').attr('id','lsdlf_btn_forum').html('Verrouillé');
+    });
+
+//BOUTON REPONDRE MP
+    $(document).ready(function(){
+    $('a img[alt="Répondre au message"]').closest('a').html('Répondre').attr('id','lsdlf_btn_reply').attr('title','Répondre au message privé');
+    });
+
+    //BOUTON NOUVEAU MP
+    $(document).ready(function(){
+    $('a img[alt="Poster un nouveau message privé"]').closest('a').html('Nouveau').attr('id','lsdlf_btn_new').attr('title','Poster un nouveau message privé');
+    });
