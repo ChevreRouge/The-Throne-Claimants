@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Manufacturing+Consent&display=swap');
+
 /****** STRUCTURE DU FORUM ----------------------------------------------------------- 
  ****** Elements du forum qui définissent sa structure et sa hiérachie sur toutes les pages 
  ****** (ne les RENOMMEZ PAS, ils sont généraux aux pages Web ou à Forumactif) ------- ******/
@@ -57,7 +59,7 @@
   --large-size: 16px;
   --little-size: 12px;
   --font: 'Crimson Text';
-  --titlefont: 'UnifrakturMaguntia';
+  --titlefont: 'Manufacturing Consent';
   
   --neutral: #B9C8D1;    
   --neutralDark: #7F9AAE;
@@ -124,7 +126,7 @@
   --large-size: 16px;
   --little-size: 12px;
   --font: 'Crimson Text';
-  --titlefont: 'UnifrakturMaguntia';
+  --titlefont: 'Manufacturing Consent';
 
   --shadowBox: 0 0 20px #23265730;
 
@@ -1628,7 +1630,7 @@ a[href="/u19"] .usr_grp_clr::before{
   bottom: -10px;
   left: 15px;
   right: 15px;
-  font-family: "UnifrakturMaguntia", serif;
+  font-family: "Manufacturing Consent", serif;
   font-size: 1.5rem;
   color: var(--fond)
 }
@@ -1650,7 +1652,7 @@ a[href="/u19"] .usr_grp_clr::before{
 .groupes {
     padding: 5px;
     font-size: 20px;
-    font-family: "UnifrakturMaguntia";
+    font-family: "Manufacturing Consent";
     border-bottom: 1px solid;
     cursor: pointer;
     
@@ -1670,7 +1672,7 @@ a[href="/u19"] .usr_grp_clr::before{
     padding: 10px;
     border-radius: 5px;
     font-size: 20px;
-    font-family: "UnifrakturMaguntia";
+    font-family: "Manufacturing Consent";
 }
 
 .row2 row3{
@@ -2895,7 +2897,7 @@ form[name="form_login"] .content {
 
 .fichetitre{
     padding: 10px;
-    font-family: "UnifrakturMaguntia";
+    font-family: "Manufacturing Consent";
     font-size: 35px;
     color: var(--mutedDarker);
   text-align: center;
@@ -2980,7 +2982,7 @@ form[name="form_login"] .content {
   background-position: top;
   transition: background-position 0.3s ease, color 0.3s ease;
   background-image: linear-gradient(to bottom, transparent 50%, var(--mutedDark) 50%);
-  font-family: "UnifrakturMaguntia";
+  font-family: "Manufacturing Consent";
   font-size: 15px;
 }
 
@@ -3178,7 +3180,7 @@ i2{
     align-items: center;
     justify-content: center;
     gap: 15px;
-    font-family: "UnifrakturMaguntia";
+    font-family: "Manufacturing Consent";
     font-size: 40px;
     color: var(--mutedDarker);
     text-align: center;
