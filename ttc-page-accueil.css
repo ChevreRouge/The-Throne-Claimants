@@ -2077,3 +2077,103 @@
     width: 100% !important;
   }
 }
+
+
+/* TTC — Intérieur de la fiche staff : cadre fixe, contenu ajusté à l'intérieur.
+   Le cadre garde exactement la hauteur du contexte (285px). */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-context {
+    height: 285px !important;
+    min-height: 285px !important;
+    max-height: 285px !important;
+    box-sizing: border-box !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    height: 285px !important;
+    min-height: 285px !important;
+    max-height: 285px !important;
+    box-sizing: border-box !important;
+    padding: 10px !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-portrait {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border-radius: 5px !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-portrait img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-name {
+    position: absolute !important;
+    z-index: 2 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 6px 7px !important;
+    background: rgba(18, 12, 26, .88) !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-role {
+    flex: 0 0 auto !important;
+    min-height: 20px !important;
+    margin: 6px 0 0 !important;
+    line-height: 1.2 !important;
+    font-size: 10px !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions {
+    display: flex !important;
+    flex: 0 0 44px !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin: 6px 0 0 !important;
+    gap: 6px !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions a {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 44px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px 2px !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+  }
+}
