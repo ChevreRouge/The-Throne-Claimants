@@ -1418,3 +1418,29 @@
     align-self: start !important;
   }
 }
+
+/* TTC — Rapprocher Annales du Staff : la colonne latérale ne se répartit plus sur toute la hauteur */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-top-grid {
+    align-items: start !important;
+    margin-bottom: 0 !important;
+  }
+  #ttc-pa .ttc-context {
+    height: 285px !important;
+    min-height: 285px !important;
+    align-self: start !important;
+  }
+  #ttc-pa .ttc-bottom-grid {
+    margin-top: 0 !important;
+  }
+  #ttc-pa .ttc-side-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-self: start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    gap: 12px !important;
+  }
+}
