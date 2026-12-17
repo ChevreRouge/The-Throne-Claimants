@@ -1,0 +1,5 @@
+$(function(){
+   $('.i_icon_profile, #i_icon_profile').replaceWith("Profil"); // Voir profil
+   $('.i_icon_pm, #i_icon_pm').replaceWith("MP"); // Envoyer un MP
+
+});
