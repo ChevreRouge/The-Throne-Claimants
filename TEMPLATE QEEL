@@ -113,12 +113,10 @@
           </div>
         </section>
 
-        <!-- BEGIN switch_birthday -->
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
           <h3>Anniversaires :</h3>
-          <div>{L_WHOSBIRTHDAY_TODAY}</div>
+          <div>{L_WHOSBIRTHDAY_TODAY}{L_WHOSBIRTHDAY_WEEK}</div>
         </section>
-        <!-- END switch_birthday -->
       </div>
 
       <section class="ttc-qeel-panel ttc-qeel-factions">
