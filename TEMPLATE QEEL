@@ -82,7 +82,7 @@
     </section>
 
     <section class="ttc-qeel-credits">
-      <h3>Crédits :</h3>
+      <h3 style="font-size:23px !important;">Crédits :</h3>
       <div class="ttc-qeel-credits-content">
         Ce forum est une uchronie créée par sa fondatrice <b>Fluo</b> et ses administrateurs <b>Midnight</b> et <b>Speedy</b>, ainsi que ses modérateurs <b>Rhada</b> et <b>Rose Blanche</b>.<br>
         La V2 de <i>TTC</i> a été réalisée par <b>tyra</b> sur une base du blank-canva par <b>Kim</b> et le graphisme par <b>tyra</b>.
@@ -105,7 +105,7 @@
     <div class="ttc-qeel-lower">
       <div class="ttc-qeel-left-lower">
         <section class="ttc-qeel-panel ttc-qeel-stats">
-          <h3>Statistiques :</h3>
+          <h3 style="font-size:23px !important;">Statistiques :</h3>
           <div class="ttc-qeel-stat-values">
             <div id="qeel_members">{TOTAL_USERS}</div>
             <div id="qeel_posts">{TOTAL_POSTS}</div>
@@ -114,7 +114,7 @@
         </section>
 
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
-          <h3>Anniversaires :</h3>
+          <h3 style="font-size:23px !important;">Anniversaires :</h3>
           <table class="ttc-qeel-birthday-table" id="qeel-birthday-today">
             {L_WHOSBIRTHDAY_TODAY}
           </table>
@@ -125,7 +125,7 @@
       </div>
 
       <section class="ttc-qeel-panel ttc-qeel-factions">
-        <h3>Factions &amp; groupes :</h3>
+        <h3 style="font-size:23px !important;">Factions &amp; groupes :</h3>
         <div class="ttc-qeel-faction-grid">
           <a class="ttc-qeel-faction ttc-qeel-blue" href="https://the-throne-claimants.forumactif.com/g2-les-bleu"><span class="ttc-qeel-faction-count" id="count-bleus">00</span><span>Bleus</span></a>
           <a class="ttc-qeel-faction ttc-qeel-pink" href="https://the-throne-claimants.forumactif.com/g10-les-roses"><span class="ttc-qeel-faction-count" id="count-roses">00</span><span>Roses</span></a>
@@ -192,6 +192,36 @@
     "Aucun autre anniversaire dans les 7 prochains jours."
   );
   $birthdayWeek.html(weekHtml);
+</script>
+
+<!-- Application directe des tailles des messages d'anniversaire, sans dépendance à une classe CSS ou à jQuery. -->
+<script type="text/javascript">
+(function () {
+  function enlargeEmptyBirthday(tableId, size, pattern) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+
+    var content = (table.textContent || "").replace(/\\s+/g, " ").trim();
+    if (!pattern.test(content)) return;
+
+    table.style.setProperty("font-size", size + "px", "important");
+    var elements = table.querySelectorAll("*");
+    for (var i = 0; i < elements.length; i++) {
+      elements[i].style.setProperty("font-size", size + "px", "important");
+    }
+  }
+
+  enlargeEmptyBirthday(
+    "qeel-birthday-today",
+    19,
+    /Aucun membre ne fête son anniversaire aujourd['’]hui|Aucun anniversaire aujourd['’]hui/i
+  );
+  enlargeEmptyBirthday(
+    "qeel-birthday-week",
+    16,
+    /Aucun membre ne fête son anniversaire dans les 7 prochains jours|Aucun autre anniversaire dans les 7 prochains jours/i
+  );
+})();
 </script>
 
 <!-- Conteneur des infos CB -->
