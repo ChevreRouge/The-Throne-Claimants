@@ -1587,15 +1587,15 @@
     height: 48px !important;
   }
   #ttc-pa .ttc-topsite-grid a:nth-child(-n+3) {
-    transform: translateX(-10px) !important;
+    transform: translateX(-15px) !important;
   }
   #ttc-pa .ttc-topsite-grid a:nth-child(n+4) {
-    transform: translateX(10px) !important;
+    transform: translateX(15px) !important;
   }
   #ttc-pa .ttc-topsite-grid a:nth-child(-n+3):hover {
-    transform: translateX(-10px) scale(1.06) !important;
+    transform: translateX(-15px) scale(1.06) !important;
   }
   #ttc-pa .ttc-topsite-grid a:nth-child(n+4):hover {
-    transform: translateX(10px) scale(1.06) !important;
+    transform: translateX(15px) scale(1.06) !important;
   }
 }
