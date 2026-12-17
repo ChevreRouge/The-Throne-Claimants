@@ -1143,3 +1143,64 @@
   flex: 0 0 auto !important;
   margin: 0 !important;
 }
+
+
+/* TTC — Correctif de structure desktop : colonnes sans débordement ni grands vides */
+@media (min-width: 900px) {
+  /* Annule l'élargissement qui faisait sortir la PA de son conteneur */
+  #ttc-pa {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Le contexte garde sa hauteur courte, le staff conserve sa hauteur naturelle */
+  #ttc-pa .ttc-top-grid {
+    align-items: start !important;
+    margin-bottom: 0 !important;
+  }
+  #ttc-pa .ttc-context {
+    height: 285px !important;
+    min-height: 285px !important;
+    align-self: start !important;
+  }
+
+  /* Remonte uniquement le bloc Acteurs sous le Contexte.
+     La colonne droite (Annales / Top-sites) reste sous le Staff. */
+  #ttc-pa .ttc-bottom-grid {
+    margin-top: -188px !important;
+    align-items: start !important;
+  }
+  #ttc-pa .ttc-bottom-grid > .ttc-actors {
+    align-self: start !important;
+    margin-top: 0 !important;
+  }
+
+  /* Dans la colonne droite, les blocs se suivent avec un intervalle constant. */
+  #ttc-pa .ttc-side-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-self: start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    gap: 12px !important;
+  }
+  #ttc-pa .ttc-news {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #ttc-pa .ttc-news-scroll {
+    flex: 0 0 auto !important;
+    max-height: 112px !important;
+    overflow-y: auto !important;
+  }
+  #ttc-pa .ttc-topsites {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+}
