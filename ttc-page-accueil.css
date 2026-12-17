@@ -2177,3 +2177,78 @@
     overflow: hidden !important;
   }
 }
+
+
+/* TTC — Finitions de la fiche staff ouverte : fermeture, étiquettes et typographie. */
+@media (min-width: 900px) {
+  /* Croix rouge, détachée visuellement de l'avatar. */
+  #ttc-pa .ttc-staff-detail .ttc-detail-close {
+    color: #ff4545 !important;
+    font-size: 25px !important;
+    font-weight: 900 !important;
+    line-height: 22px !important;
+    text-shadow: 0 2px 3px rgba(0,0,0,.95), 0 0 5px rgba(0,0,0,.8) !important;
+    background: transparent !important;
+    border: 0 !important;
+    cursor: pointer !important;
+  }
+
+  /* Les étiquettes restent accessibles au scroll dans le contexte rétréci. */
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags-scroll {
+    max-height: 86px !important;
+    min-height: 52px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--pa-gold) rgba(0,0,0,.22) !important;
+    padding-right: 5px !important;
+  }
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags-scroll::-webkit-scrollbar {
+    width: 6px !important;
+  }
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags-scroll::-webkit-scrollbar-thumb {
+    background: var(--pa-gold) !important;
+    border-radius: 6px !important;
+  }
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags-scroll::-webkit-scrollbar-track {
+    background: rgba(0,0,0,.22) !important;
+  }
+
+  /* Bandeau du nom : moins opaque, centré, sur une seule ligne. */
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-name {
+    background: rgba(18, 12, 26, .52) !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    overflow-wrap: normal !important;
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+    padding: 5px 3px !important;
+  }
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-name.ttc-long-name {
+    font-size: 8.5px !important;
+    letter-spacing: -.2px !important;
+  }
+
+  /* Zone de rôle identique pour tous, dimensionnée sur le rôle de Fluo (2 lignes).
+     Les rôles courts sont centrés dans toute cette zone. */
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-role {
+    display: flex !important;
+    flex: 0 0 34px !important;
+    width: 100% !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 5px 0 0 !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    line-height: 1.15 !important;
+    font-size: 9px !important;
+    overflow: hidden !important;
+    overflow-wrap: anywhere !important;
+  }
+}
