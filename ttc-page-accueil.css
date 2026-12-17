@@ -889,7 +889,7 @@
   margin-bottom: -3px !important;
 }
 
-/* TTC — Staff : alternance stricte, masquage opaque des portraits et dégradés directionnels */
+/* TTC — Staff : masquage opaque strict, marges de texte et alternance directionnelle */
 #ttc-pa .ttc-staff-list {
   position: relative;
   isolation: isolate;
@@ -899,61 +899,78 @@
   position: relative !important;
   overflow: visible !important;
   isolation: isolate;
-  background: #241a36 !important;
+  background: transparent !important;
   color: var(--pa-text);
 }
 
-/* Empilement fixe : chaque rangée recouvre le débordement de la précédente,
-   y compris lorsque la souris survole une rangée inférieure. */
-#ttc-pa .ttc-staff-member:nth-child(1) { z-index: 1; }
-#ttc-pa .ttc-staff-member:nth-child(2) { z-index: 2; }
-#ttc-pa .ttc-staff-member:nth-child(3) { z-index: 3; }
-#ttc-pa .ttc-staff-member:nth-child(4) { z-index: 4; }
-#ttc-pa .ttc-staff-member:nth-child(5) { z-index: 5; }
+/* Ordre d'empilement immuable : le rang inférieur reste toujours devant
+   le débordement du portrait du rang supérieur, même au survol. */
+#ttc-pa .ttc-staff-member:nth-child(1),
+#ttc-pa .ttc-staff-member:nth-child(1):hover { z-index: 1 !important; }
+#ttc-pa .ttc-staff-member:nth-child(2),
+#ttc-pa .ttc-staff-member:nth-child(2):hover { z-index: 2 !important; }
+#ttc-pa .ttc-staff-member:nth-child(3),
+#ttc-pa .ttc-staff-member:nth-child(3):hover { z-index: 3 !important; }
+#ttc-pa .ttc-staff-member:nth-child(4),
+#ttc-pa .ttc-staff-member:nth-child(4):hover { z-index: 4 !important; }
+#ttc-pa .ttc-staff-member:nth-child(5),
+#ttc-pa .ttc-staff-member:nth-child(5):hover { z-index: 5 !important; }
 
-/* Rangées impaires : image à gauche, texte à droite, dégradé et animation
-   qui partent de la gauche. */
-#ttc-pa .ttc-staff-member:not(.reverse)::before {
+/* Fond opaque indépendant du dégradé : il masque réellement le portrait
+   qui déborde de la rangée précédente. */
+#ttc-pa .ttc-staff-member::after {
+  content: "";
+  position: absolute;
   z-index: 0;
+  inset: 0;
+  background: #241a36;
+  pointer-events: none;
+}
+
+/* Image et dégradé passent au-dessus du fond ; le texte reste au premier plan. */
+#ttc-pa .ttc-staff-member:not(.reverse)::before {
+  z-index: 1;
   background: linear-gradient(90deg, color-mix(in srgb, var(--staff-tint) 78%, transparent), transparent 88%);
   transform-origin: left center;
+}
+#ttc-pa .ttc-staff-member.reverse::before {
+  z-index: 1;
+  background: linear-gradient(270deg, color-mix(in srgb, var(--staff-tint) 78%, transparent), transparent 88%);
+  transform-origin: right center;
+}
+#ttc-pa .ttc-staff-member img {
+  z-index: 2;
+  bottom: -16px;
 }
 #ttc-pa .ttc-staff-member:not(.reverse) img {
   left: 10px;
   right: auto;
-  bottom: -16px;
-  z-index: 1;
-}
-#ttc-pa .ttc-staff-member:not(.reverse) > span {
-  position: relative;
-  z-index: 2;
-  flex: 1 1 auto;
-  min-width: 0;
-  margin: 0 0 0 78px;
-  text-align: right;
-  align-items: flex-end;
-}
-
-/* Rangées paires : image à droite, texte à gauche, dégradé et animation
-   qui partent de la droite vers la gauche. */
-#ttc-pa .ttc-staff-member.reverse::before {
-  z-index: 0;
-  background: linear-gradient(270deg, color-mix(in srgb, var(--staff-tint) 78%, transparent), transparent 88%);
-  transform-origin: right center;
 }
 #ttc-pa .ttc-staff-member.reverse img {
   left: auto;
   right: 10px;
-  bottom: -16px;
-  z-index: 1;
 }
+
+/* Image à gauche : texte à droite, avec une marge de bord et un écart réduit
+   entre le texte et le portrait. */
+#ttc-pa .ttc-staff-member:not(.reverse) > span {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 12px 0 72px;
+  text-align: right;
+  align-items: flex-end;
+}
+
+/* Image à droite : disposition strictement inversée. */
 #ttc-pa .ttc-staff-member.reverse > span {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   flex: 1 1 auto;
   min-width: 0;
   width: auto;
-  margin: 0 78px 0 0;
+  margin: 0 72px 0 12px;
   text-align: left;
   align-items: flex-start;
 }
