@@ -2517,8 +2517,8 @@
 /* TTC — L'image du logo conserve ses dimensions naturelles, sans cadre ni recadrage. */
 #ttc-pa .ttc-crest {
   flex: 0 0 auto !important;
-  width: 50% !important;
-  height: auto !important;
+  width: auto !important;
+  height: 22px !important;
   max-width: none !important;
   max-height: none !important;
   object-fit: initial !important;
