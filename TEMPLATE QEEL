@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f91e3b591a265966428dd87b06686525e590fa47/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@7bc7a6932d98c67c25b78f4230201d19261d6b7f/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -116,6 +116,7 @@
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
           <h3>Anniversaires :</h3>
           <div id="qeel-birthday-message">{L_WHOSBIRTHDAY_TODAY}</div>
+          <div class="ttc-qeel-birthdays-upcoming">{L_WHOSBIRTHDAY_WEEK}</div>
         </section>
       </div>
 
