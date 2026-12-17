@@ -2291,3 +2291,11 @@
 #ttc-pa .ttc-detail-role {
   color: var(--pa-muted) !important;
 }
+
+
+/* TTC — Couleur du rôle strictement identique au sous-titre du panneau staff.
+   Supprime aussi l'opacité héritée de la règle de base du rôle. */
+#ttc-pa .ttc-detail-role {
+  color: var(--pa-muted) !important;
+  opacity: 1 !important;
+}
