@@ -8,7 +8,7 @@
     root.dataset.ttcReady = "1";
 
     /* Fiche staff */
-    var columns = root.querySelector(".ttc-columns");
+    var topGrid = root.querySelector(".ttc-top-grid");
     var staffDetail = root.querySelector(".ttc-staff-detail");
     var staffPortrait = staffDetail && staffDetail.querySelector(".ttc-detail-portrait img");
     var staffName = staffDetail && staffDetail.querySelector(".ttc-detail-name");
@@ -20,7 +20,7 @@
     );
 
     function showStaff(button) {
-      if (!staffDetail || !columns) return;
+      if (!staffDetail || !topGrid) return;
 
       staffButtons.forEach(function (item) {
         var active = item === button;
@@ -29,7 +29,7 @@
       });
 
       staffDetail.hidden = false;
-      columns.classList.add("has-staff-open");
+      topGrid.classList.add("has-staff-open");
 
       staffPortrait.src = button.dataset.avatar || "";
       staffPortrait.alt = button.dataset.name || "Membre du staff";
@@ -47,7 +47,7 @@
       if (!staffDetail || !topGrid) return;
 
       staffDetail.hidden = true;
-      columns.classList.remove("has-staff-open");
+      topGrid.classList.remove("has-staff-open");
 
       staffButtons.forEach(function (item) {
         item.classList.remove("is-active");
