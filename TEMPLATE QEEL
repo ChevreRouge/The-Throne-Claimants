@@ -96,6 +96,7 @@
 
     <section class="ttc-qeel-activity">
       <div class="ttc-qeel-activity-current">
+        <span class="ttc-qeel-label">Ils sont actuellement en ligne :</span>
         <span id="online_users">{LOGGED_IN_USER_LIST}</span>
         <span class="ttc-qeel-online-count" id="total_users">{TOTAL_USERS_ONLINE}</span>
       </div>
@@ -150,12 +151,24 @@
   $("#total_users").html($("#total_users").html().replace("Invités", "Visiteurs").replace("Invité", "Visiteur"));
   var guestMatch = $("#total_users").text().match(/([0-9]+) Visiteurs?/i);
   $("#qeel_guests").text((guestMatch ? guestMatch[1] : "0") + " visiteurs");
-  // Conserve la liste des membres sur la même ligne que son intitulé.
-  $("#online_users").html(function(_, html) {
-    return html
-      .replace(/Utilisateurs enregistrés\s*:/gi, "Ils sont actuellement en ligne :")
-      .replace(/<br\s*\/?\s*>/gi, " ")
-      .replace(/^\s+/, "");
+  // Reconstruit la liste à partir des liens de profils : le libellé généré
+  // par Forumactif est ainsi retiré, sans dépendre de son balisage ou de sa langue.
+  $("#online_users").each(function() {
+    var $list = $(this);
+    var $members = $list.find('a[href*="/u"]');
+    if ($members.length) {
+      var $content = $();
+      $members.each(function(index) {
+        if (index) $content = $content.add(document.createTextNode(", "));
+        $content = $content.add($(this).clone());
+      });
+      $list.empty().append($content);
+    } else {
+      $list.html($list.html()
+        .replace(/Utilisateurs\s+enregistrés\s*:/gi, "")
+        .replace(/<br\s*\/?\s*>/gi, " ")
+        .replace(/^\s+/, ""));
+    }
   });
   $("#last_connected").html($("#last_connected").html().replace(/Membres connectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
   // Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau.
