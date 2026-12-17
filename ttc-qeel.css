@@ -256,7 +256,7 @@
   border: 1px solid currentColor;
   border-left: 4px solid currentColor;
   border-radius: 6px;
-  background: color-mix(in srgb, currentColor 35%, transparent);
+  background: color-mix(in srgb, currentColor 30%, #000 70%);
   color: var(--textColor) !important;
   text-decoration: none !important;
   font-family: var(--titlefont, "Cinzel", serif);
