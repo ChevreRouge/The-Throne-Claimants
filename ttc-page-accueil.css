@@ -1636,7 +1636,7 @@
 }
 #ttc-pa .ttc-laurel-image-slot {
   position: absolute !important;
-  inset: 0 !important;
+  inset: -18px !important;
   display: block !important;
   z-index: 2147483647 !important;
   pointer-events: none !important;
@@ -1645,5 +1645,5 @@
   background-image: url("https://i.postimg.cc/tT0PBF3x/couronne-de-lauriers.png") !important;
   background-repeat: no-repeat !important;
   background-position: center calc(50% + 30px) !important;
-  background-size: 110% auto !important;
+  background-size: 125% auto !important;
 }
