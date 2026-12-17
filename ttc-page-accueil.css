@@ -1599,3 +1599,17 @@
     transform: translateX(19px) scale(1.06) !important;
   }
 }
+
+
+/* TTC — Emplacement des couronnes de laurier à fournir */
+#ttc-pa .ttc-laurel-image-slot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+  background: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
