@@ -150,15 +150,18 @@
   $("#total_users").html($("#total_users").html().replace("Invités", "Visiteurs").replace("Invité", "Visiteur"));
   var guestMatch = $("#total_users").text().match(/([0-9]+) Visiteurs?/i);
   $("#qeel_guests").text((guestMatch ? guestMatch[1] : "0") + " visiteurs");
-  // Reconstruit la liste à partir des liens de profils : le libellé généré
-   // Remplace le libellé natif de Forumactif dans le bloc, au même endroit
-  // que la liste des membres, puis supprime les retours à la ligne imposés.
-  $(".ttc-qeel-activity-current").html(function(_, html) {
+
+  // Remplace le libellé Forumactif et retire ses <br> de séparation.
+  // Le libellé et le premier pseudo restent ainsi sur la même ligne.
+  $("#online_users").html(function(_, html) {
     return html
-      .replace(/Utilisateurs\s+enregistrés\s*:/gi, "Ils sont actuellement en ligne :")
-      .replace(/<br\s*\/?\s*>/gi, " ");
+      .replace(/^\s*(?:<br\s*\/?\s*>\s*)+/i, "")
+      .replace(/Utilisateurs\s+enregistrés\s*:/i, "Ils sont actuellement en ligne :")
+      .replace(/(?:<br\s*\/?\s*>\s*)+$/i, "");
   });
-ectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
+
+  $("#last_connected").html($("#last_connected").html().replace(/Membres connectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
+
   // Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau.
   var $birthdayToday = $("#qeel-birthday-today");
   var todayHtml = $birthdayToday.html();
