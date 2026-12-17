@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d4b50f382ebf35c2c5c203bfa69172f7d58d1f1e/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@feb27e7c819e4148e4b4a0ce05cf7ed00e51f67f/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@
     </section>
 
     <section class="ttc-qeel-credits">
-      <h3>Crédits</h3>
+      <h3>Crédits :</h3>
       <div class="ttc-qeel-credits-content">
         Ce forum est une uchronie créée par sa fondatrice <b>Fluo</b> et ses administrateurs <b>Midnight</b> et <b>Speedy</b>, ainsi que ses modérateurs <b>Rhada</b> et <b>Rose Blanche</b>.<br>
         La V2 de <i>TTC</i> a été réalisée par <b>tyra</b> sur une base du blank-canva par <b>Kim</b> et le graphisme par <b>tyra</b>.
@@ -125,7 +125,7 @@
       </div>
 
       <section class="ttc-qeel-panel ttc-qeel-factions">
-        <h3>Factions &amp; groupes</h3>
+        <h3>Factions &amp; groupes :</h3>
         <div class="ttc-qeel-faction-grid">
           <a class="ttc-qeel-faction ttc-qeel-blue" href="https://the-throne-claimants.forumactif.com/g2-les-bleu"><span class="ttc-qeel-faction-count" id="count-bleus">00</span><span>Bleus</span></a>
           <a class="ttc-qeel-faction ttc-qeel-pink" href="https://the-throne-claimants.forumactif.com/g10-les-roses"><span class="ttc-qeel-faction-count" id="count-roses">00</span><span>Roses</span></a>
@@ -164,7 +164,7 @@
   var $birthdayToday = $("#qeel-birthday-today");
   var todayHtml = $birthdayToday.html();
 
-  if (/Aucun membre ne fête son anniversaire aujourd'hui/i.test(todayHtml)) {
+  if (/Aucun membre ne fête son anniversaire aujourd'hui/i.test($birthdayToday.text())) {
     $birthdayToday.addClass("ttc-qeel-birthday-empty");
     todayHtml = todayHtml.replace(
       /Aucun membre ne fête son anniversaire aujourd'hui/i,
@@ -181,7 +181,7 @@
 
   var $birthdayWeek = $("#qeel-birthday-week");
   var weekHtml = $birthdayWeek.html();
-  if (/Aucun membre ne fête son anniversaire dans les 7 prochains jours/i.test(weekHtml)) {
+  if (/Aucun membre ne fête son anniversaire dans les 7 prochains jours/i.test($birthdayWeek.text())) {
     $birthdayWeek.addClass("ttc-qeel-birthday-empty");
   }
   weekHtml = weekHtml.replace(
