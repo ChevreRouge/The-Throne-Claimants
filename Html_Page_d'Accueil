@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3ab325711ebaa773e770e9fac0ee8c1c8e7719da/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@24af11a81eb93f017d84958fea981148114b10df/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -50,7 +50,7 @@
             <span class="ttc-tag-lignes">♨ Pas de minimum de lignes</span>
             <span class="ttc-tag-rp">▤ 1 RP/mois pour le recensement</span>
             <span class="ttc-tag-quetes">♜ Quêtes et intrigues régulières</span>
-            <img class="ttc-discord-placeholder" src="https://placehold.co/40x50/21182d/d8c17a?text=LOGO" alt="Emplacement du logo Discord">
+            <img class="ttc-discord-placeholder" src="https://i.postimg.cc/nVNwKmmT/test-bouton-discord.png" alt="Bouton Discord">
           </div>
         </div>
       </div>
