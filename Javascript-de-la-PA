@@ -42,8 +42,8 @@
       var isLaureate = button.classList.contains("laureate");
       if (contactImage) {
         contactImage.src = isLaureate
-          ? "https://i.postimg.cc/Dw4Xw185/Bouton-gemme-vert-Fiche.png"
-          : "https://i.postimg.cc/MKFBw9KY/Bouton-emeraude-Contacter.png";
+          ? "https://i.postimg.cc/s2NSjKcr/Bouton-gemme-vert-Fiche.png"
+          : "https://i.postimg.cc/MGFR6tYL/Bouton-emeraude-Contacter.png";
         contactImage.alt = isLaureate ? "Fiche" : "Contacter";
       }
       staffContact.setAttribute("aria-label", isLaureate ? "Fiche" : "Contacter");
@@ -64,7 +64,7 @@
         item.setAttribute("aria-pressed", "false");
       });
       var contactImage = staffContact.querySelector("img");
-      if (contactImage) { contactImage.src = "https://i.postimg.cc/MKFBw9KY/Bouton-emeraude-Contacter.png"; contactImage.alt = "Contacter"; }
+      if (contactImage) { contactImage.src = "https://i.postimg.cc/MGFR6tYL/Bouton-emeraude-Contacter.png"; contactImage.alt = "Contacter"; }
       staffContact.setAttribute("aria-label", "Contacter");
     }
 
