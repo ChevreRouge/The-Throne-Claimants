@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3ba307b95ad72447d019ed83787e9147f74baa59/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@24b73ee4974dd1a841ff2bb5461eda7798e96da3/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -78,6 +78,14 @@
         <button class="ttc-staff-member" type="button" data-name="Rhada" data-role="Modérateur" data-avatar="https://64.media.tumblr.com/cfd7173b4119f23a0327092f472da0c8/5404422a9be8c6f6-4f/s500x750/bda0dcfa681356355fdca7e5c39e387ba68c431d.pnj" data-profile="/u48" data-contact="/privmsg?mode=post&amp;u=48">
           <img src="https://64.media.tumblr.com/cfd7173b4119f23a0327092f472da0c8/5404422a9be8c6f6-4f/s500x750/bda0dcfa681356355fdca7e5c39e387ba68c431d.pnj" alt="">
           <span><strong>RHADA</strong><small>MODO · MODÉRATEUR</small></span>
+        </button>
+        <button class="ttc-staff-member reverse" type="button" data-name="Oscar Tully" data-role="Modérateur" data-avatar="https://i.postimg.cc/gk6yD6Dw/Oscar-Tully.webp" data-profile="" data-contact="">
+          <img src="https://i.postimg.cc/bY5HkR10/test-oscar.png" alt="">
+          <span><strong>OSCAR</strong><small>MODO · MODÉRATEUR</small></span>
+        </button>
+        <button class="ttc-staff-member" type="button" data-name="Edwin, le Brasier Cendré" data-role="Administrateur" data-avatar="https://i.postimg.cc/k4BwPYxN/Guerrier-blond-sous-un-ciel-d-orage.png" data-profile="" data-contact="">
+          <img src="https://i.postimg.cc/HkgS82CF/test-edwin.png" alt="">
+          <span><strong>TIMING</strong><small>ADMIN · ADMINISTRATEUR</small></span>
         </button>
       </div>
     </aside>
