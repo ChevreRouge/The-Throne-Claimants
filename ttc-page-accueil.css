@@ -2285,3 +2285,9 @@
     min-height: 34px !important;
   }
 }
+
+
+/* TTC — Le rôle de la fiche avatar reprend la couleur du sous-titre du staff. */
+#ttc-pa .ttc-detail-role {
+  color: var(--pa-muted) !important;
+}
