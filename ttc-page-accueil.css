@@ -899,9 +899,9 @@
   #ttc-pa .ttc-date::before { animation: none; }
 }
 
-/* TTC — Décalage vertical du carrousel des postes vacants uniquement */
+/* TTC — Remonter de 5px le carrousel des postes vacants sans déplacer le cadre */
 #ttc-pa .ttc-vacancies .ttc-vacancy-carousel {
-  transform: translateY(10px);
+  transform: translateY(5px);
 }
 
 /* TTC — Laisser la marge nécessaire au mouvement des cartes au survol.
