@@ -2358,3 +2358,24 @@
     box-sizing: border-box !important;
   }
 }
+
+
+/* TTC — Boutons graphiques de la fenêtre avatar. */
+#ttc-pa .ttc-detail-actions a {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+#ttc-pa .ttc-detail-actions a img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  border: 0 !important;
+}
+#ttc-pa .ttc-detail-actions a:hover {
+  filter: brightness(1.12) !important;
+  transform: translateY(-1px) !important;
+}
