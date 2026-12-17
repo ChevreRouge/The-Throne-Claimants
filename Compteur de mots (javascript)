@@ -1,0 +1,29 @@
+var wordcount_signaled= false;
+ 
+$(function(){
+  if(!$('#text_editor_textarea').length || !$.fn["sceditor"]) return;
+ 
+  $(function(){
+ 
+    var e= $('#text_editor_textarea').sceditor('instance');
+    if(!e) return;
+ 
+    var w= $('<div class="word-count"></div>').appendTo('.sceditor-container');
+ 
+    var wc= function(){
+      var t= e.val().replace(/\[.*?\]/g,' ').replace(/<.*?>/g,' ').replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g,' ');
+      w.html('Caractères : '+(t.match(/\S/g)||[]).length+' Mots : '+(t.match(/\S{2,}/g)||[]).length);
+      wordcount_signaled= false
+    };
+ 
+    e.keyDown(function(){
+      if(wordcount_signaled) return;
+      wordcount_signaled= true;
+      setTimeout(function(){ wc() }, 2000)
+    });
+ 
+    wc()
+ 
+  })
+ 
+});
