@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c926d1c39ba07d96cbb05f1d2078142525457874/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@be270540f20ed7101180fec1e1585296cd1bec5e/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -7,8 +7,8 @@
     <a class="ttc-brand" href="/" aria-label="Accueil du forum">
       <img class="ttc-crest" src="https://i.pinimg.com/736x/ab/95/b3/ab95b38fb6aa0a8b18937757d7b2d6bd.jpg" alt="">
       <span class="ttc-brand-text">
-        <strong>THE THRONE CLAIMANTS</strong>
-        <small>MEDIEVAL ZOMBIES &amp; DRAGONS RPG</small>
+        <strong>The Throne Claimants</strong>
+        <small>rpg uchronique house of the dragons</small>
       </span>
     </a>
 
