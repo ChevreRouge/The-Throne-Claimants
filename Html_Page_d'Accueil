@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ca2ca39626daf7450e660286bb118c0bcdf38064/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1162fc6c948e2c7ace8cde282f0ae86606dbd888/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -43,14 +43,14 @@
 
         <div class="ttc-tags-scroll">
           <div class="ttc-tags">
-            <span>✦ Uchronie Danse des Dragons</span>
-            <span>▣ Inspiration livre et série</span>
-            <span>◈ Forum +18 — interdit aux mineurs</span>
-            <span>♨ Pas de minimum de lignes</span>
-            <span>▤ 1 RP mensuel pour le recensement</span>
-            <span>♜ Quêtes et intrigues régulières</span>
-            <span>✥ Groupe violet +100 PT.</span>
-            <a href="https://discord.gg/CEpBnNB4uS">◉ Discord TTC</a>
+            <span class="ttc-tag-uchronie">✦ Uchronie Danse des Dragons</span>
+            <span class="ttc-tag-inspiration">▣ Inspiration livre et série</span>
+            <span class="ttc-tag-groupe">✥ Groupe violet +100 PT.</span>
+            <span class="ttc-tag-forum">◈ Forum +18 — interdit aux mineurs</span>
+            <span class="ttc-tag-lignes">♨ Pas de minimum de lignes</span>
+            <span class="ttc-tag-rp">▤ 1 RP/mois pour le recensement</span>
+            <span class="ttc-tag-quetes">♜ Quêtes et intrigues régulières</span>
+            <img class="ttc-discord-placeholder" src="https://placehold.co/40x50/21182d/d8c17a?text=LOGO" alt="Emplacement du logo Discord">
           </div>
         </div>
       </div>
