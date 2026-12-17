@@ -878,5 +878,13 @@
 
 /* TTC — Décalage vertical du carrousel des postes vacants uniquement */
 #ttc-pa .ttc-vacancies .ttc-vacancy-carousel {
-  transform: translateY(5px);
+  transform: translateY(10px);
+}
+
+/* TTC — Laisser la marge nécessaire au mouvement des cartes au survol.
+   Le padding supérieur compense le déplacement vers le haut sans agrandir
+   la zone occupée : la marge inférieure est réduite d'autant. */
+#ttc-pa .ttc-vacancies .ttc-vacancy-viewport {
+  padding-top: 3px !important;
+  margin-bottom: -3px !important;
 }
