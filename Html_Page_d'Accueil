@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5cc82ef4d5d7a6ad95f0be29f213b286dcfc55ce/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1a309cc7875d254a5229f88bba85d1eab703df1b/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -127,7 +127,7 @@
       <aside class="ttc-panel ttc-staff-panel">
       <h2>Conseil restreint · Staff<small>Cliquer sur un membre pour consulter sa fiche et le contacter</small></h2>
       <div class="ttc-staff-list">
-<button class="ttc-staff-member" type="button" data-name="Fluo" data-role="Fondatrice &amp; administratrice" data-avatar="https://i.postimg.cc/WpCtGyC1/searys11.png" data-profile="/u2" data-contact="/privmsg?mode=post&amp;u=2">
+<button class="ttc-staff-member" type="button" data-name="Fluo" data-role="Fondatrice &amp; administratrice" data-detail-name="Saerys Belaerys" data-detail-role="Fondatrice" data-avatar="https://i.postimg.cc/WpCtGyC1/searys11.png" data-profile="/u2" data-contact="/privmsg?mode=post&amp;u=2">
           <img src="https://i.postimg.cc/3rVWXqVr/fluo-PA.png" alt="">
           <span><strong>FLUO</strong><small>ADMIN · FONDATRICE</small></span>
         </button>
