@@ -1053,3 +1053,35 @@
   flex: 0 0 auto !important;
   margin-top: 0 !important;
 }
+
+
+/* TTC — Répartition verticale stricte : aucun espace libre entre les panneaux */
+#ttc-pa .ttc-top-grid {
+  margin-bottom: 10px !important;
+}
+#ttc-pa .ttc-side-stack {
+  display: grid !important;
+  grid-template-rows: minmax(0, 1fr) auto !important;
+  align-content: stretch !important;
+  align-self: stretch !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  gap: 10px !important;
+}
+#ttc-pa .ttc-news {
+  min-height: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#ttc-pa .ttc-news-scroll {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+}
+#ttc-pa .ttc-topsites {
+  align-self: stretch !important;
+  margin: 0 !important;
+}
