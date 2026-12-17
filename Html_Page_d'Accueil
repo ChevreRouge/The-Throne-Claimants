@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@601f82dc3b1549501c784d0f4ea6d08dfc47061d/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@eb4f49790d33fbcf9b7a26af8aa44656d2caecba/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -118,33 +118,33 @@
       <aside class="ttc-panel ttc-staff-panel">
       <h2>Conseil restreint · Staff<small>Cliquer sur un membre pour consulter sa fiche et le contacter</small></h2>
       <div class="ttc-staff-list">
-        <button class="ttc-staff-member" type="button" data-name="Fluo" data-role="Fondatrice &amp; administratrice" data-avatar="https://i.postimg.cc/WpCtGyC1/searys11.png" data-profile="/u2" data-contact="/privmsg?mode=post&amp;u=2">
+<button class="ttc-staff-member" type="button" data-name="Fluo" data-role="Fondatrice &amp; administratrice" data-avatar="https://i.postimg.cc/WpCtGyC1/searys11.png" data-profile="/u2" data-contact="/privmsg?mode=post&amp;u=2">
           <img src="https://i.postimg.cc/3rVWXqVr/fluo-PA.png" alt="">
           <span><strong>FLUO</strong><small>ADMIN · FONDATRICE</small></span>
         </button>
-        <button class="ttc-staff-member reverse" type="button" data-name="Océane Noctis" data-role="Administratrice" data-avatar="https://i.servimg.com/u/f52/20/60/71/02/oce10.png" data-profile="" data-contact="">
+<button class="ttc-staff-member reverse" type="button" data-name="Océane Noctis" data-role="Administratrice" data-avatar="https://i.servimg.com/u/f52/20/60/71/02/oce10.png" data-profile="" data-contact="">
           <img src="https://i.postimg.cc/VN91m367/test-oceane.png" alt="">
           <span><strong>MIDNIGHT</strong><small>ADMIN</small></span>
         </button>
-        <button class="ttc-staff-member" type="button" data-name="Jaecarys Targaryen" data-role="Administrateur" data-avatar="https://2img.net/i.imgur.com/EkNGioT.jpeg" data-profile="" data-contact="">
+<button class="ttc-staff-member" type="button" data-name="Jaecarys Targaryen" data-role="Administrateur" data-avatar="https://2img.net/i.imgur.com/EkNGioT.jpeg" data-profile="" data-contact="">
           <img src="https://i.postimg.cc/cCP4rfNF/test-jacaerys.png" alt="">
           <span><strong>FEYN</strong><small>ADMIN</small></span>
         </button>
-        <button class="ttc-staff-member reverse" type="button" data-name="Elyriana Elyriax" data-role="Modératrice" data-avatar="https://i.postimg.cc/50nXNHyf/a4b4fa42d16ce18fd8fa6f36cdc76b76.jpg" data-profile="" data-contact="">
-          <img src="https://i.postimg.cc/90myL54N/test-elyriana.png" alt="">
-          <span><strong>ROSE BLANCHE</strong><small>MODO</small></span>
+<button class="ttc-staff-member reverse" type="button" data-name="Edwin, le Brasier Cendré" data-role="Administrateur" data-avatar="https://i.postimg.cc/k4BwPYxN/Guerrier-blond-sous-un-ciel-d-orage.png" data-profile="" data-contact="">
+          <img src="https://i.postimg.cc/HkgS82CF/test-edwin.png" alt="">
+          <span><strong>TIMING</strong><small>ADMIN</small></span>
         </button>
-        <button class="ttc-staff-member" type="button" data-name="Caïn Celtigar" data-role="Modérateur" data-avatar="https://i.servimg.com/u/f39/15/19/63/34/cain10.jpg" data-profile="" data-contact="">
-          <img src="https://i.postimg.cc/WbMPMBmP/test-cain.png" alt="">
-          <span><strong>RHADAMAN</strong><small>MODO</small></span>
-        </button>
-        <button class="ttc-staff-member reverse" type="button" data-name="Oscar Tully" data-role="Modérateur" data-avatar="https://i.postimg.cc/gk6yD6Dw/Oscar-Tully.webp" data-profile="" data-contact="">
+<button class="ttc-staff-member" type="button" data-name="Oscar Tully" data-role="Modérateur" data-avatar="https://i.postimg.cc/gk6yD6Dw/Oscar-Tully.webp" data-profile="" data-contact="">
           <img src="https://i.postimg.cc/bY5HkR10/test-oscar.png" alt="">
           <span><strong>GHOSTLYCHEF</strong><small>MODO</small></span>
         </button>
-        <button class="ttc-staff-member" type="button" data-name="Edwin, le Brasier Cendré" data-role="Administrateur" data-avatar="https://i.postimg.cc/k4BwPYxN/Guerrier-blond-sous-un-ciel-d-orage.png" data-profile="" data-contact="">
-          <img src="https://i.postimg.cc/HkgS82CF/test-edwin.png" alt="">
-          <span><strong>TIMING</strong><small>ADMIN</small></span>
+<button class="ttc-staff-member reverse" type="button" data-name="Elyriana Elyriax" data-role="Modératrice" data-avatar="https://i.postimg.cc/50nXNHyf/a4b4fa42d16ce18fd8fa6f36cdc76b76.jpg" data-profile="" data-contact="">
+          <img src="https://i.postimg.cc/90myL54N/test-elyriana.png" alt="">
+          <span><strong>ROSE BLANCHE</strong><small>MODO</small></span>
+        </button>
+<button class="ttc-staff-member" type="button" data-name="Caïn Celtigar" data-role="Modérateur" data-avatar="https://i.servimg.com/u/f39/15/19/63/34/cain10.jpg" data-profile="" data-contact="">
+          <img src="https://i.postimg.cc/WbMPMBmP/test-cain.png" alt="">
+          <span><strong>RHADAMAN</strong><small>MODO</small></span>
         </button>
       </div>
     </aside>
