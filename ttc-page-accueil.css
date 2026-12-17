@@ -2460,5 +2460,5 @@
 /* TTC — Descendre les trois boutons graphiques de 7px, sans modifier leur taille. */
 #ttc-pa .ttc-detail-actions {
   position: relative !important;
-  top: 7px !important;
+  top: 14px !important;
 }
