@@ -1662,8 +1662,8 @@
   background-color: transparent !important;
   background-image: url("https://i.postimg.cc/tT0PBF3x/couronne-de-lauriers.png") !important;
   background-repeat: no-repeat !important;
-  background-position: center calc(50% + 30px) !important;
-  background-size: 110% auto !important;
+  background-position: center calc(50% + 25px) !important;
+  background-size: 99% auto !important;
 }
 @media (max-width: 760px) {
   #ttc-pa .ttc-laureate-wrap { height: 105px !important; }
