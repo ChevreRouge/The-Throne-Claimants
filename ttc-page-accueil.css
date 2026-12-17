@@ -1350,6 +1350,7 @@
 
 /* TTC — Bouton Discord cliquable dans les étiquettes du contexte */
 #ttc-pa .ttc-tags a.ttc-discord-link {
+  transform: translateY(4px) !important;
   grid-column: 3 !important;
   grid-row: 2 / span 2 !important;
   display: flex !important;
