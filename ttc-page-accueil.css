@@ -1614,7 +1614,9 @@
   background-size: contain;
 }
 
-/* TTC — Couronnes de laurier au premier plan, sans aucun rognage */
+/* TTC — Couronnes indépendantes du cadre des portraits
+   Photo recadrée dans le bouton, cadre au-dessus de la photo,
+   couronne en élément frère au premier plan et libre de déborder. */
 #ttc-pa .ttc-columns,
 #ttc-pa .ttc-right-column,
 #ttc-pa .ttc-side-stack,
@@ -1628,17 +1630,33 @@
   position: relative !important;
   z-index: 999 !important;
 }
-#ttc-pa .ttc-actor-card {
-  overflow: visible !important;
+#ttc-pa .ttc-laureate-wrap {
   position: relative !important;
-  z-index: 1000 !important;
-  isolation: auto !important;
-}
-#ttc-pa .ttc-laurel-image-slot {
-  position: absolute !important;
-  inset: 0 !important;
   display: block !important;
-  z-index: 2147483647 !important;
+  min-width: 0 !important;
+  height: 116px !important;
+  overflow: visible !important;
+  isolation: isolate !important;
+  z-index: 2 !important;
+}
+#ttc-pa .ttc-laureate-wrap > .ttc-actor-card {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+  isolation: isolate !important;
+}
+#ttc-pa .ttc-laureate-wrap > .ttc-actor-card .ttc-actor-photo {
+  position: relative !important;
+  z-index: 0 !important;
+}
+#ttc-pa .ttc-laureate-wrap > .ttc-laurel-image-slot {
+  position: absolute !important;
+  inset: -8px !important;
+  display: block !important;
+  z-index: 2 !important;
   pointer-events: none !important;
   overflow: visible !important;
   background-color: transparent !important;
@@ -1646,4 +1664,7 @@
   background-repeat: no-repeat !important;
   background-position: center calc(50% + 30px) !important;
   background-size: 110% auto !important;
+}
+@media (max-width: 760px) {
+  #ttc-pa .ttc-laureate-wrap { height: 105px !important; }
 }
