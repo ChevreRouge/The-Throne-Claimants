@@ -151,8 +151,7 @@
   var guestMatch = $("#total_users").text().match(/([0-9]+) Visiteurs?/i);
   $("#qeel_guests").text((guestMatch ? guestMatch[1] : "0") + " visiteurs");
 
-  // Remplace le libellé Forumactif et retire ses <br> de séparation.
-  // Le libellé et le premier pseudo restent ainsi sur la même ligne.
+  /* Remplace le libellé Forumactif et retire ses <br> de séparation. Le libellé et le premier pseudo restent ainsi sur la même ligne. */
   $("#online_users").html(function(_, html) {
     return html
       .replace(/^\s*(?:<br\s*\/?\s*>\s*)+/i, "")
@@ -162,7 +161,7 @@
 
   $("#last_connected").html($("#last_connected").html().replace(/Membres connectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
 
-  // Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau.
+  /* Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau. */
   var $birthdayToday = $("#qeel-birthday-today");
   var todayHtml = $birthdayToday.html();
 
