@@ -1668,3 +1668,38 @@
 @media (max-width: 760px) {
   #ttc-pa .ttc-laureate-wrap { height: 105px !important; }
 }
+
+/* TTC — Staff : éléments rapprochés du centre et agrandis */
+#ttc-pa .ttc-staff-member:not(.reverse) img {
+  left: 18px !important;
+}
+#ttc-pa .ttc-staff-member.reverse img {
+  right: 18px !important;
+}
+#ttc-pa .ttc-staff-member:not(.reverse) > span {
+  margin-left: 98px !important;
+  margin-right: 20px !important;
+}
+#ttc-pa .ttc-staff-member.reverse > span {
+  margin-left: 20px !important;
+  margin-right: 98px !important;
+}
+#ttc-pa .ttc-staff-member img {
+  width: 75px !important;
+}
+#ttc-pa .ttc-staff-member:not(.reverse) img,
+#ttc-pa .ttc-staff-member.reverse img {
+  height: 67px !important;
+}
+#ttc-pa .ttc-staff-member:hover img,
+#ttc-pa .ttc-staff-member:focus-visible img,
+#ttc-pa .ttc-staff-member.is-active img {
+  height: 87px !important;
+}
+#ttc-pa .ttc-staff-member > span strong,
+#ttc-pa .ttc-staff-member > span b {
+  font-size: 13.2px !important;
+}
+#ttc-pa .ttc-staff-member > span small {
+  font-size: 9.6px !important;
+}
