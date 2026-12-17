@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@96268755ede7fc5667c36579b704127013efa661/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@49b7106f932b70f9f9b5421c4348e6b2dafe649b/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -61,18 +61,27 @@
         <div class="ttc-actor-group">
           <h3>Nos membres et scénario du mois<small>Cliquer sur un portrait pour consulter le profil et la fiche</small></h3>
           <div class="ttc-actor-grid">
-            <button class="ttc-actor-card laureate" type="button" data-name="Daeron Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" data-profile="A_RENSEIGNER_PROFIL_DAERON" data-sheet="A_RENSEIGNER_FICHE_DAERON">
+            <div class="ttc-laureate-wrap">
+              <button class="ttc-actor-card laureate" type="button" data-name="Daeron Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" data-profile="A_RENSEIGNER_PROFIL_DAERON" data-sheet="A_RENSEIGNER_FICHE_DAERON">
               <img class="ttc-actor-photo" src="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" alt="Daeron Targaryen">
-              <span class="ttc-laurel-image-slot" data-image-slot="laurel" aria-hidden="true"></span><span class="ttc-ribbon">Membre du mois</span>
-            </button>
-            <button class="ttc-actor-card laureate" type="button" data-name="Aemond Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" data-profile="A_RENSEIGNER_PROFIL_AEMOND" data-sheet="A_RENSEIGNER_FICHE_AEMOND">
+                <span class="ttc-ribbon">Membre du mois</span>
+              </button>
+              <span class="ttc-laurel-image-slot" data-image-slot="laurel" aria-hidden="true"></span>
+            </div>
+            <div class="ttc-laureate-wrap">
+              <button class="ttc-actor-card laureate" type="button" data-name="Aemond Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" data-profile="A_RENSEIGNER_PROFIL_AEMOND" data-sheet="A_RENSEIGNER_FICHE_AEMOND">
               <img class="ttc-actor-photo" src="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" alt="Aemond Targaryen">
-              <span class="ttc-laurel-image-slot" data-image-slot="laurel" aria-hidden="true"></span><span class="ttc-ribbon">Plume d'or</span>
-            </button>
-            <button class="ttc-actor-card laureate" type="button" data-name="Aelynor Belaerys" data-role="Scénario du mois" data-avatar="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" data-profile="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282" data-sheet="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282">
+                <span class="ttc-ribbon">Plume d'or</span>
+              </button>
+              <span class="ttc-laurel-image-slot" data-image-slot="laurel" aria-hidden="true"></span>
+            </div>
+            <div class="ttc-laureate-wrap">
+              <button class="ttc-actor-card laureate" type="button" data-name="Aelynor Belaerys" data-role="Scénario du mois" data-avatar="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" data-profile="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282" data-sheet="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282">
               <img class="ttc-actor-photo" src="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" alt="Aelynor Belaerys">
-              <span class="ttc-laurel-image-slot" data-image-slot="laurel" aria-hidden="true"></span><span class="ttc-ribbon">Scénario phare</span>
-            </button>
+                <span class="ttc-ribbon">Scénario phare</span>
+              </button>
+              <span class="ttc-laurel-image-slot" data-image-slot="laurel" aria-hidden="true"></span>
+            </div>
           </div>
         </div>
 
