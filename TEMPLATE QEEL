@@ -96,7 +96,6 @@
 
     <section class="ttc-qeel-activity">
       <div class="ttc-qeel-activity-current">
-        <span class="ttc-qeel-label">Ils sont actuellement en ligne :</span>
         <span id="online_users">{LOGGED_IN_USER_LIST}</span>
         <span class="ttc-qeel-online-count" id="total_users">{TOTAL_USERS_ONLINE}</span>
       </div>
@@ -152,25 +151,14 @@
   var guestMatch = $("#total_users").text().match(/([0-9]+) Visiteurs?/i);
   $("#qeel_guests").text((guestMatch ? guestMatch[1] : "0") + " visiteurs");
   // Reconstruit la liste à partir des liens de profils : le libellé généré
-  // par Forumactif est ainsi retiré, sans dépendre de son balisage ou de sa langue.
-  $("#online_users").each(function() {
-    var $list = $(this);
-    var $members = $list.find('a[href*="/u"]');
-    if ($members.length) {
-      var $content = $();
-      $members.each(function(index) {
-        if (index) $content = $content.add(document.createTextNode(", "));
-        $content = $content.add($(this).clone());
-      });
-      $list.empty().append($content);
-    } else {
-      $list.html($list.html()
-        .replace(/Utilisateurs\s+enregistrés\s*:/gi, "")
-        .replace(/<br\s*\/?\s*>/gi, " ")
-        .replace(/^\s+/, ""));
-    }
+   // Remplace le libellé natif de Forumactif dans le bloc, au même endroit
+  // que la liste des membres, puis supprime les retours à la ligne imposés.
+  $(".ttc-qeel-activity-current").html(function(_, html) {
+    return html
+      .replace(/Utilisateurs\\s+enregistrés\\s*:/gi, "Ils sont actuellement en ligne :")
+      .replace(/<br\\s*\\/?\\s*>/gi, " ");
   });
-  $("#last_connected").html($("#last_connected").html().replace(/Membres connectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
+ectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
   // Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau.
   var $birthdayToday = $("#qeel-birthday-today");
   var todayHtml = $birthdayToday.html();
