@@ -1905,3 +1905,50 @@
   clip-path: inset(0 0 0 0) !important;
   transition: clip-path .75s cubic-bezier(.22,.61,.36,1) !important;
 }
+
+
+/* TTC — Renforcer uniquement le dégradé fixe des images de fond du staff.
+   L'image devient totalement transparente avant la zone du texte.
+   Aucun changement sur les calques ou l'animation de révélation couleur. */
+#ttc-pa .ttc-staff-member::after,
+#ttc-pa .ttc-staff-member::before {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 18%,
+    rgba(0,0,0,.92) 35%,
+    rgba(0,0,0,.55) 50%,
+    rgba(0,0,0,.15) 68%,
+    transparent 82%
+  ) !important;
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 18%,
+    rgba(0,0,0,.92) 35%,
+    rgba(0,0,0,.55) 50%,
+    rgba(0,0,0,.15) 68%,
+    transparent 82%
+  ) !important;
+}
+#ttc-pa .ttc-staff-member.reverse::after,
+#ttc-pa .ttc-staff-member.reverse::before {
+  -webkit-mask-image: linear-gradient(
+    to left,
+    #000 0%,
+    #000 18%,
+    rgba(0,0,0,.92) 35%,
+    rgba(0,0,0,.55) 50%,
+    rgba(0,0,0,.15) 68%,
+    transparent 82%
+  ) !important;
+  mask-image: linear-gradient(
+    to left,
+    #000 0%,
+    #000 18%,
+    rgba(0,0,0,.92) 35%,
+    rgba(0,0,0,.55) 50%,
+    rgba(0,0,0,.15) 68%,
+    transparent 82%
+  ) !important;
+}
