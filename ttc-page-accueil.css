@@ -914,7 +914,7 @@
 
 /* TTC — Staff : portraits plus grands, survol en avant-plan et panneau sans vide inférieur */
 #ttc-pa .ttc-staff-panel {
-  min-height: 475px !important;
+  min-height: 0 !important;
   padding-bottom: 0 !important;
 }
 #ttc-pa .ttc-staff-list {
@@ -1170,8 +1170,8 @@
   /* Remonte uniquement le bloc Acteurs sous le Contexte.
      La colonne droite (Annales / Top-sites) reste sous le Staff. */
   #ttc-pa .ttc-bottom-grid {
-    margin-top: -188px !important;
-    align-items: start !important;
+    margin-top: 0 !important;
+    align-items: stretch !important;
   }
   #ttc-pa .ttc-bottom-grid > .ttc-actors {
     align-self: start !important;
@@ -1188,6 +1188,89 @@
     min-height: 0 !important;
     padding: 0 !important;
     gap: 12px !important;
+  }
+  #ttc-pa .ttc-news {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #ttc-pa .ttc-news-scroll {
+    flex: 0 0 auto !important;
+    max-height: 112px !important;
+    overflow-y: auto !important;
+  }
+  #ttc-pa .ttc-topsites {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+}
+
+
+/* TTC — Staff compact : instruction sur une seule ligne et rangées resserrées */
+#ttc-pa .ttc-staff-panel > h2 {
+  padding: 8px 8px 6px !important;
+  line-height: 1.15 !important;
+}
+#ttc-pa .ttc-staff-panel > h2 small {
+  display: block !important;
+  white-space: nowrap !important;
+  font-size: 9px !important;
+  line-height: 1.2 !important;
+  margin-top: 4px !important;
+  padding: 0 !important;
+}
+#ttc-pa .ttc-staff-member {
+  height: 44px !important;
+  flex-basis: 44px !important;
+}
+#ttc-pa .ttc-staff-member > span strong,
+#ttc-pa .ttc-staff-member > span b {
+  font-size: 11px !important;
+  line-height: 1.1 !important;
+}
+#ttc-pa .ttc-staff-member > span small {
+  font-size: 8px !important;
+  line-height: 1.1 !important;
+}
+#ttc-pa .ttc-staff-member img {
+  width: 65px !important;
+  height: 58px !important;
+}
+#ttc-pa .ttc-staff-member:hover img,
+#ttc-pa .ttc-staff-member:focus-visible img,
+#ttc-pa .ttc-staff-member.is-active img {
+  height: 76px !important;
+}
+
+/* Le contexte et le staff ont une hauteur commune : la rangée suivante
+   commence immédiatement sous les deux panneaux, sans chevauchement. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-top-grid {
+    align-items: stretch !important;
+    margin-bottom: 12px !important;
+  }
+  #ttc-pa .ttc-context {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+  }
+  #ttc-pa .ttc-staff-panel {
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
+  }
+  #ttc-pa .ttc-bottom-grid {
+    margin-top: 0 !important;
+    align-items: stretch !important;
+  }
+  #ttc-pa .ttc-side-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    gap: 12px !important;
+    padding: 0 !important;
   }
   #ttc-pa .ttc-news {
     flex: 0 0 auto !important;
