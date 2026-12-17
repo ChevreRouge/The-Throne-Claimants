@@ -1085,3 +1085,61 @@
   align-self: stretch !important;
   margin: 0 !important;
 }
+
+
+/* TTC — Harmonisation des hauteurs et de la largeur sur grand écran */
+@media (min-width: 900px) {
+  #ttc-pa {
+    width: calc(100% + 28px);
+    max-width: 1208px;
+    margin-left: 0;
+    margin-right: -28px;
+  }
+}
+
+/* Le contexte ne doit plus s'étirer sur toute la hauteur du Staff */
+#ttc-pa .ttc-top-grid {
+  align-items: start !important;
+}
+#ttc-pa .ttc-context {
+  height: 285px !important;
+  min-height: 285px !important;
+  align-self: start !important;
+}
+
+/* Staff : noms et fonctions plus lisibles */
+#ttc-pa .ttc-staff-member > span strong,
+#ttc-pa .ttc-staff-member > span b {
+  font-size: 13px !important;
+  line-height: 1.15;
+}
+#ttc-pa .ttc-staff-member > span small {
+  font-size: 10px !important;
+  line-height: 1.2;
+}
+
+/* Annales compactes ; Top-sites calés en bas de la colonne */
+#ttc-pa .ttc-side-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  gap: 12px !important;
+}
+#ttc-pa .ttc-news {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+#ttc-pa .ttc-news-scroll {
+  flex: 0 0 auto !important;
+  max-height: 112px !important;
+  overflow-y: auto !important;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+#ttc-pa .ttc-topsites {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
