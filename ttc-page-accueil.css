@@ -1456,3 +1456,14 @@
 }
 #ttc-pa .ttc-tags-scroll { max-height: 86px !important; min-height: 52px !important; padding: 5px 2px !important; }
 #ttc-pa .ttc-tags { row-gap: 6px !important; }
+
+/* TTC — Aligner le haut des deux colonnes */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns {
+    align-items: start !important;
+  }
+  #ttc-pa .ttc-left-column,
+  #ttc-pa .ttc-right-column {
+    align-self: start !important;
+  }
+}
