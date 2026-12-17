@@ -275,7 +275,8 @@
   place-items: center;
   border: 1px solid currentColor;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, currentColor 55%, #000 45%);
+  color: #fff !important;
   font-size: 17px;
   font-family: "Crimson Text", serif;
 }
