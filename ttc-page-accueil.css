@@ -1298,7 +1298,7 @@
 }
 #ttc-pa .ttc-tags {
   display: grid !important;
-  grid-template-columns: max-content max-content max-content !important;
+  grid-template-columns: max-content max-content minmax(0, 1fr) !important;
   grid-template-rows: repeat(3, minmax(20px, auto)) !important;
   grid-auto-flow: row !important;
   align-items: stretch !important;
@@ -1317,6 +1317,11 @@
 #ttc-pa .ttc-tag-uchronie { grid-column: 1 !important; grid-row: 1 !important; }
 #ttc-pa .ttc-tag-inspiration { grid-column: 2 !important; grid-row: 1 !important; }
 #ttc-pa .ttc-tag-groupe { grid-column: 3 !important; grid-row: 1 !important; }
+#ttc-pa .ttc-tag-groupe {
+  display: inline-flex !important;
+  width: 100% !important;
+  justify-content: flex-start !important;
+}
 #ttc-pa .ttc-tag-forum { grid-column: 1 !important; grid-row: 2 !important; }
 #ttc-pa .ttc-tag-lignes { grid-column: 2 !important; grid-row: 2 !important; }
 #ttc-pa .ttc-tag-rp { grid-column: 1 !important; grid-row: 3 !important; }
@@ -1325,7 +1330,7 @@
   grid-column: 3 !important;
   grid-row: 2 / span 2 !important;
   display: block !important;
-  width: 110px !important;
+  width: 100% !important;
   height: 42px !important;
   object-fit: cover !important;
   border: 1px solid color-mix(in srgb, var(--pa-line) 75%, transparent) !important;
