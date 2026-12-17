@@ -2419,3 +2419,38 @@
     transform-origin: center center !important;
   }
 }
+
+
+/* TTC — Taille finale +30% et centrage exact des boutons avatar. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions {
+    flex-basis: 41px !important;
+    height: 41px !important;
+    min-height: 41px !important;
+    overflow: visible !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions a {
+    position: relative !important;
+    display: block !important;
+    height: 41px !important;
+    min-height: 41px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions a img {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    display: block !important;
+    width: 132% !important;
+    height: 132% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    transform: translate(-50%, -50%) !important;
+    transform-origin: center center !important;
+    margin: 0 !important;
+  }
+}
