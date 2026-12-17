@@ -34,6 +34,7 @@
       staffPortrait.src = button.dataset.avatar || "";
       staffPortrait.alt = button.dataset.name || "Membre du staff";
       staffName.textContent = button.dataset.name || "";
+      staffName.classList.toggle("ttc-long-name", /edwin/i.test(button.dataset.name || ""));
       staffRole.textContent = button.dataset.role || "";
       staffProfile.href = button.dataset.profile || "#";
       staffContact.href = button.dataset.contact || "#";
@@ -44,7 +45,7 @@
     }
 
     function closeStaff() {
-      if (!staffDetail || !topGrid) return;
+      if (!staffDetail || !columns) return;
 
       staffDetail.hidden = true;
       columns.classList.remove("has-staff-open");
