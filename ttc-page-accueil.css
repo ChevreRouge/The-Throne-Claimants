@@ -2379,3 +2379,17 @@
   filter: brightness(1.12) !important;
   transform: translateY(-1px) !important;
 }
+
+
+/* TTC — Agrandissement de 20% des trois boutons graphiques de la fenêtre avatar. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions {
+    flex-basis: 41px !important;
+    height: 41px !important;
+    min-height: 41px !important;
+  }
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions a {
+    height: 41px !important;
+    min-height: 41px !important;
+  }
+}
