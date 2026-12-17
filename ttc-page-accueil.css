@@ -2588,3 +2588,9 @@
 #ttc-pa .ttc-context .ttc-dropcap {
   margin-top: -5px !important;
 }
+
+/* TTC — Réduire de 15px les espaces au-dessus et au-dessous de la PA. */
+#ttc-pa {
+  margin-top: 7px !important;
+  margin-bottom: 7px !important;
+}
