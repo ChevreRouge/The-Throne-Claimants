@@ -1287,3 +1287,48 @@
     margin: 0 !important;
   }
 }
+
+
+/* TTC — Étiquettes du contexte : trois rangées compactes + emplacement Discord */
+#ttc-pa .ttc-tags-scroll {
+  max-height: 76px !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  padding: 5px 2px 3px !important;
+}
+#ttc-pa .ttc-tags {
+  display: grid !important;
+  grid-template-columns: max-content max-content 40px !important;
+  grid-template-rows: repeat(3, minmax(20px, auto)) !important;
+  grid-auto-flow: row !important;
+  align-items: stretch !important;
+  justify-content: start !important;
+  column-gap: 5px !important;
+  row-gap: 2px !important;
+}
+#ttc-pa .ttc-tags span {
+  min-height: 20px !important;
+  box-sizing: border-box !important;
+  padding: 2px 5px !important;
+  white-space: nowrap !important;
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+}
+#ttc-pa .ttc-tag-uchronie { grid-column: 1 !important; grid-row: 1 !important; }
+#ttc-pa .ttc-tag-inspiration { grid-column: 2 !important; grid-row: 1 !important; }
+#ttc-pa .ttc-tag-groupe { grid-column: 3 !important; grid-row: 1 !important; }
+#ttc-pa .ttc-tag-forum { grid-column: 1 !important; grid-row: 2 !important; }
+#ttc-pa .ttc-tag-lignes { grid-column: 2 !important; grid-row: 2 !important; }
+#ttc-pa .ttc-tag-rp { grid-column: 1 !important; grid-row: 3 !important; }
+#ttc-pa .ttc-tag-quetes { grid-column: 2 !important; grid-row: 3 !important; }
+#ttc-pa .ttc-discord-placeholder {
+  grid-column: 3 !important;
+  grid-row: 2 / span 2 !important;
+  display: block !important;
+  width: 40px !important;
+  height: 42px !important;
+  object-fit: cover !important;
+  border: 1px solid color-mix(in srgb, var(--pa-line) 75%, transparent) !important;
+  border-radius: 3px !important;
+  box-sizing: border-box !important;
+}
