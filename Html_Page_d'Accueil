@@ -71,21 +71,21 @@
           <h3>Nos membres et scénario du mois<small>Cliquer sur un portrait pour consulter le profil et la fiche</small></h3>
           <div class="ttc-actor-grid">
             <div class="ttc-laureate-wrap">
-              <button class="ttc-actor-card laureate" type="button" data-name="Daeron Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" data-profile="A_RENSEIGNER_PROFIL_DAERON" data-sheet="A_RENSEIGNER_FICHE_DAERON">
+              <button class="ttc-actor-card laureate" type="button" data-name="Daeron Targaryen" data-role="Membre du mois" data-avatar="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" data-profile="A_RENSEIGNER_PROFIL_DAERON" data-sheet="A_RENSEIGNER_FICHE_DAERON">
               <img class="ttc-actor-photo" src="https://i.pinimg.com/736x/c7/cc/10/c7cc10bd832367afb01eb1378b10590e.jpg" alt="Daeron Targaryen">
                 <span class="ttc-ribbon">Membre du mois</span>
               </button>
               <span class="ttc-laurel-image-slot" data-image-slot="laurel" aria-hidden="true"></span>
             </div>
             <div class="ttc-laureate-wrap">
-              <button class="ttc-actor-card laureate" type="button" data-name="Aemond Targaryen" data-role="Personnage de la saison" data-avatar="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" data-profile="A_RENSEIGNER_PROFIL_AEMOND" data-sheet="A_RENSEIGNER_FICHE_AEMOND">
+              <button class="ttc-actor-card laureate" type="button" data-name="Aemond Targaryen" data-role="Plume d’or" data-avatar="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" data-profile="A_RENSEIGNER_PROFIL_AEMOND" data-sheet="A_RENSEIGNER_FICHE_AEMOND">
               <img class="ttc-actor-photo" src="https://i.pinimg.com/736x/6e/19/fb/6e19fb5579724983c0bba85334773425.jpg" alt="Aemond Targaryen">
                 <span class="ttc-ribbon">Plume d'or</span>
               </button>
               <span class="ttc-laurel-image-slot" data-image-slot="laurel" aria-hidden="true"></span>
             </div>
             <div class="ttc-laureate-wrap">
-              <button class="ttc-actor-card laureate" type="button" data-name="Aelynor Belaerys" data-role="Scénario du mois" data-avatar="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" data-profile="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282" data-sheet="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282">
+              <button class="ttc-actor-card laureate" type="button" data-name="Aelynor Belaerys" data-role="Scénario phare" data-avatar="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" data-profile="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282" data-sheet="https://the-throne-claimants.forumactif.com/t156-04-les-scenarios-du-camps-violet#282">
               <img class="ttc-actor-photo" src="https://i.pinimg.com/originals/c2/cc/ce/c2ccceed18a308f35a75c59b8fe04fbe.gif" alt="Aelynor Belaerys">
                 <span class="ttc-ribbon">Scénario phare</span>
               </button>
@@ -109,16 +109,6 @@
             <button class="ttc-vacancy-prev" type="button" aria-label="Afficher le personnage précédent" hidden>‹</button>
             <button class="ttc-vacancy-next" type="button" aria-label="Afficher le personnage suivant">›</button>
           </div>
-        <div class="ttc-actor-detail" aria-live="polite" hidden>
-          <button class="ttc-actor-close" type="button" aria-label="Fermer">×</button>
-          <img class="ttc-actor-detail-photo" src="" alt="">
-          <div class="ttc-actor-detail-name"></div>
-          <div class="ttc-actor-detail-role"></div>
-          <div class="ttc-detail-actions">
-            <a class="ttc-actor-profile" href="#">Profil</a>
-            <a class="ttc-actor-sheet" href="#">Fiche</a>
-          </div>
-        </div>
       </div>
     </article>
   </div>
