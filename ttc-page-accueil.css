@@ -2500,20 +2500,24 @@
   }
 }
 
-/* TTC — Agrandir le titre de 5px et le sous-titre de 4px. */
+/* TTC — Ajustements du titre, du sous-titre et de l'image du logo. */
 #ttc-pa .ttc-brand-text strong {
-  font-size: clamp(20px, calc(1.5vw + 5px), 23px) !important;
+  font-size: clamp(21px, calc(1.5vw + 6px), 24px) !important;
   letter-spacing: .2px !important;
   text-transform: none !important;
+  position: relative !important;
+  top: 1px !important;
 }
 #ttc-pa .ttc-brand-text small {
-  font-size: 13px !important;
+  font-size: 11px !important;
+  position: relative !important;
+  top: -2px !important;
 }
 
 /* TTC — L'image du logo conserve ses dimensions naturelles, sans cadre ni recadrage. */
 #ttc-pa .ttc-crest {
   flex: 0 0 auto !important;
-  width: auto !important;
+  width: 50% !important;
   height: auto !important;
   max-width: none !important;
   max-height: none !important;
