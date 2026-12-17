@@ -155,8 +155,8 @@
   // que la liste des membres, puis supprime les retours à la ligne imposés.
   $(".ttc-qeel-activity-current").html(function(_, html) {
     return html
-      .replace(/Utilisateurs\\s+enregistrés\\s*:/gi, "Ils sont actuellement en ligne :")
-      .replace(/<br\\s*\\/?\\s*>/gi, " ");
+      .replace(/Utilisateurs\s+enregistrés\s*:/gi, "Ils sont actuellement en ligne :")
+      .replace(/<br\s*\/?\s*>/gi, " ");
   });
 ectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
   // Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau.
