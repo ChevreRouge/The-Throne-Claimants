@@ -2270,3 +2270,18 @@
     font-size: 9px !important;
   }
 }
+
+
+/* TTC — Boutons Profil/Contacter plus courts : 10px rendus à l'avatar. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions {
+    flex-basis: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions a {
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+}
