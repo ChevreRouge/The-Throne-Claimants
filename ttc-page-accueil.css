@@ -1406,3 +1406,15 @@
 #ttc-pa .ttc-staff-member.is-active img {
   height: 85px !important;
 }
+
+/* TTC — Le contexte retrouve sa hauteur initiale, sans étirer la grille sur le staff */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-top-grid {
+    align-items: start !important;
+  }
+  #ttc-pa .ttc-context {
+    height: 285px !important;
+    min-height: 285px !important;
+    align-self: start !important;
+  }
+}
