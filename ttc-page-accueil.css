@@ -1467,3 +1467,15 @@
     align-self: start !important;
   }
 }
+
+/* TTC — Compacter Annales et Top-sites pour aligner leur bas sur les postes vacants */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-news-scroll {
+    max-height: 88px !important;
+    overflow-y: auto !important;
+  }
+  #ttc-pa .ttc-topsite-grid a {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
