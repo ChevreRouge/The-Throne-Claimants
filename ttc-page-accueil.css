@@ -1492,3 +1492,16 @@
     min-height: 59px !important;
   }
 }
+
+/* TTC — Ajustement supplémentaire de 5px pour dégager le bas des étiquettes */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-context {
+    height: 297px !important;
+    min-height: 297px !important;
+    flex: 0 0 297px !important;
+  }
+  #ttc-pa .ttc-tags-scroll {
+    max-height: 98px !important;
+    min-height: 64px !important;
+  }
+}
