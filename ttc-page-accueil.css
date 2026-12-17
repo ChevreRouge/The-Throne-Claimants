@@ -2252,3 +2252,21 @@
     overflow-wrap: anywhere !important;
   }
 }
+
+
+/* TTC — Ajustement fin de la fiche avatar : nom d'Edwin et proportions image/rôle. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-name.ttc-long-name {
+    font-size: 10.5px !important;
+    letter-spacing: -.1px !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-role {
+    flex-basis: 24px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    margin-top: 4px !important;
+    font-size: 9px !important;
+  }
+}
