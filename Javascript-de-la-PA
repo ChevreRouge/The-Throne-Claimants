@@ -38,7 +38,15 @@
       staffRole.textContent = button.dataset.detailRole || button.dataset.role || "";
       staffProfile.href = button.dataset.profile || "#";
       staffContact.href = button.dataset.contact || button.dataset.sheet || "#";
-      staffContact.textContent = button.classList.contains("laureate") ? "Fiche" : "Contacter";
+      var contactImage = staffContact.querySelector("img");
+      var isLaureate = button.classList.contains("laureate");
+      if (contactImage) {
+        contactImage.src = isLaureate
+          ? "https://i.postimg.cc/Dw4Xw185/Bouton-gemme-vert-Fiche.png"
+          : "https://i.postimg.cc/MKFBw9KY/Bouton-emeraude-Contacter.png";
+        contactImage.alt = isLaureate ? "Fiche" : "Contacter";
+      }
+      staffContact.setAttribute("aria-label", isLaureate ? "Fiche" : "Contacter");
 
       staffDetail.classList.remove("ttc-refresh");
       void staffDetail.offsetWidth;
@@ -55,7 +63,9 @@
         item.classList.remove("is-active");
         item.setAttribute("aria-pressed", "false");
       });
-      staffContact.textContent = "Contacter";
+      var contactImage = staffContact.querySelector("img");
+      if (contactImage) { contactImage.src = "https://i.postimg.cc/MKFBw9KY/Bouton-emeraude-Contacter.png"; contactImage.alt = "Contacter"; }
+      staffContact.setAttribute("aria-label", "Contacter");
     }
 
     selectableButtons.forEach(function (button) {
