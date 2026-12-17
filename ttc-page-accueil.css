@@ -2294,3 +2294,46 @@
   font-weight: 400 !important;
   letter-spacing: .1px !important;
 }
+
+
+/* TTC — Étiquettes ouvertes : retour à la ligne dans le bloc fixe, sans changer ses dimensions. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-content: flex-start !important;
+    align-items: flex-start !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags > span,
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags > a {
+    flex: 0 0 auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags > .ttc-discord-placeholder,
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags > .ttc-discord-link {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-top: 2px !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags > .ttc-discord-placeholder {
+    height: 42px !important;
+    object-fit: contain !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags > .ttc-discord-link .ttc-discord-placeholder {
+    width: 100% !important;
+    height: 42px !important;
+    object-fit: contain !important;
+  }
+}
