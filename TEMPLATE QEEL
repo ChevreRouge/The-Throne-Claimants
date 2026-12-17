@@ -155,7 +155,9 @@
   $("#online_users").html(function(_, html) {
     return html.replace(/<br\s*\/?\s*>/gi, " ").replace(/^\s+/, "");
   });
-  $("#newest_user").html($("#newest_user").html().replace("L'utilisateur enregistré le plus récent est", ""));
+  $("#newest_user").html(function(_, html) {
+    return html.replace(/L'utilisateur\s+enregistré\s+le\s+plus\s+récent\s+est\s*/i, "");
+  });
   $("#last_connected").html($("#last_connected").html().replace(/Membres connectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
   // Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau.
   var $birthdayToday = $("#qeel-birthday-today");
