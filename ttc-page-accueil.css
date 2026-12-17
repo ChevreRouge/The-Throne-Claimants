@@ -88,7 +88,7 @@
 #ttc-pa .ttc-date strong { font-size: 17px; color: var(--pa-muted); letter-spacing: .6px; }
 #ttc-pa .ttc-date small { margin-top: 3px; font-size: 12px; }
 #ttc-pa .ttc-moon { color: var(--pa-muted); font-size: 36px; line-height: 1; }
-#ttc-pa .ttc-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+#ttc-pa .ttc-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 #ttc-pa .ttc-nav a {
   display: flex;
   align-items: center;
@@ -768,13 +768,13 @@
 }
 #ttc-pa .ttc-nav {
   min-width: 0;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 #ttc-pa .ttc-nav a {
   min-width: 0;
-  padding: 8px 2px;
-  font-size: clamp(7px, .78vw, 10px);
-  letter-spacing: 0;
+  padding: 8px 9px;
+  font-size: clamp(8px, .86vw, 11px);
+  letter-spacing: .2px;
   white-space: nowrap;
   overflow: hidden;
 }
@@ -1344,4 +1344,40 @@
   border: 0 !important;
   border-radius: 3px !important;
   background: transparent !important;
+}
+
+
+/* TTC — Bouton Discord cliquable dans les étiquettes du contexte */
+#ttc-pa .ttc-tags a.ttc-discord-link {
+  grid-column: 3 !important;
+  grid-row: 2 / span 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+#ttc-pa .ttc-tags a.ttc-discord-link:hover {
+  border: 0 !important;
+  filter: brightness(1.08);
+}
+#ttc-pa .ttc-tags a.ttc-discord-link .ttc-discord-placeholder {
+  display: block !important;
+  width: 100% !important;
+  height: 42px !important;
+  object-fit: contain !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+}
+
+/* Navigation à cinq entrées : davantage d'air entre les liens */
+#ttc-pa .ttc-nav a {
+  padding-left: 9px;
+  padding-right: 9px;
+  letter-spacing: .2px;
 }
