@@ -1479,3 +1479,16 @@
     height: 38px !important;
   }
 }
+
+/* TTC — Donner 7px de hauteur supplémentaire aux étiquettes et décaler la suite */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-context {
+    height: 292px !important;
+    min-height: 292px !important;
+    flex: 0 0 292px !important;
+  }
+  #ttc-pa .ttc-tags-scroll {
+    max-height: 93px !important;
+    min-height: 59px !important;
+  }
+}
