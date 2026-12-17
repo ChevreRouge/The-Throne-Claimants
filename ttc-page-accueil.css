@@ -1407,31 +1407,32 @@
   height: 85px !important;
 }
 
-/* TTC — Le contexte retrouve sa hauteur initiale, sans étirer la grille sur le staff */
-@media (min-width: 900px) {
-  #ttc-pa .ttc-top-grid {
-    align-items: start !important;
-  }
-  #ttc-pa .ttc-context {
-    height: 285px !important;
-    min-height: 285px !important;
-    align-self: start !important;
-  }
-}
 
-/* TTC — Rapprocher Annales du Staff : la colonne latérale ne se répartit plus sur toute la hauteur */
+/* TTC — Équilibrage vertical de la page d'accueil (desktop) */
 @media (min-width: 900px) {
+  /* Les rangées du staff gagnent uniquement en hauteur.
+     61px au lieu de 53px : +56px sur les sept membres. */
+  #ttc-pa .ttc-staff-member {
+    height: 61px !important;
+    flex: 0 0 61px !important;
+  }
+
+  /* Le contexte accompagne la hauteur du staff et comble le vide n°1. */
   #ttc-pa .ttc-top-grid {
-    align-items: start !important;
+    align-items: stretch !important;
     margin-bottom: 0 !important;
   }
   #ttc-pa .ttc-context {
-    height: 285px !important;
-    min-height: 285px !important;
-    align-self: start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: stretch !important;
   }
+
+  /* Les nouveautés commencent 12px sous le staff.
+     La marge est identique à celle entre nouveautés et Top-sites. */
   #ttc-pa .ttc-bottom-grid {
     margin-top: 0 !important;
+    margin-bottom: 14px !important;
   }
   #ttc-pa .ttc-side-stack {
     display: flex !important;
@@ -1440,7 +1441,32 @@
     align-self: start !important;
     height: auto !important;
     min-height: 0 !important;
-    padding-top: 0 !important;
+    margin-top: 12px !important;
+    padding: 0 !important;
     gap: 12px !important;
   }
+  #ttc-pa .ttc-news {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  #ttc-pa .ttc-news-scroll {
+    flex: 0 0 auto !important;
+    max-height: 112px !important;
+    overflow-y: auto !important;
+  }
+  #ttc-pa .ttc-topsites {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+}
+
+/* Étiquettes du contexte : cadre prolongé de 10px et lignes plus aérées. */
+#ttc-pa .ttc-tags-scroll {
+  max-height: 86px !important;
+  min-height: 52px !important;
+  padding: 5px 2px 5px !important;
+}
+#ttc-pa .ttc-tags {
+  row-gap: 6px !important;
 }
