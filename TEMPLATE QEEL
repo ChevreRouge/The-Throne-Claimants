@@ -155,9 +155,31 @@
   $("#online_users").html(function(_, html) {
     return html.replace(/<br\s*\/?\s*>/gi, " ").replace(/^\s+/, "");
   });
-  $("#newest_user").html(function(_, html) {
-    return html.replace(/L'utilisateur\s+enregistré\s+le\s+plus\s+récent\s+est\s*/i, "");
-  });
+  // Retire le texte introductif du dernier inscrit, même si Forumactif
+  // le répartit entre plusieurs nœuds HTML ou utilise une apostrophe typographique.
+  (function() {
+    var el = document.getElementById("newest_user");
+    if (!el) return;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    var fullText = "";
+    while (walker.nextNode()) {
+      nodes.push({ node: walker.currentNode, start: fullText.length, end: fullText.length + walker.currentNode.nodeValue.length });
+      fullText += walker.currentNode.nodeValue;
+    }
+    var match = fullText.match(/L[’']?utilisateur\s+enregistré\s+le\s+plus\s+récent\s+est\s*:?\s*/i);
+    if (!match) return;
+    var start = match.index;
+    var end = start + match[0].length;
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      var item = nodes[i];
+      var from = Math.max(start, item.start);
+      var to = Math.min(end, item.end);
+      if (from < to) {
+        item.node.deleteData(from - item.start, to - from);
+      }
+    }
+  })();
   $("#last_connected").html($("#last_connected").html().replace(/Membres connectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
   // Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau.
   var $birthdayToday = $("#qeel-birthday-today");
