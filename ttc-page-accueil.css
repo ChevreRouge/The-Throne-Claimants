@@ -2543,3 +2543,36 @@
   transform: none !important;
   object-fit: contain !important;
 }
+
+
+/* TTC — Correctif final du logo et de l'axe de centrage du titre. */
+#ttc-pa .ttc-crest {
+  display: block !important;
+  flex: 0 0 auto !important;
+  height: 29.3px !important;
+  width: auto !important;
+  min-height: 29.3px !important;
+  max-height: 29.3px !important;
+  transform: none !important;
+  object-fit: contain !important;
+}
+
+#ttc-pa .ttc-brand-text {
+  display: grid !important;
+  grid-template-columns: max-content !important;
+  justify-items: center !important;
+  align-content: center !important;
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  overflow: visible !important;
+}
+
+#ttc-pa .ttc-brand-text strong,
+#ttc-pa .ttc-brand-text small {
+  display: block !important;
+  justify-self: center !important;
+  width: auto !important;
+  max-width: none !important;
+  text-align: center !important;
+}
