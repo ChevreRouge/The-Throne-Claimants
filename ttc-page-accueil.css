@@ -1613,3 +1613,11 @@
   background-position: center;
   background-size: contain;
 }
+
+/* TTC — Couronne de laurier dorée sur les trois portraits mis à l'honneur */
+#ttc-pa .ttc-laurel-image-slot {
+  background-image: url("https://i.postimg.cc/5typh5Fb/couronne-de-lauriers.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: contain !important;
+}
