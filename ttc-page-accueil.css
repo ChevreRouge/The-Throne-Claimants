@@ -1391,3 +1391,18 @@
     justify-content: flex-end !important;
   }
 }
+
+/* TTC — Staff : agrandir les rangées en hauteur sans modifier la largeur */
+#ttc-pa .ttc-staff-member {
+  height: 53px !important;
+  flex: 0 0 53px !important;
+}
+#ttc-pa .ttc-staff-member img {
+  width: 65px !important;
+  height: 67px !important;
+}
+#ttc-pa .ttc-staff-member:hover img,
+#ttc-pa .ttc-staff-member:focus-visible img,
+#ttc-pa .ttc-staff-member.is-active img {
+  height: 85px !important;
+}
