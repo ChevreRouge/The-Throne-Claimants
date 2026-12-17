@@ -273,20 +273,20 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid currentColor;
+  border: 1px solid var(--ttc-faction-color);
   border-radius: 6px;
-  background: color-mix(in srgb, currentColor 55%, #000 45%);
+  background: color-mix(in srgb, var(--ttc-faction-color) 82%, #000 18%);
   color: #fff !important;
   font-size: 17px;
   font-family: "Crimson Text", serif;
 }
 
-.ttc-qeel-blue { color: #77a9d2 !important; }
-.ttc-qeel-pink { color: #d58ba9 !important; }
-.ttc-qeel-red { color: #d46b73 !important; }
-.ttc-qeel-green { color: #91b48a !important; }
-.ttc-qeel-purple { color: #b18acb !important; }
-.ttc-qeel-neutral { color: #c3a77d !important; }
+.ttc-qeel-blue { --ttc-faction-color: #77a9d2; color: #77a9d2 !important; }
+.ttc-qeel-pink { --ttc-faction-color: #d58ba9; color: #d58ba9 !important; }
+.ttc-qeel-red { --ttc-faction-color: #d46b73; color: #d46b73 !important; }
+.ttc-qeel-green { --ttc-faction-color: #91b48a; color: #91b48a !important; }
+.ttc-qeel-purple { --ttc-faction-color: #b18acb; color: #b18acb !important; }
+.ttc-qeel-neutral { --ttc-faction-color: #c3a77d; color: #c3a77d !important; }
 
 @media (max-width: 760px) {
   .ttc-qeel { grid-template-columns: minmax(0, 1fr); }
