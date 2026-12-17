@@ -153,10 +153,10 @@
   $("#qeel_guests").text((guestMatch ? guestMatch[1] : "0") + " visiteurs");
   // Conserve la liste des membres sur la même ligne que son intitulé.
   $("#online_users").html(function(_, html) {
-    return html.replace(/<br\\s*\\/?\\s*>/gi, " ").replace(/^\\s+/, "");
+    return html.replace(/<br\s*\/?\s*>/gi, " ").replace(/^\s+/, "");
   });
   $("#newest_user").html($("#newest_user").html().replace("L'utilisateur enregistré le plus récent est", ""));
-  $("#last_connected").html($("#last_connected").html().replace(/Membres connectés au cours des (24|72) dernières heures\\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
+  $("#last_connected").html($("#last_connected").html().replace(/Membres connectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
   // Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau.
   var $birthdayToday = $("#qeel-birthday-today");
   var todayHtml = $birthdayToday.html();
