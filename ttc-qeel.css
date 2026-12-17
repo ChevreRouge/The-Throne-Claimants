@@ -273,7 +273,7 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--ttc-faction-color) 55%, #000 45%);
+  border: 2px solid color-mix(in srgb, var(--ttc-faction-color) 25%, #000 75%);
   border-radius: 6px;
   background: color-mix(in srgb, var(--ttc-faction-color) 82%, #000 18%);
   color: #fff !important;
