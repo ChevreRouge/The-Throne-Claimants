@@ -875,3 +875,8 @@
 @media (prefers-reduced-motion: reduce) {
   #ttc-pa .ttc-date::before { animation: none; }
 }
+
+/* TTC — Décalage vertical du carrousel des postes vacants uniquement */
+#ttc-pa .ttc-vacancies .ttc-vacancy-carousel {
+  transform: translateY(5px);
+}
