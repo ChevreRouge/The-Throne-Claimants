@@ -2594,3 +2594,9 @@
   margin-top: 7px !important;
   margin-bottom: 7px !important;
 }
+
+/* TTC — Nouvelle réduction de 20px des espaces autour de la PA. */
+#ttc-pa {
+  margin-top: -13px !important;
+  margin-bottom: -13px !important;
+}
