@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d4a59b9529c0792d0cfa5b738e60935761ca0e4b/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b83f68ae5d71b8718aabd94bd6ed3396e626ed9d/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -50,7 +50,7 @@
             <span class="ttc-tag-lignes">♨ Pas de minimum de lignes</span>
             <span class="ttc-tag-rp">▤ 1 RP/mois pour le recensement</span>
             <span class="ttc-tag-quetes">♜ Quêtes et intrigues régulières</span>
-            <img class="ttc-discord-placeholder" src="https://i.postimg.cc/QtrBdMz2/bouton-discord.png" alt="Rejoindre le Discord du forum">
+            <a class="ttc-discord-link" href="https://discord.gg/CEpBnNB4uS" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre le Discord du forum"><img class="ttc-discord-placeholder" src="https://i.postimg.cc/QtrBdMz2/bouton-discord.png" alt="Rejoindre le Discord du forum"></a>
           </div>
         </div>
       </div>
