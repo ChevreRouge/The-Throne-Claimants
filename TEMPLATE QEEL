@@ -115,8 +115,12 @@
 
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
           <h3>Anniversaires :</h3>
-          <div id="qeel-birthday-message">{L_WHOSBIRTHDAY_TODAY}</div>
-          <div class="ttc-qeel-birthdays-upcoming">{L_WHOSBIRTHDAY_WEEK}</div>
+          <table class="ttc-qeel-birthday-table" id="qeel-birthday-today">
+            {L_WHOSBIRTHDAY_TODAY}
+          </table>
+          <table class="ttc-qeel-birthday-table ttc-qeel-birthdays-upcoming" id="qeel-birthday-week">
+            {L_WHOSBIRTHDAY_WEEK}
+          </table>
         </section>
       </div>
 
@@ -147,24 +151,34 @@
   $("#online_users").html($("#online_users").html().replace("Utilisateurs enregistrés :", ""));
   $("#newest_user").html($("#newest_user").html().replace("L'utilisateur enregistré le plus récent est", ""));
   $("#last_connected").html($("#last_connected").html().replace("Membres connectés au cours des 24 dernières heures :", "Connectés récemment :"));
-  // Message personnalisé pour les anniversaires du jour
-  var $birthday = $("#qeel-birthday-message");
-  var birthdayHtml = $birthday.html();
+  // Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau.
+  var $birthdayToday = $("#qeel-birthday-today");
+  var todayHtml = $birthdayToday.html();
 
-  if (/Aucun membre ne fête son anniversaire aujourd'hui/i.test(birthdayHtml)) {
-    birthdayHtml = birthdayHtml.replace(
+  if (/Aucun membre ne fête son anniversaire aujourd'hui/i.test(todayHtml)) {
+    todayHtml = todayHtml.replace(
       /Aucun membre ne fête son anniversaire aujourd'hui/i,
       "Aucun anniversaire aujourd’hui. Nous souhaitons malgré tout une excellente journée à tous nos membres !"
     );
-  } else if (/Membres? fêtant leur anniversaire aujourd'hui\s*:/i.test(birthdayHtml)) {
-    birthdayHtml = birthdayHtml.replace(
-      /Membres? fêtant leur anniversaire aujourd'hui\s*:/i,
+  } else if (/Membres fêtant leur anniversaire aujourd'hui\s*:/i.test(todayHtml)) {
+    todayHtml = todayHtml.replace(
+      /Membres fêtant leur anniversaire aujourd'hui\s*:/i,
       "Joyeux anniversaire à "
     );
-    birthdayHtml += " ! Nous vous souhaitons une merveilleuse journée !";
+    todayHtml += "<br>Nous vous souhaitons une merveilleuse journée !";
   }
+  $birthdayToday.html(todayHtml);
 
-  $birthday.html(birthdayHtml);
+  var $birthdayWeek = $("#qeel-birthday-week");
+  var weekHtml = $birthdayWeek.html();
+  weekHtml = weekHtml.replace(
+    /Membres fêtant leur anniversaire dans les (\d+) prochains jours\s*:/i,
+    "Anniversaires à venir dans les $1 prochains jours :"
+  ).replace(
+    /Aucun membre ne fête son anniversaire dans les 7 prochains jours/i,
+    "Aucun autre anniversaire dans les 7 prochains jours."
+  );
+  $birthdayWeek.html(weekHtml);
 </script>
 
 <!-- Conteneur des infos CB -->
