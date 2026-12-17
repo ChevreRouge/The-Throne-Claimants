@@ -163,7 +163,7 @@
 }
 #ttc-pa .ttc-intro {
   margin: 0;
-  font: 600 clamp(17px, 1.8vw, 22px)/1.32 var(--font, Georgia, serif);
+  font: 600 clamp(13px, calc(1.8vw - 4px), 18px)/1.32 var(--font, Georgia, serif);
   text-align: left;
 }
 #ttc-pa .ttc-dropcap {
@@ -307,7 +307,7 @@
 #ttc-pa .ttc-top-grid.has-staff-open .ttc-context { grid-column: 1; }
 #ttc-pa .ttc-top-grid.has-staff-open .ttc-staff-detail { grid-column: 2; }
 #ttc-pa .ttc-top-grid.has-staff-open .ttc-staff-panel { grid-column: 3; }
-#ttc-pa .ttc-top-grid.has-staff-open .ttc-context .ttc-intro { font-size: 17px; }
+#ttc-pa .ttc-top-grid.has-staff-open .ttc-context .ttc-intro { font-size: 13px; }
 #ttc-pa .ttc-top-grid.has-staff-open .ttc-context-content { padding: 9px; }
 
 /* Acteurs : deux rangées de trois visuels */
