@@ -2488,3 +2488,11 @@
     line-height: 1.2 !important;
   }
 }
+
+
+/* TTC — Augmenter de 10px la hauteur de l'image dans la fenêtre avatar. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-portrait {
+    margin-bottom: -10px !important;
+  }
+}
