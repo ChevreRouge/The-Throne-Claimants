@@ -2024,3 +2024,56 @@
   transition: clip-path .75s cubic-bezier(.22,.61,.36,1) !important;
   will-change: clip-path !important;
 }
+
+
+/* TTC — Disposition du contexte et de la fiche staff à l'ouverture.
+   La colonne droite et les panneaux inférieurs gardent leur géométrie.
+   La fiche portrait s'étire sur la hauteur réelle du bloc contexte. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-left-column {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2.35fr) minmax(150px, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    column-gap: 14px !important;
+    row-gap: 12px !important;
+    align-items: stretch !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-context {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 285px !important;
+    min-height: 285px !important;
+    max-height: 285px !important;
+    margin: 0 !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    overflow: hidden !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-portrait {
+    height: 164px !important;
+    min-height: 0 !important;
+    flex: 0 0 164px !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-actors {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+  }
+}
