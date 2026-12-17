@@ -2024,3 +2024,37 @@
   transition: clip-path .75s cubic-bezier(.22,.61,.36,1) !important;
   will-change: clip-path !important;
 }
+
+
+/* TTC — Ouverture de la fiche staff sans déplacer les autres panneaux.
+   La fiche détaillée occupe une partie de la largeur du contexte ; les acteurs,
+   le staff et la colonne Annales / Top-sites conservent leur géométrie. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-left-column {
+    position: relative !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-context {
+    width: calc(100% - 172px) !important;
+    max-width: calc(100% - 172px) !important;
+    box-sizing: border-box !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 160px !important;
+    height: 302px !important;
+    min-height: 302px !important;
+    max-height: 302px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-portrait {
+    height: 164px !important;
+    max-height: 164px !important;
+  }
+}
