@@ -2421,7 +2421,7 @@
 }
 
 
-/* TTC — Réduction de 5% des trois boutons, centrage conservé et centrage exact des boutons avatar. */
+/* TTC — Taille des trois boutons ramenée à 100%, centrage conservé et centrage exact des boutons avatar. */
 @media (min-width: 900px) {
   #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions {
     flex-basis: 41px !important;
@@ -2445,7 +2445,7 @@
     top: 50% !important;
     display: block !important;
     width: 100% !important;
-    height: 113% !important;
+    height: 100% !important;
     max-width: none !important;
     max-height: none !important;
     object-fit: contain !important;
