@@ -149,7 +149,7 @@
   $("#total_users").html($("#total_users").html().replace("Enregistrés", "Citoyens").replace("Enregistré", "Citoyen"));
   $("#total_users").html($("#total_users").html().replace("Invisibles", "Fantômes").replace("Invisible", "Fantôme"));
   $("#total_users").html($("#total_users").html().replace("Invités", "Visiteurs").replace("Invité", "Visiteur"));
-  var guestMatch = $("#total_users").text().match(/(\\d+)\\s+Visiteurs?/i);
+  var guestMatch = $("#total_users").text().match(/([0-9]+) Visiteurs?/i);
   $("#qeel_guests").text((guestMatch ? guestMatch[1] : "0") + " visiteurs");
   $("#online_users").html($("#online_users").html().replace("Utilisateurs enregistrés :", ""));
   $("#newest_user").html($("#newest_user").html().replace("L'utilisateur enregistré le plus récent est", ""));
