@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b45d5a6c4f5ccf51b3eed9dc8b7c2e6a34c7e86b/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d4b50f382ebf35c2c5c203bfa69172f7d58d1f1e/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -132,7 +132,6 @@
           <a class="ttc-qeel-faction ttc-qeel-red" href="https://the-throne-claimants.forumactif.com/g7-les-rouges"><span class="ttc-qeel-faction-count" id="count-rouges">00</span><span>Rouges</span></a>
           <a class="ttc-qeel-faction ttc-qeel-green" href="https://the-throne-claimants.forumactif.com/g3-les-verts"><span class="ttc-qeel-faction-count" id="count-verts">00</span><span>Verts</span></a>
           <a class="ttc-qeel-faction ttc-qeel-purple" href="https://the-throne-claimants.forumactif.com/g8-les-violets"><span class="ttc-qeel-faction-count" id="count-violets">00</span><span>Violets</span></a>
-          <a class="ttc-qeel-faction ttc-qeel-neutral" href="https://the-throne-claimants.forumactif.com/g4-les-opportunistes"><span class="ttc-qeel-faction-count" id="count-opportunistes">00</span><span>Opportunistes</span></a>
         </div>
       </section>
     </div>
