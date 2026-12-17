@@ -112,16 +112,6 @@
         </div>
       </div>
     </article>
-    <aside class="ttc-staff-detail" aria-live="polite" hidden>
-      <button class="ttc-detail-close" type="button" aria-label="Fermer">×</button>
-      <div class="ttc-detail-portrait"><img src="" alt=""></div>
-      <div class="ttc-detail-name"></div>
-      <div class="ttc-detail-role"></div>
-      <div class="ttc-detail-actions">
-        <a class="ttc-profile-link" href="#">Profil</a>
-        <a class="ttc-contact-link" href="#">Contacter</a>
-      </div>
-    </aside>
   </div>
   <div class="ttc-right-column">
     <section class="ttc-top-grid">
@@ -158,7 +148,16 @@
         </button>
       </div>
     </aside>
-
+      <aside class="ttc-staff-detail" aria-live="polite" hidden>
+      <button class="ttc-detail-close" type="button" aria-label="Fermer">×</button>
+      <div class="ttc-detail-portrait"><img src="" alt=""></div>
+      <div class="ttc-detail-name"></div>
+      <div class="ttc-detail-role"></div>
+      <div class="ttc-detail-actions">
+        <a class="ttc-profile-link" href="#">Profil</a>
+        <a class="ttc-contact-link" href="#">Contacter</a>
+      </div>
+    </aside>
     </section>
     <div class="ttc-side-stack">
       <article class="ttc-panel ttc-news">
