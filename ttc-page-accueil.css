@@ -1801,11 +1801,10 @@
 }
 
 
-/* TTC — Révélation progressive de la couleur, sans déplacement ni déformation.
-   Les deux calques utilisent exactement la même image et le même cadrage.
-   Au repos, le calque N&B recouvre la couleur ; au survol, il se dévoile
-   progressivement dans le sens portrait -> texte. */
-#ttc-pa .ttc-staff-member::before {
+/* TTC — Le noir et blanc reste fixe ; seul le calque couleur apparaît au survol.
+   La couleur se découvre depuis le bord du portrait vers le texte.
+   À la sortie du survol, le même mouvement se joue en sens inverse. */
+#ttc-pa .ttc-staff-member::after {
   content: "" !important;
   position: absolute !important;
   z-index: 0 !important;
@@ -1814,7 +1813,7 @@
   background-repeat: no-repeat !important;
   background-size: cover !important;
   background-position: center 42% !important;
-  filter: none !important;
+  filter: grayscale(1) !important;
   opacity: .78 !important;
   transform: none !important;
   transition: none !important;
@@ -1824,7 +1823,7 @@
   mask-size: 100% 100% !important;
   pointer-events: none !important;
 }
-#ttc-pa .ttc-staff-member::after {
+#ttc-pa .ttc-staff-member::before {
   content: "" !important;
   position: absolute !important;
   z-index: 1 !important;
@@ -1833,10 +1832,10 @@
   background-repeat: no-repeat !important;
   background-size: cover !important;
   background-position: center 42% !important;
-  filter: grayscale(1) !important;
+  filter: none !important;
   opacity: .78 !important;
   transform: none !important;
-  clip-path: inset(0 0 0 0) !important;
+  clip-path: inset(0 100% 0 0) !important;
   transition: clip-path .75s cubic-bezier(.22,.61,.36,1) !important;
   -webkit-mask-image: linear-gradient(to right, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
   mask-image: linear-gradient(to right, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
@@ -1859,22 +1858,24 @@
 #ttc-pa .ttc-staff-member:nth-child(7)::after,
 #ttc-pa .ttc-staff-member:nth-child(7)::before { background-image: url("https://i.postimg.cc/xdmcr0BF/fondedwin2.png") !important; }
 
-/* Cases 2, 4 et 6 : révélation de droite à gauche. */
-#ttc-pa .ttc-staff-member.reverse::before,
-#ttc-pa .ttc-staff-member.reverse::after {
+/* Cases 2, 4 et 6 : la couleur entre depuis la droite. */
+#ttc-pa .ttc-staff-member.reverse::after,
+#ttc-pa .ttc-staff-member.reverse::before {
   -webkit-mask-image: linear-gradient(to left, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
   mask-image: linear-gradient(to left, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
 }
-#ttc-pa .ttc-staff-member:hover::after,
-#ttc-pa .ttc-staff-member:focus-visible::after,
-#ttc-pa .ttc-staff-member.is-active::after {
-  clip-path: inset(0 100% 0 0) !important;
-}
-/* Cases 2, 4 et 6 : le calque N&B se retire depuis la droite. */
-#ttc-pa .ttc-staff-member.reverse:hover::after,
-#ttc-pa .ttc-staff-member.reverse:focus-visible::after,
-#ttc-pa .ttc-staff-member.reverse.is-active::after {
+#ttc-pa .ttc-staff-member.reverse::before {
   clip-path: inset(0 0 0 100%) !important;
+}
+#ttc-pa .ttc-staff-member:hover::before,
+#ttc-pa .ttc-staff-member:focus-visible::before,
+#ttc-pa .ttc-staff-member.is-active::before {
+  clip-path: inset(0 0 0 0) !important;
+}
+#ttc-pa .ttc-staff-member.reverse:hover::before,
+#ttc-pa .ttc-staff-member.reverse:focus-visible::before,
+#ttc-pa .ttc-staff-member.reverse.is-active::before {
+  clip-path: inset(0 0 0 0) !important;
 }
 #ttc-pa .ttc-staff-member > img { position: absolute !important; z-index: 2 !important; }
 #ttc-pa .ttc-staff-member > span { position: relative !important; z-index: 3 !important; }
