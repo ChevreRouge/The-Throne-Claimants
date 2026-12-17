@@ -1614,10 +1614,25 @@
   background-size: contain;
 }
 
-/* TTC — Couronne de laurier dorée sur les trois portraits mis à l'honneur */
+/* TTC — Couronnes de laurier au premier plan, sans rognage */
+#ttc-pa .ttc-actors,
+#ttc-pa .ttc-actors-content,
+#ttc-pa .ttc-actor-group,
+#ttc-pa .ttc-actor-grid {
+  overflow: visible !important;
+}
+#ttc-pa .ttc-actor-card {
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 30 !important;
+}
+#ttc-pa .ttc-actor-photo {
+  border-radius: 5px !important;
+}
 #ttc-pa .ttc-laurel-image-slot {
+  z-index: 100 !important;
   background-image: url("https://i.postimg.cc/tT0PBF3x/couronne-de-lauriers.png") !important;
   background-repeat: no-repeat !important;
   background-position: center calc(50% + 30px) !important;
-  background-size: contain !important;
+  background-size: 115% auto !important;
 }
