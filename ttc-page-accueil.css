@@ -2496,3 +2496,23 @@
     margin-bottom: -10px !important;
   }
 }
+
+
+/* TTC — Centrer le rôle dans l'espace entre le portrait et les boutons. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-role {
+    position: static !important;
+    top: auto !important;
+    display: flex !important;
+    flex: 0 0 20px !important;
+    height: 20px !important;
+    min-height: 20px !important;
+    max-height: 20px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 2px !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+  }
+}
