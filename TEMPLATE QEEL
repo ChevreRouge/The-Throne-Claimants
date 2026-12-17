@@ -68,92 +68,99 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
-<div class="grid-container">
-  <!-- Colonne gauche : 2 blocs empilés -->
-  <div class="left-col">
-      <div class="box">Le monde connu compte <span style="color: var(--accent3);" id="qeel_members">{TOTAL_USERS}</span> ayant partagé un total de <span style="color: var(--accent3);" id="qeel_posts">{TOTAL_POSTS}</span> !<br/>
-        
-        Actuellement, <span style="color: var(--accent3);" id="total_users">{TOTAL_USERS_ONLINE}</span></div>
-    <div class="box" id="last_connected">{L_CONNECTED_MEMBERS}<br /></div>
-  </div>
+<div class="ttc-qeel">
+  <!-- Colonne gauche : dernier membre accueilli et crédits -->
+  <aside class="ttc-qeel-sidebar">
+    <section class="ttc-qeel-welcome">
+      <div class="ttc-qeel-welcome-heading">DERNIER TRÉPASSÉ ACCUEILLI</div>
+      <div class="ttc-qeel-welcome-subtitle">BIENVENUE</div>
+      <div class="ttc-qeel-portrait">
+        <span id="lastuser_avatar"></span>
+        <div class="ttc-qeel-newest" id="newest_user">{NEWEST_USER}</div>
+      </div>
+    </section>
 
-  <!-- Colonne centrale : image + badge -->
-  <div class="lastuser">
-    <span id="lastuser_avatar"></span>
-    <div class="badge">
-      <p class="badge-title">BIENVENUE</p>
-      <p class="newest_user" id="newest_user">{NEWEST_USER}</p>
+    <section class="ttc-qeel-credits">
+      <h3>CRÉDITS</h3>
+      <div class="ttc-qeel-credits-content">
+        Ce forum est une uchronie créée par sa fondatrice <b>Fluo</b> et ses administrateurs <b>Midnight</b> et <b>Speedy</b>, ainsi que ses modérateurs <b>Rhada</b> et <b>Rose Blanche</b>.<br>
+        La V2 de <i>TTC</i> a été réalisée par <b>tyra</b> sur une base du blank-canva par <b>Kim</b> et le graphisme par <b>tyra</b>.
+      </div>
+    </section>
+  </aside>
+
+  <!-- Partie droite : activité, statistiques et factions -->
+  <main class="ttc-qeel-main">
+    <a class="ttc-qeel-title" href="{U_VIEWONLINE}" rel="nofollow">QUI EST EN LIGNE ? • ACTIVITÉ DU ROYAUME DES MORTS &amp; DRAGONS</a>
+
+    <section class="ttc-qeel-activity">
+      <div class="ttc-qeel-activity-current">
+        <span class="ttc-qeel-label">Actuellement en ligne :</span>
+        <span id="online_users">{LOGGED_IN_USER_LIST}</span>
+        <span class="ttc-qeel-online-count" id="total_users">{TOTAL_USERS_ONLINE}</span>
+      </div>
+      <div class="ttc-qeel-activity-recent" id="last_connected">{L_CONNECTED_MEMBERS}</div>
+    </section>
+
+    <div class="ttc-qeel-lower">
+      <div class="ttc-qeel-left-lower">
+        <section class="ttc-qeel-panel ttc-qeel-stats">
+          <h3>STATISTIQUES :</h3>
+          <div class="ttc-qeel-stat-values">
+            <div id="qeel_members">{TOTAL_USERS}</div>
+            <div id="qeel_posts">{TOTAL_POSTS}</div>
+          </div>
+        </section>
+
+        <!-- BEGIN switch_birthday -->
+        <section class="ttc-qeel-panel ttc-qeel-birthdays">
+          <h3>ANNIVERSAIRES :</h3>
+          <div>{L_WHOSBIRTHDAY_TODAY}</div>
+        </section>
+        <!-- END switch_birthday -->
+      </div>
+
+      <section class="ttc-qeel-panel ttc-qeel-factions">
+        <h3>FACTIONS &amp; GROUPES DU ROYAUME (MATRICE)</h3>
+        <div class="ttc-qeel-faction-grid">
+          <a class="ttc-qeel-faction ttc-qeel-blue" href="https://the-throne-claimants.forumactif.com/g2-les-bleu"><span class="ttc-qeel-faction-count" id="count-bleus">00</span><span>BLEUS</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-pink" href="https://the-throne-claimants.forumactif.com/g10-les-roses"><span class="ttc-qeel-faction-count" id="count-roses">00</span><span>ROSES</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-red" href="https://the-throne-claimants.forumactif.com/g7-les-rouges"><span class="ttc-qeel-faction-count" id="count-rouges">00</span><span>ROUGES</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-green" href="https://the-throne-claimants.forumactif.com/g3-les-verts"><span class="ttc-qeel-faction-count" id="count-verts">00</span><span>VERTS</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-purple" href="https://the-throne-claimants.forumactif.com/g8-les-violets"><span class="ttc-qeel-faction-count" id="count-violets">00</span><span>VIOLETS</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-neutral" href="https://the-throne-claimants.forumactif.com/g4-les-opportunistes"><span class="ttc-qeel-faction-count" id="count-opportunistes">00</span><span>OPPORTUNISTES</span></a>
+        </div>
+      </section>
     </div>
-  </div>
-
-  <!-- Colonne droite : 2 blocs empilés -->
-  <div class="right-col">
-    <div class="box">Ce forum est une uchronie créée par sa fondatrice <b>Fluo</b> et ses administrateurs <b>Midnight</b> et <b>Speedy</b>, ainsi que ses modérateurs <b>Rhada</b> et <b>Rose Blanche</b>.<br/>La V2 de <i>TTC</i> a été réalisé par <b>tyra</b> sur une base du blank-canva par <b>Kim</b> et le graphisme par <b>tyra</b>.</div>
-    <div class="box"><div id="online_users">{LOGGED_IN_USER_LIST}</div></div>
-  </div>
-
-  <!-- Barre du bas -->
-  <div class="bottom-bar">
-      <div class="groupenbr" id="count-bleus">00</div><div style ="background-image: linear-gradient(to bottom, transparent 50%, var(--bleu) 50%);" class="groupes"><a href="https://the-throne-claimants.forumactif.com/g2-les-bleu">Bleus</a></div>
-     <div class="groupenbr" id="count-roses">00</div><div style ="background-image: linear-gradient(to bottom, transparent 50%, var(--rose) 50%);" class="groupes"><a href="https://the-throne-claimants.forumactif.com/g10-les-roses">Roses</a></div>
-      <div class="groupenbr" id="count-rouges">00</div><div style ="background-image: linear-gradient(to bottom, transparent 50%, var(--rouge) 50%);" class="groupes"><a href="https://the-throne-claimants.forumactif.com/g7-les-rouges">Rouges</a></div>
-      <div class="groupenbr" id="count-verts">00</div><div style ="background-image: linear-gradient(to bottom, transparent 50%, var(--vert) 50%);" class="groupes"><a href="https://the-throne-claimants.forumactif.com/g3-les-verts">Verts</a></div>
-      <div class="groupenbr" id="count-violets">00</div><div style ="background-image: linear-gradient(to bottom, transparent 50%, var(--violet) 50%);" class="groupes"><a href="https://the-throne-claimants.forumactif.com/g8-les-violets">Violets</a></div>
-  <div class="groupenbr" id="count-opportunistes">00</div><div style ="background-image: linear-gradient(to bottom, transparent 50%, var(--neutre) 50%);" class="groupes"><a href="https://the-throne-claimants.forumactif.com/g4-les-opportunistes">Opportunistes</a></div>
-  </div>
+  </main>
 </div>
-
 
 <!-- Changement de texte des informations du QEEL -->
 <script type="text/javascript">
-  
-  $("#qeel_posts").html($("#qeel_posts").html().replace("Nos membres ont posté un total de", ""));
-  
-  $("#qeel_members").html($("#qeel_members").html().replace("Nous avons", ""));
-  
-  $("#total_users").html($("#total_users").html().replace("Il y a en tout", ""));
-  $("#total_users").html($("#total_users").html().replace("::", " se promènent dont, "));
-  $("#total_users").html($("#total_users").html().replace("utilisateur en ligne", "Aventurier"));
-  $("#total_users").html($("#total_users").html().replace("utilisateurs en ligne", "Aventuriers"));
-  $("#qeel_posts").html($("#qeel_posts").html().replace("message", "aventure"));
-  $("#qeel_members").html($("#qeel_members").html().replace("membres enregistrés", "explorateurs"));
-  $("#qeel_members").html($("#qeel_members").html().replace("membres enregistrés", "explorateurs"));
-  $("#total_users").html($("#total_users").html().replace("Enregistré", "Citoyen"));
-  $("#total_users").html($("#total_users").html().replace("Invisible", "Fantôme"));
-  $("#total_users").html($("#total_users").html().replace("Invisibles", "Fantômes"));
-  $("#total_users").html($("#total_users").html().replace("Invité", "Visiteur"));
-  $("#total_users").html($("#total_users").html().replace("Invités", "Visiteurs"));
-  $("#online_users").html($("#online_users").html().replace("Utilisateurs enregistrés", "Ils sont actuellement en ligne"));
-  $("#last_connected").html($("#last_connected").html().replace("Connectés récemment", "Connectés récemment: "));
-  $("#newest_user").html($("#newest_user").html().replace("L'utilisateur enregistré le plus récent est", ""));
-  
-  $("#last_connected").html($("#last_connected").html().replace("Membres connectés au cours des 24 dernières heures :", "Connectés récemment"));
+  $("#qeel_posts").html($("#qeel_posts").html().replace("Nos membres ont posté un total de", "").replace("message", "aventure"));
+  $("#qeel_members").html($("#qeel_members").html().replace("Nous avons", "").replace("membres enregistrés", "explorateurs"));
+  $("#total_users").html($("#total_users").html().replace("Il y a en tout", "").replace("::", " • "));
+  $("#total_users").html($("#total_users").html().replace("utilisateur en ligne", "Aventurier").replace("utilisateurs en ligne", "Aventuriers"));
+  $("#total_users").html($("#total_users").html().replace("Enregistré", "Citoyen").replace("Enregistrés", "Citoyens"));
+  $("#total_users").html($("#total_users").html().replace("Invisible", "Fantôme").replace("Invisibles", "Fantômes"));
+  $("#total_users").html($("#total_users").html().replace("Invité", "Visiteur").replace("Invités", "Visiteurs"));
+  $("#online_users").html($("#online_users").html().replace("Utilisateurs enregistrés :", ""));
+  $("#last_connected").html($("#last_connected").html().replace("Membres connectés au cours des 24 dernières heures :", "Connectés récemment :"));
 </script>
-
 
 <!-- Conteneur des infos CB -->
 <!-- BEGIN switch_chatbox_activate -->
-  
   <div class="panel">
-      <!-- Nom de la CB -->
-      <div class="h3"><a href="{S_JOIN_CHAT}" target="ChatBox">{CHATBOX_NAME}</a></div>
-  
-      <!-- Nombre et liste des connectés sur la CB -->
-      {TOTAL_CHATTERS_ONLINE}&nbsp;:&nbsp;{CHATTERS_LIST}<br />
-  
-      <!-- BEGIN switch_chatbox_popup -->
-      <!-- Lien pour rejoindre la CB -->
-      <div id="chatbox_popup"></div>
-      <script type="text/javascript">
-          insertChatBoxPopup('{disable_viewonline.switch_chatbox_activate.switch_chatbox_popup.U_FRAME_CHATBOX}', '{L_CLICK_TO_JOIN_CHAT}');
-  
-      </script>
-      <!-- END switch_chatbox_popup -->
-    
+    <div class="h3"><a href="{S_JOIN_CHAT}" target="ChatBox">{CHATBOX_NAME}</a></div>
+    {TOTAL_CHATTERS_ONLINE}&nbsp;:&nbsp;{CHATTERS_LIST}<br>
+    <!-- BEGIN switch_chatbox_popup -->
+    <div id="chatbox_popup"></div>
+    <script type="text/javascript">
+      insertChatBoxPopup('{disable_viewonline.switch_chatbox_activate.switch_chatbox_popup.U_FRAME_CHAT}', '{L_CLICK_TO_JOIN_CHAT}');
+    </script>
+    <!-- END switch_chatbox_popup -->
   </div>
 <!-- END switch_chatbox_activate -->
-<!-- Fin des infos CB -->
-
 
 <!-- END disable_viewonline -->
 <!-- Fin du QEEL -->
