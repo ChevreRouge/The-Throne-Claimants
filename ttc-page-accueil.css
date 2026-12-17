@@ -2464,11 +2464,11 @@
 }
 
 
-/* TTC — Descendre le texte du rôle dans la fenêtre avatar de 25px. */
+/* TTC — Descendre le texte du rôle dans la fenêtre avatar de 15px. */
 @media (min-width: 900px) {
   #ttc-pa .ttc-columns.has-staff-open .ttc-detail-role {
     position: relative !important;
-    top: 25px !important;
+    top: 15px !important;
   }
 }
 
