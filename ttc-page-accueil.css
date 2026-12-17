@@ -956,7 +956,8 @@
 #ttc-pa .ttc-staff-member img {
   position: absolute;
   z-index: 2;
-  bottom: -4px;
+  /* Le bord inférieur du portrait reste toujours dans sa propre rangée. */
+  bottom: 0;
   width: 78px;
   height: 74px;
   object-fit: cover;
