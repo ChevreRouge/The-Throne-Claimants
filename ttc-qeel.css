@@ -330,7 +330,6 @@
 .ttc-qeel-red { --ttc-faction-color: #d46b73; color: #d46b73 !important; }
 .ttc-qeel-green { --ttc-faction-color: #91b48a; color: #91b48a !important; }
 .ttc-qeel-purple { --ttc-faction-color: #b18acb; color: #b18acb !important; }
-.ttc-qeel-neutral { --ttc-faction-color: #c3a77d; color: #c3a77d !important; }
 
 @media (max-width: 760px) {
   .ttc-qeel { grid-template-columns: minmax(0, 1fr); }
