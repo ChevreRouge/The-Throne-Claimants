@@ -2287,15 +2287,10 @@
 }
 
 
-/* TTC — Le rôle de la fiche avatar reprend la couleur du sous-titre du staff. */
-#ttc-pa .ttc-detail-role {
-  color: var(--pa-muted) !important;
-}
-
-
-/* TTC — Couleur du rôle strictement identique au sous-titre du panneau staff.
-   Supprime aussi l'opacité héritée de la règle de base du rôle. */
+/* TTC — Le rôle reprend exactement le rendu colorimétrique du sous-titre du panneau staff. */
 #ttc-pa .ttc-detail-role {
   color: var(--pa-muted) !important;
   opacity: 1 !important;
+  font-weight: 400 !important;
+  letter-spacing: .1px !important;
 }
