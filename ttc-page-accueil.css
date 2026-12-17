@@ -962,7 +962,7 @@
   object-fit: cover;
   object-position: top center;
   border-radius: 40px 40px 0 0;
-  transition: transform .38s ease, height .38s ease;
+  transition: height .38s ease;
   pointer-events: none;
 }
 #ttc-pa .ttc-staff-member:not(.reverse) img { left: 10px; right: auto; }
@@ -972,8 +972,9 @@
 #ttc-pa .ttc-staff-member:hover img,
 #ttc-pa .ttc-staff-member:focus-visible img,
 #ttc-pa .ttc-staff-member.is-active img {
-  height: 88px;
-  transform: translateY(-30px);
+  /* Le bas du portrait reste ancré : seule sa partie supérieure remonte. */
+  height: 104px;
+  transform: translateY(0);
 }
 
 /* Texte avec marge intérieure, à l'opposé du portrait. */
