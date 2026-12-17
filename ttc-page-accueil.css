@@ -164,7 +164,7 @@
 #ttc-pa .ttc-intro {
   margin: 0;
   font: 600 clamp(13px, calc(1.8vw - 4px), 18px)/1.32 var(--font, Georgia, serif);
-  text-align: left;
+  text-align: justify;
 }
 #ttc-pa .ttc-dropcap {
   float: left;
