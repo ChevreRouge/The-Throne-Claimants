@@ -1298,7 +1298,7 @@
 }
 #ttc-pa .ttc-tags {
   display: grid !important;
-  grid-template-columns: max-content max-content 40px !important;
+  grid-template-columns: max-content max-content max-content !important;
   grid-template-rows: repeat(3, minmax(20px, auto)) !important;
   grid-auto-flow: row !important;
   align-items: stretch !important;
@@ -1325,7 +1325,7 @@
   grid-column: 3 !important;
   grid-row: 2 / span 2 !important;
   display: block !important;
-  width: 40px !important;
+  width: 110px !important;
   height: 42px !important;
   object-fit: cover !important;
   border: 1px solid color-mix(in srgb, var(--pa-line) 75%, transparent) !important;
