@@ -1531,3 +1531,59 @@
     flex-basis: 302px !important;
   }
 }
+
+
+/* TTC — Étendre les Top-sites jusqu'au bas des postes vacants */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns {
+    align-items: stretch !important;
+  }
+  #ttc-pa .ttc-left-column,
+  #ttc-pa .ttc-right-column {
+    align-self: stretch !important;
+    height: 100% !important;
+  }
+  #ttc-pa .ttc-right-column {
+    flex: 1 1 auto !important;
+  }
+  #ttc-pa .ttc-side-stack {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+  }
+  #ttc-pa .ttc-topsites {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+  }
+  #ttc-pa .ttc-topsite-grid {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    align-content: stretch !important;
+    align-items: center !important;
+    justify-items: center !important;
+    gap: 10px 8px !important;
+    padding: 12px 8px !important;
+  }
+  #ttc-pa .ttc-topsite-grid a {
+    width: clamp(48px, 5vw, 64px) !important;
+    height: clamp(48px, 5vw, 64px) !important;
+  }
+  #ttc-pa .ttc-topsite-grid a:nth-child(-n+3) {
+    transform: translateX(-8px);
+  }
+  #ttc-pa .ttc-topsite-grid a:nth-child(n+4) {
+    transform: translateX(8px);
+  }
+  #ttc-pa .ttc-topsite-grid a:hover {
+    transform: translateX(var(--ttc-topsite-shift, 0)) scale(1.08) !important;
+  }
+  #ttc-pa .ttc-topsite-grid a:nth-child(-n+3):hover {
+    --ttc-topsite-shift: -8px;
+  }
+  #ttc-pa .ttc-topsite-grid a:nth-child(n+4):hover {
+    --ttc-topsite-shift: 8px;
+  }
+}
