@@ -1799,3 +1799,48 @@
   position: relative !important;
   z-index: 3 !important;
 }
+
+
+/* TTC — Fond du staff fixe en noir et blanc, estompé vers le texte.
+   Aucun déplacement ni effet au survol. */
+#ttc-pa .ttc-staff-member::before {
+  content: none !important;
+  display: none !important;
+}
+#ttc-pa .ttc-staff-member::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: 0 !important;
+  display: block !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: center 42% !important;
+  filter: grayscale(1) !important;
+  opacity: .78 !important;
+  transform: none !important;
+  transition: none !important;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
+  -webkit-mask-size: 100% 100% !important;
+  mask-size: 100% 100% !important;
+  pointer-events: none !important;
+}
+#ttc-pa .ttc-staff-member.reverse::after {
+  transform: none !important;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
+  mask-image: linear-gradient(to left, #000 0%, #000 18%, rgba(0,0,0,.92) 38%, rgba(0,0,0,.55) 62%, transparent 100%) !important;
+}
+#ttc-pa .ttc-staff-member:hover::after,
+#ttc-pa .ttc-staff-member:focus-visible::after,
+#ttc-pa .ttc-staff-member.is-active::after {
+  transform: none !important;
+  filter: grayscale(1) !important;
+  transition: none !important;
+}
+#ttc-pa .ttc-staff-member:hover::before,
+#ttc-pa .ttc-staff-member:focus-visible::before,
+#ttc-pa .ttc-staff-member.is-active::before {
+  content: none !important;
+  display: none !important;
+}
