@@ -888,3 +888,26 @@
   padding-top: 3px !important;
   margin-bottom: -3px !important;
 }
+
+/* TTC — Portraits du staff : dépasser de leur case et passer derrière la suivante */
+#ttc-pa .ttc-staff-list {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+#ttc-pa .ttc-staff-member {
+  position: relative;
+  overflow: visible !important;
+  background: color-mix(in srgb, var(--pa-panel) 88%, transparent) !important;
+}
+#ttc-pa .ttc-staff-member img {
+  bottom: -12px;
+  z-index: 1;
+}
+/* Chaque case suivante masque le bas du portrait précédent. */
+#ttc-pa .ttc-staff-member + .ttc-staff-member {
+  z-index: 2;
+}
+#ttc-pa .ttc-staff-member + .ttc-staff-member img {
+  z-index: 1;
+}
