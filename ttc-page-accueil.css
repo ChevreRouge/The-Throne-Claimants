@@ -1505,3 +1505,29 @@
     min-height: 64px !important;
   }
 }
+
+/* TTC — Empêcher la coupure du cadre des deux dernières étiquettes */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-tags-scroll {
+    height: auto !important;
+    min-height: 70px !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-bottom: 8px !important;
+    box-sizing: border-box !important;
+  }
+  #ttc-pa .ttc-tags {
+    grid-template-rows: repeat(3, minmax(22px, auto)) !important;
+    row-gap: 3px !important;
+  }
+  #ttc-pa .ttc-tags span {
+    min-height: 22px !important;
+    height: auto !important;
+    line-height: 1.25 !important;
+  }
+  #ttc-pa .ttc-context {
+    height: auto !important;
+    min-height: 302px !important;
+    flex-basis: 302px !important;
+  }
+}
