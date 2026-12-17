@@ -2393,3 +2393,29 @@
     min-height: 41px !important;
   }
 }
+
+
+/* TTC — Agrandissement réel des images des boutons de 20%. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions {
+    flex-basis: 41px !important;
+    height: 41px !important;
+    min-height: 41px !important;
+    overflow: visible !important;
+  }
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions a {
+    height: 41px !important;
+    min-height: 41px !important;
+    overflow: visible !important;
+  }
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions a img {
+    width: 120% !important;
+    height: 120% !important;
+    max-width: none !important;
+    max-height: none !important;
+    flex: 0 0 120% !important;
+    object-fit: contain !important;
+    transform: translate(-8.333%, -8.333%) !important;
+    transform-origin: center center !important;
+  }
+}
