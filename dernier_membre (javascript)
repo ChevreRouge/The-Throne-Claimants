@@ -4,9 +4,23 @@
 // https://forum.forumactif.com/t379011-avatar-du-dernier-membre-inscrit-dans-le-qui-est-en-ligne#3196239
 
 $(function () {
+  var $newest = $('#newest_user');
+  var $newestLink = $newest.find('a[href^="/u"]').first();
+
+  // Forumactif insère une phrase complète autour du lien du dernier inscrit.
+  // On vide le bloc et on ne réinsère que le lien du membre.
+  if ($newestLink.length) {
+    var newestLink = $newestLink[0];
+    $newest.empty().append(newestLink);
+  }
+
   try {
-    $.get($('#newest_user a[href^=\'/u\']') [0].href, function (d) {
-        (a = $('#user_avatar img', $(d))).length && $('#lastuser_avatar').html(a)
-    })
-  } catch(e) {}
+    var profileUrl = $('#newest_user a[href^="/u"]').first().attr('href');
+    if (profileUrl) {
+      $.get(profileUrl, function (d) {
+        var avatar = $('#user_avatar img', $(d));
+        if (avatar.length) $('#lastuser_avatar').html(avatar);
+      });
+    }
+  } catch (e) {}
 });
