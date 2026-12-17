@@ -1,5 +1,5 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@eb22d3fc0a1ef3a37d582859be38b06d663b3ca2/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@8068b83bc290936960f86b819c7a99a338594cd0/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
@@ -60,8 +60,8 @@
       <div class="ttc-detail-portrait"><img src="" alt=""><div class="ttc-detail-name"></div></div>
       <div class="ttc-detail-role"></div>
       <div class="ttc-detail-actions">
-        <a class="ttc-profile-link" href="#" aria-label="Profil"><img src="https://i.postimg.cc/htQdtVf0/Bouton-rubis-facette-Profil.png" alt="Profil"></a>
-        <a class="ttc-contact-link" href="#" aria-label="Contacter"><img src="https://i.postimg.cc/MKFBw9KY/Bouton-emeraude-Contacter.png" alt="Contacter"></a>
+        <a class="ttc-profile-link" href="#" aria-label="Profil"><img src="https://i.postimg.cc/43Stfw5T/Bouton-rubis-facette-Profil.png" alt="Profil"></a>
+        <a class="ttc-contact-link" href="#" aria-label="Contacter"><img src="https://i.postimg.cc/MGFR6tYL/Bouton-emeraude-Contacter.png" alt="Contacter"></a>
       </div>
     </aside>
     <article class="ttc-panel ttc-actors">
