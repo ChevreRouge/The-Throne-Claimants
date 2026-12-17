@@ -1028,3 +1028,28 @@
 #ttc-pa .ttc-staff-detail .ttc-detail-actions a[href=""] {
   display: none;
 }
+
+
+/* TTC — Colonne latérale : supprimer les vides artificiels et remplir la hauteur disponible */
+#ttc-pa .ttc-side-stack {
+  padding-top: 0 !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  align-self: stretch;
+  min-height: 100%;
+}
+#ttc-pa .ttc-news {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto !important;
+  min-height: 0;
+}
+#ttc-pa .ttc-news-scroll {
+  flex: 1 1 auto;
+  max-height: none !important;
+  min-height: 0;
+}
+#ttc-pa .ttc-topsites {
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+}
