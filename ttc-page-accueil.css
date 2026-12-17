@@ -1382,3 +1382,12 @@
   padding-right: 9px;
   letter-spacing: .2px;
 }
+
+/* TTC — Aligner le bas des blocs Annales / Top-sites sur celui des postes vacants */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-side-stack {
+    align-self: stretch !important;
+    height: 100% !important;
+    justify-content: flex-end !important;
+  }
+}
