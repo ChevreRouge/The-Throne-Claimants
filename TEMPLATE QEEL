@@ -73,8 +73,8 @@
   <!-- Colonne gauche : dernier membre accueilli et crédits -->
   <aside class="ttc-qeel-sidebar">
     <section class="ttc-qeel-welcome">
-      <div class="ttc-qeel-welcome-heading">DERNIER TRÉPASSÉ ACCUEILLI</div>
-      <div class="ttc-qeel-welcome-subtitle">BIENVENUE</div>
+      <div class="ttc-qeel-welcome-heading">Dernier trépassé accueilli</div>
+      <div class="ttc-qeel-welcome-subtitle">Bienvenue</div>
       <div class="ttc-qeel-portrait">
         <span id="lastuser_avatar"></span>
         <div class="ttc-qeel-newest" id="newest_user">{NEWEST_USER}</div>
@@ -82,7 +82,7 @@
     </section>
 
     <section class="ttc-qeel-credits">
-      <h3>CRÉDITS</h3>
+      <h3>Crédits</h3>
       <div class="ttc-qeel-credits-content">
         Ce forum est une uchronie créée par sa fondatrice <b>Fluo</b> et ses administrateurs <b>Midnight</b> et <b>Speedy</b>, ainsi que ses modérateurs <b>Rhada</b> et <b>Rose Blanche</b>.<br>
         La V2 de <i>TTC</i> a été réalisée par <b>tyra</b> sur une base du blank-canva par <b>Kim</b> et le graphisme par <b>tyra</b>.
@@ -92,7 +92,7 @@
 
   <!-- Partie droite : activité, statistiques et factions -->
   <main class="ttc-qeel-main">
-    <a class="ttc-qeel-title" href="{U_VIEWONLINE}" rel="nofollow">QUI EST EN LIGNE ? • ACTIVITÉ DU ROYAUME DES MORTS &amp; DRAGONS</a>
+    <a class="ttc-qeel-title" href="{U_VIEWONLINE}" rel="nofollow">Qui est en ligne ? • Activité du royaume des morts &amp; dragons</a>
 
     <section class="ttc-qeel-activity">
       <div class="ttc-qeel-activity-current">
@@ -106,7 +106,7 @@
     <div class="ttc-qeel-lower">
       <div class="ttc-qeel-left-lower">
         <section class="ttc-qeel-panel ttc-qeel-stats">
-          <h3>STATISTIQUES :</h3>
+          <h3>Statistiques :</h3>
           <div class="ttc-qeel-stat-values">
             <div id="qeel_members">{TOTAL_USERS}</div>
             <div id="qeel_posts">{TOTAL_POSTS}</div>
@@ -115,21 +115,21 @@
 
         <!-- BEGIN switch_birthday -->
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
-          <h3>ANNIVERSAIRES :</h3>
+          <h3>Anniversaires :</h3>
           <div>{L_WHOSBIRTHDAY_TODAY}</div>
         </section>
         <!-- END switch_birthday -->
       </div>
 
       <section class="ttc-qeel-panel ttc-qeel-factions">
-        <h3>FACTIONS &amp; GROUPES DU ROYAUME (MATRICE)</h3>
+        <h3>Factions &amp; groupes du royaume (matrice)</h3>
         <div class="ttc-qeel-faction-grid">
-          <a class="ttc-qeel-faction ttc-qeel-blue" href="https://the-throne-claimants.forumactif.com/g2-les-bleu"><span class="ttc-qeel-faction-count" id="count-bleus">00</span><span>BLEUS</span></a>
-          <a class="ttc-qeel-faction ttc-qeel-pink" href="https://the-throne-claimants.forumactif.com/g10-les-roses"><span class="ttc-qeel-faction-count" id="count-roses">00</span><span>ROSES</span></a>
-          <a class="ttc-qeel-faction ttc-qeel-red" href="https://the-throne-claimants.forumactif.com/g7-les-rouges"><span class="ttc-qeel-faction-count" id="count-rouges">00</span><span>ROUGES</span></a>
-          <a class="ttc-qeel-faction ttc-qeel-green" href="https://the-throne-claimants.forumactif.com/g3-les-verts"><span class="ttc-qeel-faction-count" id="count-verts">00</span><span>VERTS</span></a>
-          <a class="ttc-qeel-faction ttc-qeel-purple" href="https://the-throne-claimants.forumactif.com/g8-les-violets"><span class="ttc-qeel-faction-count" id="count-violets">00</span><span>VIOLETS</span></a>
-          <a class="ttc-qeel-faction ttc-qeel-neutral" href="https://the-throne-claimants.forumactif.com/g4-les-opportunistes"><span class="ttc-qeel-faction-count" id="count-opportunistes">00</span><span>OPPORTUNISTES</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-blue" href="https://the-throne-claimants.forumactif.com/g2-les-bleu"><span class="ttc-qeel-faction-count" id="count-bleus">00</span><span>Bleus</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-pink" href="https://the-throne-claimants.forumactif.com/g10-les-roses"><span class="ttc-qeel-faction-count" id="count-roses">00</span><span>Roses</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-red" href="https://the-throne-claimants.forumactif.com/g7-les-rouges"><span class="ttc-qeel-faction-count" id="count-rouges">00</span><span>Rouges</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-green" href="https://the-throne-claimants.forumactif.com/g3-les-verts"><span class="ttc-qeel-faction-count" id="count-verts">00</span><span>Verts</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-purple" href="https://the-throne-claimants.forumactif.com/g8-les-violets"><span class="ttc-qeel-faction-count" id="count-violets">00</span><span>Violets</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-neutral" href="https://the-throne-claimants.forumactif.com/g4-les-opportunistes"><span class="ttc-qeel-faction-count" id="count-opportunistes">00</span><span>Opportunistes</span></a>
         </div>
       </section>
     </div>
