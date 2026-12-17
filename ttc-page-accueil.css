@@ -1952,3 +1952,21 @@
     transparent 82%
   ) !important;
 }
+
+
+/* TTC — Fonds du staff réattribués au nouvel ordre des cases.
+   Les fonds suivent leur membre ; les positions restent gérées par .reverse. */
+#ttc-pa .ttc-staff-member:nth-child(1)::after,
+#ttc-pa .ttc-staff-member:nth-child(1)::before { background-image: url("https://i.postimg.cc/d0CLMqgp/fondsaerys.png") !important; }
+#ttc-pa .ttc-staff-member:nth-child(2)::after,
+#ttc-pa .ttc-staff-member:nth-child(2)::before { background-image: url("https://i.postimg.cc/25WVpzgK/fondoce.png") !important; }
+#ttc-pa .ttc-staff-member:nth-child(3)::after,
+#ttc-pa .ttc-staff-member:nth-child(3)::before { background-image: url("https://i.postimg.cc/1zFfx9bd/fondjacaerys.png") !important; }
+#ttc-pa .ttc-staff-member:nth-child(4)::after,
+#ttc-pa .ttc-staff-member:nth-child(4)::before { background-image: url("https://i.postimg.cc/xdmcr0BF/fondedwin2.png") !important; }
+#ttc-pa .ttc-staff-member:nth-child(5)::after,
+#ttc-pa .ttc-staff-member:nth-child(5)::before { background-image: url("https://i.postimg.cc/QM7HLXvP/fondoscar5.png") !important; }
+#ttc-pa .ttc-staff-member:nth-child(6)::after,
+#ttc-pa .ttc-staff-member:nth-child(6)::before { background-image: url("https://i.postimg.cc/pdjpN23c/fondelyriana.png") !important; }
+#ttc-pa .ttc-staff-member:nth-child(7)::after,
+#ttc-pa .ttc-staff-member:nth-child(7)::before { background-image: url("https://i.postimg.cc/QdwHnBYv/fondcain.png") !important; }
