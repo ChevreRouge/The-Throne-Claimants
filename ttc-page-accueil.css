@@ -402,42 +402,39 @@
 #ttc-pa .ttc-actor-detail .ttc-detail-actions { margin-top: 8px; }
 
 /* Annales et top-sites */
-#ttc-pa .ttc-side-stack { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+#ttc-pa .ttc-side-stack { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 18px; }
 #ttc-pa .ttc-news { min-height: 0; flex: 0 0 auto; }
 #ttc-pa .ttc-news-scroll {
-  max-height: 92px;
+  max-height: 104px;
   min-height: 0;
   overflow: auto;
-  padding: 4px 7px;
+  padding: 5px 8px;
 }
 #ttc-pa .ttc-news-scroll a {
-  display: grid;
-  grid-template-columns: 68px minmax(0, 1fr);
-  gap: 5px;
-  align-items: center;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
   min-width: 0;
-  padding: 1px 3px;
+  padding: 2px 3px;
   border-radius: 3px;
-  font-size: 9px;
-  line-height: 1.25;
+  font-size: 10.5px;
+  line-height: 1.35;
   white-space: nowrap;
   transition: background .2s, color .2s, padding .2s;
 }
 #ttc-pa .ttc-news-scroll a::before {
   content: "•";
   color: var(--pa-gold);
-  grid-column: 1;
-  grid-row: 1;
-  margin-right: 2px;
+  flex: 0 0 auto;
+  margin: 0;
 }
 #ttc-pa .ttc-news-scroll time {
-  grid-column: 1;
-  padding-left: 8px;
+  flex: 0 0 66px;
   opacity: .8;
   white-space: nowrap;
 }
 #ttc-pa .ttc-news-scroll span {
-  grid-column: 2;
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -909,7 +906,7 @@
 
 /* TTC — Staff : portraits plus grands, survol en avant-plan et panneau sans vide inférieur */
 #ttc-pa .ttc-staff-panel {
-  min-height: 395px !important;
+  min-height: 400px !important;
   padding-bottom: 0 !important;
 }
 #ttc-pa .ttc-staff-list {
