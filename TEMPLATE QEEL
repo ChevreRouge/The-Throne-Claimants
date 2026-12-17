@@ -141,10 +141,11 @@
   $("#qeel_members").html($("#qeel_members").html().replace("Nous avons", "").replace("membres enregistrés", "explorateurs"));
   $("#total_users").html($("#total_users").html().replace("Il y a en tout", "").replace("::", " • "));
   $("#total_users").html($("#total_users").html().replace("utilisateur en ligne", "Aventurier").replace("utilisateurs en ligne", "Aventuriers"));
-  $("#total_users").html($("#total_users").html().replace("Enregistré", "Citoyen").replace("Enregistrés", "Citoyens"));
-  $("#total_users").html($("#total_users").html().replace("Invisible", "Fantôme").replace("Invisibles", "Fantômes"));
-  $("#total_users").html($("#total_users").html().replace("Invité", "Visiteur").replace("Invités", "Visiteurs"));
+  $("#total_users").html($("#total_users").html().replace("Enregistrés", "Citoyens").replace("Enregistré", "Citoyen"));
+  $("#total_users").html($("#total_users").html().replace("Invisibles", "Fantômes").replace("Invisible", "Fantôme"));
+  $("#total_users").html($("#total_users").html().replace("Invités", "Visiteurs").replace("Invité", "Visiteur"));
   $("#online_users").html($("#online_users").html().replace("Utilisateurs enregistrés :", ""));
+  $("#newest_user").html($("#newest_user").html().replace("L'utilisateur enregistré le plus récent est", ""));
   $("#last_connected").html($("#last_connected").html().replace("Membres connectés au cours des 24 dernières heures :", "Connectés récemment :"));
 </script>
 
@@ -156,7 +157,7 @@
     <!-- BEGIN switch_chatbox_popup -->
     <div id="chatbox_popup"></div>
     <script type="text/javascript">
-      insertChatBoxPopup('{disable_viewonline.switch_chatbox_activate.switch_chatbox_popup.U_FRAME_CHAT}', '{L_CLICK_TO_JOIN_CHAT}');
+      insertChatBoxPopup('{disable_viewonline.switch_chatbox_activate.switch_chatbox_popup.U_FRAME_CHATBOX}', '{L_CLICK_TO_JOIN_CHAT}');
     </script>
     <!-- END switch_chatbox_popup -->
   </div>
