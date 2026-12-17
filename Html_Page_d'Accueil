@@ -1,11 +1,11 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@be270540f20ed7101180fec1e1585296cd1bec5e/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a26bc8e094d8dcd3777db49272d31b72d4a37c84/ttc-page-accueil.css">
 
 <div id="ttc-pa">
 
   <header class="ttc-header">
     <a class="ttc-brand" href="/" aria-label="Accueil du forum">
-      <img class="ttc-crest" src="https://i.pinimg.com/736x/ab/95/b3/ab95b38fb6aa0a8b18937757d7b2d6bd.jpg" alt="">
+      <img class="ttc-crest" src="https://i.postimg.cc/R00jj1GW/barre10.png" alt="">
       <span class="ttc-brand-text">
         <strong>The Throne Claimants</strong>
         <small>rpg uchronique house of the dragons</small>
