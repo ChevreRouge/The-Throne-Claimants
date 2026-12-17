@@ -413,7 +413,7 @@
 }
 #ttc-pa .ttc-news { min-height: 0; flex: 0 0 auto; }
 #ttc-pa .ttc-news-scroll {
-  max-height: 132px;
+  max-height: 150px;
   min-height: 0;
   overflow: auto;
   padding: 5px 8px;
@@ -914,7 +914,7 @@
 
 /* TTC — Staff : portraits plus grands, survol en avant-plan et panneau sans vide inférieur */
 #ttc-pa .ttc-staff-panel {
-  min-height: 410px !important;
+  min-height: 475px !important;
   padding-bottom: 0 !important;
 }
 #ttc-pa .ttc-staff-list {
@@ -931,8 +931,8 @@
   position: relative !important;
   overflow: visible !important;
   isolation: isolate;
-  flex: 0 0 49px;
-  height: 49px;
+  flex: 0 0 58px;
+  height: 58px;
   background: transparent !important;
   color: var(--pa-text);
 }
