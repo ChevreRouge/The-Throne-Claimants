@@ -254,8 +254,9 @@
   gap: 10px;
   padding: 7px 9px;
   border: 1px solid currentColor;
+  border-left: 4px solid currentColor;
   border-radius: 6px;
-  background: var(--fond);
+  background: color-mix(in srgb, currentColor 35%, transparent);
   color: var(--textColor) !important;
   text-decoration: none !important;
   font-family: var(--titlefont, "Cinzel", serif);
