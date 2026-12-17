@@ -2583,3 +2583,8 @@
 #ttc-pa .ttc-brand-text {
   transform: translateX(-2px) !important;
 }
+
+/* TTC — Lettrine du bloc Contexte : descendue de 2px. */
+#ttc-pa .ttc-context .ttc-dropcap {
+  margin-top: -5px !important;
+}
