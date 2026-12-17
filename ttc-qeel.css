@@ -273,12 +273,14 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  border: 2px solid var(--ttc-faction-color);
+  position: relative;
+  border: 2px solid var(--ttc-faction-color) !important;
   border-radius: 6px;
   background: color-mix(in srgb, var(--ttc-faction-color) 82%, #000 18%);
   color: #fff !important;
   font-size: 17px;
   font-family: "Crimson Text", serif;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 0 0 1px rgba(0,0,0,.35);
 }
 
 .ttc-qeel-blue { --ttc-faction-color: #77a9d2; color: #77a9d2 !important; }
