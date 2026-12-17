@@ -33,9 +33,9 @@
 
       staffPortrait.src = button.dataset.avatar || "";
       staffPortrait.alt = button.dataset.name || "Membre du staff";
-      staffName.textContent = button.dataset.name || "";
+      staffName.textContent = button.dataset.detailName || button.dataset.name || "";
       staffName.classList.toggle("ttc-long-name", /edwin/i.test(button.dataset.name || ""));
-      staffRole.textContent = button.dataset.role || "";
+      staffRole.textContent = button.dataset.detailRole || button.dataset.role || "";
       staffProfile.href = button.dataset.profile || "#";
       staffContact.href = button.dataset.contact || "#";
 
