@@ -2578,3 +2578,8 @@
   max-width: none !important;
   text-align: center !important;
 }
+
+/* TTC — Décalage horizontal du titre et du sous-titre de 2px vers la gauche. */
+#ttc-pa .ttc-brand-text {
+  transform: translateX(-2px) !important;
+}
