@@ -1187,7 +1187,7 @@ a.specials_links:empty {
   min-height: 48px;
   z-index: 10000 !important;
   background-color: var(--accent2);
-  padding: 0 28px 0 145px;
+  padding: 0 28px 0 360px;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
