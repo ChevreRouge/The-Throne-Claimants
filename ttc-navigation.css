@@ -283,8 +283,8 @@ a.mainmenu img { display: none; }
 .navbar a.mainmenu:hover,
 .navbar-right > .nav-dropdown > .dropdown-toggle:hover,
 .navbar-right > .nav-dropdown:focus-within > .dropdown-toggle {
-  color: var(--fond) !important;
-  background: var(--accent1) !important;
+  color: #fff !important;
+  background: var(--muted) !important;
   outline: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -380,7 +380,7 @@ a.mainmenu img { display: none; }
   box-sizing: border-box !important;
   background-color: transparent !important;
   border-radius: 0 !important;
-  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease !important;
+  transition: background .25s, color .25s !important;
 }
 .navbar-center .ttc-nav-link:hover,
 .navbar-center .ttc-nav-link:focus,
@@ -389,8 +389,8 @@ a.mainmenu img { display: none; }
 }
 .navbar-center .ttc-nav-link:hover,
 .navbar-center .ttc-nav-link:focus-visible {
-  color: var(--fond) !important;
-  background: var(--accent1) !important;
+  color: #fff !important;
+  background: var(--muted) !important;
 }
 
 .navbar-right > .nav-dropdown > .dropdown-toggle,
@@ -400,7 +400,20 @@ a.mainmenu img { display: none; }
   border-radius: 0 !important;
 }
 .navbar-right > .nav-dropdown > .dropdown-toggle {
-  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease !important;
+  transition: background .25s, color .25s !important;
+}
+
+/* Menus de droite : trois déclencheurs contigus, sans zone morte entre eux.
+   Cette règle ne touche pas aux liens centrés de Forumactif. */
+@media (min-width: 901px) {
+  .navbar-right {
+    gap: 0 !important;
+  }
+
+  .navbar-right > .nav-dropdown > .dropdown-toggle {
+    padding-right: 12px !important;
+    padding-left: 12px !important;
+  }
 }
 
 @media (min-width: 901px) {
