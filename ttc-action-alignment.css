@@ -20,6 +20,17 @@
   text-align: center;
 }
 
+/* Le conteneur Forumactif ne doit pas être traité comme un bouton.
+   Neutralise les styles de panneau éventuels appliqués par le thème ou Forumactif. */
+#page-footer .adminlink {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
 /* Liens d'administration :
    les liens visibles se partagent la largeur disponible.
    Un lien unique est donc centré dans tout le bandeau ;
