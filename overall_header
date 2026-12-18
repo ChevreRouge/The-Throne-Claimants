@@ -346,16 +346,16 @@
 
             <!-- Barre de navigation -->
 
-          <nav class="navbar">
-            <div class="navbar-center">{GENERATED_NAV_BAR}</div>
+          <nav class="ttc-navbar">
+            <div class="ttc-navbar-center">{GENERATED_NAV_BAR}</div>
             <!-- BEGIN switch_user_logged_in -->
-            <div class="navbar-tagline">Bienvenue <span id="wid_username" class="tagline-username"></span></div>
+            <div class="ttc-navbar-tagline">Bienvenue <span id="wid_username" class="tagline-username"></span></div>
             <script>
               $('#wid_username').html(_userdata["username"]);
             </script>
             <!-- END switch_user_logged_in -->
 
-            <ul class="navbar-right">
+            <ul class="ttc-navbar-right">
               <li class="nav-dropdown" id="dropdown-1">
                 <a class="mainmenu dropdown-toggle" href="#">Gestion ▾</a>
                 <ul class="dropdown-menu">
