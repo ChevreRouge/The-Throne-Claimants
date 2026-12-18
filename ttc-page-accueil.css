@@ -1632,7 +1632,7 @@
 }
 #ttc-pa .ttc-actors {
   position: relative !important;
-  z-index: 999 !important;
+  z-index: 1 !important;
 }
 #ttc-pa .ttc-laureate-wrap {
   position: relative !important;
