@@ -402,6 +402,25 @@
               </li>
             </ul>
           </nav>
+          <script>
+            (function () {
+              var linksToRemove = new Set([
+                "calendrier",
+                "dernières images",
+                "activités",
+                "groupes",
+                "faq"
+              ]);
+
+              document.querySelectorAll(".navbar-center a").forEach(function (link) {
+                var label = link.textContent.replace(/\\s+/g, " ").trim().toLocaleLowerCase("fr");
+                if (linksToRemove.has(label)) {
+                  var item = link.closest("li");
+                  (item || link).remove();
+                }
+              });
+            })();
+          </script>
 
             <!-- Annonces défilantes -->
             <!-- BEGIN switch_ticker_new -->
