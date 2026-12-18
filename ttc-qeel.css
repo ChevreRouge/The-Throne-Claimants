@@ -196,18 +196,13 @@
   background: var(--fond);
   text-align: center;
   text-decoration: none !important;
-  font-family: "Crimson Text", serif !important;
+  font-family: "Manufacturing Consent", serif !important;
   font-size: clamp(19px, calc(1.55vw + 5px), 25px);
   font-weight: 700;
   line-height: 1.25;
   margin: 0;
 }
 
-.ttc-qeel-title a {
-  color: inherit;
-  font: inherit;
-  text-decoration: none !important;
-}
 
 .ttc-qeel-activity {
   display: grid;
