@@ -292,7 +292,7 @@
   background: rgba(0, 0, 0, 0.12);
 }
 
-.ttc-qeel-stat-values { display: flex; flex-wrap: wrap; gap: 8px; }
+.ttc-qeel-stat-values { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 .ttc-qeel-stat-values > div {
   padding: 7px 9px;
