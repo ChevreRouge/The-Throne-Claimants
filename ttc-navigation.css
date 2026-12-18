@@ -1,6 +1,14 @@
 /* Barre de navigation principale */
 #fa_toolbar { display: none; }
 
+/* Neutralise les bordures éventuellement réinjectées par les feuilles Forumactif
+   après le chargement de cette feuille dédiée. */
+html body #page-header > nav.navbar {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  outline: 0 !important;
+}
+
 .navbar {
   position: fixed;
   inset: 0 0 auto 0;
