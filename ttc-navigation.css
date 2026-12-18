@@ -280,14 +280,47 @@ a.mainmenu img { display: none; }
   line-height: normal;
 }
 
-.navbar a.mainmenu:hover,
-.navbar-right > .nav-dropdown > .dropdown-toggle:hover,
-.navbar-right > .nav-dropdown:focus-within > .dropdown-toggle {
-  color: var(--fond) !important;
-  background: var(--accent1) !important;
-  outline: none !important;
-  border-radius: 5px !important;
-  box-shadow: none !important;
+/* Survol pleine hauteur : calque visuel indépendant de la géométrie des liens */
+@media (min-width: 901px) {
+  .navbar a.mainmenu,
+  .navbar-right > .nav-dropdown > .dropdown-toggle {
+    position: relative !important;
+    isolation: isolate;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .navbar a.mainmenu::before,
+  .navbar-right > .nav-dropdown > .dropdown-toggle::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -13px;
+    right: -9px;
+    bottom: -13px;
+    left: -9px;
+    background: var(--accent1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+
+  .navbar a.mainmenu:hover::before,
+  .navbar-right > .nav-dropdown > .dropdown-toggle:hover::before,
+  .navbar-right > .nav-dropdown:focus-within > .dropdown-toggle::before {
+    opacity: 1;
+  }
+
+  .navbar a.mainmenu:hover,
+  .navbar-right > .nav-dropdown > .dropdown-toggle:hover,
+  .navbar-right > .nav-dropdown:focus-within > .dropdown-toggle {
+    color: var(--fond) !important;
+    background: transparent !important;
+    outline: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
 }
 
 .navbar-right > .nav-dropdown > .dropdown-menu {
