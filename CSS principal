@@ -1,3 +1,5 @@
+@import url('https://raw.githubusercontent.com/ChevreRouge/The-Throne-Claimants/theme-clair-harmonisation/CSS%20externes/CSS%20tags%20suivis.css');
+
 @import url('https://fonts.googleapis.com/css2?family=Manufacturing+Consent&display=swap');
 
 /****** STRUCTURE DU FORUM ----------------------------------------------------------- 
@@ -3298,4 +3300,4 @@ b{color: var(--textColor)}
 
 
 /* FEUILLE CSS EXTERNE — PAGE DES TAGS SUIVIS */
-@import url('https://raw.githubusercontent.com/ChevreRouge/The-Throne-Claimants/theme-clair-harmonisation/CSS%20externes/CSS%20tags%20suivis.css');
+
