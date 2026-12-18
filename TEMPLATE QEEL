@@ -82,7 +82,7 @@
     </section>
 
     <section class="ttc-qeel-credits">
-      <h3 style="display:flex; height:36px; box-sizing:border-box; align-items:center; font-size:23px !important;">Crédits :</h3>
+      <h3 style="display:flex; height:36px; box-sizing:border-box; align-items:center; line-height:1 !important; font-size:23px !important;">Crédits :</h3>
       <div class="ttc-qeel-credits-content">
         Ce forum est une uchronie créée par sa fondatrice <b>Fluo</b> et ses administrateurs <b>Midnight</b> et <b>Speedy</b>, ainsi que ses modérateurs <b>Rhada</b> et <b>Rose Blanche</b>.<br>
         La V2 de <i>TTC</i> a été réalisée par <b>tyra</b> sur une base du blank-canva par <b>Kim</b> et le graphisme par <b>tyra</b>.
@@ -105,7 +105,7 @@
     <div class="ttc-qeel-lower">
       <div class="ttc-qeel-left-lower">
         <section class="ttc-qeel-panel ttc-qeel-stats">
-          <h3 style="display:flex; height:36px; box-sizing:border-box; align-items:center; font-size:23px !important;">Statistiques :</h3>
+          <h3 style="display:flex; height:36px; box-sizing:border-box; align-items:center; line-height:1 !important; font-size:23px !important;">Statistiques :</h3>
           <div class="ttc-qeel-stat-values">
             <div id="qeel_members">{TOTAL_USERS}</div>
             <div id="qeel_posts">{TOTAL_POSTS}</div>
@@ -114,7 +114,7 @@
         </section>
 
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
-          <h3 style="display:flex; height:36px; box-sizing:border-box; align-items:center; font-size:23px !important;">Anniversaires :</h3>
+          <h3 style="display:flex; height:36px; box-sizing:border-box; align-items:center; line-height:1 !important; font-size:23px !important;">Anniversaires :</h3>
           <table class="ttc-qeel-birthday-table" id="qeel-birthday-today">
             {L_WHOSBIRTHDAY_TODAY}
           </table>
@@ -125,7 +125,7 @@
       </div>
 
       <section class="ttc-qeel-panel ttc-qeel-factions">
-        <h3 style="display:flex; height:36px; box-sizing:border-box; align-items:center; font-size:23px !important;">Factions &amp; groupes :</h3>
+        <h3 style="display:flex; height:36px; box-sizing:border-box; align-items:center; line-height:1 !important; font-size:23px !important;">Factions &amp; groupes :</h3>
         <div class="ttc-qeel-faction-grid">
           <a class="ttc-qeel-faction ttc-qeel-blue" href="https://the-throne-claimants.forumactif.com/g2-les-bleu"><span class="ttc-qeel-faction-count" id="count-bleus">00</span><span>Bleus</span></a>
           <a class="ttc-qeel-faction ttc-qeel-pink" href="https://the-throne-claimants.forumactif.com/g10-les-roses"><span class="ttc-qeel-faction-count" id="count-roses">00</span><span>Roses</span></a>
