@@ -172,12 +172,3 @@ a.mainmenu img { display: none; }
   .navbar-right { order: 2; margin: 0; flex-wrap: wrap; justify-content: center; }
 }
 
-
-/* Correction ciblée de l'alignement vertical des liens */
-.navbar-center > li:not(:first-child) > a.mainmenu {
-  transform: translateY(-10px);
-}
-
-.navbar-right > .nav-dropdown > a.dropdown-toggle {
-  transform: translateY(-10px);
-}
