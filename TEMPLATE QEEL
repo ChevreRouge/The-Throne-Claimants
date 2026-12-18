@@ -78,6 +78,7 @@
       <div class="ttc-qeel-portrait">
         <span id="lastuser_avatar"></span>
         <div class="ttc-qeel-newest" id="newest_user">{NEWEST_USER}</div>
+        <img class="ttc-qeel-portrait-frame" src="https://i.postimg.cc/T3nXn8JS/Cadre-medieval-dore-et-drape-princier.png" alt="">
       </div>
     </section>
 
