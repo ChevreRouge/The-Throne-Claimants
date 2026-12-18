@@ -92,7 +92,7 @@
 
   <!-- Partie droite : activité, statistiques et factions -->
   <main class="ttc-qeel-main">
-    <h2 class="ttc-qeel-title"><a href="{U_VIEWONLINE}" rel="nofollow">Qui est en ligne ? • Activité autour de Westeros et Essos</a></h2>
+    <a class="ttc-qeel-title" href="{U_VIEWONLINE}" rel="nofollow">Qui est en ligne ? • Activité autour de Westeros et Essos</a>
 
     <section class="ttc-qeel-activity">
       <div class="ttc-qeel-activity-current">
