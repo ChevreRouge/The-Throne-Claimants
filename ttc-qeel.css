@@ -90,9 +90,7 @@
   pointer-events: none;
 }
 
-[data-color-scheme="dark"] .ttc-qeel-portrait-frame {
-  content: url("https://i.postimg.cc/T3nXn8JS/Cadre-medieval-dore-et-drape-princier.png");
-}
+
 
 .ttc-qeel-portrait #lastuser_avatar {
   position: absolute;
