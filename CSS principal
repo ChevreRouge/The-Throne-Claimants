@@ -35,7 +35,7 @@
 
   /* Texte et titres */
   --textColor: #302733;
-  --textAccent2: #FFFFFF;
+  --textAccent2: #302733;
   --titleGradient: linear-gradient(90deg, #C080C0 0%, #967044 58%, #31583B 100%);
   
   /*Groupe*/
