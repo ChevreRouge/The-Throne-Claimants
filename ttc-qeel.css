@@ -32,12 +32,12 @@
   min-width: 0;
   flex-direction: column;
   align-content: start;
-  gap: 12px;
+  gap: 10px;
 }
 
 .ttc-qeel-welcome {
   display: flex;
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   min-height: 0;
   flex-direction: column;
   padding: 8px 8px 84px;
@@ -475,7 +475,7 @@
 
 @media (max-width: 760px) {
   .ttc-qeel { grid-template-columns: minmax(0, 1fr); }
-  .ttc-qeel-sidebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); align-items: stretch; }
+  .ttc-qeel-sidebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); align-items: stretch; gap: 12px; }
   .ttc-qeel-credits { align-self: center; margin-top: 0; padding: 8px; }
   .ttc-qeel-lower { grid-template-columns: minmax(0, 1fr); }
 }
