@@ -16,12 +16,9 @@
 
 .ttc-qeel * { box-sizing: border-box; }
 
-/* Typographie commune aux titres du QEEL, identique au titre de contexte de la PA. */
-.ttc-qeel-welcome-heading,
-.ttc-qeel-credits h3,
-.ttc-qeel-panel h3,
-.ttc-qeel-title {
-  font-family: "Manufacturing Consent", serif !important;
+/* Tous les titres du QEEL utilisent Crimson Text. */
+.ttc-qeel h2 {
+  font-family: "Crimson Text", serif !important;
 }
 
 
@@ -145,17 +142,16 @@
 
 .ttc-qeel-credits { padding: 0 8px 8px; }
 
-.ttc-qeel-credits h3,
-.ttc-qeel-panel h3 {
+.ttc-qeel-credits h2,
+.ttc-qeel-panel h2 {
   display: flex;
   height: 36px;
   box-sizing: border-box;
   align-items: center;
   margin: 0 0 8px;
-  /* Décalage optique : la police Manufacturing Consent paraît basse dans sa boîte flex. */
   padding: 0 0 12px;
   border-bottom: 1px solid var(--muted);
-  font-family: var(--titlefont, "Cinzel", serif);
+  font-family: "Crimson Text", serif !important;
   font-size: 23px;
   font-weight: 700;
 }
@@ -193,10 +189,17 @@
   color: var(--accent3) !important;
   text-align: center;
   text-decoration: none !important;
-  font-family: var(--titlefont, "Cinzel", serif);
+  font-family: "Crimson Text", serif !important;
   font-size: clamp(19px, calc(1.55vw + 5px), 25px);
   font-weight: 700;
   line-height: 1.25;
+  margin: 0;
+}
+
+.ttc-qeel-title a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none !important;
 }
 
 .ttc-qeel-activity {
