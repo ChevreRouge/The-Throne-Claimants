@@ -1,0 +1,45 @@
+/* THE THRONE CLAIMANTS — Alignement des commandes de forum et d'administration
+   Chaque commande est centrée dans sa propre colonne, sans modifier les autres liens_bar.
+*/
+
+/* Barres haut et bas des pages de forum */
+#main-content .forum-actions-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 12px;
+}
+
+#main-content .forum-actions-bar > a,
+#main-content .forum-actions-bar > span {
+  float: none !important;
+  justify-self: center;
+  margin: 0;
+  text-align: center;
+}
+
+/* Panneau d'administration et modification du forum :
+   chaque lien occupe le centre de l'une des deux moitiés du bandeau. */
+#page-footer .admin-actions-bar > center {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 8px 12px;
+  width: 100%;
+}
+
+#page-footer .admin-actions-bar > center > a {
+  justify-self: center;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  #main-content .forum-actions-bar {
+    gap: 8px;
+  }
+  #page-footer .admin-actions-bar > center {
+    grid-template-columns: 1fr 1fr;
+  }
+}
