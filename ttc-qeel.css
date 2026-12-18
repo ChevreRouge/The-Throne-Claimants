@@ -102,6 +102,13 @@
   line-height: 1.05;
 }
 
+/* TTC — Remonter uniquement le pseudo du nouveau membre de 5px. */
+.ttc-qeel-newest a {
+  position: relative;
+  top: -5px;
+}
+
+
 .ttc-qeel-credits { padding: 0 8px 8px; }
 
 .ttc-qeel-credits h3,
