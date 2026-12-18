@@ -1,0 +1,96 @@
+<!----------------------------------------------->
+<!-- BARRE DE GESTION -------------->
+
+<div class="links_bar">
+    <!-- BEGIN switch_user_logged_in -->
+    <span>
+        <!-- Messages depuis la dernière visite -->
+        <a id="lastvisit_posts" href="{U_SEARCH_NEW}">Messages depuis la dernière visite</a>&nbsp;•&nbsp;
+
+        <!-- Voir ses messages -->
+        <a href="{U_SEARCH_SELF}">Voir ses messages</a>&nbsp;•&nbsp;
+
+        <!-- Messages sans réponses -->
+        <a id="posts_unanswered" href="{U_SEARCH_UNANSWERED}">Message sans réponses</a>
+    </span>
+    <!-- END switch_user_logged_in -->
+
+
+    <!-- BEGIN switch_user_logged_in -->
+    <!-- Marquer les forums comme lus -->
+    <a class="specials_links right" id="mark_read" href="{U_MARK_READ}" accesskey="m">Tout marquer comme lu</a>
+    <!-- END switch_user_logged_in -->
+</div>
+
+<!----------------------------------------------->
+<!-- CATEGORIES -------------->
+
+<!-- BEGIN catrow -->
+
+<!-- BEGIN tablehead -->
+<div class="cate_title">
+    <h2>{catrow.tablehead.L_FORUM}</h2>
+</div>
+<!-- END tablehead -->
+
+<!-- BEGIN forumrow -->
+<div class="category">
+    <div class="cat_p1">
+        <div class="forumtitle">
+            <a href="{catrow.forumrow.U_VIEWFORUM}" class="forumtitle">{catrow.forumrow.FORUM_NAME}</a>
+        </div>
+       <div class="description">
+    <div class="desc-texte">
+        <div class="desc">{catrow.forumrow.FORUM_DESC}</div>
+    </div>
+</div>
+    </div>
+    <div class="cat_p2">
+        <div class="forum_lastpost lastpost">
+            <div class="forum_avatar lastpostavatar">
+                <!-- BEGIN avatar -->
+                {catrow.forumrow.avatar.LAST_POST_AVATAR}
+                <!-- END avatar -->
+            </div>
+            <span class="lastpost_info">
+                <!-- BEGIN switch_topic_title -->
+                <a href="{catrow.forumrow.U_LATEST_TOPIC}" title="{catrow.forumrow.LATEST_TOPIC_TITLE}"
+                    class="lastpost_link">{catrow.forumrow.LATEST_TOPIC_NAME}</a><br />
+                <!-- END switch_topic_title -->
+                {catrow.forumrow.USER_LAST_POST}
+            </span>
+        </div>
+    </div>
+    <div class="forum_details">
+        <span id="subforum">{catrow.forumrow.L_LINKS}{catrow.forumrow.LINKS}</span>
+        <span class="forum_stats">{catrow.forumrow.TOPICS}&nbsp;{L_TOPICS}&nbsp; • &nbsp;{catrow.forumrow.POSTS}&nbsp;{L_POSTS}</span>
+    </div>
+</div>
+<!-- END forumrow -->
+
+<!-- BEGIN tablefoot -->
+<!-- END tablefoot -->
+
+<!-- END catrow -->
+
+<!----------------------------------------------->
+<!-- BARRE DE GESTION -------------->
+
+<!-- BEGIN switch_on_index -->
+<div class="links_bar">
+    <!-- Sujets actifs du jour -->
+    <a href="{U_TODAY_ACTIVE}">{L_TODAY_ACTIVE}</a> &nbsp; • &nbsp;
+
+    <!-- Top 20 des posteurs du jour -->
+    <a href="{U_TODAY_POSTERS}">{L_TODAY_POSTERS}</a> &nbsp; • &nbsp;
+
+    <!-- Top 20 des posteurs du forum -->
+    <a href="{U_OVERALL_POSTERS}">{L_OVERALL_POSTERS}</a>
+
+    <!-- Supprimer des cookies du forum -->
+    <!-- BEGIN switch_delete_cookies -->
+    <a class="specials_links right" href="{switch_on_index.switch_delete_cookies.U_DELETE_COOKIES}"
+        rel="nofollow">{switch_on_index.switch_delete_cookies.L_DELETE_COOKIES}</a>
+    <!-- END switch_delete_cookies -->
+</div>
+<!-- END switch_on_index -->
