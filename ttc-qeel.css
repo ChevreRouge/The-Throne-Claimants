@@ -82,8 +82,8 @@
   top: 50%;
   left: 50%;
   display: block;
-  width: 400px;
-  height: 500px;
+  width: 255px;
+  height: 436px;
   max-width: none !important;
   transform: translate(-50%, -50%);
   object-fit: fill;
