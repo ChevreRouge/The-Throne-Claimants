@@ -96,8 +96,12 @@
 
 .ttc-qeel-credits h3,
 .ttc-qeel-panel h3 {
+  display: flex;
+  height: 36px;
+  box-sizing: border-box;
+  align-items: center;
   margin: 0 0 8px;
-  padding: 0 0 7px;
+  padding: 0;
   border-bottom: 1px solid var(--muted);
   font-family: var(--titlefont, "Cinzel", serif);
   font-size: 23px;
