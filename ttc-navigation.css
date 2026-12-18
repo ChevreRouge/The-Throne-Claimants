@@ -260,3 +260,77 @@ a.mainmenu img { display: none; }
     gap: 8px 14px;
   }
 }
+
+/* Menus déroulants — harmonisation avec le rendu du forum actif */
+.navbar-right > .nav-dropdown > .dropdown-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 5px !important;
+  background: #3f7a4f !important;
+  color: #120c1a !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+  font-family: "Crimson Text", serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: normal;
+}
+
+.navbar-right > .nav-dropdown > .dropdown-menu {
+  display: none;
+  box-sizing: border-box;
+  width: 160px;
+  min-width: 160px;
+  padding: 5px 0 !important;
+  margin: 1px 0 0 !important;
+  background: #120c1a !important;
+  color: #f2eef7 !important;
+  border: 1px solid #8a7bb0 !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+  font-family: "Crimson Text", serif !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+}
+
+.navbar-right > .nav-dropdown:hover > .dropdown-menu,
+.navbar-right > .nav-dropdown:focus-within > .dropdown-menu {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.navbar-right > .nav-dropdown > .dropdown-menu > li {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 35px !important;
+  min-height: 35px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  color: #f2eef7 !important;
+  font-family: "Crimson Text", serif !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+}
+
+.navbar-right > .nav-dropdown > .dropdown-menu > li > a {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 35px !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  color: #f2eef7 !important;
+  font-family: "Crimson Text", serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 19px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
