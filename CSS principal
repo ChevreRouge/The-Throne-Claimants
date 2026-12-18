@@ -2538,13 +2538,20 @@ blockquote cite a {
 /* Onglets dans la modification de profil */
 #tabs ul {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  list-style: none;
   margin: 20px 0 10px;
+  padding: 0;
 }
 
-/*onglet*/
+/* Onglets : largeur naturelle, sans étirement ni chevauchement */
 #tabs li {
-  padding: 5px 5px;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  padding: 5px 8px;
   border: 1px solid transparent;
 }
 
@@ -2569,7 +2576,12 @@ div#tabs li:nth-child(5) {
 
 .profil_preferences dl,
 .profil_editavatar dl {
-  grid-template-columns: 40% auto;
+  display: grid;
+  grid-template-columns: minmax(180px, 40%) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 14px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .profil_preferences .italic {
@@ -2602,14 +2614,22 @@ tr.row2 td:last-child {
 }
 
 /* EDITER SIGNATURE ---*/
+#parent_editor_simple {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  align-items: start;
+  gap: 15px;
+}
+
 #parent_editor_simple>#smiley-box {
-  float: left;
-  /* float: right; -- pour smileys à droite */
+  float: none;
+  min-width: 0;
+  /* La boîte à smileys occupe sa propre colonne. */
 }
 
 #parent_editor_simple #message-box {
-  margin-left: 240px;
-  /* margin-right: XXXpx -- pour smileys à droite */
+  min-width: 0;
+  margin-left: 0;
 }
 
 #parent_editor_simple #message-box>br {
