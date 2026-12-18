@@ -35,7 +35,7 @@
 	<meta name="title" content="{SITENAME_TITLE}{PAGE_TITLE}"/>
 	{T_HEAD_STYLESHEET}
 	{CSS}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@47ad109c647fe1a65c56163201e71ee55abd9db7/ttc-action-alignment.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c73f3eb2fe686f8278f6fc5f3f359f33b46231a6/ttc-action-alignment.css">
 	<link rel="search" type="application/opensearchdescription+xml" href="/improvedsearch.xml" title="{SITENAME}"/>
 	<link rel="search" type="application/opensearchdescription+xml" href="{URL_BOARD_DIRECTORY}/search/improvedsearch.xml" title="{SEARCH_FORUMS}"/>
 	<script src="{JQUERY_PATH}" type="text/javascript"></script>
