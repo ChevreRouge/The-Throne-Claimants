@@ -29,7 +29,7 @@
 <div id="page-footer">
 
     <!-- Liens : Panneau d'admin et modifier forum/profil -->
-    <div class="specials_links adminlink">
+    <div class="specials_links adminlink admin-actions-bar">
       <center>{ADMIN_LINK}</center>
     </div>
   	
