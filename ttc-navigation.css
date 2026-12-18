@@ -356,3 +356,19 @@ a.mainmenu img { display: none; }
   outline: none !important;
 }
 
+/* Hitbox verticale des liens : étendre uniquement les zones interactives */
+@media (min-width: 901px) {
+  .navbar-center > li > a.mainmenu {
+    padding-top: 19px !important;
+    padding-bottom: 19px !important;
+    margin-top: -14px !important;
+    margin-bottom: -14px !important;
+  }
+
+  .navbar-right > .nav-dropdown > .dropdown-toggle {
+    padding-top: 19px !important;
+    padding-bottom: 19px !important;
+    margin-top: -14px !important;
+    margin-bottom: -14px !important;
+  }
+}
