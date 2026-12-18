@@ -8,7 +8,7 @@
   --pa-panel: var(--bg1, #241A36);
   --pa-panel-deep: var(--fond, #120C1A);
   --pa-text: var(--textColor, #F2EEF7);
-  --pa-muted: var(--mutedDarker, #B8A5E0);
+  --pa-muted: var(--mutedDark, #967044);
   --pa-line: var(--muted, #64578A);
   --pa-gold: var(--accent2, #967044);
   --pa-plum: var(--accent1, #C080C0);
@@ -358,7 +358,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 3px;
-  color: #E4C16B;
+  color: var(--pa-gold);
   text-shadow: 0 1px 3px #241400, 0 0 5px #000;
   font: 42px/1 Georgia, serif;
   pointer-events: none;
@@ -372,8 +372,8 @@
   max-width: calc(100% - 12px);
   padding: 3px 8px;
   border-radius: 2px;
-  background: #E7D7B5;
-  color: #251A16;
+  background: var(--pa-gold);
+  color: var(--pa-text);
   font: 600 9px/1.1 Georgia, serif;
   text-transform: uppercase;
   white-space: nowrap;
@@ -631,9 +631,9 @@
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  border: 1px solid var(--pa-gold, #e4c16b) !important;
+  border: 1px solid var(--pa-gold, #967044) !important;
   border-radius: 6px !important;
-  background: var(--pa-panel-deep, #241a32) !important;
+  background: var(--pa-panel-deep, #F7F2F5) !important;
   color: var(--pa-gold, #e4c16b) !important;
   font: 30px/1 Georgia, serif !important;
   cursor: pointer !important;
@@ -884,11 +884,11 @@
   pointer-events: none;
   opacity: .58;
   background-image:
-    radial-gradient(2px 2px at 12px 18px, rgba(235, 244, 255, .9) 98%, transparent),
-    radial-gradient(1.5px 1.5px at 42px 54px, rgba(220, 235, 255, .8) 98%, transparent),
-    radial-gradient(2px 2px at 78px 12px, rgba(255, 255, 255, .85) 98%, transparent),
+    radial-gradient(2px 2px at 12px 18px, rgba(240, 226, 205, .9) 98%, transparent),
+    radial-gradient(1.5px 1.5px at 42px 54px, rgba(232, 214, 190, .8) 98%, transparent),
+    radial-gradient(2px 2px at 78px 12px, rgba(255, 248, 238, .85) 98%, transparent),
     radial-gradient(1px 1px at 105px 38px, rgba(220, 235, 255, .8) 98%, transparent),
-    radial-gradient(1.5px 1.5px at 145px 66px, rgba(255, 255, 255, .75) 98%, transparent);
+    radial-gradient(1.5px 1.5px at 145px 66px, rgba(255, 248, 238, .75) 98%, transparent);
   background-size: 155px 82px;
   background-repeat: repeat;
   animation: ttcDateSnow 12s linear infinite;
