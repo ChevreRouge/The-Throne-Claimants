@@ -2614,22 +2614,12 @@ tr.row2 td:last-child {
 }
 
 /* EDITER SIGNATURE ---*/
-#parent_editor_simple {
-  display: grid;
-  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
-  align-items: start;
-  gap: 15px;
+#parent_editor_simple #message-box {
+  margin-left: 240px;
 }
 
 #parent_editor_simple>#smiley-box {
-  float: none;
-  min-width: 0;
-  /* La boîte à smileys occupe sa propre colonne. */
-}
-
-#parent_editor_simple #message-box {
-  min-width: 0;
-  margin-left: 0;
+  float: left;
 }
 
 #parent_editor_simple #message-box>br {
