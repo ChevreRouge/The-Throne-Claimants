@@ -19,19 +19,22 @@
   text-align: center;
 }
 
-/* Panneau d'administration et modification du forum :
-   chaque lien occupe le centre de l'une des deux moitiés du bandeau. */
+/* Liens d'administration :
+   les liens visibles se partagent la largeur disponible.
+   Un lien unique est donc centré dans tout le bandeau ;
+   deux liens sont centrés chacun dans une moitié. */
 #page-footer .admin-actions-bar > center {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   align-items: center;
-  justify-items: center;
-  gap: 8px 12px;
+  justify-content: center;
   width: 100%;
+  gap: 12px;
 }
 
 #page-footer .admin-actions-bar > center > a {
-  justify-self: center;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
   text-align: center;
 }
 
@@ -40,6 +43,6 @@
     gap: 8px;
   }
   #page-footer .admin-actions-bar > center {
-    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 }
