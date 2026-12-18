@@ -386,15 +386,6 @@
   max-height: 65px;
   margin-top: 22px;
   padding: 8px;
-.ttc-qeel-faction-description::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 0;
-  width: 100%;
-  border-top: 1px solid var(--muted);
-  pointer-events: none;
-}
   overflow: hidden;
   border: 1px solid var(--muted);
   border-radius: 4px;
@@ -404,6 +395,16 @@
   font-size: 13px;
   line-height: 1.35;
   text-align: justify;
+}
+
+.ttc-qeel-faction-description::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid var(--muted);
+  pointer-events: none;
 }
 
 
