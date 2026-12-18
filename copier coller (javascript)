@@ -6,7 +6,7 @@
 // Code alternatif pour simplement sélectionner le code
 // [FRENCH] by Ea : https://forum.forumactif.com/t309759-bouton-selectionner-le-contenu-pour-les-balises-de-code
 
-$.getScript('https://cdn.jsdelivr.net/clipboard.js/1.5.16/clipboard.min.js', function() {
+$.getScript('https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e92c76667ca411e8c682110cc049346fcf1d0d9b/clipboard.min.js', function() {
   window.fae_copyCode = {
     copy : 'Copier',
     copied : '<i class="bi bi-check2"></i> Copié'
