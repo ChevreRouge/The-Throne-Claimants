@@ -10,10 +10,10 @@
   --pa-text: var(--textColor, #F2EEF7);
   --pa-muted: var(--mutedDarker, #B8A5E0);
   --pa-line: var(--muted, #64578A);
-  --pa-gold: var(--accent3, #E2C06B);
-  --pa-plum: #C79CE6;
-  --pa-green: #7FD39B;
-  --pa-red: #E07A7A;
+  --pa-gold: var(--accent2, #967044);
+  --pa-plum: var(--accent1, #C080C0);
+  --pa-green: var(--accent3, #31583B);
+  --pa-red: #9C4B50;
   width: 100%;
   max-width: 1180px;
   margin: 22px auto;
@@ -215,8 +215,8 @@
   text-align: left;
   overflow: hidden;
 }
-#ttc-pa .ttc-staff-member:nth-child(2n) { --staff-tint: #A45D72; }
-#ttc-pa .ttc-staff-member:nth-child(3n) { --staff-tint: #527A63; }
+#ttc-pa .ttc-staff-member:nth-child(2n) { --staff-tint: var(--accent1); }
+#ttc-pa .ttc-staff-member:nth-child(3n) { --staff-tint: var(--accent3); }
 #ttc-pa .ttc-staff-member:last-child { border-bottom: 0; }
 #ttc-pa .ttc-staff-member::before {
   content: "";
@@ -304,7 +304,7 @@
   text-transform: uppercase;
   transition: filter .2s, transform .2s;
 }
-#ttc-pa .ttc-detail-actions a + a { background: #64865d; }
+#ttc-pa .ttc-detail-actions a + a { background: var(--accent3); }
 #ttc-pa .ttc-detail-actions a:hover { filter: brightness(1.15); transform: translateY(-2px); }
 #ttc-pa .ttc-top-grid.has-staff-open { grid-template-columns: minmax(0, 1.35fr) minmax(160px, .65fr) minmax(275px, 1fr); }
 #ttc-pa .ttc-top-grid.has-staff-open .ttc-context { grid-column: 1; }
@@ -959,7 +959,7 @@
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: #241a36;
+  background: var(--pa-panel);
   pointer-events: none;
 }
 
@@ -2137,7 +2137,7 @@
     width: 100% !important;
     margin: 0 !important;
     padding: 6px 7px !important;
-    background: rgba(18, 12, 26, .88) !important;
+    background: color-mix(in srgb, var(--pa-panel-deep) 94%, transparent) !important;
     color: #fff !important;
     font-size: 12px !important;
     font-weight: 700 !important;
@@ -2220,7 +2220,7 @@
 
   /* Bandeau du nom : moins opaque, centré, sur une seule ligne. */
   #ttc-pa .ttc-columns.has-staff-open .ttc-detail-name {
-    background: rgba(18, 12, 26, .52) !important;
+    background: color-mix(in srgb, var(--pa-panel-deep) 72%, transparent) !important;
     text-align: center !important;
     white-space: nowrap !important;
     overflow: hidden !important;
