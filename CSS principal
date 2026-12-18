@@ -1182,7 +1182,7 @@ a.specials_links:empty {
   position: fixed;
   top: 0; left: 0;
   width: 100%;
-  z-index: 999;
+  z-index: 10000 !important;
   background-color: var(--accent2);
   padding: 10px 40px 10px 600px; 
   display: flex;
