@@ -34,68 +34,7 @@ tw:hover {
   filter: blur(0);
 }
 
-.navbar-center * {
-  position: static !important;
-  float: none !important;
-  transform: none !important;
-  left: auto !important;
-  right: auto !important;
-  top: auto !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-}
-
-.navbar-center {
-  display: flex !important;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 14px;
-  width: max-content;
-  white-space: nowrap;
-}
-
-.navbar-center br {
-  display: none;
-}
-.navbar {
-  --nav-fs: 16px;
-  font-size: var(--nav-fs);
-}
-
-.navbar-center a {
-  position: static;
-  float: none;
-  flex-shrink: 0;
-}
-
-.navbar-center a[href*="logout"] {
-  font-size: 0;
-}
-
-.navbar-center a[href*="logout"]::after {
-  content: "Déconnexion";
-  font-size: var(--nav-fs);
-}
-
-/* Écrans moyens : on resserre */
-@media (max-width: 1400px) {
-  .navbar { --nav-fs: 15px; }
-  .navbar-center { gap: 12px; }
-  .navbar-right { gap: 12px; }
-}
-
-/* Écrans étroits : plus de tagline, le groupe se centre dans l'espace restant */
-@media (max-width: 1300px) {
-  .navbar-tagline { display: none; }
-  .navbar { padding-left: 170px; }
-
-  .navbar-center {
-    position: static;
-    transform: none;
-    flex: 1;
-    justify-content: center;
-  }
-}
+/* La navigation est entièrement gérée par ttc-navigation.css. */
 
 .post_tabs {
   width: 200px;
