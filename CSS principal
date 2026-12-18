@@ -15,28 +15,28 @@
   /*Couleurs principales*/
   --header: url('https://i.postimg.cc/hjYTR8gw/bannierebalclair.png');
   --images: url('https://www.transparenttextures.com/patterns/dark-stripes-light.png');
-  --bg: #2A4A5E;         
-  --bg1: #DEE6EA;
-  --bg2: #FBF9F4;       
-  --categories: #D6E0E6;
-  --fond: #F3EFE6;         
-  --boxcol: #E4DFD5;
-  --forums: #D8C8C6;        
-  
-  /*Couleurs secondaire*/
-  --muted: #A9B3B8;       
-  --mutedDark: #4A2228;    
-  --mutedDarker: #3B5E75;   
-  
-  /*Accent*/
-  --accent1: #D8B563;  
-  --accent2: #A8793A;     
-  --accent3: #8A2F1B;     
-  
-  /*Texte*/
-  --textColor: #1B1516;
-  --textAccent2: #2A1512; 
-  --titleGradient: linear-gradient(90deg, #E9C46A, #E8864F);
+  --bg: #E8DFE8;
+  --bg1: #E5D9E7;
+  --bg2: #FBF8F5;
+  --categories: #E9DFE9;
+  --fond: #F7F2F5;
+  --boxcol: #EFE7EE;
+  --forums: #E4E9E1;
+
+  /* Couleurs secondaires : bronze pour les contours, vert forêt pour les repères */
+  --muted: #C9B6C8;
+  --mutedDark: #967044;
+  --mutedDarker: #31583B;
+
+  /* Accents repris directement de la bannière */
+  --accent1: #C080C0;
+  --accent2: #967044;
+  --accent3: #31583B;
+
+  /* Texte et titres */
+  --textColor: #302733;
+  --textAccent2: #FFFFFF;
+  --titleGradient: linear-gradient(90deg, #C080C0 0%, #967044 58%, #31583B 100%);
   
   /*Groupe*/
   --bleu: #2B5490;
@@ -174,7 +174,7 @@ body {
   min-height: 100vh;
   background: transparent !important;
   font-family: var(--font);
-  font-size: var(--littlesize);
+  font-size: var(--little-size);
   color: var(--textColor);
   margin: 0 !important;
 }
@@ -362,7 +362,7 @@ h2,
 /* Utilisé pour des titres de sous-sections, petit encadré, ...*/
 h3,
 .h3 {
-  color: var(--contrastLight);
+  color: var(--textColor);
   padding-bottom: 10px;
   margin: 0;
   font-size: var(--medium-size);
@@ -440,7 +440,7 @@ select {
 }
 
 select:focus-visible {
-  outline: 1px solid var(--accentClr);
+  outline: 1px solid var(--accent2);
 }
 
 
@@ -1139,7 +1139,7 @@ a.specials_links:empty {
 
 .switcheroo__form-button:hover {
   background: var(--fond);
-  color: var(--text-Color);
+  color: var(--textColor);
 }
 
 .monomer-modal.monomer-open,
@@ -1587,7 +1587,7 @@ float: left !important;
 .navigation_chain a:before {
   content: "›";
   /*symbole ou texte modifiable*/
-  font-size: var(--nomal-size);
+  font-size: var(--normal-size);
   margin-right: 3px;
 }
 
