@@ -2536,6 +2536,12 @@ blockquote cite a {
 /*** EDITION DE PROFIL ------------- ***/
 
 /* Onglets dans la modification de profil */
+#tabs {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 #tabs ul {
   display: flex;
   flex-wrap: wrap;
@@ -2547,12 +2553,18 @@ blockquote cite a {
   padding: 0;
 }
 
-/* Onglets : largeur naturelle, sans étirement ni chevauchement */
+/* Neutralise les flottants hérités de Forumactif */
 #tabs li {
+  display: block;
+  float: none;
   flex: 0 0 auto;
   box-sizing: border-box;
   padding: 5px 8px;
   border: 1px solid transparent;
+}
+
+#tabs li a {
+  display: block;
 }
 
 /* Onglet selectionné */
@@ -2574,14 +2586,34 @@ div#tabs li:nth-child(5) {
   display: none;
 }
 
-.profil_preferences dl,
-.profil_editavatar dl {
+/* Mise en page commune des champs des quatre onglets de profil.
+   Le formulaire Informations utilise lui aussi des dl / dt / dd,
+   mais n'avait aucune règle dédiée. */
+#ucp .panel fieldset > dl {
   display: grid;
   grid-template-columns: minmax(180px, 40%) minmax(0, 1fr);
   align-items: start;
   gap: 8px 14px;
   width: 100%;
+  margin: 0 0 12px;
   box-sizing: border-box;
+}
+
+#ucp .panel fieldset > dl:last-child {
+  margin-bottom: 0;
+}
+
+#ucp .panel fieldset > dl > dt,
+#ucp .panel fieldset > dl > dd {
+  float: none;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+#ucp .panel fieldset > dl > dd {
+  overflow-wrap: anywhere;
 }
 
 .profil_preferences .italic {
@@ -2640,26 +2672,76 @@ tr.row2 td:last-child {
 
 /* RECHERCHE DE MESSAGE -----*/
 
-/* Conteneur d'un message*/
+/* Conteneur d'un message */
 .post_search {
   display: grid;
-  grid-template-columns: 200px auto;
+  grid-template-columns: minmax(180px, 25%) minmax(0, 1fr);
   border-radius: 5px;
   margin: 10px 0;
   background: var(--fond);
 }
 
-.post_search>div {
+.post_search > div {
+  min-width: 0;
   padding: 10px;
+  box-sizing: border-box;
 }
 
 /* Colonne d'information du message */
 .postsearch_infos {
   border-right: var(--border);
   font-size: var(--little-size);
+  overflow-wrap: anywhere;
+}
+
+/* Contenu des messages retrouvés et brouillons */
+.postsearch_content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.postsearch_content .postbody {
+  margin-left: 0 !important;
+  min-width: 0;
+}
+
+.postsearch_content img,
+.postsearch_content iframe,
+.postsearch_content video {
+  max-width: 100%;
+  height: auto;
 }
 
 /* RECHERCHE DE SUJET -----*/
+/* Résultats de sujets : surveillés, favoris et brouillons.
+   Le formulaire est propre à search_results_topics. */
+form[name="post"] .topicslist_row {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+form[name="post"] .topicslist_infos {
+  flex: 1 1 300px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+form[name="post"] .topicslist-stats {
+  flex: 0 0 auto;
+  min-width: 75px;
+}
+
+form[name="post"] .topicslist-lastpost {
+  flex: 0 1 180px;
+  min-width: 130px;
+  overflow-wrap: anywhere;
+}
+
+form[name="post"] .topictitle {
+  max-width: min(430px, 100%);
+}
+
 /* Même CSS que la liste des sujets dans un forum */
 
 /*** ------------------------------- ***/
