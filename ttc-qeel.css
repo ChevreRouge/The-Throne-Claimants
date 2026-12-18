@@ -16,9 +16,14 @@
 
 .ttc-qeel * { box-sizing: border-box; }
 
-/* Tous les titres du QEEL utilisent Crimson Text. */
+/* Tous les titres du QEEL utilisent Crimson Text et neutralisent
+   l'effet de texte transparent appliqué globalement aux balises h2. */
 .ttc-qeel h2 {
   font-family: "Crimson Text", serif !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none;
+  -webkit-background-clip: border-box;
 }
 
 
@@ -187,6 +192,8 @@
   border-radius: 5px;
   background: var(--fond);
   color: var(--accent3) !important;
+  -webkit-text-fill-color: var(--accent3) !important;
+  background: var(--fond);
   text-align: center;
   text-decoration: none !important;
   font-family: "Crimson Text", serif !important;
