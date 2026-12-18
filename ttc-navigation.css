@@ -356,29 +356,36 @@ a.mainmenu img { display: none; }
   outline: none !important;
 }
 
-/* Onglets de navigation : zone de survol sur toute la hauteur de la barre */
+/* Onglets de navigation : le fond au survol couvre réellement toute la barre */
 @media (min-width: 901px) {
   .navbar {
+    align-items: stretch !important;
     padding-top: 0;
     padding-bottom: 0;
   }
 
+  /* Le centrage reste horizontal : aucun décalage vertical du conteneur. */
   .navbar-center {
-    top: 0;
-    bottom: 0;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    right: auto !important;
     height: auto !important;
+    transform: translateX(-50%) !important;
     align-items: stretch !important;
   }
 
   .navbar-center > li {
     align-self: stretch !important;
-    height: auto !important;
+    height: 100% !important;
+    min-height: 100% !important;
     align-items: stretch !important;
   }
 
   .navbar-center > li > a.mainmenu {
     align-self: stretch !important;
-    height: auto !important;
+    height: 100% !important;
+    min-height: 100% !important;
     padding: 0 9px !important;
     justify-content: center !important;
     border-radius: 0 !important;
@@ -386,17 +393,20 @@ a.mainmenu img { display: none; }
   }
 
   .navbar-right {
-    align-self: stretch;
+    align-self: stretch !important;
+    align-items: stretch !important;
   }
 
   .navbar-right > .nav-dropdown {
-    align-self: stretch;
-    align-items: stretch;
+    align-self: stretch !important;
+    height: 100% !important;
+    align-items: stretch !important;
   }
 
   .navbar-right > .nav-dropdown > .dropdown-toggle {
-    align-self: stretch;
-    height: auto !important;
+    align-self: stretch !important;
+    height: 100% !important;
+    min-height: 100% !important;
     padding: 0 9px !important;
     justify-content: center;
     border-radius: 0 !important;
