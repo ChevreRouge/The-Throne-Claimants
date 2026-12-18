@@ -66,20 +66,10 @@
   position: relative;
   flex: 1 1 auto;
   min-height: 290px;
-  overflow: visible;
-  border-radius: 4px;
-  background: var(--fond);
-}
-
-.ttc-qeel-portrait::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  transform: translateY(-4px);
+  overflow: hidden;
   border: 1px solid var(--muted);
   border-radius: 4px;
-  pointer-events: none;
+  background: var(--fond);
 }
 
 .ttc-qeel-portrait #lastuser_avatar,
@@ -103,7 +93,6 @@
   right: 0;
   bottom: 0;
   left: 0;
-  transform: translateY(-4px);
   padding: 9px 5px 7px;
   background: rgba(8, 6, 12, 0.82);
   color: #fff;
