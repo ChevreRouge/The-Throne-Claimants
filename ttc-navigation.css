@@ -205,6 +205,7 @@
 .navbar a[href*="/calendar"],
 .navbar a[href*="/images"],
 .navbar a[href*="/discover"],
+.navbar a[href*="/groups"],
 .navbar a[href*="/faq"] {
   display: none !important;
 }
