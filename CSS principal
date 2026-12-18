@@ -591,6 +591,7 @@ summary {
 /* Barre de gestion 
  * Contient des boutons ou des liens spéciaux */
 .links_bar {
+  display: flow-root;
   padding: 10px;
   border: var(--border);
   border-radius: 5px;
@@ -3186,18 +3187,11 @@ b{color: var(--textColor)}
   margin-left: 0 !important;
 }
 
-/* ALIGNEMENT DES LIENS DE GESTION
-   Les barres conservent leur structure Forumactif.
-   Les liens restent dans leur flux normal, sans décalages artificiels. */
-.links_bar a.buttons {
-  display: inline-block;
-  vertical-align: middle;
-}
-
-/* Le bloc admin Forumactif réserve une hauteur supérieure à son contenu.
-   Flex centre le bloc CENTER dans cet espace, et les liens dans CENTER. */
+/* ALIGNEMENT VERTICAL DES LIENS D'ADMINISTRATION
+   Réserve une ligne de 40px et centre les liens dans cette hauteur. */
 .specials_links.adminlink {
   display: flex;
+  min-height: 40px;
   align-items: center;
   justify-content: center;
 }
