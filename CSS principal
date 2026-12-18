@@ -1203,12 +1203,17 @@ a.specials_links:empty {
   white-space: nowrap;
 }
 .navbar-right {
-  margin-left: 24px;
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%);
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   gap: 10px;
-  position: relative;
+  margin: 0;
+  white-space: nowrap;
+  z-index: 3;
 }
 
 .nav-dropdown {
@@ -1304,20 +1309,22 @@ a.mainmenu img { display: none; }
 }
 
 .navbar-center {
-  position: relative;
-  left: auto;
-  transform: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 12px;
   width: max-content;
-  max-width: none;
-  margin-left: auto;
+  max-width: calc(100% - 700px);
+  margin: 0;
   white-space: nowrap;
   list-style: none;
+  z-index: 2;
 }
 
 .navbar-center > * {
