@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a6d2abdf342292f27429cce54197442a1d9d7420/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0f76fdbb63cf876b56f3e1f67cb262a82fbc469c/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manufacturing+Consent&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@
     </section>
 
     <section class="ttc-qeel-credits">
-      <h2>Crédits :</h2>
+      <h2>Crédits</h2>
       <div class="ttc-qeel-credits-content">
         Ce forum est une uchronie créée par sa fondatrice <b>Fluo</b> et ses administrateurs <b>Midnight</b> et <b>Speedy</b>, ainsi que ses modérateurs <b>Rhada</b> et <b>Rose Blanche</b>.<br>
         La V2 de <i>TTC</i> a été réalisée par <b>tyra</b> sur une base du blank-canva par <b>Kim</b> et le graphisme par <b>tyra</b>.
@@ -116,7 +116,7 @@
         </section>
 
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
-          <h2>Anniversaires :</h2>
+          <h2>Anniversaires</h2>
           <table class="ttc-qeel-birthday-table" id="qeel-birthday-today">
             {L_WHOSBIRTHDAY_TODAY}
           </table>
@@ -127,7 +127,7 @@
       </div>
 
       <section class="ttc-qeel-panel ttc-qeel-factions">
-        <h2>Factions &amp; groupes :</h2>
+        <h2>Factions &amp; Groupes</h2>
         <div class="ttc-qeel-faction-grid">
           <a class="ttc-qeel-faction ttc-qeel-blue" data-description="Dirigés par <span class='ttc-qeel-name ttc-qeel-name-blue'>Daemon Targaryen</span>, les Bleus défendent les intérêts de leur branche de la dynastie ainsi que la puissance de la <span class='ttc-qeel-name ttc-qeel-name-blue'>Maison Velaryon</span>." href="https://the-throne-claimants.forumactif.com/g2-les-bleu"><span class="ttc-qeel-faction-count" id="count-bleus">00</span><span>Bleus</span></a>
           <a class="ttc-qeel-faction ttc-qeel-pink" data-description="Les Roses regroupent plusieurs puissances indépendantes, notamment la <span class='ttc-qeel-name ttc-qeel-name-pink'>Maison Martell</span>, <span class='ttc-qeel-name ttc-qeel-name-pink'>Myr</span>, <span class='ttc-qeel-name ttc-qeel-name-pink'>Tyrosh</span>, deux cités de la <span class='ttc-qeel-name ttc-qeel-name-pink'>Triarchie</span> ainsi que les <span class='ttc-qeel-name ttc-qeel-name-pink'>Guildes</span>." href="https://the-throne-claimants.forumactif.com/g10-les-roses"><span class="ttc-qeel-faction-count" id="count-roses">00</span><span>Roses</span></a>
