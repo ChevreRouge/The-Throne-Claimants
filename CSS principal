@@ -1314,13 +1314,13 @@ a.mainmenu img { display: none; }
   left: 50%;
   transform: translate(-50%, -50%);
   display: flex;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 12px;
   width: max-content;
-  max-width: calc(100% - 700px);
+  max-width: calc(100vw - 700px);
   margin: 0;
   white-space: nowrap;
   list-style: none;
@@ -1329,6 +1329,18 @@ a.mainmenu img { display: none; }
 
 .navbar-center > * {
   flex-shrink: 0;
+}
+.navbar-center > li {
+  display: block;
+  list-style: none;
+}
+.navbar-right {
+  list-style: none;
+  padding: 0;
+}
+.navbar-right > li {
+  display: block;
+  flex: 0 0 auto;
 }
 
 .navbar-center br {
