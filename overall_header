@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://dl.dropbox.com/scl/fi/s9zygc5iaq9ocjic1vp4u/deco.css?rlkey=zqxjhjuo9qieedwutegk73ogv&st=komvsayn">
-<link rel="stylesheet" href="https://raw.githubusercontent.com/ChevreRouge/The-Throne-Claimants/main/ttc-navigation.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@main/ttc-navigation.css">
       
     <!-- INSTALLATION DE FONT ICON -->
     <link href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" rel="stylesheet"/>
