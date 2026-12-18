@@ -201,11 +201,13 @@
   color: var(--fond);
 }
 
-/* Liens natifs inutilisés dans cette barre */
-.navbar a[href^="/faq"],
-.navbar a[href^="/calendar"],
-.navbar a[href^="/groups"],
-.navbar a[href^="/images"] { display: none; }
+/* Liens natifs Forumactif à exclure de la barre */
+.navbar-center a[href*="/faq"],
+.navbar-center a[href*="/calendar"],
+.navbar-center a[href*="/groups"],
+.navbar-center a[href*="/images"] {
+  display: none !important;
+}
 a.mainmenu { padding: 5px 0; }
 a.mainmenu:hover { color: var(--fond); }
 a.mainmenu img { display: none; }
