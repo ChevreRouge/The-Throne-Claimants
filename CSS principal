@@ -1178,7 +1178,7 @@ a.specials_links:empty {
 /* Conteneur de la barre de nav */
 #fa_toolbar { display: none; }
 
-.navbar {
+.ttc-navbar {
   position: fixed;
   top: 0;
   left: 0;
@@ -1197,11 +1197,11 @@ a.specials_links:empty {
   border-bottom: 1px solid var(--fond);
 }
 
-.navbar a {
+.ttc-navbar a {
   white-space: nowrap;
 }
 
-.navbar-tagline {
+.ttc-navbar-tagline {
   grid-column: 1;
   justify-self: start;
   align-self: center;
@@ -1225,7 +1225,7 @@ a.specials_links:empty {
   font-size: 15px;
 }
 
-.navbar-center {
+.ttc-navbar-center {
   grid-column: 2;
   justify-self: center;
   display: flex;
@@ -1243,17 +1243,53 @@ a.specials_links:empty {
   z-index: 2;
 }
 
-.navbar-center > * {
+.ttc-navbar-center > * {
   display: block;
   flex: 0 0 auto;
   white-space: nowrap;
 }
 
-.navbar-center br {
+.ttc-navbar-center br {
   display: none;
 }
 
-.navbar-right {
+/* La classe .navbar appartient déjà au menu généré par Forumactif.
+   On neutralise ses anciens styles de barre fixe à l'intérieur du bandeau. */
+.ttc-navbar-center .navbar {
+  position: static !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.ttc-navbar-center .navbar ul {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap;
+}
+.ttc-navbar-center .navbar li {
+  display: block !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap;
+}
+.ttc-navbar-center .navbar a {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ttc-navbar-right {
   grid-column: 3;
   justify-self: end;
   align-self: center;
@@ -1321,25 +1357,25 @@ a.specials_links:empty {
   border-radius: 5px;
 }
 
-.navbar a[href^="/faq"],
-.navbar a[href^="/calendar"],
-.navbar a[href^="/groups"],
-.navbar a[href^="/images"] { display: none; }
+.ttc-navbar a[href^="/faq"],
+.ttc-navbar a[href^="/calendar"],
+.ttc-navbar a[href^="/groups"],
+.ttc-navbar a[href^="/images"] { display: none; }
 
 a.mainmenu { padding: 5px;}
 a.mainmenu:hover { background: var(--accent1); color: var(--fond); border-radius: 5px; }
 a.mainmenu img { display: none; }
 
 @media (max-width: 1450px) {
-  .navbar {
+  .ttc-navbar {
     padding-left: 105px;
     padding-right: 18px;
     column-gap: 10px;
   }
-  .navbar-center { gap: 8px; }
-  .navbar-right { gap: 6px; }
-  .navbar-tagline { display: none; }
-  .navbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .ttc-navbar-center { gap: 8px; }
+  .ttc-navbar-right { gap: 6px; }
+  .ttc-navbar-tagline { display: none; }
+  .ttc-navbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 }
 /*** ------------------------------- ***/
 /*** ANNONCES DEFILANTES ----------- ***/
