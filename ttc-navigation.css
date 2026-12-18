@@ -261,15 +261,17 @@ a.mainmenu img { display: none; }
   }
 }
 
-/* Menus déroulants — harmonisation avec le rendu du forum actif */
+/* Menus déroulants — couleurs liées au thème actif et largeur adaptée au contenu */
 .navbar-right > .nav-dropdown > .dropdown-toggle {
   display: inline-flex !important;
   align-items: center;
   box-sizing: border-box;
+  margin: 0 !important;
   padding: 5px !important;
-  background: #3f7a4f !important;
-  color: #120c1a !important;
+  background: transparent !important;
+  color: var(--fond) !important;
   border: 0 !important;
+  outline: none;
   border-radius: 5px !important;
   box-shadow: none !important;
   font-family: "Crimson Text", serif !important;
@@ -278,16 +280,29 @@ a.mainmenu img { display: none; }
   line-height: normal;
 }
 
+.navbar a.mainmenu:hover,
+.navbar-right > .nav-dropdown > .dropdown-toggle:hover,
+.navbar-right > .nav-dropdown:focus-within > .dropdown-toggle {
+  color: var(--fond) !important;
+  background: transparent !important;
+  outline: 1px solid var(--accent1) !important;
+  outline-offset: 0;
+  box-shadow: none !important;
+}
+
 .navbar-right > .nav-dropdown > .dropdown-menu {
   display: none;
   box-sizing: border-box;
-  width: 160px;
-  min-width: 160px;
+  width: max-content !important;
+  min-width: 190px !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: none !important;
+  overflow: visible !important;
   padding: 5px 0 !important;
   margin: 1px 0 0 !important;
-  background: #120c1a !important;
-  color: #f2eef7 !important;
-  border: 1px solid #8a7bb0 !important;
+  background: var(--fond) !important;
+  color: var(--textColor) !important;
+  border: 1px solid var(--mutedDark) !important;
   border-radius: 5px !important;
   box-shadow: none !important;
   font-family: "Crimson Text", serif !important;
@@ -310,7 +325,7 @@ a.mainmenu img { display: none; }
   margin: 0 !important;
   padding: 0 !important;
   list-style: none !important;
-  color: #f2eef7 !important;
+  color: var(--textColor) !important;
   font-family: "Crimson Text", serif !important;
   font-size: 15px !important;
   font-weight: 900 !important;
@@ -319,11 +334,12 @@ a.mainmenu img { display: none; }
 .navbar-right > .nav-dropdown > .dropdown-menu > li > a {
   display: block !important;
   box-sizing: border-box;
-  width: 100% !important;
+  width: auto !important;
+  min-width: 100%;
   height: 35px !important;
   margin: 0 !important;
   padding: 8px 12px !important;
-  color: #f2eef7 !important;
+  color: var(--textColor) !important;
   font-family: "Crimson Text", serif !important;
   font-size: 15px !important;
   font-weight: 600 !important;
@@ -331,6 +347,12 @@ a.mainmenu img { display: none; }
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  white-space: nowrap;
+  white-space: nowrap !important;
+}
+
+.navbar-right > .nav-dropdown > .dropdown-menu > li > a:hover {
+  background: var(--mutedDark) !important;
+  color: var(--fond) !important;
+  outline: none !important;
 }
 
