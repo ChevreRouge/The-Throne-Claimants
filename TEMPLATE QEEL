@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a4bf158f34c8c57fa2dc8c9e7177d82008c02909/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@323ee7a8c8748a5f3af57abeabb9903c4a4cbcba/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manufacturing+Consent&display=swap" rel="stylesheet">
@@ -78,7 +78,7 @@
       <div class="ttc-qeel-portrait">
         <span id="lastuser_avatar"></span>
         <div class="ttc-qeel-newest" id="newest_user">{NEWEST_USER}</div>
-        <img class="ttc-qeel-portrait-frame" src="https://i.postimg.cc/T3nXn8JS/Cadre-medieval-dore-et-drape-princier.png" alt="">
+        <img class="ttc-qeel-portrait-frame" src="https://i.postimg.cc/bNw1W858/cadre-clair-avatar-nouveau-membre.png" alt="">
       </div>
     </section>
 
