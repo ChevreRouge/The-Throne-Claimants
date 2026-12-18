@@ -146,6 +146,7 @@
 }
 
 .ttc-qeel-credits {
+  margin-top: auto;
   padding: 8px;
   border: 1px solid var(--muted);
   border-radius: 5px;
@@ -171,13 +172,23 @@
 .ttc-qeel-credits-content {
   text-align: justify;
   max-height: 125px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: 8px;
   border: 1px solid var(--muted);
   border-radius: 4px;
   background: var(--fond);
   font-size: 13px;
   line-height: 1.35;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.ttc-qeel-credits h2 {
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .ttc-qeel-credits-content b { color: var(--accent3); }
@@ -465,7 +476,7 @@
 @media (max-width: 760px) {
   .ttc-qeel { grid-template-columns: minmax(0, 1fr); }
   .ttc-qeel-sidebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); align-items: stretch; }
-  .ttc-qeel-credits { align-self: center; padding: 8px; }
+  .ttc-qeel-credits { align-self: center; margin-top: 0; padding: 8px; }
   .ttc-qeel-lower { grid-template-columns: minmax(0, 1fr); }
 }
 
