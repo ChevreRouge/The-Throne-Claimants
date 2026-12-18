@@ -419,6 +419,23 @@
                   (item || link).remove();
                 }
               });
+
+              /* Supprime les espaces insécables ajoutés par la barre générée */
+              document.querySelectorAll(".navbar-center > li").forEach(function (item) {
+                item.childNodes.forEach(function (node) {
+                  if (node.nodeType === Node.TEXT_NODE && /^[\s\u00a0]*$/.test(node.nodeValue)) {
+                    node.remove();
+                  }
+                });
+
+                item.querySelectorAll("a").forEach(function (link) {
+                  link.childNodes.forEach(function (node) {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                      node.nodeValue = node.nodeValue.replace(/[\s\u00a0]+$/g, "");
+                    }
+                  });
+                });
+              });
             })();
           </script>
 
