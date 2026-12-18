@@ -109,7 +109,8 @@
   max-height: 64px;
   padding: 6px 8px;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.72) !important;
+  background-color: rgba(0, 0, 0, 0.72) !important;
   color: #fff;
   text-align: center;
   font-family: "Manufacturing Consent", serif;
