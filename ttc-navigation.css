@@ -1,0 +1,161 @@
+/* Conteneur de la barre de navigation */
+#fa_toolbar { display: none; }
+
+.navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  width: 100%;
+  min-height: 52px;
+  z-index: 999;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 8px 28px 8px 150px;
+  margin: 0;
+  background: var(--accent2);
+  border-bottom: 1px solid var(--accent1);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+  font-weight: 700;
+}
+
+/* Zone bienvenue à gauche */
+.navbar-left {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-width: 190px;
+  color: var(--fond);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.navbar-welcome { display: block; }
+.tagline-username {
+  color: var(--fond);
+  font-family: var(--titlefont);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Liens natifs Forumactif, centrés */
+.navbar-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: max-content;
+  max-width: calc(100% - 620px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+.navbar-center > * { flex-shrink: 0; list-style: none; }
+.navbar-center br { display: none; }
+
+.navbar a,
+.navbar .dropdown-toggle {
+  color: var(--fond);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navbar a:hover {
+  color: var(--accent1);
+}
+
+/* Menus personnalisés à droite */
+.navbar-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.nav-dropdown {
+  position: relative;
+  list-style: none;
+}
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 0;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 190px;
+  max-height: 70vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--fond);
+  color: var(--textColor);
+  border: 1px solid var(--mutedDark);
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
+  z-index: 1000;
+}
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
+  display: block;
+}
+.dropdown-menu li { list-style: none; }
+.navbar .dropdown-menu a {
+  display: block;
+  padding: 8px 14px;
+  color: var(--textColor);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.navbar .dropdown-menu a:hover {
+  background: var(--mutedDark);
+  color: var(--fond);
+}
+
+.navbar a[href^="/faq"],
+.navbar a[href^="/calendar"],
+.navbar a[href^="/groups"],
+.navbar a[href^="/images"] { display: none; }
+
+a.mainmenu { padding: 5px; }
+a.mainmenu:hover { color: var(--fond); }
+a.mainmenu img { display: none; }
+
+@media (max-width: 1250px) {
+  .navbar { gap: 12px; padding-left: 115px; padding-right: 18px; }
+  .navbar-left { min-width: auto; }
+  .navbar-center { position: static; transform: none; max-width: none; gap: 12px; }
+  .navbar-right { gap: 12px; }
+  .navbar a, .navbar .dropdown-toggle { font-size: 14px; }
+}
+@media (max-width: 900px) {
+  .navbar { position: relative; flex-wrap: wrap; justify-content: center; padding: 10px 12px; }
+  .navbar-left { display: none; }
+  .navbar-center { order: 1; flex-wrap: wrap; justify-content: center; }
+  .navbar-right { order: 2; margin: 0; flex-wrap: wrap; justify-content: center; }
+}
+
