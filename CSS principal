@@ -2617,114 +2617,6 @@ blockquote cite a {
   font-size: var(--little-size);
 }
 
-/* PAGE DES TAGS SUIVIS --- */
-#cp-main form[name="addtag_form"] {
-  margin: 15px 0 25px;
-}
-
-#cp-main form[name="addtag_form"] > p {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  padding: 15px;
-  background: var(--fond);
-  border: var(--border);
-  border-radius: 5px;
-}
-
-#cp-main form[name="addtag_form"] #addtag {
-  flex: 1 1 220px;
-  min-width: 0;
-}
-
-#cp-main form[name="tag_list"] > .panel {
-  margin: 15px 0 0;
-  padding: 15px;
-  background: var(--fond);
-  border: var(--border);
-  border-radius: 5px;
-}
-
-#cp-main form[name="tag_list"] .inner {
-  padding: 0;
-}
-
-#cp-main #checkboxes {
-  width: 100%;
-  margin: 0;
-  border-collapse: separate;
-  border-spacing: 0 6px;
-  table-layout: fixed;
-}
-
-#cp-main #checkboxes thead th {
-  padding: 10px 12px;
-  background: var(--accent1);
-  color: var(--textAccent2);
-  text-align: left;
-  font-weight: 700;
-}
-
-#cp-main #checkboxes thead th:first-child {
-  border-radius: 5px 0 0 5px;
-}
-
-#cp-main #checkboxes thead th:last-child {
-  width: 55px;
-  border-radius: 0 5px 5px 0;
-  text-align: center;
-}
-
-#cp-main #checkboxes tbody td {
-  padding: 10px 12px;
-  background: var(--boxcol);
-  border: 0;
-  overflow-wrap: anywhere;
-}
-
-#cp-main #checkboxes tbody td:first-child {
-  border-radius: 5px 0 0 5px;
-}
-
-#cp-main #checkboxes tbody td:last-child {
-  width: 55px;
-  border-radius: 0 5px 5px 0;
-  text-align: center;
-}
-
-#cp-main #checkboxes input {
-  accent-color: var(--accent2);
-}
-
-#cp-main form[name="tag_list"] .right-box {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 15px 0 0;
-  text-align: right;
-}
-
-#cp-main form[name="tag_list"] .right-box br {
-  display: none;
-}
-
-@media (max-width: 600px) {
-  #cp-main form[name="addtag_form"] > p {
-    align-items: stretch;
-  }
-
-  #cp-main form[name="addtag_form"] #addtag {
-    flex-basis: 100%;
-  }
-
-  #cp-main form[name="tag_list"] .right-box {
-    justify-content: center;
-  }
-}
 
 /* FOND MEMBRE GROUPES */
 
@@ -3403,3 +3295,7 @@ b{color: var(--textColor)}
   vertical-align: middle;
   line-height: 1.4;
 }
+
+
+/* FEUILLE CSS EXTERNE — PAGE DES TAGS SUIVIS */
+@import url('https://raw.githubusercontent.com/ChevreRouge/The-Throne-Claimants/theme-clair-harmonisation/CSS%20externes/CSS%20tags%20suivis.css');
