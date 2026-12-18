@@ -161,6 +161,7 @@
 }
 
 .ttc-qeel-credits-content {
+  text-align: justify;
   max-height: 125px;
   overflow: auto;
   padding: 8px;
