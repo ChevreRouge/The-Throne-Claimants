@@ -92,11 +92,11 @@
   --categories: #470000;
   --fond: #1A0000;
   --boxcol: #2E0000;
-  --forums: #3A0000;
+  --forums: #1A0000;
 
   /* Tons secondaires : rouge profond et bleu acier ponctuel */
   --muted: #401014;
-  --mutedDark: #293E5B;
+  --mutedDark: #2D3D4C;
   --mutedDarker: #B8BEC9;
 
   /* Accents : rouge franc dominant, bleu secondaire, or décoratif */
