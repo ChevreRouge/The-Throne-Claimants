@@ -21,7 +21,7 @@
 .ttc-qeel-credits h3,
 .ttc-qeel-panel h3,
 .ttc-qeel-title {
-  font-family: var(--titlefont, "Manufacturing Consent", serif) !important;
+  font-family: "Manufacturing Consent", serif !important;
 }
 
 
@@ -46,7 +46,7 @@
 
 .ttc-qeel-welcome-heading {
   text-align: center;
-  font-family: var(--titlefont, "Cinzel", serif);
+  font-family: "Manufacturing Consent", serif;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -97,7 +97,7 @@
   background: rgba(8, 6, 12, 0.82);
   color: #fff;
   text-align: center;
-  font-family: "UnifrakturMaguntia", "Manufacturing Consent", serif;
+  font-family: "Manufacturing Consent", serif;
   font-size: clamp(20px, 2vw, 29px);
   line-height: 1.05;
 }
