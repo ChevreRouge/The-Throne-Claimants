@@ -90,9 +90,8 @@
   pointer-events: none;
 }
 
-[data-color-scheme="light"] .ttc-qeel-portrait-frame,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-portrait-frame {
-  content: url("https://i.postimg.cc/bNw1W858/cadre-clair-avatar-nouveau-membre.png");
+[data-color-scheme="dark"] .ttc-qeel-portrait-frame {
+  content: url("https://i.postimg.cc/T3nXn8JS/Cadre-medieval-dore-et-drape-princier.png");
 }
 
 .ttc-qeel-portrait #lastuser_avatar {
