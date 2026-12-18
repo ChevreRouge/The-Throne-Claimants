@@ -43,7 +43,7 @@
   padding: 8px 8px 84px;
   border: 1px solid var(--muted);
   border-radius: 5px;
-  background: rgba(0, 0, 0, 0.12);
+  background: color-mix(in srgb, var(--muted) 14%, var(--fond) 86%);
 }
 
 .ttc-qeel-welcome-subtitle {
@@ -229,7 +229,7 @@
   padding: 14px;
   border: 1px solid var(--muted);
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.035);
+  background: color-mix(in srgb, var(--muted) 8%, transparent);
 }
 
 .ttc-qeel-activity-current,
@@ -240,7 +240,7 @@
   padding: 10px 12px;
   overflow-x: hidden;
   overflow-y: auto;
-  border: 1px solid rgba(160, 145, 190, 0.28);
+  border: 1px solid color-mix(in srgb, var(--muted) 32%, transparent);
   border-radius: 4px;
   background: var(--fond);
   font-size: 14px;
@@ -314,7 +314,7 @@
 
 .ttc-qeel-stat-values > div {
   padding: 7px 9px;
-  border: 1px solid rgba(160, 145, 190, 0.3);
+  border: 1px solid color-mix(in srgb, var(--muted) 34%, transparent);
   border-radius: 4px;
   background: var(--fond);
   font-size: 13px;
@@ -339,7 +339,7 @@
 .ttc-qeel-birthdays-upcoming {
   margin-top: 7px;
   padding-top: 6px;
-  border-top: 1px solid rgba(160, 145, 190, 0.22);
+  border-top: 1px solid color-mix(in srgb, var(--muted) 28%, transparent);
   font-size: 11px;
   line-height: 1.4;
   opacity: 0.78;
@@ -523,7 +523,7 @@
   line-height: 1.2;
   text-align: center;
   text-decoration: none !important;
-  box-shadow: inset 0 0 10px rgba(160, 145, 190, .12);
+  box-shadow: inset 0 0 10px color-mix(in srgb, var(--muted) 12%, transparent);
   transition: border-color .25s ease, box-shadow .25s ease;
 }
 .ttc-qeel-event-button::before {
@@ -542,7 +542,7 @@
 }
 .ttc-qeel-event-button:hover {
   border-color: var(--accent3);
-  box-shadow: inset 0 0 12px rgba(160, 145, 190, .2), 0 0 9px rgba(160, 145, 190, .18);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--muted) 20%, transparent), 0 0 9px rgba(160, 145, 190, .18);
 }
 .ttc-qeel-event-button > span {
   position: relative;
@@ -559,13 +559,13 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(216, 181, 99, .42) 22%,
+    color-mix(in srgb, var(--accent2) 42%, transparent) 22%,
     rgba(255, 255, 255, .98) 50%,
-    rgba(216, 181, 99, .48) 78%,
+    color-mix(in srgb, var(--accent2) 48%, transparent) 78%,
     transparent
   );
   filter: blur(.5px);
-  box-shadow: 0 0 12px rgba(216, 181, 99, .45);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent2) 45%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
