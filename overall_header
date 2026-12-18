@@ -346,59 +346,53 @@
 
             <!-- Barre de navigation -->
 
-          <ul class="navbar">
-    <li class="navbar-center">{GENERATED_NAV_BAR}</li>
-<!-- BEGIN switch_user_logged_in -->
-<div class="navbar-tagline">Bienvenue <span id="wid_username" class="tagline-username"></span></div>
-<script>
-  $('#wid_username').html(_userdata["username"]);
-</script>
-<!-- END switch_user_logged_in -->
-    <!-- Dropdowns groupés à droite -->
-    <div class="navbar-right">
-        <li class="nav-dropdown" id="dropdown-1">
-            <a class="mainmenu dropdown-toggle" href="#">Gestion ▾</a>
-            <ul class="dropdown-menu">
-               <li><a href="https://the-throne-claimants.forumactif.com/t172-2-guides-du-forum">Plan du Forum</a></li>
-                <li><a href="https://the-throne-claimants.forumactif.com/t238-recensement-du-mois-d-octobre-2026">Recensement</a></li>
-                <li><a href="https://the-throne-claimants.forumactif.com/t57-la-boutique">Boutique</a></li>
-                <li><a href="https://the-throne-claimants.forumactif.com/t537-passer-a-la-caisse">Passer à la caisse</a></li>
-                <li><a href="https://the-throne-claimants.forumactif.com/t179-reclamer-ses-pt">Réclamer ses PT</a></li>
-              <li><a href="https://the-throne-claimants.forumactif.com/t20-gestion-du-compte">Gestion du compte</a></li>
-              <li><a href="https://the-throne-claimants.forumactif.com/f5-les-bottins">Bottins</a></li>
-              <li><a href="https://the-throne-claimants.forumactif.com/t65-les-votes-du-forum">Votes</a></li>
-              
-            </ul>
-        </li>
-        <li class="nav-dropdown" id="dropdown-2">
-            <a class="mainmenu dropdown-toggle" href="#">En Jeu ▾</a>
-            <ul class="dropdown-menu">
-                <li><a href="https://the-throne-claimants.forumactif.com/t534-les-demande-des-besogne-et-rumeurs">Besogne et Rumeurs</a></li>
-                <li><a href="https://the-throne-claimants.forumactif.com/f103-les-camps">Camps</a></li>
-                <li><a href="https://the-throne-claimants.forumactif.com/f110-journal-de-bord">Journal de bord</a></li>
-              <li><a href="https://the-throne-claimants.forumactif.com/t538-les-rp-s-libre">Rp's Libre</a></li>
-              <li><a href="https://the-throne-claimants.forumactif.com/t539-demande-de-rp">Demande de rp</a></li>
-              <li><a href="https://the-throne-claimants.forumactif.com/t240-reevaluation-mon-niveaux-de-combat-ou-infiltration">Réévaluation du questionnaire</a></li>
-            </ul>
-        </li>
-      <li class="nav-dropdown" id="dropdown-3">
-            <a class="mainmenu dropdown-toggle" href="#">Bien débuter ▾</a>
-            <ul class="dropdown-menu">
-              <li><a href="https://the-throne-claimants.forumactif.com/t2-1-le-reglement">Règlement</a></li>
-              <li><a href="https://the-throne-claimants.forumactif.com/t191-1-guide-du-nouveau-membre">Guide du Nouveau Membre</a></li>
-              <li><a href="https://the-throne-claimants.forumactif.com/f18-les-postes-vacants">Postes Vacants</a></li>
-              <li><a href="https://the-throne-claimants.forumactif.com/f19-les-personnages-a-adopter">Scénario</a></li>
-                <li><a href="https://the-throne-claimants.forumactif.com/t43-modeles-de-presentation">Fiche modèle</a></li>
-                <li><a href="https://the-throne-claimants.forumactif.com/t17-signalez-votre-fiche-terminee">Fiche terminée</a></li>
-            </ul>
-        </li>
-    </div>
+          <nav class="navbar">
+            <div class="navbar-center">{GENERATED_NAV_BAR}</div>
+            <!-- BEGIN switch_user_logged_in -->
+            <div class="navbar-tagline">Bienvenue <span id="wid_username" class="tagline-username"></span></div>
+            <script>
+              $('#wid_username').html(_userdata["username"]);
+            </script>
+            <!-- END switch_user_logged_in -->
 
-</ul>
-    </li>
-
-</ul>
+            <ul class="navbar-right">
+              <li class="nav-dropdown" id="dropdown-1">
+                <a class="mainmenu dropdown-toggle" href="#">Gestion ▾</a>
+                <ul class="dropdown-menu">
+                  <li><a href="https://the-throne-claimants.forumactif.com/t172-2-guides-du-forum">Plan du Forum</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t238-recensement-du-mois-d-octobre-2026">Recensement</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t57-la-boutique">Boutique</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t537-passer-a-la-caisse">Passer à la caisse</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t179-reclamer-ses-pt">Réclamer ses PT</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t20-gestion-du-compte">Gestion du compte</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/f5-les-bottins">Bottins</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t65-les-votes-du-forum">Votes</a></li>
+                </ul>
+              </li>
+              <li class="nav-dropdown" id="dropdown-2">
+                <a class="mainmenu dropdown-toggle" href="#">En Jeu ▾</a>
+                <ul class="dropdown-menu">
+                  <li><a href="https://the-throne-claimants.forumactif.com/t534-les-demande-des-besogne-et-rumeurs">Besogne et Rumeurs</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/f103-les-camps">Camps</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/f110-journal-de-bord">Journal de bord</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t538-les-rp-s-libre">Rp's Libre</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t539-demande-de-rp">Demande de rp</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t240-reevaluation-mon-niveaux-de-combat-ou-infiltration">Réévaluation du questionnaire</a></li>
+                </ul>
+              </li>
+              <li class="nav-dropdown" id="dropdown-3">
+                <a class="mainmenu dropdown-toggle" href="#">Bien débuter ▾</a>
+                <ul class="dropdown-menu">
+                  <li><a href="https://the-throne-claimants.forumactif.com/t2-1-le-reglement">Règlement</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t191-1-guide-du-nouveau-membre">Guide du Nouveau Membre</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/f18-les-postes-vacants">Postes Vacants</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/f19-les-personnages-a-adopter">Scénario</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t43-modeles-de-presentation">Fiche modèle</a></li>
+                  <li><a href="https://the-throne-claimants.forumactif.com/t17-signalez-votre-fiche-terminee">Fiche terminée</a></li>
+                </ul>
+              </li>
             </ul>
+          </nav>
             <!-- Fin de la barre de nav -->
 
 
