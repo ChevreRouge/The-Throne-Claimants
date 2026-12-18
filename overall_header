@@ -431,15 +431,27 @@
                   }
                 });
 
-                navList.querySelectorAll(":scope > a").forEach(function (link) {
-                  link.classList.add("ttc-nav-link");
-                });
-                navList.querySelectorAll(":scope > li").forEach(function (item) {
-                  var directLink = item.querySelector(":scope > a");
-                  if (directLink) {
-                    directLink.classList.add("ttc-nav-link");
-                    item.classList.add("ttc-nav-item");
+                /* Uniformise tous les liens dans des <li>, y compris Accueil
+                   lorsque Forumactif le génère directement dans la <ul>. */
+                Array.from(navList.children).forEach(function (item) {
+                  if (item.tagName === "A") {
+                    var wrapper = document.createElement("li");
+                    navList.insertBefore(wrapper, item);
+                    wrapper.appendChild(item);
+                    item = wrapper;
                   }
+
+                  if (item.tagName !== "LI") return;
+
+                  var directLink = Array.from(item.children).find(function (child) {
+                    return child.tagName === "A";
+                  });
+
+                  if (directLink) {
+                    item.classList.add("ttc-nav-item");
+                    directLink.classList.add("ttc-nav-link");
+                  }
+
                   Array.from(item.childNodes).forEach(function (node) {
                     if (node.nodeType === Node.TEXT_NODE && /^[\s\u00a0]*$/.test(node.nodeValue)) {
                       node.remove();
