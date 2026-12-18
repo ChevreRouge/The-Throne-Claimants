@@ -102,21 +102,35 @@
   right: 0;
   bottom: 0;
   left: 0;
-  padding: 9px 5px 2px;
-  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-height: 64px;
+  padding: 6px 8px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.65);
   color: #fff;
   text-align: center;
   font-family: "Manufacturing Consent", serif;
-  font-size: clamp(20px, 2vw, 29px);
+  font-size: clamp(16px, 1.7vw, 24px);
   line-height: 1.05;
 }
 
-/* TTC — Remonter uniquement le pseudo du nouveau membre de 5px. */
 .ttc-qeel-newest a {
-  position: relative;
-  top: -5px;
+  display: -webkit-box;
+  width: 100%;
+  max-height: 2.1em;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: center;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
-
 
 .ttc-qeel-credits { padding: 0 8px 8px; }
 
