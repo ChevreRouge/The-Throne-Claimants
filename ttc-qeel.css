@@ -378,13 +378,17 @@
   width: calc((100% - 10px) / 2);
 }
 
+.ttc-qeel-faction-description-wrap {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid var(--muted);
+}
+
 .ttc-qeel-faction-description {
-  position: relative;
   width: 100%;
   height: 65px;
   min-height: 65px;
   max-height: 65px;
-  margin-top: 22px;
   padding: 8px;
   overflow: hidden;
   border: 1px solid var(--muted);
@@ -395,16 +399,6 @@
   font-size: 13px;
   line-height: 1.35;
   text-align: justify;
-}
-
-.ttc-qeel-faction-description::before {
-  content: "";
-  position: absolute;
-  top: -12px;
-  left: 0;
-  width: 100%;
-  border-top: 1px solid var(--muted);
-  pointer-events: none;
 }
 
 
