@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@feb27e7c819e4148e4b4a0ce05cf7ed00e51f67f/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@34f564b36ae9b0302ba88b8301e59c38b81a4172/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
