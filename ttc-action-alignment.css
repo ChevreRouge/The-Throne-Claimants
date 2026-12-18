@@ -23,7 +23,7 @@
    les liens visibles se partagent la largeur disponible.
    Un lien unique est donc centré dans tout le bandeau ;
    deux liens sont centrés chacun dans une moitié. */
-#page-footer .admin-actions-bar > center {
+#page-footer .adminlink > center {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,7 +31,7 @@
   gap: 12px;
 }
 
-#page-footer .admin-actions-bar > center > a {
+#page-footer .adminlink > center > a {
   flex: 1 1 0;
   min-width: 0;
   margin: 0;
@@ -42,7 +42,7 @@
   #main-content .forum-actions-bar {
     gap: 8px;
   }
-  #page-footer .admin-actions-bar > center {
+  #page-footer .adminlink > center {
     gap: 8px;
   }
 }
