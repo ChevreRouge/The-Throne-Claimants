@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@92a72a97abda360c8ebef04e5e4e9138934f8de4/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d2eec71e318c33ee1072af5011cfd414140d533b/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manufacturing+Consent&display=swap" rel="stylesheet">
@@ -135,7 +135,9 @@
           <a class="ttc-qeel-faction ttc-qeel-green" data-description="Dirigés par <span class='ttc-qeel-name ttc-qeel-name-green'>Ormund Hightower</span> et <span class='ttc-qeel-name ttc-qeel-name-green'>Daeron Targaryen</span>, les Verts défendent la succession traditionnelle, les lois et les anciennes coutumes des Sept Couronnes." href="https://the-throne-claimants.forumactif.com/g3-les-verts"><span class="ttc-qeel-faction-count" id="count-verts">00</span><span>Verts</span></a>
           <a class="ttc-qeel-faction ttc-qeel-purple" data-description="Dirigés par les représentants des maisons <span class='ttc-qeel-name ttc-qeel-name-purple'>Belaerys</span> et <span class='ttc-qeel-name ttc-qeel-name-purple'>Aurion</span>, les Violets rassemblent les descendants et défenseurs de l’ancien héritage valyrien." href="https://the-throne-claimants.forumactif.com/g8-les-violets"><span class="ttc-qeel-faction-count" id="count-violets">00</span><span>Violets</span></a>
         </div>
-        <div class="ttc-qeel-faction-description" id="ttc-qeel-faction-description" aria-live="polite">Survolez un groupe pour obtenir sa description.</div>
+        <div class="ttc-qeel-faction-description-wrap">
+          <div class="ttc-qeel-faction-description" id="ttc-qeel-faction-description" aria-live="polite">Survolez un groupe pour obtenir sa description.</div>
+        </div>
       </section>
 
       <script type="text/javascript">
