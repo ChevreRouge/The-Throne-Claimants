@@ -101,7 +101,8 @@
   box-sizing: border-box;
   align-items: center;
   margin: 0 0 8px;
-  padding: 0;
+  /* Décalage optique : la police Manufacturing Consent paraît basse dans sa boîte flex. */
+  padding: 0 0 12px;
   border-bottom: 1px solid var(--muted);
   font-family: var(--titlefont, "Cinzel", serif);
   font-size: 23px;
