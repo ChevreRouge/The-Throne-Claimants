@@ -55,18 +55,19 @@
 
 /* Liens natifs Forumactif : même ligne et même axe vertical */
 .navbar-center {
-  position: static;
-  inset: auto;
-  transform: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 16px;
-  width: auto;
+  width: max-content;
   min-width: 0;
-  max-width: none;
+  max-width: calc(100vw - 520px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -74,7 +75,6 @@
   line-height: 1;
 }
 /* Normalisation stricte des éléments générés par Forumactif */
-.navbar-center,
 .navbar-center > li,
 .navbar-center > li > a.mainmenu {
   position: static !important;
@@ -239,8 +239,15 @@ a.mainmenu img { display: none; }
   }
   .navbar-left { display: none; }
   .navbar-center {
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
     order: 1;
     flex: 1 1 100%;
+    width: auto;
+    max-width: none;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px 14px;
