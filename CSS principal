@@ -3177,3 +3177,11 @@ b{color: var(--textColor)}
   background: none;
   -webkit-text-fill-color: currentColor;
 }
+
+/* =========================================================
+   CORRECTION — MARGE LTR INJECTÉE SUR LES MESSAGES
+   Neutralise la marge de .postbody définie par 24-ltr.css.
+========================================================= */
+.post_message.postbody {
+  margin-left: 0 !important;
+}
