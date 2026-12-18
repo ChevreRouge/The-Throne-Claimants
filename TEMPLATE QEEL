@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@974c40a6870c1e4be9533adef446ea9c902c1228/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4321755f3cfead7b118f12360ad768148fad893d/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manufacturing+Consent&display=swap" rel="stylesheet">
@@ -105,11 +105,13 @@
     <div class="ttc-qeel-lower">
       <div class="ttc-qeel-left-lower">
         <section class="ttc-qeel-panel ttc-qeel-stats">
-          <h2>Statistiques :</h2>
+          <h2>Stats &amp; Events</h2>
           <div class="ttc-qeel-stat-values">
             <div id="qeel_members">{TOTAL_USERS}</div>
             <div id="qeel_posts">{TOTAL_POSTS}</div>
-            <div id="qeel_guests">0 visiteurs</div>
+          </div>
+          <div class="ttc-qeel-event">
+            <a class="ttc-qeel-event-button" href="https://the-throne-claimants.forumactif.com/t714-insciptions-l-intrigue-2-le-grand-bal" target="_blank" rel="noopener noreferrer"><span>Event en cours</span></a>
           </div>
         </section>
 
@@ -172,8 +174,6 @@
   $("#total_users").html($("#total_users").html().replace("Enregistrés", "Citoyens").replace("Enregistré", "Citoyen"));
   $("#total_users").html($("#total_users").html().replace("Invisibles", "Fantômes").replace("Invisible", "Fantôme"));
   $("#total_users").html($("#total_users").html().replace("Invités", "Visiteurs").replace("Invité", "Visiteur"));
-  var guestMatch = $("#total_users").text().match(/([0-9]+) Visiteurs?/i);
-  $("#qeel_guests").text((guestMatch ? guestMatch[1] : "0") + " visiteurs");
 
   /* Remplace le libellé Forumactif et retire ses <br> de séparation. Le libellé et le premier pseudo restent ainsi sur la même ligne. */
   $("#online_users").html(function(_, html) {
