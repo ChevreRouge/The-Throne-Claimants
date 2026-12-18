@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b30e73b8d6a460512bb81e15baceabe23de7560f/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@8f8a438c70a2b778ba02e28dfd8817f86c345f1e/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manufacturing+Consent&display=swap" rel="stylesheet">
@@ -73,7 +73,6 @@
   <!-- Colonne gauche : dernier membre accueilli et crédits -->
   <aside class="ttc-qeel-sidebar">
     <section class="ttc-qeel-welcome">
-      <div class="ttc-qeel-welcome-heading">Dernier trépassé accueilli</div>
       <div class="ttc-qeel-welcome-subtitle">Bienvenue</div>
       <div class="ttc-qeel-portrait">
         <span id="lastuser_avatar"></span>
