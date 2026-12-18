@@ -16,6 +16,15 @@
 
 .ttc-qeel * { box-sizing: border-box; }
 
+/* Typographie commune aux titres du QEEL, identique au titre de contexte de la PA. */
+.ttc-qeel-welcome-heading,
+.ttc-qeel-credits h3,
+.ttc-qeel-panel h3,
+.ttc-qeel-title {
+  font-family: var(--titlefont, "Manufacturing Consent", serif) !important;
+}
+
+
 .ttc-qeel-sidebar {
   display: flex;
   min-width: 0;
@@ -47,9 +56,10 @@
 .ttc-qeel-welcome-subtitle {
   margin: 3px 0 12px;
   text-align: center;
+  color: var(--accent3);
   font-size: 17px;
   letter-spacing: 3px;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .ttc-qeel-portrait {
@@ -138,7 +148,7 @@
   border: 1px solid var(--muted);
   border-radius: 5px;
   background: var(--fond);
-  color: var(--textColor) !important;
+  color: var(--accent3) !important;
   text-align: center;
   text-decoration: none !important;
   font-family: var(--titlefont, "Cinzel", serif);
