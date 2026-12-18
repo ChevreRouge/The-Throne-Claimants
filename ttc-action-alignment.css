@@ -17,16 +17,18 @@ body {
   background: transparent !important;
 }
 
-/* Barres d'actions des forums : commandes aux deux extrémités. */
-#main-content .forum-actions-bar {
+/* Barres de commandes des pages forum.
+   Le HTML Forumactif réellement généré utilise .links_bar,
+   sans la classe .forum-actions-bar du template personnalisé. */
+#main-content > .links_bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-#main-content .forum-actions-bar > a,
-#main-content .forum-actions-bar > span {
+#main-content > .links_bar > a,
+#main-content > .links_bar > span {
   float: none !important;
   flex: 0 0 auto;
   margin: 0;
