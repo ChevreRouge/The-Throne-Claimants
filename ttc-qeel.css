@@ -46,7 +46,7 @@
 
 .ttc-qeel-welcome-subtitle {
   position: relative;
-  top: -20px;
+  top: -12px;
   margin: 3px 0 12px;
   text-align: center;
   color: var(--accent3);
@@ -57,6 +57,7 @@
 
 .ttc-qeel-portrait {
   position: relative;
+  top: 20px;
   flex: 0 0 auto;
   align-self: center;
   width: 200px;
