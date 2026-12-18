@@ -202,10 +202,10 @@
 }
 
 /* Liens natifs Forumactif à exclure de la barre */
-.navbar-center a[href*="/faq"],
-.navbar-center a[href*="/calendar"],
-.navbar-center a[href*="/groups"],
-.navbar-center a[href*="/images"] {
+.navbar a[href*="/calendar"],
+.navbar a[href*="/images"],
+.navbar a[href*="/discover"],
+.navbar a[href*="/faq"] {
   display: none !important;
 }
 a.mainmenu { padding: 5px 0; }
