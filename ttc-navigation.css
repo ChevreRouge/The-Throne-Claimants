@@ -284,9 +284,9 @@ a.mainmenu img { display: none; }
 .navbar-right > .nav-dropdown > .dropdown-toggle:hover,
 .navbar-right > .nav-dropdown:focus-within > .dropdown-toggle {
   color: var(--fond) !important;
-  background: transparent !important;
-  outline: 1px solid var(--accent1) !important;
-  outline-offset: 0;
+  background: var(--accent1) !important;
+  outline: none !important;
+  border-radius: 5px !important;
   box-shadow: none !important;
 }
 
