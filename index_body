@@ -1,0 +1,278 @@
+{JAVASCRIPT}
+
+<!----------------------------------------------->
+<!-- CONNEXION RAPIDE (haut) -------------->
+
+
+<!-- BEGIN switch_user_login_form_header -->
+<div class="panel">
+    <form action="{S_LOGIN_ACTION}" method="post" name="form_login">
+        <div class="user_login_form center">
+            <!-- Nom utilisateur -->
+            <label>{L_USERNAME} : <input class="post" type="text" size="10" name="username" /></label> &nbsp;
+
+            <!-- Mot de passe -->
+            <label>{L_PASSWORD} : <input class="post" type="password" size="10" name="password" /></label> &nbsp;
+
+            <!-- Check : connexion automatique -->
+            <label>{L_AUTO_LOGIN} : <input class="radio" type="checkbox" name="autologin" {AUTOLOGIN_CHECKED} /></label> &nbsp;
+
+            <!-- Bouton connexion -->
+            {S_HIDDEN_FIELDS}<input class="mainoption button1" type="submit" name="login" value="{L_LOGIN}" />
+
+
+        </div>
+    </form>
+</div>
+<!-- END switch_user_login_form_header -->
+
+
+<!----------------------------------------------->
+<!-- PAGE D'ACCUEIL -------------->
+
+
+<!-- BEGIN message_admin_index -->
+<div class="panel introduction">
+
+    <!-- Titre de la PA -->
+    <!-- BEGIN message_admin_titre -->
+    <div class="h3">{message_admin_index.message_admin_titre.MES_TITRE}</div>
+    <!-- END message_admin_titre -->
+
+    <!-- Contenu de la PA -->
+    <!-- BEGIN message_admin_txt -->
+    <div class="mes-txt">{message_admin_index.message_admin_txt.MES_TXT}</div>
+    <!-- END message_admin_txt -->
+</div>
+<!-- END message_admin_index -->
+
+
+<!----------------------------------------------->
+<!-- CB (si affichée en haut) -------------->
+
+{CHATBOX_TOP}
+
+
+<!----------------------------------------------->
+<!-- CATEGORIES -------------->
+<!-- (template : index_box) -->
+
+{BOARD_INDEX}
+
+
+<!----------------------------------------------->
+<!-- QUI EST EN LIGNE -------------->
+
+<!-- BEGIN disable_viewonline -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@bda3fb7e7b7c8789e25ef962f0075a57f4b273f3/ttc-qeel.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manufacturing+Consent&display=swap" rel="stylesheet">
+
+<div class="ttc-qeel">
+  <!-- Colonne gauche : dernier membre accueilli et crédits -->
+  <aside class="ttc-qeel-sidebar">
+    <section class="ttc-qeel-welcome">
+      <h2 class="ttc-qeel-welcome-subtitle">Bienvenue</h2>
+      <div class="ttc-qeel-portrait">
+        <span id="lastuser_avatar"></span>
+        <div class="ttc-qeel-newest" id="newest_user">{NEWEST_USER}</div>
+        <img class="ttc-qeel-portrait-frame" src="https://i.postimg.cc/bNw1W858/cadre-clair-avatar-nouveau-membre.png" alt="">
+      </div>
+    </section>
+
+    <section class="ttc-qeel-credits">
+      <h2>Crédits</h2>
+      <div class="ttc-qeel-credits-content">
+        Ce forum est une uchronie créée par sa fondatrice <b>Fluo</b> et ses administrateurs <b>Midnight</b> et <b>Speedy</b>, ainsi que ses modérateurs <b>Rhada</b> et <b>Rose Blanche</b>.<br>
+        La V2 de <i>TTC</i> a été réalisée par <b>tyra</b> sur une base du blank-canva par <b>Kim</b> et le graphisme par <b>tyra</b>.
+      </div>
+    </section>
+  </aside>
+
+  <!-- Partie droite : activité, statistiques et factions -->
+  <main class="ttc-qeel-main">
+    <a class="ttc-qeel-title" href="{U_VIEWONLINE}" rel="nofollow">Qui est en ligne ? • Activité autour de Westeros et Essos</a>
+
+    <section class="ttc-qeel-activity">
+      <div class="ttc-qeel-activity-current">
+        <span id="online_users">{LOGGED_IN_USER_LIST}</span>
+        <span class="ttc-qeel-online-count" id="total_users">{TOTAL_USERS_ONLINE}</span>
+      </div>
+      <div class="ttc-qeel-activity-recent" id="last_connected">{L_CONNECTED_MEMBERS}</div>
+    </section>
+
+    <div class="ttc-qeel-lower">
+      <div class="ttc-qeel-left-lower">
+        <section class="ttc-qeel-panel ttc-qeel-stats">
+          <h2>Stats &amp; Events</h2>
+          <div class="ttc-qeel-stat-values">
+            <div id="qeel_members">{TOTAL_USERS}</div>
+            <div id="qeel_posts">{TOTAL_POSTS}</div>
+          </div>
+          <div class="ttc-qeel-event">
+            <a class="ttc-qeel-event-button" href="https://the-throne-claimants.forumactif.com/t714-insciptions-l-intrigue-2-le-grand-bal" target="_blank" rel="noopener noreferrer"><span>Event en cours</span></a>
+          </div>
+        </section>
+
+        <section class="ttc-qeel-panel ttc-qeel-birthdays">
+          <h2>Anniversaires</h2>
+          <table class="ttc-qeel-birthday-table" id="qeel-birthday-today">
+            {L_WHOSBIRTHDAY_TODAY}
+          </table>
+          <table class="ttc-qeel-birthday-table ttc-qeel-birthdays-upcoming" id="qeel-birthday-week">
+            {L_WHOSBIRTHDAY_WEEK}
+          </table>
+        </section>
+      </div>
+
+      <section class="ttc-qeel-panel ttc-qeel-factions">
+        <h2>Factions &amp; Groupes</h2>
+        <div class="ttc-qeel-faction-grid">
+          <a class="ttc-qeel-faction ttc-qeel-blue" data-description="Dirigés par <span class='ttc-qeel-name ttc-qeel-name-blue'>Daemon Targaryen</span>, les Bleus défendent les intérêts de leur branche de la dynastie ainsi que la puissance de la <span class='ttc-qeel-name ttc-qeel-name-blue'>Maison Velaryon</span>." href="https://the-throne-claimants.forumactif.com/g2-les-bleu"><span class="ttc-qeel-faction-count" id="count-bleus">00</span><span>Bleus</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-pink" data-description="Les Roses regroupent plusieurs puissances indépendantes, notamment la <span class='ttc-qeel-name ttc-qeel-name-pink'>Maison Martell</span>, <span class='ttc-qeel-name ttc-qeel-name-pink'>Myr</span>, <span class='ttc-qeel-name ttc-qeel-name-pink'>Tyrosh</span>, deux cités de la <span class='ttc-qeel-name ttc-qeel-name-pink'>Triarchie</span> ainsi que les <span class='ttc-qeel-name ttc-qeel-name-pink'>Guildes</span>." href="https://the-throne-claimants.forumactif.com/g10-les-roses"><span class="ttc-qeel-faction-count" id="count-roses">00</span><span>Roses</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-red" data-description="Dirigés par <span class='ttc-qeel-name ttc-qeel-name-red'>Helaena Targaryen</span> et <span class='ttc-qeel-name ttc-qeel-name-red'>Jacaerys Targaryen</span>, les Rouges défendent la légitimité de la couronne et l’unité de la <span class='ttc-qeel-name ttc-qeel-name-red'>Maison Targaryen</span>." href="https://the-throne-claimants.forumactif.com/g7-les-rouges"><span class="ttc-qeel-faction-count" id="count-rouges">00</span><span>Rouges</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-green" data-description="Dirigés par <span class='ttc-qeel-name ttc-qeel-name-green'>Ormund Hightower</span> et <span class='ttc-qeel-name ttc-qeel-name-green'>Daeron Targaryen</span>, les Verts défendent la succession traditionnelle, les lois et les anciennes coutumes des Sept Couronnes." href="https://the-throne-claimants.forumactif.com/g3-les-verts"><span class="ttc-qeel-faction-count" id="count-verts">00</span><span>Verts</span></a>
+          <a class="ttc-qeel-faction ttc-qeel-purple" data-description="Dirigés par les représentants des maisons <span class='ttc-qeel-name ttc-qeel-name-purple'>Belaerys</span> et <span class='ttc-qeel-name ttc-qeel-name-purple'>Aurion</span>, les Violets rassemblent les descendants et défenseurs de l’ancien héritage valyrien." href="https://the-throne-claimants.forumactif.com/g8-les-violets"><span class="ttc-qeel-faction-count" id="count-violets">00</span><span>Violets</span></a>
+        </div>
+        <div class="ttc-qeel-faction-description-wrap">
+          <div class="ttc-qeel-faction-description" id="ttc-qeel-faction-description" aria-live="polite">Survolez un groupe pour obtenir sa description.</div>
+        </div>
+      </section>
+
+      <script type="text/javascript">
+      (function () {
+        var description = document.getElementById("ttc-qeel-faction-description");
+        var factions = document.querySelectorAll(".ttc-qeel-faction[data-description]");
+        var defaultText = "Survolez un groupe pour obtenir sa description.";
+        if (!description) return;
+
+        factions.forEach(function (faction) {
+          faction.addEventListener("mouseenter", function () {
+            description.innerHTML = faction.getAttribute("data-description");
+          });
+          faction.addEventListener("mouseleave", function () {
+            description.textContent = defaultText;
+          });
+          faction.addEventListener("focus", function () {
+            description.innerHTML = faction.getAttribute("data-description");
+          });
+          faction.addEventListener("blur", function () {
+            description.textContent = defaultText;
+          });
+        });
+      })();
+      </script>
+    </div>
+  </main>
+</div>
+
+<!-- Changement de texte des informations du QEEL -->
+<script type="text/javascript">
+  $("#qeel_posts").html($("#qeel_posts").html().replace("Nos membres ont posté un total de", "").replace("message", "aventure"));
+  $("#qeel_members").html($("#qeel_members").html().replace("Nous avons", "").replace("membres enregistrés", "explorateurs"));
+  $("#total_users").html($("#total_users").html().replace("Il y a en tout", "").replace("::", " • "));
+  $("#total_users").html($("#total_users").html().replace("utilisateur en ligne", "Aventurier").replace("utilisateurs en ligne", "Aventuriers"));
+  $("#total_users").html($("#total_users").html().replace("Enregistrés", "Citoyens").replace("Enregistré", "Citoyen"));
+  $("#total_users").html($("#total_users").html().replace("Invisibles", "Fantômes").replace("Invisible", "Fantôme"));
+  $("#total_users").html($("#total_users").html().replace("Invités", "Visiteurs").replace("Invité", "Visiteur"));
+
+  /* Remplace le libellé Forumactif et retire ses <br> de séparation. Le libellé et le premier pseudo restent ainsi sur la même ligne. */
+  $("#online_users").html(function(_, html) {
+    return html
+      .replace(/^\s*(?:<br\s*\/?\s*>\s*)+/i, "")
+      .replace(/Utilisateurs\s+enregistrés\s*:/i, "Ils sont actuellement en ligne :")
+      .replace(/(?:<br\s*\/?\s*>\s*)+$/i, "");
+  });
+
+  $("#last_connected").html($("#last_connected").html().replace(/Membres connectés au cours des (24|72) dernières heures\s*:/i, "Membres connectés au cours des 72 dernières heures :"));
+
+  /* Personnalisation des anniversaires : les variables Forumactif génèrent des lignes de tableau. */
+  var $birthdayToday = $("#qeel-birthday-today");
+  var todayHtml = $birthdayToday.html();
+
+  if (/Aucun membre ne fête son anniversaire aujourd'hui/i.test($birthdayToday.text())) {
+    $birthdayToday.addClass("ttc-qeel-birthday-empty");
+    todayHtml = todayHtml.replace(
+      /Aucun membre ne fête son anniversaire aujourd'hui/i,
+      "Aucun anniversaire aujourd’hui. Nous souhaitons malgré tout une excellente journée à tous nos membres !"
+    );
+  } else if (/Membres fêtant leur anniversaire aujourd'hui\s*:/i.test(todayHtml)) {
+    todayHtml = todayHtml.replace(
+      /Membres fêtant leur anniversaire aujourd'hui\s*:/i,
+      "Joyeux anniversaire à "
+    );
+    todayHtml += "<br>Nous vous souhaitons une merveilleuse journée !";
+  }
+  $birthdayToday.html(todayHtml);
+
+  var $birthdayWeek = $("#qeel-birthday-week");
+  var weekHtml = $birthdayWeek.html();
+  if (/Aucun membre ne fête son anniversaire dans les 7 prochains jours/i.test($birthdayWeek.text())) {
+    $birthdayWeek.addClass("ttc-qeel-birthday-empty");
+  }
+  weekHtml = weekHtml.replace(
+    /Membres fêtant leur anniversaire dans les (\d+) prochains jours\s*:/i,
+    "Anniversaires à venir dans les $1 prochains jours :"
+  ).replace(
+    /Aucun membre ne fête son anniversaire dans les 7 prochains jours/i,
+    "Aucun autre anniversaire dans les 7 prochains jours."
+  );
+  $birthdayWeek.html(weekHtml);
+</script>
+
+<!-- Application directe des tailles des messages d'anniversaire, sans dépendance à une classe CSS ou à jQuery. -->
+<script type="text/javascript">
+(function () {
+  function enlargeEmptyBirthday(tableId, size, pattern) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+
+    var content = (table.textContent || "").replace(/\\s+/g, " ").trim();
+    if (!pattern.test(content)) return;
+
+    table.style.setProperty("font-size", size + "px", "important");
+    var elements = table.querySelectorAll("*");
+    for (var i = 0; i < elements.length; i++) {
+      elements[i].style.setProperty("font-size", size + "px", "important");
+    }
+  }
+
+  enlargeEmptyBirthday(
+    "qeel-birthday-today",
+    19,
+    /Aucun membre ne fête son anniversaire aujourd['’]hui|Aucun anniversaire aujourd['’]hui/i
+  );
+  enlargeEmptyBirthday(
+    "qeel-birthday-week",
+    16,
+    /Aucun membre ne fête son anniversaire dans les 7 prochains jours|Aucun autre anniversaire dans les 7 prochains jours/i
+  );
+})();
+</script>
+
+<!-- Conteneur des infos CB -->
+<!-- BEGIN switch_chatbox_activate -->
+  <div class="panel">
+    <div class="h3"><a href="{S_JOIN_CHAT}" target="ChatBox">{CHATBOX_NAME}</a></div>
+    {TOTAL_CHATTERS_ONLINE}&nbsp;:&nbsp;{CHATTERS_LIST}<br>
+    <!-- BEGIN switch_chatbox_popup -->
+    <div id="chatbox_popup"></div>
+    <script type="text/javascript">
+      insertChatBoxPopup('{disable_viewonline.switch_chatbox_activate.switch_chatbox_popup.U_FRAME_CHATBOX}', '{L_CLICK_TO_JOIN_CHAT}');
+    </script>
+    <!-- END switch_chatbox_popup -->
+  </div>
+<!-- END switch_chatbox_activate -->
+
+<!-- END disable_viewonline -->
+<!-- Fin du QEEL -->
+
+
+<!----------------------------------------------->
+<!-- CB (si affichée en bas) -------------->
+{CHATBOX_BOTTOM}
+
+
+
+{AUTO_DST}
