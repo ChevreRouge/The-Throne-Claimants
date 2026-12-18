@@ -76,7 +76,7 @@
 }
 /* Normalisation stricte des éléments générés par Forumactif */
 .navbar-center > li,
-.navbar-center > li > a.mainmenu {
+.navbar-center > li > a {
   position: static !important;
   inset: auto !important;
   top: auto !important;
@@ -105,7 +105,7 @@
   list-style: none !important;
   line-height: 1 !important;
 }
-.navbar-center > li > a.mainmenu {
+.navbar-center > li > a {
   display: inline-flex !important;
   align-items: center !important;
   align-self: center !important;
@@ -116,8 +116,8 @@
   line-height: 1 !important;
   white-space: nowrap !important;
 }
-.navbar-center > li > a.mainmenu img,
-.navbar-center > li > a.mainmenu i {
+.navbar-center > li > a img,
+.navbar-center > li > a i {
   display: none !important;
 }
 .navbar-center br { display: none !important; }
@@ -358,7 +358,7 @@ a.mainmenu img { display: none; }
 
 /* Hitbox verticale des liens : étendre uniquement les zones interactives */
 @media (min-width: 901px) {
-  .navbar-center > li > a.mainmenu {
+  .navbar-center > li > a {
     padding-top: 19px !important;
     padding-bottom: 19px !important;
     margin-top: -14px !important;
@@ -384,6 +384,11 @@ a.mainmenu img { display: none; }
 .navbar-center .ttc-nav-link:focus,
 .navbar-center .ttc-nav-link:focus-visible {
   border-radius: 0 !important;
+}
+.navbar-center .ttc-nav-link:hover,
+.navbar-center .ttc-nav-link:focus-visible {
+  color: var(--fond) !important;
+  background: var(--accent1) !important;
 }
 
 .navbar-right > .nav-dropdown > .dropdown-toggle,
