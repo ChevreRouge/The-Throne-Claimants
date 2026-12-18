@@ -367,7 +367,7 @@
   background: color-mix(in srgb, currentColor 30%, #000 70%);
   color: var(--textColor) !important;
   text-decoration: none !important;
-  font-family: var(--titlefont, "Cinzel", serif);
+  font-family: "Crimson Text", serif !important;
   font-size: 13px;
   font-weight: 700;
   transition: filter 0.2s ease, transform 0.2s ease;
