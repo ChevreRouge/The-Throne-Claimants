@@ -432,6 +432,11 @@
                 });
 
                 navList.querySelectorAll(":scope > li").forEach(function (item) {
+                  var directLink = item.querySelector(":scope > a");
+                  if (directLink) {
+                    directLink.classList.add("ttc-nav-link");
+                    item.classList.add("ttc-nav-item");
+                  }
                   Array.from(item.childNodes).forEach(function (node) {
                     if (node.nodeType === Node.TEXT_NODE && /^[\s\u00a0]*$/.test(node.nodeValue)) {
                       node.remove();
