@@ -231,7 +231,7 @@ body {
   padding: 0px 20px;
   justify-content: space-between;
   background: transparent;
-  z-index: 999;
+  z-index: 10001 !important;
 }
 
 /* Conteneur de switcheroo */
@@ -1180,13 +1180,16 @@ a.specials_links:empty {
 
 .navbar {
   position: fixed;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 100%;
+  height: 48px;
+  min-height: 48px;
   z-index: 10000 !important;
   background-color: var(--accent2);
-  padding: 10px 40px 10px 600px; 
+  padding: 0 28px 0 145px;
   display: flex;
-    flex-wrap: nowrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-start;
   box-sizing: border-box;
@@ -1200,8 +1203,9 @@ a.specials_links:empty {
   white-space: nowrap;
 }
 .navbar-right {
-  margin-left: auto;
+  margin-left: 24px;
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 10px;
   position: relative;
@@ -1272,16 +1276,19 @@ a.mainmenu img { display: none; }
 }
 
 .navbar-tagline {
-  position: fixed;
-  top: 15px;
-  left: 150px;
+  position: absolute;
+  top: 50%;
+  left: 145px;
+  transform: translateY(-50%);
   font-family: var(--font);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
   color: var(--textColor);
-  z-index: 500;
+  z-index: 1;
 }
 
 .tagline-username {
@@ -1297,16 +1304,18 @@ a.mainmenu img { display: none; }
 }
 
 .navbar-center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  left: auto;
+  transform: none;
   display: flex;
+  flex: 0 1 auto;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 12px;
   width: max-content;
   max-width: none;
+  margin-left: auto;
   white-space: nowrap;
   list-style: none;
 }
