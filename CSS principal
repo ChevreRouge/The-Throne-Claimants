@@ -1172,84 +1172,142 @@ a.specials_links:empty {
 /*** ------------------------------- ***/
 /*** BARRE DE NAVIGATION ----------- ***/
 
-/* Conteneur de la barre de nav */
+/* Conteneur de la barre de navigation */
 #fa_toolbar { display: none; }
 
 .navbar {
   position: fixed;
-  top: 0; left: 0;
+  inset: 0 0 auto 0;
   width: 100%;
+  min-height: 52px;
   z-index: 999;
-  background-color: var(--accent2);
-  padding: 10px 40px 10px 600px; 
-  display: flex;
-    flex-wrap: nowrap;
-  align-items: center;
-  justify-content: flex-start;
   box-sizing: border-box;
-  font-weight: 900;
-  border-bottom: 1px solid var(--fond);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 8px 28px 8px 150px;
+  margin: 0;
+  background: var(--accent2);
+  border-bottom: 1px solid var(--accent1);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+  font-weight: 700;
 }
 
-.navbar a,
-.navbar .dropdown-toggle,
-.navbar-right > * {
+/* Zone bienvenue à gauche */
+.navbar-left {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  min-width: 190px;
+  color: var(--fond);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
-.navbar-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  position: relative;
+.navbar-welcome { display: block; }
+.tagline-username {
+  color: var(--fond);
+  font-family: var(--titlefont);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
+/* Liens natifs Forumactif, centrés */
+.navbar-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: max-content;
+  max-width: calc(100% - 620px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+}
+.navbar-center > * { flex-shrink: 0; list-style: none; }
+.navbar-center br { display: none; }
+
+.navbar a,
+.navbar .dropdown-toggle {
+  color: var(--fond);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navbar a:hover {
+  color: var(--accent1);
+}
+
+/* Menus personnalisés à droite */
+.navbar-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
 .nav-dropdown {
   position: relative;
   list-style: none;
 }
-
-#dropdown-1, #dropdown-2 {
-  position: relative;
-  top: auto;
-  right: auto;
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 0;
 }
-
 .dropdown-menu {
   display: none;
   position: absolute;
-  top: 120%;
-  margin-top: 1px;
+  top: 100%;
   right: 0;
+  min-width: 190px;
+  max-height: 70vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
   background: var(--fond);
-  border-radius: 5px;
-  min-width: 160px;
-  z-index: 200;
-  padding: 5px 0;
-  border: var(--border);
+  color: var(--textColor);
+  border: 1px solid var(--mutedDark);
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .22);
+  z-index: 1000;
 }
-
-.dropdown-toggle { padding-bottom: 5px; }
-
-.nav-dropdown:hover .dropdown-menu {
-  display: flex;
-  flex-direction: column;
-}
-
-.dropdown-menu li { list-style: none; }
-
-.dropdown-menu a {
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu {
   display: block;
-  padding: 8px 12px;
-  white-space: nowrap;
-  color: inherit;
-  transition: .25s;
 }
-
-.dropdown-menu a:hover {
+.dropdown-menu li { list-style: none; }
+.navbar .dropdown-menu a {
+  display: block;
+  padding: 8px 14px;
+  color: var(--textColor);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.navbar .dropdown-menu a:hover {
   background: var(--mutedDark);
   color: var(--fond);
-  border-radius: 5px;
 }
 
 .navbar a[href^="/faq"],
@@ -1257,63 +1315,22 @@ a.specials_links:empty {
 .navbar a[href^="/groups"],
 .navbar a[href^="/images"] { display: none; }
 
-a.mainmenu { padding: 5px;}
-a.mainmenu:hover { background: var(--accent1); color: var(--fond); border-radius: 5px; }
+a.mainmenu { padding: 5px; }
+a.mainmenu:hover { color: var(--fond); }
 a.mainmenu img { display: none; }
 
-.module {
-  border-radius: 5px;
-  border: var(--border);
-  margin: 10px 0;
-  padding: 4px 8px;
+@media (max-width: 1250px) {
+  .navbar { gap: 12px; padding-left: 115px; padding-right: 18px; }
+  .navbar-left { min-width: auto; }
+  .navbar-center { position: static; transform: none; max-width: none; gap: 12px; }
+  .navbar-right { gap: 12px; }
+  .navbar a, .navbar .dropdown-toggle { font-size: 14px; }
 }
-
-.navbar-tagline {
-  position: fixed;
-  top: 15px;
-  left: 150px;
-  font-family: var(--font);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 13px;
-  color: var(--textColor);
-  z-index: 500;
-}
-
-.tagline-username {
-  font-family: var(--titlefont);
-  text-transform: none;
-  color: var(--fond);
-  font-size: 15px;
-}
-
-@media (max-width: 1100px) {
-  .navbar-center { gap: 10px; font-size: 14px; }
-  .navbar-tagline { display: none; }
-}
-
-.navbar-center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  width: max-content;
-  max-width: none;
-  white-space: nowrap;
-  list-style: none;
-}
-
-.navbar-center > * {
-  flex-shrink: 0;
-}
-
-.navbar-center br {
-  display: none;
+@media (max-width: 900px) {
+  .navbar { position: relative; flex-wrap: wrap; justify-content: center; padding: 10px 12px; }
+  .navbar-left { display: none; }
+  .navbar-center { order: 1; flex-wrap: wrap; justify-content: center; }
+  .navbar-right { order: 2; margin: 0; flex-wrap: wrap; justify-content: center; }
 }
 
 /*** ------------------------------- ***/
