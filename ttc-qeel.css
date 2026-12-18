@@ -44,16 +44,9 @@
   padding: 8px;
 }
 
-.ttc-qeel-welcome-heading {
-  text-align: center;
-  font-family: "Manufacturing Consent", serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  line-height: 1.35;
-}
-
 .ttc-qeel-welcome-subtitle {
+  position: relative;
+  top: -20px;
   margin: 3px 0 12px;
   text-align: center;
   color: var(--accent3);
