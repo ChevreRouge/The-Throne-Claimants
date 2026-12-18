@@ -1,17 +1,13 @@
-/* Cible .adminlink : classe réellement présente dans le HTML rendu par Forumactif.
-   THE THRONE CLAIMANTS — Alignement des commandes de forum et d'administration
-   Chaque commande est centrée dans sa propre colonne, sans modifier les autres liens_bar.
-*/
+/* THE THRONE CLAIMANTS — Alignement des commandes et du pied de page */
 
-/* Barres haut et bas des pages de forum */
+/* Barres d'actions des forums */
 #main-content .forum-actions-bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   justify-items: center;
   gap: 12px;
 }
-
 #main-content .forum-actions-bar > a,
 #main-content .forum-actions-bar > span {
   float: none !important;
@@ -20,43 +16,73 @@
   text-align: center;
 }
 
-/* Le conteneur Forumactif ne doit pas être traité comme un bouton.
-   Neutralise les styles de panneau éventuels appliqués par le thème ou Forumactif. */
-#page-footer .adminlink {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+/* Panneau d'administration : le conteneur occupe toute la largeur
+   et centre directement le ou les liens, sans dépendre de <center>. */
+#page-footer > .adminlink {
+  display: flex !important;
+  flex: 0 0 100%;
+  justify-content: center !important;
+  align-items: center !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  clear: both;
+  margin: 0 auto 12px !important;
   padding: 0 !important;
-  min-height: 0 !important;
-  height: auto !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+#page-footer > .adminlink > center {
+  display: contents !important;
+}
+#page-footer > .adminlink a {
+  display: inline-block !important;
+  float: none !important;
+  position: static !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  text-align: center !important;
 }
 
-/* Liens d'administration :
-   les liens visibles se partagent la largeur disponible.
-   Un lien unique est donc centré dans tout le bandeau ;
-   deux liens sont centrés chacun dans une moitié. */
-#page-footer .adminlink > center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Pied de page : Accueil reste à gauche, crédits/liens Forumactif à droite.
+   Le flottement global de .right est neutralisé uniquement dans cette barre. */
+#page-footer > #bottom.links_bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  box-sizing: border-box;
   width: 100%;
-  gap: 12px;
 }
-
-#page-footer .adminlink > center > a {
-  flex: 0 0 auto;
-  width: auto;
-  min-width: 0;
-  margin: 0;
-  text-align: center;
+#page-footer > #bottom.links_bar > a.specials_links {
   display: inline-block;
+  flex: 0 0 auto;
+  float: none !important;
+  margin: 0;
+}
+#page-footer > #bottom.links_bar > .right {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  float: none !important;
+  margin-left: auto;
+  text-align: right;
 }
 
 @media (max-width: 600px) {
-  #main-content .forum-actions-bar {
-    gap: 8px;
+  #main-content .forum-actions-bar { gap: 8px; }
+  #page-footer > #bottom.links_bar {
+    justify-content: center !important;
   }
-  #page-footer .adminlink > center {
-    gap: 8px;
+  #page-footer > #bottom.links_bar > .right {
+    justify-content: center;
+    margin-left: 0;
+    text-align: center;
   }
 }
