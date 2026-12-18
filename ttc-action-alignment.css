@@ -12,6 +12,11 @@ body {
   font-size: var(--medium-size);
 }
 
+/* Le conteneur du pied de page doit laisser apparaître le fond général du forum. */
+#page-footer {
+  background: transparent !important;
+}
+
 /* Barres d'actions des forums : commandes aux deux extrémités. */
 #main-content .forum-actions-bar {
   display: flex;
