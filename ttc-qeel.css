@@ -92,7 +92,7 @@
 
 [data-color-scheme="light"] .ttc-qeel-portrait-frame,
 :root:not([data-color-scheme="dark"]) .ttc-qeel-portrait-frame {
-  content: url("https://i.postimg.cc/L8jMjdVm/Cadre-de-banniere-medievale-pour-avatar.png");
+  content: url("https://i.postimg.cc/bNw1W858/cadre-clair-avatar-nouveau-membre.png");
 }
 
 .ttc-qeel-portrait #lastuser_avatar {
@@ -117,7 +117,7 @@
 
 .ttc-qeel-newest {
   position: absolute;
-  z-index: 3;
+  z-index: 1;
   right: 0;
   bottom: 0;
   left: 0;
