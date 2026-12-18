@@ -378,6 +378,21 @@
   text-align: justify;
 }
 
+
+/* Noms propres dans les descriptions : couleur de leur faction, selon le thème. */
+.ttc-qeel-name { font-weight: 700; }
+.ttc-qeel-name-blue { color: var(--bleu); }
+.ttc-qeel-name-pink { color: var(--rose); }
+.ttc-qeel-name-red { color: var(--rouge); }
+.ttc-qeel-name-green { color: var(--vert); }
+.ttc-qeel-name-purple { color: var(--violet); }
+
+[data-color-scheme="dark"] .ttc-qeel-name-blue { color: #77a9d2; }
+[data-color-scheme="dark"] .ttc-qeel-name-pink { color: #d58ba9; }
+[data-color-scheme="dark"] .ttc-qeel-name-red { color: #d46b73; }
+[data-color-scheme="dark"] .ttc-qeel-name-green { color: #91b48a; }
+[data-color-scheme="dark"] .ttc-qeel-name-purple { color: #b18acb; }
+
 .ttc-qeel-faction {
   display: flex;
   min-width: 0;
