@@ -2633,3 +2633,14 @@
     height: 100% !important;
   }
 }
+
+
+/* TTC — Titres de la page d'accueil en bleu sombre, pour contraster avec les panneaux rouges. */
+#ttc-pa .ttc-panel > h2,
+#ttc-pa .ttc-actor-group h3 {
+  color: var(--accent2) !important;
+  -webkit-text-fill-color: var(--accent2) !important;
+}
+#ttc-pa .ttc-partners-label {
+  color: var(--accent2) !important;
+}
