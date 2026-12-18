@@ -12,18 +12,18 @@ body {
   font-size: var(--medium-size);
 }
 
-/* Barres d'actions des forums */
+/* Barres d'actions des forums : commandes aux deux extrémités. */
 #main-content .forum-actions-bar {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   align-items: center;
-  justify-items: center;
+  justify-content: space-between;
   gap: 12px;
 }
+
 #main-content .forum-actions-bar > a,
 #main-content .forum-actions-bar > span {
   float: none !important;
-  justify-self: center;
+  flex: 0 0 auto;
   margin: 0;
-  text-align: center;
+  text-align: initial;
 }
