@@ -1,5 +1,17 @@
 /* THE THRONE CLAIMANTS — Alignement des commandes et du pied de page */
 
+/* Harmonisation de la typographie de base avec le forum actif.
+   Ces règles sont chargées après la feuille native Forumactif. */
+html {
+  font-family: "Times New Roman", serif;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--medium-size);
+}
+
 /* Barres d'actions des forums */
 #main-content .forum-actions-bar {
   display: grid;
