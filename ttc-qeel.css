@@ -64,8 +64,13 @@
 
 .ttc-qeel-portrait {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 290px;
+  flex: 0 0 auto;
+  align-self: center;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 5 / 8;
   overflow: hidden;
   border: 1px solid var(--muted);
   border-radius: 4px;
@@ -362,13 +367,11 @@
 @media (max-width: 760px) {
   .ttc-qeel { grid-template-columns: minmax(0, 1fr); }
   .ttc-qeel-sidebar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); align-items: stretch; }
-  .ttc-qeel-portrait { min-height: 260px; }
   .ttc-qeel-credits { align-self: center; padding: 8px; }
   .ttc-qeel-lower { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 480px) {
   .ttc-qeel-sidebar { grid-template-columns: minmax(0, 1fr); }
-  .ttc-qeel-portrait { min-height: 330px; }
   .ttc-qeel-faction-grid { grid-template-columns: minmax(0, 1fr); }
 }
