@@ -330,7 +330,7 @@ a:hover {
 
 h1, h1.page-title {
   font-family: var(--titlefont);
-  background: var(--accent3);
+  background: var(--titleGradient);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -1206,7 +1206,7 @@ a.specials_links:empty {
 
 .cate_title h2 {
   font-family: var(--titlefont);
-  background: var(--titleGradient);
+  background: var(--accent3);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
