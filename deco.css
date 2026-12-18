@@ -34,7 +34,6 @@ tw:hover {
   filter: blur(0);
 }
 
-.navbar-center,
 .navbar-center * {
   position: static !important;
   float: none !important;
@@ -47,7 +46,6 @@ tw:hover {
 }
 
 .navbar-center {
-  position: static !important;
   display: flex !important;
   flex-wrap: nowrap;
   align-items: center;
