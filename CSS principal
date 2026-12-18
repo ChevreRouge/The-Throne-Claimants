@@ -92,7 +92,7 @@
   --categories: #470000;
   --fond: #1A0000;
   --boxcol: #2E0000;
-  --forums: #1A0000;
+  --forums: #192A43;
 
   /* Tons secondaires : rouge profond et bleu acier ponctuel */
   --muted: #401014;
@@ -330,7 +330,7 @@ a:hover {
 
 h1, h1.page-title {
   font-family: var(--titlefont);
-  background: var(--titleGradient);
+  background: var(--accent3);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -1349,7 +1349,7 @@ a.specials_links:empty {
 a.forumtitle {
   font-size: 20px;
   font-family: var(--titlefont);
-  color: var(--accent3);
+  color: var(--accent1);
 }
 
 .forum_content {
