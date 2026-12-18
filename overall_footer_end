@@ -86,7 +86,7 @@ $(document).ready(function() {
   
   
 <!-- WOMBAT plugin : https://blankthemerpg.forumactif.com/t74-wombat -->
-<script src="https://cdn.jsdelivr.net/gh/caezd/wombat/dist/wombat.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e92c76667ca411e8c682110cc049346fcf1d0d9b/wombat.min.js"></script>
 
 <script>
 function getLoggedInUsername() {
@@ -137,8 +137,8 @@ new Wombat({
 
 <!-- SWITCHEROO plugin : https://blankthemerpg.forumactif.com/t36-switcheroo -->
 <!-- Monomer.js et Switcheroo.js -->
-<script src="https://cdn.jsdelivr.net/gh/caezd/switcheroo@1.1-beta/monomer.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/caezd/switcheroo@1.1-beta/switcheroo.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e92c76667ca411e8c682110cc049346fcf1d0d9b/monomer.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e92c76667ca411e8c682110cc049346fcf1d0d9b/switcheroo.js"></script>
 
 <!-- Script qui permet d'initialiser le plugin -->
 <script>
@@ -193,7 +193,7 @@ new Wombat({
 </script>
 
 <!-- NOTIFFIN plugin : https://blankthemerpg.forumactif.com/t203-notiffi -->
-<script src="https://cdn.jsdelivr.net/gh/Kim-Bnx/Notiffi@main/notiffi/notiffi.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e92c76667ca411e8c682110cc049346fcf1d0d9b/notiffi.min.js"></script>
 <!-- Initialisation de Notiffi -->
 <script>Notiffi.init()</script>
   
