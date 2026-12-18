@@ -272,7 +272,7 @@ a.mainmenu img { display: none; }
   color: var(--fond) !important;
   border: 0 !important;
   outline: none;
-  border-radius: 5px !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
   font-family: "Crimson Text", serif !important;
   font-size: 15px !important;
@@ -286,7 +286,7 @@ a.mainmenu img { display: none; }
   color: var(--fond) !important;
   background: var(--accent1) !important;
   outline: none !important;
-  border-radius: 5px !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
 }
 
@@ -378,7 +378,9 @@ a.mainmenu img { display: none; }
   display: inline-flex !important;
   align-items: center !important;
   box-sizing: border-box !important;
+  background-color: transparent !important;
   border-radius: 0 !important;
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease !important;
 }
 .navbar-center .ttc-nav-link:hover,
 .navbar-center .ttc-nav-link:focus,
@@ -396,6 +398,9 @@ a.mainmenu img { display: none; }
 .navbar-right > .nav-dropdown > .dropdown-toggle:focus,
 .navbar-right > .nav-dropdown > .dropdown-toggle:focus-visible {
   border-radius: 0 !important;
+}
+.navbar-right > .nav-dropdown > .dropdown-toggle {
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease !important;
 }
 
 @media (min-width: 901px) {
