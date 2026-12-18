@@ -14,32 +14,32 @@
 /* VARIABLE DU MODE DE BASE (ici clair) */
 :root {
   color-scheme: light;
-  
-  /*Couleurs principales*/
+
+  /* Banniere claire : mauve dominant, vert en seconde couleur */
   --header: url('https://i.postimg.cc/hjYTR8gw/bannierebalclair.png');
   --images: url('https://www.transparenttextures.com/patterns/dark-stripes-light.png');
-  --bg: #E8DFE8;
-  --bg1: #E5D9E7;
-  --bg2: #FBF8F5;
-  --categories: #E9DFE9;
-  --fond: #F7F2F5;
-  --boxcol: #EFE7EE;
-  --forums: #E4E9E1;
+  --bg: #F5EFF5;
+  --bg1: #EDE5EE;
+  --bg2: #FBF8FA;
+  --categories: #EAD9E9;
+  --fond: #F5EFF5;
+  --boxcol: #FBF8FA;
+  --forums: #EDE5EE;
 
-  /* Couleurs secondaires : bronze pour les contours, vert forêt pour les repères */
-  --muted: #C9B6C8;
-  --mutedDark: #967044;
-  --mutedDarker: #31583B;
+  /* Tons secondaires : mauves doux et verts naturels */
+  --muted: #D7C8D8;
+  --mutedDark: #824D8D;
+  --mutedDarker: #3E6246;
 
-  /* Accents repris directement de la bannière */
-  --accent1: #C080C0;
-  --accent2: #967044;
-  --accent3: #31583B;
+  /* Accents : mauve principal, vert secondaire, bronze décoratif */
+  --accent1: #A967AA;
+  --accent2: #66866A;
+  --accent3: #967253;
 
   /* Texte et titres */
-  --textColor: #302733;
-  --textAccent2: #302733;
-  --titleGradient: linear-gradient(90deg, #C080C0 0%, #967044 58%, #31583B 100%);
+  --textColor: #332B36;
+  --textAccent2: #332B36;
+  --titleGradient: linear-gradient(90deg, #A967AA 0%, #824D8D 48%, #66866A 100%);
   
   /*Groupe*/
   --bleu: #2B5490;
@@ -56,7 +56,7 @@
   --reserv: #065A80;
   
   /*Border*/
-  --border: 1px solid #C7B5C4;
+  --border: 1px solid #D7C8D8;
   
   /* Typographie */
   --large-size: 16px;
@@ -64,13 +64,13 @@
   --font: 'Crimson Text';
   --titlefont: 'Manufacturing Consent';
   
-  --neutral: #E8DFE8;    
-  --neutralDark: #B8A7B8;
-  --neutralDarker: #796779;
+  --neutral: #F5EFF5;
+  --neutralDark: #D7C8D8;
+  --neutralDarker: #756B79;
 
-  --textColorAccent: #302733;
+  --textColorAccent: #332B36;
 
-  --shadowBox: 0 0 20px #3B283B18;
+  --shadowBox: 0 0 20px #49334A18;
 
   --normal-size: 14px;
   --medium-size: 16px;
@@ -85,28 +85,29 @@
   color-scheme: dark;
   --header: url('https://i.postimg.cc/NMnmv8YW/bannierebalsombre.png');
   --images: url('https://www.transparenttextures.com/patterns/dark-stripes.png');
-  --bg: #150E20;          
-  --bg1: #241A36;
-  --bg2: #0A0610;
-  --categories: #241A36;
-  --fond: #120C1A;
-  --boxcol: #241A36;
-  --forums: #1B1428;
-  
-  /*Couleurs secondaire*/
-  --muted: #64578A;       
-  --mutedDark: #3A2C52;    
-  --mutedDarker: #B8A5E0;  
-  
-  /*Accent*/
-  --accent1: #3F7A4F;     
-  --accent2: #7D5F22;   
-  --accent3: #E2C06B;     
-  
-  /*Texte*/
-  --textColor: #F2EEF7;
-  --textAccent2: #F4EFF9;
-  --titleGradient: linear-gradient(90deg, #C3A8F2, #E8B4C6, #E6C36A);
+  /* Banniere sombre : rouge dominant, bleu nuit en seconde couleur */
+  --bg: #111827;
+  --bg1: #1B2638;
+  --bg2: #252C3B;
+  --categories: #341A25;
+  --fond: #111827;
+  --boxcol: #1B2638;
+  --forums: #252C3B;
+
+  /* Tons secondaires : bleu acier et gris bleuté */
+  --muted: #3A3440;
+  --mutedDark: #293E5B;
+  --mutedDarker: #B8BEC9;
+
+  /* Accents : rouge principal, bleu secondaire, or décoratif */
+  --accent1: #941725;
+  --accent2: #192A43;
+  --accent3: #C6A36B;
+
+  /* Texte et titres */
+  --textColor: #F1EDF0;
+  --textAccent2: #F1EDF0;
+  --titleGradient: linear-gradient(90deg, #941725 0%, #64101B 48%, #293E5B 100%);
   
   /*Groupe*/
   --bleu: #8FB0EA;
@@ -123,7 +124,7 @@
   --reserv: #4FC8FF;
   
   /*Border*/
-  --border: 1px solid #8A7BB0;
+  --border: 1px solid #293E5B;
   
   /* Typographie */
   --large-size: 16px;
@@ -131,7 +132,7 @@
   --font: 'Crimson Text';
   --titlefont: 'Manufacturing Consent';
 
-  --shadowBox: 0 0 20px #23265730;
+  --shadowBox: 0 0 20px #070D1838;
 
 }
 
