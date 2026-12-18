@@ -20,7 +20,7 @@
    l'effet de texte transparent appliqué globalement aux balises h2. */
 .ttc-qeel h2 {
   font-family: "Crimson Text", serif !important;
-  color: var(--textColor) !important;
+  color: var(--accent2) !important;
   -webkit-text-fill-color: currentColor !important;
   background: none;
   -webkit-background-clip: border-box;
@@ -51,7 +51,7 @@
   top: -10px;
   margin: 3px 0 12px;
   text-align: center;
-  color: var(--accent3);
+  color: var(--accent2);
   font-size: 17px;
   letter-spacing: 3px;
   opacity: 1;
@@ -123,7 +123,7 @@
   overflow: hidden;
   background: rgba(0, 0, 0, 0.72) !important;
   background-color: rgba(0, 0, 0, 0.72) !important;
-  color: #fff;
+  color: var(--accent3);
   text-align: center;
   font-family: "Manufacturing Consent", serif;
   font-size: clamp(16px, 1.7vw, 24px);
@@ -209,8 +209,8 @@
   border: 1px solid var(--muted);
   border-radius: 5px;
   background: var(--fond);
-  color: var(--accent3) !important;
-  -webkit-text-fill-color: var(--accent3) !important;
+  color: var(--accent2) !important;
+  -webkit-text-fill-color: var(--accent2) !important;
   background: var(--fond);
   text-align: center;
   text-decoration: none !important;
