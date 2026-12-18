@@ -81,14 +81,27 @@
 
 /* Menus personnalisés à droite */
 .navbar-right {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%);
+  height: auto;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 18px;
-  margin: 0 0 0 auto;
+  margin: 0;
   padding: 0;
+  line-height: 1;
   list-style: none;
+}
+.navbar-right > .nav-dropdown {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
 }
 .nav-dropdown {
   position: relative;
