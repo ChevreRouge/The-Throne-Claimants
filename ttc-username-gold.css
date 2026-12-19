@@ -1,5 +1,5 @@
-/* THE THRONE CLAIMANTS — Pseudo connecté : dégradé or d'origine avec relief bombé.
-   Ciblage exclusif du pseudo ; « Bienvenue » reste en or uni. */
+/* THE THRONE CLAIMANTS — Typographie or métallique du pseudo connecté.
+   Cible uniquement le nom du membre : le texte « Bienvenue » reste inchangé. */
 .navbar .navbar-welcome > .tagline-username {
   color: #E8C879 !important;
   background-image: linear-gradient(
@@ -16,10 +16,6 @@
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   text-shadow:
-    0 -1px 0 rgba(255, 239, 190, .62),
-    0 1px 0 rgba(120, 78, 22, .72),
-    0 2px 0 rgba(91, 57, 15, .62),
-    0 3px 1px rgba(52, 34, 12, .34),
-    0 4px 5px rgba(28, 20, 10, .28),
+    0 1px 0 rgba(91, 61, 20, .30),
     0 0 7px rgba(238, 198, 108, .16) !important;
 }
