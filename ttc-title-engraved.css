@@ -4,7 +4,7 @@
 
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap {
-  -webkit-text-stroke: .45px rgba(255, 255, 255, .92) !important;
+  -webkit-text-stroke: 1.15px rgba(255, 255, 255, .96) !important;
   paint-order: stroke fill !important;
   text-shadow: none !important;
   filter: none !important;
