@@ -70,19 +70,6 @@
     0 0 8px rgba(201, 154, 104, .24) !important;
 }
 
-/* QEEL — fond du bandeau du dernier membre : même transparence dans les deux thèmes.
-   Le pseudo conserve son style typographique propre, sans effet ajouté ici. */
-.ttc-qeel-newest {
-  background: rgba(0, 0, 0, .46) !important;
-  background-color: rgba(0, 0, 0, .46) !important;
-}
-
-/* QEEL — opacité du pseudo : texte pleinement opaque, seul le fond est translucide. */
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest a {
-  opacity: 1 !important;
-}
-
 /* QEEL — le titre « Qui est en ligne ? » reçoit directement le bronze sur son texte.
    Le fond du bandeau reste indépendant du dégradé typographique. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title {
