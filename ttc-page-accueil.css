@@ -533,7 +533,7 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-nav a:hover {
 #ttc-pa .ttc-partner-track.is-overflow { animation: ttcPartnerFlow 34s linear infinite; }
 #ttc-pa .ttc-partner-window:hover .ttc-partner-track { animation-play-state: paused; }
 #ttc-pa .ttc-partner-track a { display: block; flex: 0 0 100px; height: 42px; overflow: hidden; }
-#ttc-pa .ttc-partner-track img { width: 100%; height: 100%; object-fit: cover; }
+#ttc-pa .ttc-partner-track img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 @keyframes ttcPartnerFlow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes ttcCurtain {
   from { opacity: 0; clip-path: inset(0 100% 0 0); }
