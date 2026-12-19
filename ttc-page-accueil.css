@@ -2769,3 +2769,16 @@
     overflow-y: visible !important;
   }
 }
+
+
+/* TTC — Fiche staff ouverte : les étiquettes restent ancrées en haut
+   de leur zone et défilent à l'intérieur lorsque la colonne se rétrécit. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags-scroll {
+    align-items: flex-start !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: var(--pa-gold) rgba(0,0,0,.22) !important;
+  }
+}
