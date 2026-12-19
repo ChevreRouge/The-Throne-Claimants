@@ -299,8 +299,9 @@
 .ttc-qeel-left-lower {
   display: grid;
   min-width: 0;
-  grid-template-rows: auto auto;
-  align-content: start;
+  align-self: stretch;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
   gap: 10px;
 }
 
@@ -324,27 +325,39 @@
 }
 
 .ttc-qeel-birthdays {
-  padding-bottom: 5px;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  padding-bottom: 13px;
 }
 
 .ttc-qeel-birthdays h2 {
-  height: 32px;
-  margin: 0;
-  padding: 0;
+  display: flex;
+  flex: 0 0 42px;
+  height: 42px;
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
+  margin: 0 0 10px;
+  padding: 0 0 8px;
   text-align: center;
 }
 
 .ttc-qeel-birthdays-content {
-  max-height: 76px;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
   overflow-x: hidden;
   overflow-y: auto;
-  text-align: justify;
-  padding: 8px;
-  border: 1px solid var(--muted);
+  padding: 10px 12px;
+  border: 1px solid rgba(160, 145, 190, 0.28);
   border-radius: 4px;
   background: var(--fond);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: justify;
+  text-justify: inter-word;
+  overflow-wrap: anywhere;
   scrollbar-width: thin;
   scrollbar-color: var(--muted) transparent;
 }
