@@ -41,21 +41,6 @@ a.forumtitle:focus,
     0 0 8px rgba(238, 198, 108, .24) !important;
 }
 
-/* Le QEEL conserve ses fonds de panneau derrière le texte métallisé. */
-.ttc-qeel-newest {
-  background-image:
-    var(--ttc-title-gold-gradient),
-    linear-gradient(rgba(0, 0, 0, .72), rgba(0, 0, 0, .72)) !important;
-  background-clip: text, padding-box !important;
-  -webkit-background-clip: text, padding-box !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  text-shadow:
-    0 1px 0 rgba(75, 48, 12, .38),
-    0 -1px 0 rgba(255, 250, 220, .30),
-    0 0 8px rgba(238, 198, 108, .24) !important;
-}
-
 .ttc-qeel-title {
   background-image:
     var(--ttc-title-gold-gradient),
@@ -115,12 +100,8 @@ a.forumtitle:focus,
     0 0 8px rgba(238, 198, 108, .24) !important;
 }
 
-/* QEEL — appliquer le dégradé au lien du dernier membre lui-même. */
-.ttc-qeel .ttc-qeel-newest a,
-.ttc-qeel .ttc-qeel-newest a:link,
-.ttc-qeel .ttc-qeel-newest a:visited,
-.ttc-qeel .ttc-qeel-newest a:hover,
-.ttc-qeel .ttc-qeel-newest a:focus,
+/* QEEL — le titre « Qui est en ligne ? » conserve son dégradé métallisé.
+   Le pseudo du dernier membre n'est volontairement pas inclus. */
 .ttc-qeel .ttc-qeel-title,
 .ttc-qeel .ttc-qeel-title:link,
 .ttc-qeel .ttc-qeel-title:visited,
