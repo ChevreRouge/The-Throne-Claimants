@@ -40,7 +40,7 @@
   flex: 1 1 auto;
   min-height: 0;
   flex-direction: column;
-  padding: 8px 8px 54px;
+  padding: 8px 8px 24px;
   border: 1px solid var(--muted);
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.12);
@@ -321,6 +321,16 @@
   background: var(--fond);
   font-size: 13px;
   font-weight: 700;
+}
+
+.ttc-qeel-birthdays {
+  padding-bottom: 5px;
+}
+
+.ttc-qeel-birthdays h2 {
+  height: 26px;
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
 .ttc-qeel-birthday-table {
