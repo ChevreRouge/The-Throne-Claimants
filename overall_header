@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@396ba3eeb38d55c1d4a4fa7b9fcbc08947b884b5/ttc-action-alignment.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@82cd780dc45af6ebb034cd66b26d02ee16e0b1e5/ttc-navigation.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a0d221763d8cc3f01ed6278e24bc5bf90c06568b/ttc-category-accents.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@04a0b4dafdd285606d389a531a8cdfbfbe35f8ad/ttc-dragon-scales.css">
 	<link rel="search" type="application/opensearchdescription+xml" href="/improvedsearch.xml" title="{SITENAME}"/>
 	<link rel="search" type="application/opensearchdescription+xml" href="{URL_BOARD_DIRECTORY}/search/improvedsearch.xml" title="{SEARCH_FORUMS}"/>
 	<script src="{JQUERY_PATH}" type="text/javascript"></script>
