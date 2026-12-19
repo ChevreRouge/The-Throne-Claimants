@@ -2670,3 +2670,36 @@
   color: #71A3B0 !important;
   -webkit-text-fill-color: #71A3B0 !important;
 }
+
+
+/* Harmonisation finale des couleurs de la page d'accueil */
+#ttc-pa .ttc-panel {
+  background: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Titres des deux groupes d'acteurs : même bleu que les autres titres de panneaux. */
+#ttc-pa .ttc-actor-group h3 {
+  color: #8EB9FA !important;
+  -webkit-text-fill-color: #8EB9FA !important;
+}
+
+/* Le sous-titre des portraits reprend exactement la couleur du sous-titre du staff. */
+#ttc-pa .ttc-actor-group h3 small {
+  color: var(--pa-muted) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Rôles du staff et rôle affiché dans la fiche ouverte : doré. */
+#ttc-pa .ttc-staff-member small,
+#ttc-pa .ttc-detail-role {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
+  opacity: 1;
+}
+
+/* Date et lune : dorées ensemble. */
+#ttc-pa .ttc-date strong,
+#ttc-pa .ttc-moon {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
+}
