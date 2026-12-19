@@ -12,12 +12,16 @@
   background-color: #f58e8e !important;
 }
 
-/* TTC — Fond des panneaux de forum : même teinte que la barre de navigation. */
-.category .cat_p1 {
+/* TTC — Inversion des fonds : cadre extérieur bleu navigation, panneaux intérieurs bleu-gris. */
+.category {
   background: var(--accent2) !important;
+}
+
+.category .cat_p1 {
+  background: var(--mutedDark) !important;
 }
 
 /* TTC — Panneau du dernier message : même fond que la navigation. */
 .category .cat_p2 .forum_lastpost {
-  background: var(--accent2) !important;
+  background: var(--mutedDark) !important;
 }
