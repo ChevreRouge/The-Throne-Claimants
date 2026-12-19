@@ -1,8 +1,7 @@
-/* TTC — Variante intermédiaire : base de l'option 1, avec un fin relief intérieur révélé par la lumière. */
+/* TTC — Option 1 : acier bleuté qui s'adoucit vers l'extérieur. */
 #header {
   position: relative !important;
   border: 10px solid var(--accent2) !important;
-  border-radius: 10px !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .10),
     inset 0 -1px 0 rgba(0, 0, 0, .14),
@@ -10,7 +9,6 @@
     0 8px 20px rgba(0, 0, 0, .08) !important;
 }
 
-/* Liseré extérieur doux, repris de l'option 1. */
 #header::after {
   content: "";
   position: absolute;
@@ -30,20 +28,4 @@
   mask-composite: exclude;
   pointer-events: none;
   z-index: 5;
-}
-
-/* Très fin filet intérieur : un reflet sur l'arête, comme un relief sous la peinture. */
-#header::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  box-sizing: border-box;
-  border: 1px solid rgba(190, 215, 240, .42);
-  border-radius: 5px;
-  box-shadow:
-    0 0 3px rgba(150, 195, 235, .20),
-    inset 0 1px 2px rgba(255, 255, 255, .22),
-    inset 0 -1px 2px rgba(0, 0, 0, .28);
-  pointer-events: none;
-  z-index: 6;
 }
