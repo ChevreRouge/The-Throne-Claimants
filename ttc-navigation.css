@@ -474,3 +474,17 @@ a.mainmenu img { display: none; }
 @media (min-width: 901px) and (max-width: 1250px) {
   .navbar-center { --ttc-nav-gap: 10px; }
 }
+
+/* TTC — Couleurs fixes des textes de navigation */
+.navbar,
+.navbar * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* Seule exception : le message de bienvenue et le nom du membre. */
+.navbar .navbar-welcome,
+.navbar .navbar-welcome * {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
+}
