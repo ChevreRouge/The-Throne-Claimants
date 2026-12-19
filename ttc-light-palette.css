@@ -10,14 +10,14 @@
   --accent3: #A87945; /* Bronze */
 
   /* Fonds clairs et surfaces */
-  --bg: #F5EFF5;
-  --bg1: #EDE5EE;
-  --bg2: #FBF8FA;
-  --categories: #EAD9E9;
-  --fond: #F5EFF5;
-  --boxcol: #FBF8FA;
-  --forums: #EDE5EE;
-  --muted: #D7C8D8;
+  --bg: #D8BEDC;
+  --bg1: #E2CDE5;
+  --bg2: #E9DCEB;
+  --categories: #D9BFDD;
+  --fond: #DCC5DF;
+  --boxcol: #E4D0E7;
+  --forums: #E0CBE3;
+  --muted: #C5A7CA;
   --mutedDark: #DCE8D8;
   --mutedDarker: #486B43;
 
@@ -26,8 +26,8 @@
   --textAccent2: #332B36;
   --titleGradient: linear-gradient(90deg, #9857A1 0%, #77427F 48%, #72A365 100%);
   --border: 1px solid #D7C8D8;
-  --neutral: #F5EFF5;
-  --neutralDark: #D7C8D8;
+  --neutral: #D8BEDC;
+  --neutralDark: #C5A7CA;
   --neutralDarker: #756B79;
   --textColorAccent: #332B36;
   --shadowBox: 0 0 20px #49334A18;
@@ -179,6 +179,31 @@
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-moon {
   color: #A87945 !important;
   -webkit-text-fill-color: #A87945 !important;
+}
+
+
+/* Surfaces QEEL : voile mauve visible, sans assombrir le thème clair. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel-welcome,
+:root:not([data-color-scheme="dark"]) .ttc-qeel-credits {
+  background: color-mix(in srgb, var(--accent1) 16%, var(--fond)) !important;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-qeel-panel,
+:root:not([data-color-scheme="dark"]) .ttc-qeel-credits-content {
+  background-color: color-mix(in srgb, var(--accent1) 9%, var(--fond)) !important;
+}
+
+/* PA : les panneaux et le fond principal doivent assumer leur teinte mauve. */
+:root:not([data-color-scheme="dark"]) #ttc-pa {
+  background: color-mix(in srgb, var(--accent1) 12%, var(--pa-bg)) !important;
+  border-color: color-mix(in srgb, var(--accent1) 34%, var(--pa-line)) !important;
+}
+
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-staff-panel,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-tags-scroll {
+  background-color: color-mix(in srgb, var(--accent1) 10%, var(--pa-panel)) !important;
 }
 
 /* QEEL : titres verts, éléments nobles et reflets en bronze. */
