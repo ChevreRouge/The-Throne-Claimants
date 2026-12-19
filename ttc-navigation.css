@@ -227,6 +227,8 @@ a.mainmenu img { display: none; }
   .navbar-right { gap: 12px; }
   .navbar a,
   .navbar .dropdown-toggle { font-size: 14px; }
+  /* Empêche les styles Forumactif de surdimensionner les liens centraux. */
+  .navbar-center .ttc-nav-link { font-size: inherit !important; }
 }
 @media (max-width: 1250px) {
   .navbar { padding-left: 115px; padding-right: 18px; }
