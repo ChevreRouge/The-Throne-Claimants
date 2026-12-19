@@ -12,12 +12,13 @@ html:root {
   background-attachment: fixed !important;
 }
 
-/* Thème clair : éclaircissement du motif, sans changer la couleur de base. */
+/* Thème clair : fond légèrement moins lumineux et écailles dessinées
+   par un liseré mauve très sombre, sans contour blanc. */
 html:root:not([data-color-scheme="dark"]) {
-  background-color: #E4D8E5 !important;
+  background-color: #D2C4D4 !important;
   background-image:
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(73,48,77,.045) 64%, rgba(255,255,255,.32) 68%, transparent 74%),
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(73,48,77,.075) 64%, rgba(255,255,255,.22) 68%, transparent 74%) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 54%, rgba(55,30,62,.52) 62%, rgba(73,43,82,.34) 68%, transparent 76%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 54%, rgba(55,30,62,.52) 62%, rgba(73,43,82,.34) 68%, transparent 76%) !important;
 }
 
 /* Thème sombre : aspect actuel conservé. */
