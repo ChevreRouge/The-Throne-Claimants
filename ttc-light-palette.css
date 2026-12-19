@@ -1,0 +1,210 @@
+/* THE THRONE CLAIMANTS — Palette claire mauve / vert / bronze.
+   Reprend la logique chromatique du thème sombre sans modifier celui-ci :
+   couleur principale pour les accents, vert pour les cadres et panneaux,
+   bronze pour les titres métallisés, avec des surfaces adaptées au thème clair. */
+
+:root:not([data-color-scheme="dark"]) {
+  /* Couleurs maîtresses */
+  --accent1: #9857A1; /* Mauve */
+  --accent2: #72A365; /* Vert */
+  --accent3: #A87945; /* Bronze */
+
+  /* Fonds clairs et surfaces */
+  --bg: #F5EFF5;
+  --bg1: #EDE5EE;
+  --bg2: #FBF8FA;
+  --categories: #EAD9E9;
+  --fond: #F5EFF5;
+  --boxcol: #FBF8FA;
+  --forums: #EDE5EE;
+  --muted: #D7C8D8;
+  --mutedDark: #DCE8D8;
+  --mutedDarker: #486B43;
+
+  /* Texte et détails */
+  --textColor: #332B36;
+  --textAccent2: #332B36;
+  --titleGradient: linear-gradient(90deg, #9857A1 0%, #77427F 48%, #72A365 100%);
+  --border: 1px solid #D7C8D8;
+  --neutral: #F5EFF5;
+  --neutralDark: #D7C8D8;
+  --neutralDarker: #756B79;
+  --textColorAccent: #332B36;
+  --shadowBox: 0 0 20px #49334A18;
+
+  /* Dégradé bronze partagé par les titres, le pseudo et les éléments PA/QEEL. */
+  --ttc-title-gold-gradient: linear-gradient(
+    180deg,
+    #F5E7D1 0%,
+    #D8B88D 18%,
+    #F0D8B2 34%,
+    #A87945 52%,
+    #D5B181 68%,
+    #8B5C34 84%,
+    #E8CCA5 100%
+  );
+}
+
+/* Titres métallisés : même relief discret, décliné en bronze. */
+:root:not([data-color-scheme="dark"]) h1,
+:root:not([data-color-scheme="dark"]) h1.page-title,
+:root:not([data-color-scheme="dark"]) h2,
+:root:not([data-color-scheme="dark"]) .cate_title h2,
+:root:not([data-color-scheme="dark"]) a.forumtitle,
+:root:not([data-color-scheme="dark"]) a.forumtitle:visited,
+:root:not([data-color-scheme="dark"]) a.forumtitle:hover,
+:root:not([data-color-scheme="dark"]) a.forumtitle:focus,
+:root:not([data-color-scheme="dark"]) .userlist_pseudo,
+:root:not([data-color-scheme="dark"]) .fichetitre,
+:root:not([data-color-scheme="dark"]) .fichepetitre,
+:root:not([data-color-scheme="dark"]) .encyclotitle,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-dropcap,
+:root:not([data-color-scheme="dark"]) .navbar .navbar-welcome > .tagline-username,
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title {
+  text-shadow:
+    0 1px 0 rgba(91, 61, 35, .22),
+    0 0 7px rgba(168, 121, 69, .13) !important;
+}
+
+/* Navigation verte : texte sombre lisible, bienvenue et pseudo en bronze. */
+:root:not([data-color-scheme="dark"]) .navbar,
+:root:not([data-color-scheme="dark"]) .navbar * {
+  color: #263A27 !important;
+  -webkit-text-fill-color: #263A27 !important;
+}
+
+:root:not([data-color-scheme="dark"]) .navbar .navbar-welcome {
+  color: #A87945 !important;
+  -webkit-text-fill-color: #A87945 !important;
+}
+
+:root:not([data-color-scheme="dark"]) .navbar .navbar-welcome > .tagline-username {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root:not([data-color-scheme="dark"]) .navbar a:hover,
+:root:not([data-color-scheme="dark"]) .navbar-center .ttc-nav-link:hover,
+:root:not([data-color-scheme="dark"]) .navbar-center .ttc-nav-link:focus-visible,
+:root:not([data-color-scheme="dark"]) .navbar-right > .nav-dropdown > .dropdown-toggle:hover,
+:root:not([data-color-scheme="dark"]) .navbar-right > .nav-dropdown:focus-within > .dropdown-toggle {
+  color: #263A27 !important;
+  -webkit-text-fill-color: #263A27 !important;
+  background: var(--mutedDark) !important;
+}
+
+:root:not([data-color-scheme="dark"]) .navbar-right > .nav-dropdown > .dropdown-menu > li > a:hover,
+:root:not([data-color-scheme="dark"]) .navbar-right > .nav-dropdown > .dropdown-menu > li > a:focus-visible {
+  background: #4F7848 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Titres de forums et cadres d'avatars : déclinaison mauve des accents rouges. */
+:root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle,
+:root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:visited,
+:root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:hover,
+:root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:focus {
+  color: #9857A1 !important;
+  background-image: linear-gradient(
+    180deg,
+    #E7CDEB 0%,
+    #C28AC9 30%,
+    #9857A1 54%,
+    #B77EC0 76%,
+    #8D4B96 100%
+  ) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(76, 39, 82, .15),
+    0 0 5px rgba(152, 87, 161, .10) !important;
+}
+
+:root:not([data-color-scheme="dark"]) .category .cat_p2 .forum_avatar {
+  background-color: #D8B7DD !important;
+  background-image:
+    radial-gradient(
+      ellipse 10px 8px at 50% 0%,
+      transparent 49%,
+      rgba(83, 43, 91, .68) 57%,
+      rgba(250, 235, 251, .90) 64%,
+      rgba(169, 103, 176, .58) 72%,
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 10px 8px at 50% 0%,
+      transparent 49%,
+      rgba(83, 43, 91, .68) 57%,
+      rgba(250, 235, 251, .90) 64%,
+      rgba(169, 103, 176, .58) 72%,
+      transparent 80%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 250, 255, .42) 0%,
+      rgba(255, 255, 255, .08) 42%,
+      rgba(83, 43, 91, .18) 100%
+    ) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 250, 255, .72),
+    inset 0 -2px 3px rgba(83, 43, 91, .34),
+    0 1px 2px rgba(75, 35, 82, .16) !important;
+}
+
+/* PA : vert pour les titres de panneaux, bronze pour les séparateurs et accents. */
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 {
+  color: #4F7848 !important;
+  -webkit-text-fill-color: #4F7848 !important;
+}
+
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 {
+  border-color: #A87945 !important;
+}
+
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-staff-member small,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-detail-role,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-date strong,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-moon {
+  color: #A87945 !important;
+  -webkit-text-fill-color: #A87945 !important;
+}
+
+/* QEEL : titres verts, éléments nobles et reflets en bronze. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel h2 {
+  color: #4F7848 !important;
+  -webkit-text-fill-color: #4F7848 !important;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-welcome-subtitle {
+  color: #A87945 !important;
+  -webkit-text-fill-color: #A87945 !important;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-qeel-credits h2,
+:root:not([data-color-scheme="dark"]) .ttc-qeel-panel h2 {
+  border-bottom-color: #A87945 !important;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-qeel-event-button::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(168, 121, 69, .38) 22%,
+    rgba(255, 255, 255, .98) 50%,
+    rgba(168, 121, 69, .44) 78%,
+    transparent
+  ) !important;
+  box-shadow: 0 0 12px rgba(168, 121, 69, .34) !important;
+}
