@@ -15,10 +15,11 @@ html:root {
 /* Thème clair : géométrie strictement identique au thème sombre ;
    seules les couleurs passent en mauve. */
 html:root:not([data-color-scheme="dark"]) {
-  background-color: #D2B2E3 !important;
+  /* Fond mauve éclairci, avec une saturation augmentée d'environ 10 %. */
+  background-color: #DDC3EC !important;
   background-image:
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(119, 94, 136,.29) 64%, rgba(135, 105, 154,.24) 68%, transparent 75%),
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(95, 65, 115,.29) 64%, rgba(113, 78, 136,.24) 68%, transparent 75%) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(119, 92, 138,.29) 64%, rgba(136, 103, 156,.24) 68%, transparent 75%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(95, 62, 118,.29) 64%, rgba(114, 75, 139,.24) 68%, transparent 75%) !important;
 }
 
 /* Thème sombre : aspect actuel conservé. */
