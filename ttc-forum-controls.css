@@ -13,3 +13,12 @@
   background-color: #bb57e6 !important;
   background-image: none !important;
 }
+
+/* Liens de la seconde barre de gestion — même bronze que les liens de recherche. */
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=activetopics"],
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=today_posters"],
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=overall_posters"],
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=delete_cookies"] {
+  color: #866137 !important;
+  -webkit-text-fill-color: #866137 !important;
+}
