@@ -32,16 +32,16 @@
   --textColorAccent: #332B36;
   --shadowBox: 0 0 20px #49334A18;
 
-  /* Dégradé bronze partagé par les titres, le pseudo et les éléments PA/QEEL. */
+  /* Dégradé bronze métallique assombri, rapproché du bronze de la bannière. */
   --ttc-title-gold-gradient: linear-gradient(
     180deg,
-    #FFF9EA 0%,
-    #DDB98C 18%,
-    #FFF1D8 34%,
-    #A87549 52%,
-    #E9C69B 68%,
-    #8B5C3C 84%,
-    #F4DFC0 100%
+    #D8B88D 0%,
+    #A87945 18%,
+    #E0C19A 34%,
+    #80502E 52%,
+    #B98758 68%,
+    #684329 84%,
+    #D2AE80 100%
   );
 }
 
@@ -64,9 +64,30 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title {
   text-shadow:
-    0 1px 0 rgba(91, 61, 35, .32),
-    0 -1px 0 rgba(255, 255, 255, .48),
-    0 0 8px rgba(168, 121, 69, .22) !important;
+    0 1px 0 rgba(68, 42, 24, .52),
+    0 -1px 0 rgba(244, 220, 185, .24),
+    0 0 5px rgba(107, 68, 37, .16) !important;
+}
+
+/* QEEL — le titre « Qui est en ligne ? » reçoit directement le bronze sur son texte.
+   Le fond du bandeau reste indépendant du dégradé typographique. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title {
+  background-image: linear-gradient(var(--fond), var(--fond)) !important;
+  background-clip: padding-box !important;
+  -webkit-background-clip: padding-box !important;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title .ttc-qeel-title-text {
+  display: inline;
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(68, 42, 24, .52),
+    0 -1px 0 rgba(244, 220, 185, .24),
+    0 0 5px rgba(107, 68, 37, .16) !important;
 }
 
 /* Navigation verte : texte sombre lisible, bienvenue et pseudo en bronze. */
