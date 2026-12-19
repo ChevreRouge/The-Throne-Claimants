@@ -5,31 +5,31 @@
 
 :root:not([data-color-scheme="dark"]) {
   /* Couleurs maîtresses */
-  --accent1: #9857A1; /* Mauve */
+  --accent1: #8957A1; /* Mauve */
   --accent2: #98C189; /* Vert */
   --accent3: #A87945; /* Bronze */
 
   /* Fonds clairs et surfaces */
-  --bg: #CCABCF;
-  --bg1: #D9B8DC;
-  --bg2: #DCC6E0;
-  --categories: #CBAAD0;
-  --fond: #CFB2D2;
-  --boxcol: #DBC1E0;
-  --forums: #D4B4D7;
-  --muted: #B995BE;
+  --bg: #C5ABCF;
+  --bg1: #D2B8DC;
+  --bg2: #D7C6E0;
+  --categories: #C3AAD0;
+  --fond: #C8B2D2;
+  --boxcol: #D5C1E0;
+  --forums: #CDB4D7;
+  --muted: #B195BE;
   --mutedDark: #DCE8D8;
   --mutedDarker: #779875;
 
   /* Texte et détails */
-  --textColor: #332B36;
-  --textAccent2: #332B36;
-  --titleGradient: linear-gradient(90deg, #9857A1 0%, #77427F 48%, #98C189 100%);
-  --border: 1px solid #D7C8D8;
-  --neutral: #D8BEDC;
-  --neutralDark: #C5A7CA;
+  --textColor: #312B36;
+  --textAccent2: #312B36;
+  --titleGradient: linear-gradient(90deg, #8957A1 0%, #6A427F 48%, #98C189 100%);
+  --border: 1px solid #D4C8D8;
+  --neutral: #D2BEDC;
+  --neutralDark: #BEA7CA;
   --neutralDarker: #756B79;
-  --textColorAccent: #332B36;
+  --textColorAccent: #312B36;
   --shadowBox: 0 0 20px #49334A18;
 
   /* Bronze poli : alternance nette d'ombre, de bronze chaud et d'un reflet champagne concentré. */
@@ -133,52 +133,52 @@
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:visited,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:hover,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:focus {
-  color: #9857A1 !important;
+  color: #8957A1 !important;
   background-image: linear-gradient(
     180deg,
-    #E7CDEB 0%,
-    #C28AC9 30%,
-    #9857A1 54%,
-    #B77EC0 76%,
-    #8D4B96 100%
+    #E1CDEB 0%,
+    #B58AC9 30%,
+    #8957A1 54%,
+    #A97EC0 76%,
+    #7E4B96 100%
   ) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   text-shadow:
-    0 1px 0 rgba(76, 39, 82, .15),
-    0 0 5px rgba(152, 87, 161, .10) !important;
+    0 1px 0 rgba(67, 39, 82, .15),
+    0 0 5px rgba(137, 87, 161, .10) !important;
 }
 
 :root:not([data-color-scheme="dark"]) .category .cat_p2 .forum_avatar {
-  background-color: #D8B7DD !important;
+  background-color: #D0B7DD !important;
   background-image:
     radial-gradient(
       ellipse 10px 8px at 50% 0%,
       transparent 49%,
-      rgba(83, 43, 91, .68) 57%,
-      rgba(250, 235, 251, .90) 64%,
-      rgba(169, 103, 176, .58) 72%,
+      rgba(73, 43, 91, .68) 57%,
+      rgba(247, 235, 251, .90) 64%,
+      rgba(154, 103, 176, .58) 72%,
       transparent 80%
     ),
     radial-gradient(
       ellipse 10px 8px at 50% 0%,
       transparent 49%,
-      rgba(83, 43, 91, .68) 57%,
-      rgba(250, 235, 251, .90) 64%,
-      rgba(169, 103, 176, .58) 72%,
+      rgba(73, 43, 91, .68) 57%,
+      rgba(247, 235, 251, .90) 64%,
+      rgba(154, 103, 176, .58) 72%,
       transparent 80%
     ),
     linear-gradient(
       145deg,
-      rgba(255, 250, 255, .42) 0%,
+      rgba(254, 250, 255, .42) 0%,
       rgba(255, 255, 255, .08) 42%,
-      rgba(83, 43, 91, .18) 100%
+      rgba(73, 43, 91, .18) 100%
     ) !important;
   box-shadow:
-    inset 0 2px 2px rgba(255, 250, 255, .72),
-    inset 0 -2px 3px rgba(83, 43, 91, .34),
-    0 1px 2px rgba(75, 35, 82, .16) !important;
+    inset 0 2px 2px rgba(254, 250, 255, .72),
+    inset 0 -2px 3px rgba(73, 43, 91, .34),
+    0 1px 2px rgba(65, 35, 82, .16) !important;
 }
 
 /* PA : vert pour les titres de panneaux, bronze pour les séparateurs et accents. */
@@ -261,7 +261,7 @@
 /* Surfaces principales PA et QEEL : quasi blanc avec une nuance mauve très légère. */
 :root:not([data-color-scheme="dark"]) #ttc-pa,
 :root:not([data-color-scheme="dark"]) .ttc-qeel {
-  background: #FAF7FB !important;
+  background: #F9F7FB !important;
 }
 
 /* QEEL — pseudo du dernier membre : bronze métallique en thème clair.
@@ -301,28 +301,28 @@
 /* TTC — PA : trois niveaux opaques, chacun sur son conteneur réel.
    Le panneau général, les blocs et la zone de lecture ne partagent pas la même couleur. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa {
-  background: #D2AED6 !important;
-  background-color: #D2AED6 !important;
-  border-color: #B88DBE !important;
+  background: #CAAED6 !important;
+  background-color: #CAAED6 !important;
+  border-color: #AE8DBE !important;
 }
 
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel,
 html:root:not([data-color-scheme="dark"]) .ttc-partners {
-  background: #E7C7EB !important;
-  background-color: #E7C7EB !important;
+  background: #C498D9 !important;
+  background-color: #C498D9 !important;
 }
 
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll {
-  background: #FAE3FC !important;
-  background-color: #FAE3FC !important;
+  background: #C498D9 !important;
+  background-color: #C498D9 !important;
 }
 
 
-/* TTC — PA : aplats mauves unifiés et dégradé réservé au bandeau supérieur.
-   #ECBBF2 sert de teinte moyenne des blocs ; le fond général est plus soutenu. */
+/* TTC — PA : mauve violet unifié, avec dégradé réservé au bandeau supérieur.
+   #E1BBF2 sert de teinte moyenne des blocs ; le fond général est plus soutenu. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa {
-  background: #CF84D9 !important;
-  background-color: #CF84D9 !important;
+  background: #C498D9 !important;
+  background-color: #C498D9 !important;
 }
 
 /* Tous les blocs de la PA gardent le même aplat, sans dégradé. */
@@ -332,8 +332,8 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-tags-scroll,
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-staff-detail,
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-detail,
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners {
-  background: #ECBBF2 !important;
-  background-color: #ECBBF2 !important;
+  background: #C498D9 !important;
+  background-color: #C498D9 !important;
 }
 
 /* Seul le premier bandeau reçoit un dégradé : clair côté titre,
@@ -341,8 +341,8 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners {
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-header {
   background: linear-gradient(
     110deg,
-    #F5DDF8 0%,
-    #ECBBF2 48%,
-    #D298D9 100%
+    #EFDDF8 0%,
+    #E1BBF2 48%,
+    #C598D9 100%
   ) !important;
 }
