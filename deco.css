@@ -187,3 +187,38 @@ html:root:not([data-color-scheme="dark"]) #notiffi_button {
 html:root[data-color-scheme="dark"] #notiffi_button {
   background: var(--bg2, #0A0610) !important;
 }
+
+/* TTC — Harmonisation du panneau des notifications avec la PA. */
+#notiffi_panel .notiffi_see_all,
+#notiffi_panel a.notiffi_see_all {
+  color: #80502E !important;
+  -webkit-text-fill-color: #80502E !important;
+}
+
+#notiffi_panel .no_notification {
+  background: var(--bg1, #241A36) !important;
+}
+
+#notiffi_panel .notiffi_actions button {
+  background: var(--bg2, #0A0610) !important;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+#notiffi_panel .notiffi_actions button:hover,
+#notiffi_panel .notiffi_actions button:focus-visible {
+  background: var(--bg1, #241A36) !important;
+}
+
+/* Palette claire : teintes exactes des blocs Contexte / Staff de la PA. */
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .no_notification {
+  background: #E1BBF2 !important;
+}
+
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notiffi_actions button {
+  background: #B871DE !important;
+}
+
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notiffi_actions button:hover,
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notiffi_actions button:focus-visible {
+  background: #F3E5FA !important;
+}
