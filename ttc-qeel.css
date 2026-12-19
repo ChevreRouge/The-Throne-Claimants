@@ -18,9 +18,9 @@
 
 /* Tous les titres du QEEL utilisent Crimson Text et neutralisent
    l'effet de texte transparent appliqué globalement aux balises h2. */
-.ttc-qeel h2 {
+ .ttc-qeel h2 {
   font-family: "Crimson Text", serif !important;
-  color: var(--accent2) !important;
+  color: #B9D8F2 !important;
   -webkit-text-fill-color: currentColor !important;
   background: none;
   -webkit-background-clip: border-box;
@@ -46,12 +46,12 @@
   background: color-mix(in srgb, var(--muted) 14%, var(--fond) 86%);
 }
 
-.ttc-qeel-welcome-subtitle {
+ .ttc-qeel-welcome-subtitle {
   position: relative;
   top: -10px;
   margin: 3px 0 12px;
   text-align: center;
-  color: var(--accent2);
+  color: #EEF6FC;
   font-size: 17px;
   letter-spacing: 3px;
   opacity: 1;
@@ -162,7 +162,7 @@
   justify-content: center;
   margin: 0 0 8px;
   padding: 0 0 12px;
-  border-bottom: 1px solid var(--muted);
+  border-bottom: 1px solid #C6A36B;
   text-align: center;
   font-family: "Crimson Text", serif !important;
   font-size: 23px;
@@ -209,8 +209,8 @@
   border: 1px solid var(--muted);
   border-radius: 5px;
   background: var(--fond);
-  color: var(--accent2) !important;
-  -webkit-text-fill-color: var(--accent2) !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: currentColor !important;
   background: var(--fond);
   text-align: center;
   text-decoration: none !important;
