@@ -521,7 +521,7 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-nav a:hover {
   line-height: 1.15;
   text-align: center;
 }
-#ttc-pa .ttc-partner-window { min-width: 0; flex: 1; overflow: hidden; }
+#ttc-pa .ttc-partner-window { min-width: 0; flex: 1; overflow: hidden; padding-left: 3px; box-sizing: border-box; }
 #ttc-pa .ttc-partner-track {
   display: flex;
   width: max-content;
