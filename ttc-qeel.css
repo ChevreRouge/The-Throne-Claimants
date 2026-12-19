@@ -20,7 +20,7 @@
    l'effet de texte transparent appliqué globalement aux balises h2. */
  .ttc-qeel h2 {
   font-family: "Crimson Text", serif !important;
-  color: #B9D8F2 !important;
+  color: #8EB9FA !important;
   -webkit-text-fill-color: currentColor !important;
   background: none;
   -webkit-background-clip: border-box;
@@ -570,4 +570,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ttc-qeel-event-button::before { animation: none; }
+}
+
+
+/* Couleurs ciblées demandées — éléments d'identité du QEEL */
+.ttc-qeel .ttc-qeel-welcome-subtitle,
+.ttc-qeel .ttc-qeel-newest,
+.ttc-qeel .ttc-qeel-newest a,
+.ttc-qeel .ttc-qeel-title {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
 }
