@@ -315,12 +315,14 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-top-grid .ttc-staff-panel
   background-image: none !important;
 }
 
-/* Premier bandeau : dégradé inversé, du plus sombre à gauche au plus clair à droite. */
+/* Premier bandeau : dégradé strictement horizontal, sombre à gauche et clair à droite. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-header {
-  background: linear-gradient(
-    110deg,
+  background-color: #E1BBF2 !important;
+  background-image: linear-gradient(
+    to right,
     #C598D9 0%,
     #E1BBF2 48%,
     #EFDDF8 100%
   ) !important;
+  background-repeat: no-repeat !important;
 }
