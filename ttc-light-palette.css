@@ -332,8 +332,8 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-tags-scroll,
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-staff-detail,
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-detail,
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners {
-  background: #C498D9 !important;
-  background-color: #C498D9 !important;
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
 }
 
 /* Seul le premier bandeau reçoit un dégradé : clair côté titre,
