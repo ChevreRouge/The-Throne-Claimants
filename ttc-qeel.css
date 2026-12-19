@@ -573,10 +573,11 @@
 }
 
 
-/* TTC — Harmonisation QEEL portée sur main */
+/* QEEL — Ne pas imposer l'ancien bleu aux titres.
+   Les couleurs par thème sont définies dans ttc-light-palette.css. */
 .ttc-qeel h2 {
-  color: #8EB9FA !important;
-  -webkit-text-fill-color: #8EB9FA !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
 }
 .ttc-qeel-welcome {
   background: color-mix(in srgb, var(--muted) 14%, var(--fond) 86%);
