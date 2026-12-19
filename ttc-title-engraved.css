@@ -1,24 +1,11 @@
-/* THE THRONE CLAIMANTS — Empreinte textile autour des textes dorés de la PA.
-   Le relief suit la silhouette des lettres depuis l'extérieur :
-   aucun contour ni ombrage n'est appliqué à l'intérieur des caractères. */
+/* THE THRONE CLAIMANTS — Filet intérieur bronze clair pour la PA.
+   Le thème sombre n'est volontairement pas ciblé : il conserve exactement
+   la finition or métallisé de ttc-title-metallic.css. */
 
-#ttc-pa .ttc-brand-text strong,
-#ttc-pa .ttc-dropcap {
-  -webkit-text-stroke: 0 !important;
-  text-shadow: none !important;
-  filter:
-    drop-shadow(-1px -1px 1px rgba(255, 246, 216, .72))
-    drop-shadow(1px 1.5px 1.5px rgba(49, 30, 9, .76))
-    drop-shadow(0 3px 4px rgba(20, 12, 4, .42)) !important;
-}
-
-/* Thème clair : bord lumineux blanc et creux bronze plus doux. */
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
-:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-dropcap {
-  -webkit-text-stroke: 0 !important;
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap {
+  -webkit-text-stroke: .45px rgba(255, 255, 255, .92) !important;
+  paint-order: stroke fill !important;
   text-shadow: none !important;
-  filter:
-    drop-shadow(-1px -1px 1px rgba(255, 255, 255, .96))
-    drop-shadow(1px 1.5px 1.5px rgba(119, 79, 48, .54))
-    drop-shadow(0 3px 4px rgba(119, 79, 48, .26)) !important;
+  filter: none !important;
 }
