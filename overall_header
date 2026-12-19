@@ -265,7 +265,7 @@
         })();
     </script>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@fca58373cbc49de1a918d0a8b76100cd83880374/ttc-theme-toggle.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d1aa12c71d285f86732233603edfd36c6e6a2732/ttc-theme-toggle.css">
 </head>
 
 <body id="blanktheme">
