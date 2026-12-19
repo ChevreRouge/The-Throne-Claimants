@@ -412,6 +412,18 @@ a.mainmenu img { display: none; }
   transition: background .25s, color .25s !important;
 }
 
+/* Sur ordinateur, les menus personnalisés sont ancrés au bord droit.
+   La zone centrale Forumactif reste centrée indépendamment. */
+@media (min-width: 901px) {
+  .navbar-right {
+    position: absolute !important;
+    top: 50% !important;
+    right: 28px !important;
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+  }
+}
+
 /* Menus de droite : trois déclencheurs contigus, sans zone morte entre eux.
    Cette règle ne touche pas aux liens centrés de Forumactif. */
 @media (min-width: 901px) {
