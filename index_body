@@ -64,46 +64,8 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3e0c6e942d26ba96fc81224d7556b2f62d5ffc88/ttc-qeel.css">
-<style id="ttc-qeel-faction-name-colors">
-/* Thème clair uniquement : bordures gauches des boutons et noms de leur description
-   partagent chacun la même valeur explicite, sans dépendre de la cascade de palette. */
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-blue {
-  border-left-color: #2878C7 !important;
-}
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-pink {
-  border-left-color: #D44783 !important;
-}
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-red {
-  border-left-color: #D93645 !important;
-}
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-green {
-  border-left-color: #388B48 !important;
-}
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-purple {
-  border-left-color: #8744B5 !important;
-}
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-description .ttc-qeel-name-blue {
-  color: #2878C7 !important;
-  -webkit-text-fill-color: #2878C7 !important;
-}
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-description .ttc-qeel-name-pink {
-  color: #D44783 !important;
-  -webkit-text-fill-color: #D44783 !important;
-}
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-description .ttc-qeel-name-red {
-  color: #D93645 !important;
-  -webkit-text-fill-color: #D93645 !important;
-}
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-description .ttc-qeel-name-green {
-  color: #388B48 !important;
-  -webkit-text-fill-color: #388B48 !important;
-}
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-description .ttc-qeel-name-purple {
-  color: #8744B5 !important;
-  -webkit-text-fill-color: #8744B5 !important;
-}
-</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b611e441607621a595add82e74313460bd637f60/ttc-qeel.css">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manufacturing+Consent&display=swap" rel="stylesheet">
