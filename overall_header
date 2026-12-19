@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@08a783e630ae3d851d511553ad18ca33e0b894ee/ttc-category-accents.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1fc2c78a287d5e682bdcd32af2f921ae4f1aff66/ttc-dragon-scales.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5ceaf3f35cc7d18605eae05b274b324d74151835/ttc-light-palette.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@145d7dbfd564d556af9390cce992eba7f245bd1a/ttc-title-engraved.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@8249b7fd7a76671ba1756ce07c05cb73d0884b8e/ttc-title-engraved.css">
 	<link rel="search" type="application/opensearchdescription+xml" href="/improvedsearch.xml" title="{SITENAME}"/>
 	<link rel="search" type="application/opensearchdescription+xml" href="{URL_BOARD_DIRECTORY}/search/improvedsearch.xml" title="{SEARCH_FORUMS}"/>
 	<script src="{JQUERY_PATH}" type="text/javascript"></script>
@@ -342,11 +342,16 @@
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
       <defs>
         <filter id="ttc-bronze-inline" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
-          <feMorphology in="SourceAlpha" operator="erode" radius="0.45" result="ttc-eroded" />
-          <feComposite in="SourceAlpha" in2="ttc-eroded" operator="out" result="ttc-inner-edge" />
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="ttc-bronze-shape" />
+          <feMorphology in="SourceAlpha" operator="dilate" radius="0.25" result="ttc-edge-outer" />
+          <feMorphology in="SourceAlpha" operator="erode" radius="0.25" result="ttc-edge-inner" />
+          <feComposite in="ttc-edge-outer" in2="ttc-edge-inner" operator="out" result="ttc-inline-band" />
+          <feFlood flood-color="#A87549" result="ttc-bronze" />
+          <feComposite in="ttc-bronze" in2="ttc-bronze-shape" operator="in" result="ttc-bronze-outline" />
           <feFlood flood-color="#FFFFFF" result="ttc-white" />
-          <feComposite in="ttc-white" in2="ttc-inner-edge" operator="in" result="ttc-white-inline" />
+          <feComposite in="ttc-white" in2="ttc-inline-band" operator="in" result="ttc-white-inline" />
           <feMerge>
+            <feMergeNode in="ttc-bronze-outline" />
             <feMergeNode in="SourceGraphic" />
             <feMergeNode in="ttc-white-inline" />
           </feMerge>
