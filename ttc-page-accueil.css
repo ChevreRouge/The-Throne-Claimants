@@ -2793,14 +2793,15 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
 }
 
 
-/* TTC — Lisibilité de la fiche Staff ouverte : rôle et boutons Profil/Contact.
+/* TTC — Lisibilité de la fiche Staff ouverte.
+   Sélecteurs renforcés pour supplanter les anciennes règles !important du mode has-staff-open.
    Réglage commun aux deux thèmes et à toutes les tailles d'écran. */
-#ttc-pa .ttc-staff-detail .ttc-detail-role {
+#ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-role {
   font-size: 12px !important;
   line-height: 1.25 !important;
 }
 
-#ttc-pa .ttc-staff-detail .ttc-detail-actions {
+#ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-actions {
   display: flex !important;
   flex: 0 0 54px !important;
   width: 100% !important;
@@ -2811,7 +2812,7 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
   justify-content: center !important;
 }
 
-#ttc-pa .ttc-staff-detail .ttc-detail-actions a {
+#ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-actions a {
   display: block !important;
   flex: 0 0 54px !important;
   width: 54px !important;
@@ -2823,7 +2824,8 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
   overflow: visible !important;
 }
 
-#ttc-pa .ttc-staff-detail .ttc-detail-actions a img {
+#ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-actions a img {
+  display: block !important;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
