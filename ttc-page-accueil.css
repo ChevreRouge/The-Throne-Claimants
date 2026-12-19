@@ -2683,10 +2683,11 @@
   -webkit-text-fill-color: #8EB9FA !important;
 }
 
-/* Le sous-titre des portraits reprend exactement la couleur du sous-titre du staff. */
+/* Les deux sous-titres de la PA utilisent le même bleu très clair. */
+#ttc-pa .ttc-staff-panel > h2 small,
 #ttc-pa .ttc-actor-group h3 small {
-  color: var(--pa-muted) !important;
-  -webkit-text-fill-color: currentColor !important;
+  color: #EEF6FC !important;
+  -webkit-text-fill-color: #EEF6FC !important;
 }
 
 /* Rôles du staff et rôle affiché dans la fiche ouverte : doré. */
@@ -2702,4 +2703,10 @@
 #ttc-pa .ttc-moon {
   color: #C6A36B !important;
   -webkit-text-fill-color: #C6A36B !important;
+}
+
+
+/* Traits séparateurs des deux groupes d'acteurs : doré, sans toucher aux autres bordures. */
+#ttc-pa .ttc-actor-group h3 {
+  border-bottom: 1px solid #C6A36B !important;
 }
