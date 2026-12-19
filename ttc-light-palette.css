@@ -140,8 +140,8 @@
 :root:not([data-color-scheme="dark"]) #subforum a:visited,
 :root:not([data-color-scheme="dark"]) #subforum a:hover,
 :root:not([data-color-scheme="dark"]) #subforum a:focus {
-  color: #80502E !important;
-  -webkit-text-fill-color: #80502E !important;
+  color: #997358 !important;
+  -webkit-text-fill-color: #997358 !important;
 }
 
 :root:not([data-color-scheme="dark"]) #subforum a::before {
