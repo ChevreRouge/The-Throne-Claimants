@@ -2793,33 +2793,33 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
 }
 
 
-/* TTC — Lisibilité de la fiche Staff ouverte.
-   Sélecteurs renforcés pour supplanter les anciennes règles !important du mode has-staff-open.
-   Réglage commun aux deux thèmes et à toutes les tailles d'écran. */
-#ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-role {
-  font-size: 12px !important;
-  line-height: 1.25 !important;
+/* TTC — Agrandissement des boutons de la fiche Staff.
+   La colonne est élargie pour accueillir deux icônes de 64px sans contact. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-left-column {
+    grid-template-columns: minmax(0, 2.35fr) minmax(165px, 1fr) !important;
+  }
 }
 
 #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-actions {
   display: flex !important;
-  flex: 0 0 54px !important;
+  flex: 0 0 64px !important;
   width: 100% !important;
-  height: 54px !important;
-  min-height: 54px !important;
-  gap: 9px !important;
+  height: 64px !important;
+  min-height: 64px !important;
+  gap: 8px !important;
   align-items: center !important;
   justify-content: center !important;
 }
 
 #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-actions a {
   display: block !important;
-  flex: 0 0 54px !important;
-  width: 54px !important;
-  min-width: 54px !important;
-  max-width: 54px !important;
-  height: 54px !important;
-  min-height: 54px !important;
+  flex: 0 0 64px !important;
+  width: 64px !important;
+  min-width: 64px !important;
+  max-width: 64px !important;
+  height: 64px !important;
+  min-height: 64px !important;
   box-sizing: border-box !important;
   overflow: visible !important;
 }
