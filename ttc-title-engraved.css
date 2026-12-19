@@ -1,6 +1,5 @@
-/* THE THRONE CLAIMANTS — Bronze dominant, filet blanc très fin.
-   Le dégradé métallique reste fourni par ttc-title-metallic.css.
-   Cette feuille ajoute uniquement un filet clair discret, sans remplacer le bronze. */
+/* THE THRONE CLAIMANTS — Remplissage blanc, contour bronze dominant.
+   Le bronze forme le contour extérieur ; le blanc reste à l'intérieur des lettres. */
 
 :root:not([data-color-scheme="dark"]) h1,
 :root:not([data-color-scheme="dark"]) h1.page-title,
@@ -20,8 +19,11 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:visited,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:hover,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:focus {
-  -webkit-text-stroke: .25px rgba(255, 255, 255, .92) !important;
-  paint-order: fill stroke !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-text-stroke: 1.15px #A87549 !important;
+  paint-order: stroke fill !important;
   text-shadow: none !important;
   filter: none !important;
 }
@@ -35,7 +37,7 @@
   filter: none !important;
 }
 
-/* QEEL — préserver la couleur verte définie par la palette, sans filet ni halo. */
+/* QEEL — conserver les titres verts, sans filet ni halo. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel h2,
 :root:not([data-color-scheme="dark"]) .ttc-qeel h2 * {
   -webkit-text-stroke: 0 !important;
