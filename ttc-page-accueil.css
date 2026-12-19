@@ -2791,3 +2791,42 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
     scrollbar-color: var(--pa-gold) rgba(0,0,0,.22) !important;
   }
 }
+
+
+/* TTC — Lisibilité de la fiche Staff ouverte : rôle et boutons Profil/Contact.
+   Réglage commun aux deux thèmes et à toutes les tailles d'écran. */
+#ttc-pa .ttc-staff-detail .ttc-detail-role {
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+}
+
+#ttc-pa .ttc-staff-detail .ttc-detail-actions {
+  display: flex !important;
+  flex: 0 0 54px !important;
+  width: 100% !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  gap: 9px !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#ttc-pa .ttc-staff-detail .ttc-detail-actions a {
+  display: block !important;
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  min-width: 54px !important;
+  max-width: 54px !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+#ttc-pa .ttc-staff-detail .ttc-detail-actions a img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
