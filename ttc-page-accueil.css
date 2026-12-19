@@ -2684,11 +2684,11 @@
   -webkit-text-fill-color: #8EB9FA !important;
 }
 
-/* Les deux sous-titres de la PA utilisent le même bleu très clair. */
+/* Les deux sous-titres de la PA utilisent le même vert foncé. */
 #ttc-pa .ttc-staff-panel > h2 small,
 #ttc-pa .ttc-actor-group h3 small {
-  color: #EEF6FC !important;
-  -webkit-text-fill-color: #EEF6FC !important;
+  color: #263A27 !important;
+  -webkit-text-fill-color: #263A27 !important;
 }
 
 /* Rôles du staff et rôle affiché dans la fiche ouverte : doré. */
