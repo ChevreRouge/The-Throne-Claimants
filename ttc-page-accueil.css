@@ -108,7 +108,16 @@
   text-align: center;
   transition: background .25s, color .25s;
 }
-#ttc-pa .ttc-nav a:hover { background: #a259c2; color: #fff; }
+/* Survol du bandeau de liens : violet réservé au thème clair.
+   En thème sombre, on retrouve l'accent bleu-gris du bandeau. */
+html:root[data-color-scheme="dark"] #ttc-pa .ttc-nav a:hover {
+  background: var(--mutedDark, #2D3D4C) !important;
+  color: #fff !important;
+}
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-nav a:hover {
+  background: #a259c2 !important;
+  color: #fff !important;
+}
 
 /* Grille haute : contexte à gauche, staff à droite */
 #ttc-pa .ttc-top-grid {
