@@ -233,3 +233,10 @@
   ) !important;
   box-shadow: 0 0 12px rgba(168, 121, 69, .34) !important;
 }
+
+
+/* Surfaces principales PA et QEEL : quasi blanc avec une nuance mauve très légère. */
+:root:not([data-color-scheme="dark"]) #ttc-pa,
+:root:not([data-color-scheme="dark"]) .ttc-qeel {
+  background: #FAF7FB !important;
+}
