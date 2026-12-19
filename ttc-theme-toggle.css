@@ -1,0 +1,21 @@
+/* Centrage optique des icônes soleil/lune dans le bouton de thème. */
+.sidebar_bottom .color-scheme-toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 5px 0 !important;
+  line-height: 1 !important;
+}
+
+.sidebar_bottom .color-scheme-toggle .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  line-height: 1;
+}
+
+.sidebar_bottom .color-scheme-toggle .icon i {
+  display: block;
+  line-height: 1;
+}
