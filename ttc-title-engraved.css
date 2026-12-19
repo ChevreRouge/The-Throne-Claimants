@@ -1,5 +1,6 @@
-/* THE THRONE CLAIMANTS — Filet gravé dans les caractères du thème clair.
-   Aucun halo ni ombre portée : le relief reste au contact du tracé des lettres. */
+/* THE THRONE CLAIMANTS — Filet clair à l'intérieur, bronze à l'extérieur.
+   Le texte reste blanc net ; le contour bronze reste volontairement très fin.
+   Aucun halo ni ombre portée sur les titres du thème clair. */
 
 :root:not([data-color-scheme="dark"]) h1,
 :root:not([data-color-scheme="dark"]) h1.page-title,
@@ -19,8 +20,18 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:visited,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:hover,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:focus {
-  -webkit-text-stroke: .35px rgba(255, 255, 255, .52) !important;
-  paint-order: fill stroke !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  -webkit-text-stroke: .35px #A87549 !important;
+  paint-order: stroke fill !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* QEEL — les titres verts restent nets, sans flou blanc derrière eux. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel h2,
+:root:not([data-color-scheme="dark"]) .ttc-qeel h2 * {
   text-shadow: none !important;
   filter: none !important;
 }
