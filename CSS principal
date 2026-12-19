@@ -1,3 +1,4 @@
+@import url('https://raw.githubusercontent.com/ChevreRouge/The-Throne-Claimants/main/CSS%20externes/CSS%20tags%20suivis.css');
 @import url('https://fonts.googleapis.com/css2?family=Manufacturing+Consent&display=swap');
 
 /****** STRUCTURE DU FORUM ----------------------------------------------------------- 
@@ -3033,3 +3034,56 @@ b{color: var(--textColor)}
   background: none;
   -webkit-text-fill-color: currentColor;
 }
+
+
+/* TTC — Palette harmonisée portée sur main */
+:root {
+  --bg: #F5EFF5;
+  --bg1: #EDE5EE;
+  --bg2: #FBF8FA;
+  --categories: #EAD9E9;
+  --fond: #F5EFF5;
+  --boxcol: #FBF8FA;
+  --forums: #EDE5EE;
+  --muted: #D7C8D8;
+  --mutedDark: #824D8D;
+  --mutedDarker: #3E6246;
+  --accent1: #A967AA;
+  --accent2: #66866A;
+  --accent3: #967253;
+  --textColor: #332B36;
+  --textAccent2: #332B36;
+  --titleGradient: linear-gradient(90deg, #A967AA 0%, #824D8D 48%, #66866A 100%);
+  --border: 1px solid #D7C8D8;
+  --neutral: #F5EFF5;
+  --neutralDark: #D7C8D8;
+  --neutralDarker: #756B79;
+  --textColorAccent: #332B36;
+  --shadowBox: 0 0 20px #49334A18;
+}
+[data-color-scheme="dark"] {
+  --bg: #1A0000;
+  --bg1: #2E0000;
+  --bg2: #3A0000;
+  --categories: #470000;
+  --fond: #1A0000;
+  --boxcol: #2E0000;
+  --forums: #1A0000;
+  --muted: #2F0000;
+  --mutedDark: #2D3D4C;
+  --mutedDarker: #B8BEC9;
+  --accent1: #A60000;
+  --accent2: #192A43;
+  --accent3: #C6A36B;
+  --textColor: #F1EDF0;
+  --textAccent2: #F1EDF0;
+  --titleGradient: linear-gradient(90deg, #A60000 0%, #470000 62%, #293E5B 100%);
+  --border: 1px solid #2F0000;
+  --shadowBox: 0 0 20px #070D1838;
+}
+.cate_title h2 {
+  background: var(--accent3);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+a.forumtitle { color: var(--accent1); }
