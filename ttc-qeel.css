@@ -650,40 +650,29 @@
 }
 
 
-/* ANNIVERSAIRES — même surface défilante que les Crédits, sans justification forcée. */
-.ttc-qeel-birthdays-content {
-  padding: 8px;
-  border: 1px solid var(--muted);
-  border-radius: 4px;
-  background: var(--fond);
-  font-size: 13px;
-  line-height: 1.35;
-  text-align: left;
-  text-justify: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--muted) transparent;
+/* ANNIVERSAIRES — équilibrage intérieur avec priorité sur les règles génériques du panneau. */
+.ttc-qeel-panel.ttc-qeel-birthdays { padding: 6px 13px !important; }
+.ttc-qeel-panel.ttc-qeel-birthdays > h2 {
+  display:flex; flex:0 0 36px; height:36px; min-height:36px;
+  align-items:center; justify-content:center;
+  margin:0 0 6px !important; padding:0 0 6px !important; text-align:center;
 }
-
-.ttc-qeel-birthday-table {
-  text-align: left !important;
+.ttc-qeel-panel.ttc-qeel-birthdays > .ttc-qeel-birthdays-content {
+  flex:1 1 auto; min-height:0; max-height:none; margin:0 !important;
+  padding:8px 12px !important; overflow-x:hidden; overflow-y:auto;
+  border:1px solid var(--muted); border-radius:4px; background:var(--fond);
+  font-size:13px; line-height:1.35; text-align:left !important;
+  text-justify:auto; overflow-wrap:anywhere; scrollbar-width:thin;
+  scrollbar-color:var(--muted) transparent;
 }
-
-.ttc-qeel-birthday-table td {
-  text-align: left !important;
+.ttc-qeel-birthdays-content::-webkit-scrollbar { width:6px; }
+.ttc-qeel-birthdays-content::-webkit-scrollbar-track { background:transparent; }
+.ttc-qeel-birthdays-content::-webkit-scrollbar-thumb { border-radius:6px; background:var(--muted); }
+.ttc-qeel-birthday-table, .ttc-qeel-birthday-table td {
+  width:100%; margin:0 !important; padding:0; border:0; background:transparent;
+  color:inherit; font:inherit; text-align:left !important;
 }
-
-.ttc-qeel-birthdays-content::-webkit-scrollbar { width: 6px; }
-.ttc-qeel-birthdays-content::-webkit-scrollbar-track { background: transparent; }
-.ttc-qeel-birthdays-content::-webkit-scrollbar-thumb {
-  border-radius: 6px;
-  background: var(--muted);
-}
-
-/* En thème clair, la zone reprend exactement la surface pâle des autres
-   contenus défilants du QEEL (Crédits et activité). */
-:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-birthdays-content {
-  background: #F3E5FA !important;
-  background-color: #F3E5FA !important;
-  border-color: #C6A36B !important;
-  color: #312B36 !important;
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-panel.ttc-qeel-birthdays > .ttc-qeel-birthdays-content {
+  background:#F3E5FA !important; background-color:#F3E5FA !important;
+  border-color:#C6A36B !important; color:#312B36 !important;
 }
