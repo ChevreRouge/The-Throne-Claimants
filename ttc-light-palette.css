@@ -316,3 +316,33 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll {
   background: #FAE3FC !important;
   background-color: #FAE3FC !important;
 }
+
+
+/* TTC — PA : aplats mauves unifiés et dégradé réservé au bandeau supérieur.
+   #ECBBF2 sert de teinte moyenne des blocs ; le fond général est plus soutenu. */
+html:root:not([data-color-scheme="dark"]) #ttc-pa {
+  background: #D298D9 !important;
+  background-color: #D298D9 !important;
+}
+
+/* Tous les blocs de la PA gardent le même aplat, sans dégradé. */
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-tags-scroll,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-staff-detail,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-detail,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners {
+  background: #ECBBF2 !important;
+  background-color: #ECBBF2 !important;
+}
+
+/* Seul le premier bandeau reçoit un dégradé : clair côté titre,
+   teinte moyenne au centre, plus soutenu côté bouton Invités. */
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-header {
+  background: linear-gradient(
+    110deg,
+    #F5DDF8 0%,
+    #ECBBF2 48%,
+    #D298D9 100%
+  ) !important;
+}
