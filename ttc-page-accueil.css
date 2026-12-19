@@ -19,8 +19,8 @@
   margin: 22px auto;
   padding: 14px;
   color: var(--pa-text);
-  background: color-mix(in srgb, var(--pa-bg) 92%, transparent);
-  border: 1px solid color-mix(in srgb, var(--pa-line) 70%, transparent);
+  background: var(--pa-bg);
+  border: 1px solid var(--pa-line);
   border-radius: 9px;
   font-family: var(--font, "Crimson Text", Georgia, serif);
   font-size: 14px;
@@ -118,9 +118,9 @@
 }
 #ttc-pa .ttc-panel {
   min-width: 0;
-  border: 1px solid color-mix(in srgb, var(--pa-line) 82%, transparent);
+  border: 1px solid var(--pa-line);
   border-radius: 7px;
-  background: color-mix(in srgb, var(--pa-panel) 88%, transparent);
+  background: var(--pa-panel);
   overflow: hidden;
 }
 #ttc-pa .ttc-panel > h2 {
@@ -162,7 +162,7 @@
   padding: 10px 13px;
   border: 1px solid var(--pa-line);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--pa-bg) 65%, transparent);
+  background: var(--pa-bg);
 }
 #ttc-pa .ttc-intro {
   margin: 0;
