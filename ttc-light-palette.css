@@ -36,13 +36,18 @@
   --ttc-title-gold-gradient: linear-gradient(
     180deg,
     #E0C39B 0%,
-    #A87945 18%,
-    #E7D0AD 34%,
-    #80502E 52%,
-    #B98758 68%,
-    #684329 84%,
+    #A87945 16%,
+    #C99A68 29%,
+    #E9D1AE 36%,
+    #FFF0D8 40%,
+    #F7E2C2 43%,
+    #B98758 51%,
+    #80502E 62%,
+    #B98758 72%,
+    #684329 86%,
     #DAB88D 100%
-  );}
+  );
+}
 
 /* Titres métallisés : même relief discret, décliné en bronze. */
 :root:not([data-color-scheme="dark"]) h1,
