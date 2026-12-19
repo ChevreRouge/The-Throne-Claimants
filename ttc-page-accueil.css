@@ -2637,16 +2637,16 @@
 
 /* Titres explicitement demandés — PA */
 #ttc-pa .ttc-panel > h2 {
-  color: #B9D8F2 !important;
-  -webkit-text-fill-color: #B9D8F2 !important;
+  color: #8EB9FA !important;
+  -webkit-text-fill-color: #8EB9FA !important;
 }
 #ttc-pa .ttc-actor-group h3 {
   color: #EEF6FC !important;
   -webkit-text-fill-color: #EEF6FC !important;
 }
 #ttc-pa .ttc-partners-label {
-  color: #B9D8F2 !important;
-  -webkit-text-fill-color: #B9D8F2 !important;
+  color: #8EB9FA !important;
+  -webkit-text-fill-color: #8EB9FA !important;
 }
 /* Séparateurs des titres de panneaux et des partenaires : or */
 #ttc-pa .ttc-panel > h2 {
@@ -2657,4 +2657,16 @@
 }
 #ttc-pa .ttc-partners-label {
   border-right-color: #C6A36B !important;
+}
+
+
+/* Couleurs ciblées demandées — éléments d'identité de la PA */
+#ttc-pa .ttc-brand-text strong,
+#ttc-pa .ttc-context .ttc-dropcap {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
+}
+#ttc-pa .ttc-date strong {
+  color: #71A3B0 !important;
+  -webkit-text-fill-color: #71A3B0 !important;
 }
