@@ -111,7 +111,7 @@
 /* Survol du bandeau de liens : violet réservé au thème clair.
    En thème sombre, on retrouve l'accent bleu-gris du bandeau. */
 html:root[data-color-scheme="dark"] #ttc-pa .ttc-nav a:hover {
-  background: var(--mutedDark, #2D3D4C) !important;
+  background: var(--pa-line) !important;
   color: #fff !important;
 }
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-nav a:hover {
