@@ -454,19 +454,20 @@
 }
 
 
-/* Noms propres dans les descriptions : couleur de leur faction, selon le thème. */
+/* Les noms des descriptions et les boutons consomment les mêmes variables de faction. */
+.ttc-qeel {
+  --ttc-faction-blue: var(--bleu);
+  --ttc-faction-pink: var(--rose);
+  --ttc-faction-red: var(--rouge);
+  --ttc-faction-green: var(--vert);
+  --ttc-faction-purple: var(--violet);
+}
 .ttc-qeel-name { font-weight: 700; }
-.ttc-qeel-name-blue { color: var(--bleu); }
-.ttc-qeel-name-pink { color: var(--rose); }
-.ttc-qeel-name-red { color: var(--rouge); }
-.ttc-qeel-name-green { color: var(--vert); }
-.ttc-qeel-name-purple { color: var(--violet); }
-
-[data-color-scheme="dark"] .ttc-qeel-name-blue { color: #77a9d2; }
-[data-color-scheme="dark"] .ttc-qeel-name-pink { color: #d58ba9; }
-[data-color-scheme="dark"] .ttc-qeel-name-red { color: #d46b73; }
-[data-color-scheme="dark"] .ttc-qeel-name-green { color: #91b48a; }
-[data-color-scheme="dark"] .ttc-qeel-name-purple { color: #b18acb; }
+.ttc-qeel-name-blue { color: var(--ttc-faction-blue) !important; -webkit-text-fill-color: var(--ttc-faction-blue) !important; }
+.ttc-qeel-name-pink { color: var(--ttc-faction-pink) !important; -webkit-text-fill-color: var(--ttc-faction-pink) !important; }
+.ttc-qeel-name-red { color: var(--ttc-faction-red) !important; -webkit-text-fill-color: var(--ttc-faction-red) !important; }
+.ttc-qeel-name-green { color: var(--ttc-faction-green) !important; -webkit-text-fill-color: var(--ttc-faction-green) !important; }
+.ttc-qeel-name-purple { color: var(--ttc-faction-purple) !important; -webkit-text-fill-color: var(--ttc-faction-purple) !important; }
 
 .ttc-qeel-faction {
   display: flex;
@@ -507,19 +508,21 @@
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 0 0 1px rgba(0,0,0,.35);
 }
 
-/* Thème clair : couleurs de groupes du thème, avec fonds légèrement teintés. */
-.ttc-qeel-blue { --ttc-faction-color: var(--bleu); color: var(--bleu) !important; }
-.ttc-qeel-pink { --ttc-faction-color: var(--rose); color: var(--rose) !important; }
-.ttc-qeel-red { --ttc-faction-color: var(--rouge); color: var(--rouge) !important; }
-.ttc-qeel-green { --ttc-faction-color: var(--vert); color: var(--vert) !important; }
-.ttc-qeel-purple { --ttc-faction-color: var(--violet); color: var(--violet) !important; }
+/* Chaque bouton utilise la même variable de faction que le nom dans sa description. */
+.ttc-qeel-blue { --ttc-faction-color: var(--ttc-faction-blue); color: var(--ttc-faction-blue) !important; }
+.ttc-qeel-pink { --ttc-faction-color: var(--ttc-faction-pink); color: var(--ttc-faction-pink) !important; }
+.ttc-qeel-red { --ttc-faction-color: var(--ttc-faction-red); color: var(--ttc-faction-red) !important; }
+.ttc-qeel-green { --ttc-faction-color: var(--ttc-faction-green); color: var(--ttc-faction-green) !important; }
+.ttc-qeel-purple { --ttc-faction-color: var(--ttc-faction-purple); color: var(--ttc-faction-purple) !important; }
 
-/* Thème sombre : on conserve la palette pastel actuelle. */
-[data-color-scheme="dark"] .ttc-qeel-blue { --ttc-faction-color: #77a9d2; color: #77a9d2 !important; }
-[data-color-scheme="dark"] .ttc-qeel-pink { --ttc-faction-color: #d58ba9; color: #d58ba9 !important; }
-[data-color-scheme="dark"] .ttc-qeel-red { --ttc-faction-color: #d46b73; color: #d46b73 !important; }
-[data-color-scheme="dark"] .ttc-qeel-green { --ttc-faction-color: #91b48a; color: #91b48a !important; }
-[data-color-scheme="dark"] .ttc-qeel-purple { --ttc-faction-color: #b18acb; color: #b18acb !important; }
+/* Valeurs du thème sombre : partagées par les boutons et leurs descriptions. */
+[data-color-scheme="dark"] .ttc-qeel {
+  --ttc-faction-blue: #77a9d2;
+  --ttc-faction-pink: #d58ba9;
+  --ttc-faction-red: #d46b73;
+  --ttc-faction-green: #91b48a;
+  --ttc-faction-purple: #b18acb;
+}
 
 [data-color-scheme="dark"] .ttc-qeel-faction {
   background: color-mix(in srgb, currentColor 30%, #000 70%);
