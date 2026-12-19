@@ -440,3 +440,104 @@ html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:
   box-shadow: inset 0 0 12px rgba(168, 121, 69, .16), 0 0 9px rgba(168, 121, 69, .16) !important;
 }
 
+/* =========================================================
+   QEEL — Corrections ciblées des titres et de la palette des factions.
+   Le bandeau « Qui est en ligne ? » garde son dégradé bronze métallique.
+   « Bienvenue » passe en noir en thème clair.
+   Les cinq factions sont harmonisées séparément pour chaque thème.
+========================================================= */
+
+/* « Qui est en ligne ? » : préserver le dégradé bronze sur le texte,
+   sans appliquer le dégradé au fond du bandeau. */
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-title {
+  background-color: #E1BBF2 !important;
+  background-image: linear-gradient(#E1BBF2, #E1BBF2) !important;
+  background-clip: padding-box !important;
+  -webkit-background-clip: padding-box !important;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-title .ttc-qeel-title-text {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(68, 42, 24, .38),
+    0 -1px 0 rgba(255, 244, 225, .42),
+    0 0 8px rgba(201, 154, 104, .24) !important;
+}
+
+/* « Bienvenue » au-dessus du portrait : noir, uniquement en thème clair. */
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-welcome-subtitle {
+  color: #211B24 !important;
+  -webkit-text-fill-color: #211B24 !important;
+  text-shadow: none !important;
+}
+
+/* Factions — thème clair : tons assourdis et profonds, lisibles sur le mauve. */
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-blue {
+  --ttc-faction-color: #55789B;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-pink {
+  --ttc-faction-color: #A45F7D;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-red {
+  --ttc-faction-color: #A94F57;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-green {
+  --ttc-faction-color: #5D805B;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-purple {
+  --ttc-faction-color: #79558D;
+}
+
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction {
+  color: var(--ttc-faction-color) !important;
+  background: color-mix(in srgb, var(--ttc-faction-color) 13%, #F3E5FA 87%) !important;
+  border-color: var(--ttc-faction-color) !important;
+  border-left-color: var(--ttc-faction-color) !important;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction > span:not(.ttc-qeel-faction-count) {
+  color: var(--ttc-faction-color) !important;
+  -webkit-text-fill-color: var(--ttc-faction-color) !important;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-count {
+  background: color-mix(in srgb, var(--ttc-faction-color) 18%, #F3E5FA 82%) !important;
+  border-color: var(--ttc-faction-color) !important;
+  color: #312B36 !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 1px 3px rgba(65,42,70,.14) !important;
+}
+
+/* Factions — thème sombre : tons mieux équilibrés avec les bleus et rouges du DA. */
+[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction.ttc-qeel-blue {
+  --ttc-faction-color: #7FA9D0;
+}
+[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction.ttc-qeel-pink {
+  --ttc-faction-color: #D49AB2;
+}
+[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction.ttc-qeel-red {
+  --ttc-faction-color: #D4777B;
+}
+[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction.ttc-qeel-green {
+  --ttc-faction-color: #91B38A;
+}
+[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction.ttc-qeel-purple {
+  --ttc-faction-color: #B18BCB;
+}
+[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction {
+  color: var(--ttc-faction-color) !important;
+  background: color-mix(in srgb, var(--ttc-faction-color) 27%, #120C1A 73%) !important;
+  border-color: var(--ttc-faction-color) !important;
+  border-left-color: var(--ttc-faction-color) !important;
+}
+[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction > span:not(.ttc-qeel-faction-count) {
+  color: var(--ttc-faction-color) !important;
+  -webkit-text-fill-color: var(--ttc-faction-color) !important;
+}
+[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction-count {
+  background: color-mix(in srgb, var(--ttc-faction-color) 76%, #120C1A 24%) !important;
+  border-color: var(--ttc-faction-color) !important;
+  color: #FFF9F0 !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 1px 4px rgba(0,0,0,.32) !important;
+}
+
