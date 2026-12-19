@@ -362,7 +362,7 @@ a.mainmenu img { display: none; }
 
 .navbar-right > .nav-dropdown > .dropdown-menu > li > a:hover,
 .navbar-right > .nav-dropdown > .dropdown-menu > li > a:focus-visible {
-  background: var(--mutedDark) !important;
+  background: var(--accent2) !important;
   color: #fff !important;
   outline: none !important;
   box-shadow: none !important;
