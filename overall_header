@@ -342,22 +342,45 @@
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
       <defs>
         <filter id="ttc-bronze-inline" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
-          <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="ttc-bronze-shape" />
-          <feMorphology in="SourceAlpha" operator="dilate" radius="0.25" result="ttc-edge-outer" />
-          <feMorphology in="SourceAlpha" operator="erode" radius="0.25" result="ttc-edge-inner" />
-          <feComposite in="ttc-edge-outer" in2="ttc-edge-inner" operator="out" result="ttc-inline-band" />
-          <feFlood flood-color="#A87549" result="ttc-bronze" />
-          <feComposite in="ttc-bronze" in2="ttc-bronze-shape" operator="in" result="ttc-bronze-outline" />
+          <feMorphology in="SourceAlpha" operator="erode" radius="0.35" result="ttc-inner-alpha" />
+          <feComposite in="SourceAlpha" in2="ttc-inner-alpha" operator="out" result="ttc-white-inline-band" />
           <feFlood flood-color="#FFFFFF" result="ttc-white" />
-          <feComposite in="ttc-white" in2="ttc-inline-band" operator="in" result="ttc-white-inline" />
+          <feComposite in="ttc-white" in2="ttc-white-inline-band" operator="in" result="ttc-white-inline" />
           <feMerge>
-            <feMergeNode in="ttc-bronze-outline" />
             <feMergeNode in="SourceGraphic" />
             <feMergeNode in="ttc-white-inline" />
           </feMerge>
         </filter>
       </defs>
     </svg>
+
+    <style>
+      :root:not([data-color-scheme="dark"]) h1,
+      :root:not([data-color-scheme="dark"]) h1.page-title,
+      :root:not([data-color-scheme="dark"]) h2:not(#ttc-pa h2):not(.ttc-qeel h2),
+      :root:not([data-color-scheme="dark"]) .cate_title h2,
+      :root:not([data-color-scheme="dark"]) .userlist_pseudo,
+      :root:not([data-color-scheme="dark"]) .fichetitre,
+      :root:not([data-color-scheme="dark"]) .fichepetitre,
+      :root:not([data-color-scheme="dark"]) .encyclotitle,
+      :root:not([data-color-scheme="dark"]) .navbar .navbar-welcome > .tagline-username,
+      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
+      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap,
+      :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest,
+      :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
+      :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title .ttc-qeel-title-text,
+      :root:not([data-color-scheme="dark"]) .tabs label {
+        filter: url(#ttc-bronze-inline) !important;
+      }
+
+      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
+      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3,
+      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label,
+      :root:not([data-color-scheme="dark"]) .ttc-qeel h2,
+      :root:not([data-color-scheme="dark"]) .ttc-qeel h2 * {
+        filter: none !important;
+      }
+    </style>
 
     <div class="main_forum">
 
