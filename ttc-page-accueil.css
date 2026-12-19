@@ -2724,3 +2724,9 @@
 #ttc-pa .ttc-tags-scroll::-webkit-scrollbar-track {
   background: var(--fond, #1A0000) !important;
 }
+
+/* TTC — Fond rouge profond harmonisé avec le bandeau « Nos top partenaires ». */
+#ttc-pa .ttc-story-scroll,
+#ttc-pa .ttc-tags-scroll {
+  background: var(--pa-panel-deep) !important;
+}
