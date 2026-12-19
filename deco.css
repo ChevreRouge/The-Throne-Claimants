@@ -191,7 +191,11 @@ html:root:not([data-color-scheme="dark"]) #notiffi_panel a.notiffi_see_all {
 }
 
 html:root:not([data-color-scheme="dark"]) #notiffi_panel .no_notification {
-  background: #F3E5FA !important;
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
+  background-image: none !important;
+  border-color: #E1BBF2 !important;
+  box-shadow: none !important;
 }
 
 html:root:not([data-color-scheme="dark"]) #notiffi_panel .notiffi_actions button {
