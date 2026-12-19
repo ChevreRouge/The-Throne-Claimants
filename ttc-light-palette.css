@@ -298,28 +298,21 @@
 
 
 
-/* TTC — PA : palette claire appliquée aux véritables conteneurs.
-   Ces sélecteurs passent devant les règles historiques !important du CSS PA. */
+/* TTC — PA : trois niveaux opaques, chacun sur son conteneur réel.
+   Le panneau général, les blocs et la zone de lecture ne partagent pas la même couleur. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa {
   background: #D2AED6 !important;
   background-color: #D2AED6 !important;
   border-color: #B88DBE !important;
 }
 
-/* Tous les panneaux de la PA : fond intermédiaire demandé. */
-html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel {
-  background: #E7C7EB !important;
-  background-color: #E7C7EB !important;
-}
-
-/* Le texte du contexte : surface intérieure la plus claire. */
-html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll {
-  background: #FAE3FC !important;
-  background-color: #FAE3FC !important;
-}
-
-/* La barre partenaires est un frère de #ttc-pa dans le HTML, pas un enfant. */
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel,
 html:root:not([data-color-scheme="dark"]) .ttc-partners {
   background: #E7C7EB !important;
   background-color: #E7C7EB !important;
+}
+
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll {
+  background: #FAE3FC !important;
+  background-color: #FAE3FC !important;
 }
