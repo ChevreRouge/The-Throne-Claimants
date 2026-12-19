@@ -128,6 +128,27 @@
   -webkit-text-fill-color: #FFFFFF !important;
 }
 
+/* Accueil — liens de sous-forums et séparateur inférieur (thème clair uniquement).
+   Le trait et les petites étoiles reprennent le mauve d'accent ;
+   les liens passent en bronze foncé pour rester lisibles sur le fond vert clair. */
+:root:not([data-color-scheme="dark"]) .forum_details {
+  border-top-color: #8957A1 !important;
+}
+
+:root:not([data-color-scheme="dark"]) #subforum,
+:root:not([data-color-scheme="dark"]) #subforum a,
+:root:not([data-color-scheme="dark"]) #subforum a:visited,
+:root:not([data-color-scheme="dark"]) #subforum a:hover,
+:root:not([data-color-scheme="dark"]) #subforum a:focus {
+  color: #80502E !important;
+  -webkit-text-fill-color: #80502E !important;
+}
+
+:root:not([data-color-scheme="dark"]) #subforum a::before {
+  color: #8957A1 !important;
+  -webkit-text-fill-color: #8957A1 !important;
+}
+
 /* Titres de forums et cadres d'avatars : déclinaison mauve des accents rouges. */
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:visited,
