@@ -2600,3 +2600,127 @@
   margin-top: -13px !important;
   margin-bottom: -13px !important;
 }
+
+/* TTC — Empêcher les boutons Profil/Contacter de s'étirer sur toute la largeur.
+   La règle initiale flex: 1 était encore active malgré les corrections de hauteur. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions {
+    display: flex !important;
+    flex: 0 0 41px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 41px !important;
+    min-height: 41px !important;
+    align-self: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions a {
+    display: block !important;
+    flex: 0 0 41px !important;
+    width: 41px !important;
+    min-width: 41px !important;
+    max-width: 41px !important;
+    height: 41px !important;
+    min-height: 41px !important;
+    box-sizing: border-box !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-detail-actions a img {
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+
+/* Titres explicitement demandés — PA */
+#ttc-pa .ttc-panel > h2 {
+  color: #8EB9FA !important;
+  -webkit-text-fill-color: #8EB9FA !important;
+}
+#ttc-pa .ttc-actor-group h3 {
+  color: #EEF6FC !important;
+  -webkit-text-fill-color: #EEF6FC !important;
+}
+#ttc-pa .ttc-partners-label {
+  color: #8EB9FA !important;
+  -webkit-text-fill-color: #8EB9FA !important;
+}
+/* Séparateurs des titres de panneaux et des partenaires : or */
+#ttc-pa .ttc-panel > h2 {
+  border-bottom-color: #C6A36B !important;
+}
+#ttc-pa .ttc-partners {
+  border-color: #C6A36B !important;
+}
+#ttc-pa .ttc-partners-label {
+  border-right-color: #C6A36B !important;
+}
+
+
+/* Couleurs ciblées demandées — éléments d'identité de la PA */
+#ttc-pa .ttc-brand-text strong,
+#ttc-pa .ttc-context .ttc-dropcap {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
+}
+#ttc-pa .ttc-date strong {
+  color: #71A3B0 !important;
+  -webkit-text-fill-color: #71A3B0 !important;
+}
+
+
+/* Harmonisation finale des couleurs de la page d'accueil */
+#ttc-pa .ttc-panel {
+  background: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Titres des deux groupes d'acteurs : même bleu que les autres titres de panneaux. */
+#ttc-pa .ttc-actor-group h3 {
+  color: #8EB9FA !important;
+  -webkit-text-fill-color: #8EB9FA !important;
+}
+
+/* Les deux sous-titres de la PA utilisent le même bleu très clair. */
+#ttc-pa .ttc-staff-panel > h2 small,
+#ttc-pa .ttc-actor-group h3 small {
+  color: #EEF6FC !important;
+  -webkit-text-fill-color: #EEF6FC !important;
+}
+
+/* Rôles du staff et rôle affiché dans la fiche ouverte : doré. */
+#ttc-pa .ttc-staff-member small,
+#ttc-pa .ttc-detail-role {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
+  opacity: 1;
+}
+
+/* Date et lune : dorées ensemble. */
+#ttc-pa .ttc-date strong,
+#ttc-pa .ttc-moon {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
+}
+
+
+/* Traits séparateurs des deux groupes d'acteurs : doré, sans toucher aux autres bordures. */
+#ttc-pa .ttc-actor-group h3 {
+  border-bottom: 1px solid #C6A36B !important;
+}
+
+/* TTC — Rouge profond du QEEL pour le panneau Staff et les pistes de défilement. */
+#ttc-pa .ttc-staff-panel {
+  background: var(--fond, #1A0000) !important;
+}
+#ttc-pa .ttc-story-scroll,
+#ttc-pa .ttc-news-scroll,
+#ttc-pa .ttc-tags-scroll {
+  scrollbar-color: var(--pa-gold) var(--fond, #1A0000) !important;
+}
+#ttc-pa .ttc-story-scroll::-webkit-scrollbar-track,
+#ttc-pa .ttc-news-scroll::-webkit-scrollbar-track,
+#ttc-pa .ttc-tags-scroll::-webkit-scrollbar-track {
+  background: var(--fond, #1A0000) !important;
+}
