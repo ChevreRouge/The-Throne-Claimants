@@ -42,7 +42,9 @@
   border: 1px solid var(--pa-line);
   border-radius: 7px;
   overflow: hidden;
-  background: linear-gradient(110deg, color-mix(in srgb, var(--pa-panel) 94%, #000), var(--pa-panel-deep));
+  /* Thème sombre : gauche = fond du panneau Contexte (--pa-panel),
+     droite = fond du panneau Staff (--fond). Les aplats des panneaux restent inchangés. */
+  background: linear-gradient(90deg, var(--pa-panel) 0%, var(--fond) 100%);
   margin-bottom: 14px;
 }
 #ttc-pa .ttc-brand, #ttc-pa .ttc-date {
