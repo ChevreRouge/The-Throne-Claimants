@@ -321,10 +321,9 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-top-grid .ttc-staff-panel
 html:root:not([data-color-scheme="dark"]) body #ttc-pa > header.ttc-header {
   background: linear-gradient(
     90deg,
-    #A65CC5 0%,
-    #D7A7EB 50%,
-    #F5E9FB 100%
+    #E1BBF2 0%,
+    #F3E5FA 100%
   ) !important;
-  background-color: #D7A7EB !important;
+  background-color: #E1BBF2 !important;
   background-repeat: no-repeat !important;
 }
