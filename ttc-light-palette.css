@@ -305,13 +305,21 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners {
   background-color: #E1BBF2 !important;
 }
 
-/* Seul le premier bandeau reçoit un dégradé : clair côté titre,
-   teinte moyenne au centre, plus soutenu côté bouton Invités. */
+/* Surfaces ciblées de la zone contexte et du staff : éclaircies d'environ 35%.
+   Les autres panneaux de la PA conservent leur teinte actuelle. */
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-tags-scroll,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-staff-panel {
+  background: #ECD3F7 !important;
+  background-color: #ECD3F7 !important;
+}
+
+/* Premier bandeau : dégradé inversé, du plus sombre à gauche au plus clair à droite. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-header {
   background: linear-gradient(
     110deg,
-    #EFDDF8 0%,
+    #C598D9 0%,
     #E1BBF2 48%,
-    #C598D9 100%
+    #EFDDF8 100%
   ) !important;
 }
