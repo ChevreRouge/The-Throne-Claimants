@@ -108,7 +108,7 @@
   text-align: center;
   transition: background .25s, color .25s;
 }
-#ttc-pa .ttc-nav a:hover { background: var(--pa-line); color: #fff; }
+#ttc-pa .ttc-nav a:hover { background: #a259c2; color: #fff; }
 
 /* Grille haute : contexte à gauche, staff à droite */
 #ttc-pa .ttc-top-grid {
