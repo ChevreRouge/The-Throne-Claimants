@@ -17,7 +17,7 @@
   background: var(--accent2) !important;
 }
 
-/* TTC — Colonne de droite (dernier message/avatar) : même fond que la navigation. */
-.category .cat_p2 {
+/* TTC — Panneau du dernier message : même fond que la navigation. */
+.category .cat_p2 .forum_lastpost {
   background: var(--accent2) !important;
 }
