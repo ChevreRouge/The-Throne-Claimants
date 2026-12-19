@@ -4,7 +4,7 @@
 
 :root:not([data-color-scheme="dark"]) h1,
 :root:not([data-color-scheme="dark"]) h1.page-title,
-:root:not([data-color-scheme="dark"]) h2,
+:root:not([data-color-scheme="dark"]) h2:not(#ttc-pa h2),
 :root:not([data-color-scheme="dark"]) .cate_title h2,
 :root:not([data-color-scheme="dark"]) .userlist_pseudo,
 :root:not([data-color-scheme="dark"]) .fichetitre,
@@ -25,6 +25,15 @@
   -webkit-text-fill-color: #FFFFFF !important;
   -webkit-text-stroke: .35px #A87549 !important;
   paint-order: stroke fill !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* PA — préserver les titres verts : aucun filet blanc/bronze ni halo. */
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label {
+  -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
   filter: none !important;
 }
