@@ -341,10 +341,10 @@
     <!-- Structure du forum -->
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
       <defs>
-        <filter id="ttc-bronze-inline" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
-          <!-- On conserve le bronze sur presque toute l'épaisseur et on ne laisse
-               qu'un cœur blanc très fin, comme une ombre intérieure fortement resserrée. -->
-          <feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="ttc-white-core-alpha" />
+        <filter id="ttc-bronze-inline" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <!-- Le cœur blanc est davantage resserré : le bronze occupe plus de place,
+               sans jamais dépasser les limites du glyphe d'origine. -->
+          <feMorphology in="SourceAlpha" operator="erode" radius="1.8" result="ttc-white-core-alpha" />
           <feFlood flood-color="#FFFFFF" result="ttc-white" />
           <feComposite in="ttc-white" in2="ttc-white-core-alpha" operator="in" result="ttc-white-core" />
           <feMerge>
