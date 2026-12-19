@@ -4,8 +4,8 @@
 html:root {
   background-color: var(--bg) !important;
   background-image:
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(0,0,0,.24) 64%, rgba(255,255,255,.075) 68%, transparent 74%),
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(0,0,0,.24) 64%, rgba(255,255,255,.075) 68%, transparent 74%) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(0, 0, 0,.24) 64%, rgba(255, 255, 255,.075) 68%, transparent 74%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(0, 0, 0,.24) 64%, rgba(255, 255, 255,.075) 68%, transparent 74%) !important;
   background-size: 30px 17.5px, 30px 17.5px !important;
   background-position: 0 0, 15px 8.75px !important;
   background-repeat: repeat !important;
@@ -15,15 +15,15 @@ html:root {
 /* Thème clair : géométrie strictement identique au thème sombre ;
    seules les couleurs passent en mauve. */
 html:root:not([data-color-scheme="dark"]) {
-  background-color: #DCB2E3 !important;
+  background-color: #D2B2E3 !important;
   background-image:
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(128,94,136,.42) 64%, rgba(145,105,154,.34) 68%, transparent 75%),
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(105,65,115,.42) 64%, rgba(125,78,136,.34) 68%, transparent 75%) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(119, 94, 136,.42) 64%, rgba(135, 105, 154,.34) 68%, transparent 75%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(95, 65, 115,.42) 64%, rgba(113, 78, 136,.34) 68%, transparent 75%) !important;
 }
 
 /* Thème sombre : aspect actuel conservé. */
 html:root[data-color-scheme="dark"] {
   background-image:
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(0,0,0,.42) 64%, rgba(104,35,42,.34) 68%, transparent 75%),
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(0,0,0,.42) 64%, rgba(104,35,42,.34) 68%, transparent 75%) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(0, 0, 0,.42) 64%, rgba(104, 35, 42,.34) 68%, transparent 75%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(0, 0, 0,.42) 64%, rgba(104, 35, 42,.34) 68%, transparent 75%) !important;
 }
