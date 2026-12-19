@@ -1,77 +1,24 @@
-/* THE THRONE CLAIMANTS — Relief gravé / texte enfoncé.
-   À charger après les feuilles de palette et de finition métallique. */
+/* THE THRONE CLAIMANTS — Empreinte textile autour des textes dorés de la PA.
+   Le relief suit la silhouette des lettres depuis l'extérieur :
+   aucun contour ni ombrage n'est appliqué à l'intérieur des caractères. */
 
-/* Tous les textes portant le dégradé or/bronze. Le fin contour sombre
-   dessine le bord du creux ; les reflets opposés simulent la lumière
-   sur la lèvre supérieure et l'ombre dans la partie basse. */
-h1,
-h1.page-title,
-.cate_title h2,
-.userlist_pseudo,
-.fichetitre,
-.fichepetitre,
-.encyclotitle,
 #ttc-pa .ttc-brand-text strong,
-#ttc-pa .ttc-dropcap,
-.navbar .navbar-welcome > .tagline-username,
-.ttc-qeel-newest,
-.ttc-qeel-newest a,
-.ttc-qeel-newest a:link,
-.ttc-qeel-newest a:visited,
-.ttc-qeel-newest a:hover,
-.ttc-qeel-newest a:focus,
-.ttc-qeel-title,
-.ttc-qeel-title:link,
-.ttc-qeel-title:visited,
-.ttc-qeel-title:hover,
-.ttc-qeel-title:focus,
-.tabs label {
-  -webkit-text-stroke: .8px rgba(72, 45, 12, .72) !important;
-  text-shadow:
-    0 -1px 0 rgba(255, 252, 226, .82),
-    0 -2px 2px rgba(255, 247, 210, .58),
-    0 -4px 4px rgba(255, 244, 202, .28),
-    0 1px 0 rgba(65, 40, 10, .86),
-    0 2px 2px rgba(65, 40, 10, .72),
-    0 4px 5px rgba(25, 15, 5, .52),
-    2px 0 2px rgba(67, 42, 12, .46),
-    -2px 0 2px rgba(255, 246, 213, .42),
-    0 0 2px rgba(55, 35, 10, .58) !important;
+#ttc-pa .ttc-dropcap {
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter:
+    drop-shadow(-1px -1px 1px rgba(255, 246, 216, .72))
+    drop-shadow(1px 1.5px 1.5px rgba(49, 30, 9, .76))
+    drop-shadow(0 3px 4px rgba(20, 12, 4, .42)) !important;
 }
 
-/* Surfaces claires : bronze plus doux, contour moins dense,
-   reflet supérieur adapté au fond lumineux. */
-:root:not([data-color-scheme="dark"]) h1,
-:root:not([data-color-scheme="dark"]) h1.page-title,
-:root:not([data-color-scheme="dark"]) .cate_title h2,
-:root:not([data-color-scheme="dark"]) .userlist_pseudo,
-:root:not([data-color-scheme="dark"]) .fichetitre,
-:root:not([data-color-scheme="dark"]) .fichepetitre,
-:root:not([data-color-scheme="dark"]) .encyclotitle,
+/* Thème clair : bord lumineux blanc et creux bronze plus doux. */
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
-:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-dropcap,
-:root:not([data-color-scheme="dark"]) .navbar .navbar-welcome > .tagline-username,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest a,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest a:link,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest a:visited,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest a:hover,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest a:focus,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-title,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-title:link,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-title:visited,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-title:hover,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-title:focus,
-:root:not([data-color-scheme="dark"]) .tabs label {
-  -webkit-text-stroke: .7px rgba(111, 73, 43, .58) !important;
-  text-shadow:
-    0 -1px 0 rgba(255, 255, 255, .96),
-    0 -2px 2px rgba(255, 255, 255, .72),
-    0 -4px 4px rgba(255, 255, 255, .42),
-    0 1px 0 rgba(105, 68, 39, .70),
-    0 2px 2px rgba(105, 68, 39, .52),
-    0 4px 5px rgba(88, 59, 35, .32),
-    2px 0 2px rgba(112, 75, 43, .32),
-    -2px 0 2px rgba(255, 255, 255, .72),
-    0 0 2px rgba(94, 62, 37, .42) !important;
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-dropcap {
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  filter:
+    drop-shadow(-1px -1px 1px rgba(255, 255, 255, .96))
+    drop-shadow(1px 1.5px 1.5px rgba(119, 79, 48, .54))
+    drop-shadow(0 3px 4px rgba(119, 79, 48, .26)) !important;
 }
