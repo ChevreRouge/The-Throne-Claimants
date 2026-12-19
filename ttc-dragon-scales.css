@@ -12,13 +12,13 @@ html:root {
   background-attachment: fixed !important;
 }
 
-/* Thème clair : même luminosité, mauve plus saturé et écailles
-   d'un mauve plus sombre, avec un contraste doux. */
+/* Thème clair : géométrie strictement identique au thème sombre ;
+   seules les couleurs passent en mauve. */
 html:root:not([data-color-scheme="dark"]) {
   background-color: #D1A3D9 !important;
   background-image:
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 58%, rgba(105,65,115,.27) 64%, rgba(125,78,136,.18) 68%, transparent 75%),
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 58%, rgba(105,65,115,.27) 64%, rgba(125,78,136,.18) 68%, transparent 75%) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(105,65,115,.42) 64%, rgba(125,78,136,.34) 68%, transparent 75%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(105,65,115,.42) 64%, rgba(125,78,136,.34) 68%, transparent 75%) !important;
 }
 
 /* Thème sombre : aspect actuel conservé. */
