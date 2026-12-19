@@ -1,5 +1,6 @@
-/* THE THRONE CLAIMANTS — Remplissage blanc, contour bronze dominant.
-   Le bronze forme le contour extérieur ; le blanc reste à l'intérieur des lettres. */
+/* THE THRONE CLAIMANTS — Inline blanc fin sur les titres bronze du thème clair.
+   Le dégradé bronze d'origine est conservé ; le filet blanc est posé au centre
+   du bord des glyphes, avec le bronze visible de part et d'autre. */
 
 :root:not([data-color-scheme="dark"]) h1,
 :root:not([data-color-scheme="dark"]) h1.page-title,
@@ -13,22 +14,21 @@
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap,
 :root:not([data-color-scheme="dark"]) .ttc-qeel-newest,
-:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:link,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:visited,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:hover,
-:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:focus {
-  background-image: none !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:focus,
+:root:not([data-color-scheme="dark"]) .tabs label {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
   -webkit-text-stroke: 1.15px #A87549 !important;
   paint-order: stroke fill !important;
   text-shadow: none !important;
-  filter: none !important;
+  filter: url("#ttc-bronze-inline") !important;
 }
 
-/* PA — préserver intégralement les titres verts, sans filet ni halo. */
+/* PA — les titres verts restent totalement hors de l'effet. */
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label {
@@ -37,7 +37,7 @@
   filter: none !important;
 }
 
-/* QEEL — conserver les titres verts, sans filet ni halo. */
+/* QEEL — ses titres verts restent totalement hors de l'effet. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel h2,
 :root:not([data-color-scheme="dark"]) .ttc-qeel h2 * {
   -webkit-text-stroke: 0 !important;
