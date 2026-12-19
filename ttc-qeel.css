@@ -517,11 +517,12 @@
 
 /* Valeurs du thème sombre : partagées par les boutons et leurs descriptions. */
 [data-color-scheme="dark"] .ttc-qeel {
-  --ttc-faction-blue: #77a9d2;
-  --ttc-faction-pink: #d58ba9;
-  --ttc-faction-red: #d46b73;
-  --ttc-faction-green: #91b48a;
-  --ttc-faction-purple: #b18acb;
+  /* Valeurs identiques aux bordures gauches définies dans ttc-light-palette.css. */
+  --ttc-faction-blue: #7FA9D0;
+  --ttc-faction-pink: #D49AB2;
+  --ttc-faction-red: #D4777B;
+  --ttc-faction-green: #91B38A;
+  --ttc-faction-purple: #B18BCB;
 }
 
 [data-color-scheme="dark"] .ttc-qeel-faction {
