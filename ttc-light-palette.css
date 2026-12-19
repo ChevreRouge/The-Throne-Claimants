@@ -321,8 +321,8 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll {
 /* TTC — PA : mauve violet unifié, avec dégradé réservé au bandeau supérieur.
    #E1BBF2 sert de teinte moyenne des blocs ; le fond général est plus soutenu. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa {
-  background: #C498D9 !important;
-  background-color: #C498D9 !important;
+  background: #B871DE !important;
+  background-color: #B871DE !important;
 }
 
 /* Tous les blocs de la PA gardent le même aplat, sans dégradé. */
