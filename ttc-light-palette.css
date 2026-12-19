@@ -32,16 +32,17 @@
   --textColorAccent: #332B36;
   --shadowBox: 0 0 20px #49334A18;
 
-  /* Dégradé bronze métallique assombri, rapproché du bronze de la bannière. */
+  /* Bronze poli : alternance plus marquée de reflets chauds et de bandes profondes. */
   --ttc-title-gold-gradient: linear-gradient(
     180deg,
-    #D8B88D 0%,
-    #A87945 18%,
-    #E0C19A 34%,
-    #80502E 52%,
-    #B98758 68%,
-    #684329 84%,
-    #D2AE80 100%
+    #C99F70 0%,
+    #946039 15%,
+    #E2C49A 29%,
+    #A97446 39%,
+    #704323 52%,
+    #C18C5A 66%,
+    #80502F 81%,
+    #D0A477 100%
   );
 }
 
@@ -64,9 +65,9 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title {
   text-shadow:
-    0 1px 0 rgba(68, 42, 24, .52),
-    0 -1px 0 rgba(244, 220, 185, .24),
-    0 0 5px rgba(107, 68, 37, .16) !important;
+    0 1px 0 rgba(57, 34, 18, .64),
+    0 -1px 0 rgba(250, 228, 194, .38),
+    0 0 7px rgba(107, 68, 37, .22) !important;
 }
 
 /* QEEL — le titre « Qui est en ligne ? » reçoit directement le bronze sur son texte.
@@ -85,9 +86,9 @@
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   text-shadow:
-    0 1px 0 rgba(68, 42, 24, .52),
-    0 -1px 0 rgba(244, 220, 185, .24),
-    0 0 5px rgba(107, 68, 37, .16) !important;
+    0 1px 0 rgba(57, 34, 18, .64),
+    0 -1px 0 rgba(250, 228, 194, .38),
+    0 0 7px rgba(107, 68, 37, .22) !important;
 }
 
 /* Navigation verte : texte sombre lisible, bienvenue et pseudo en bronze. */
