@@ -17,8 +17,8 @@ html {
       rgba(255, 255, 255, .075) 68%,
       transparent 74%
     ) !important;
-  background-size: 30px 20px, 30px 20px !important;
-  background-position: 0 0, 15px 10px !important;
+  background-size: 30px 17.5px, 30px 17.5px !important;
+  background-position: 0 0, 15px 8.75px !important;
   background-repeat: repeat !important;
   background-attachment: fixed !important;
 }
