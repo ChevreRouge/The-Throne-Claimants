@@ -22,3 +22,10 @@
   color: #866137 !important;
   -webkit-text-fill-color: #866137 !important;
 }
+
+/* Liens du pied de page Forumactif — même bronze que les commandes du forum. */
+:root:not([data-color-scheme="dark"]) #page-footer a,
+:root:not([data-color-scheme="dark"]) #page-footer a:visited {
+  color: #866137 !important;
+  -webkit-text-fill-color: #866137 !important;
+}
