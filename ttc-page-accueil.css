@@ -2737,3 +2737,35 @@
   padding-bottom: calc(8px + 2px) !important;
   border-radius: 6px !important;
 }
+
+/* TTC — Étiquettes : hauteur suffisante pour afficher intégralement les trois rangées.
+   Le bloc garde toute sa largeur et reste centré ; le texte du contexte absorbe le léger ajustement. */
+@media (min-width: 900px) {
+  #ttc-pa .ttc-tags-scroll {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    flex: 0 0 94px !important;
+    height: 94px !important;
+    min-height: 94px !important;
+    max-height: 94px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  #ttc-pa .ttc-tags {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+
+  #ttc-pa .ttc-columns.has-staff-open .ttc-tags-scroll {
+    flex-basis: 94px !important;
+    height: 94px !important;
+    min-height: 94px !important;
+    max-height: 94px !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+  }
+}
