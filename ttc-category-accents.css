@@ -11,3 +11,8 @@
 .category .cat_p2 .forum_avatar {
   background-color: #f58e8e !important;
 }
+
+/* TTC — Fond des panneaux de forum : même teinte que la barre de navigation. */
+.category .cat_p1 {
+  background: var(--accent2) !important;
+}
