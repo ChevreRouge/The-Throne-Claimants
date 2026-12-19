@@ -32,7 +32,7 @@
 
 
 <!-- BEGIN message_admin_index -->
-<div class="panel introduction">
+<div class="panel introduction ttc-pa-host">
 
     <!-- Titre de la PA -->
     <!-- BEGIN message_admin_titre -->
