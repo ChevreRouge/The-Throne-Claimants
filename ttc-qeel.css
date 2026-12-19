@@ -571,3 +571,23 @@
 @media (prefers-reduced-motion: reduce) {
   .ttc-qeel-event-button::before { animation: none; }
 }
+
+
+/* TTC — Harmonisation QEEL portée sur main */
+.ttc-qeel h2 {
+  color: #8EB9FA !important;
+  -webkit-text-fill-color: #8EB9FA !important;
+}
+.ttc-qeel-welcome {
+  background: color-mix(in srgb, var(--muted) 14%, var(--fond) 86%);
+}
+.ttc-qeel .ttc-qeel-welcome-subtitle,
+.ttc-qeel .ttc-qeel-newest,
+.ttc-qeel .ttc-qeel-title {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
+}
+.ttc-qeel-credits h2,
+.ttc-qeel-panel h2 {
+  border-bottom-color: #C6A36B !important;
+}
