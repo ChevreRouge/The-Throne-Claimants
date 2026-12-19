@@ -1,9 +1,22 @@
-/* THE THRONE CLAIMANTS — Filet intérieur bronze clair pour la PA.
-   Le thème sombre n'est volontairement pas ciblé : il conserve exactement
-   la finition or métallisé de ttc-title-metallic.css. */
+/* THE THRONE CLAIMANTS — Filet clair autour des textes métallisés du thème clair.
+   Le thème sombre reste inchangé : il conserve la finition or métallisé.
+   Les titres de forums rouges (.forumtitle) sont volontairement exclus. */
 
+:root:not([data-color-scheme="dark"]) h1,
+:root:not([data-color-scheme="dark"]) h1.page-title,
+:root:not([data-color-scheme="dark"]) h2,
+:root:not([data-color-scheme="dark"]) .cate_title h2,
+:root:not([data-color-scheme="dark"]) .userlist_pseudo,
+:root:not([data-color-scheme="dark"]) .fichetitre,
+:root:not([data-color-scheme="dark"]) .fichepetitre,
+:root:not([data-color-scheme="dark"]) .encyclotitle,
+:root:not([data-color-scheme="dark"]) .navbar .navbar-welcome > .tagline-username,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
-:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap {
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap,
+:root:not([data-color-scheme="dark"]) .ttc-qeel-newest,
+:root:not([data-color-scheme="dark"]) .ttc-qeel-title,
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title a {
   -webkit-text-stroke: 1.15px rgba(255, 255, 255, .96) !important;
   paint-order: stroke fill !important;
   text-shadow: none !important;
