@@ -65,7 +65,7 @@
 
 <!-- BEGIN disable_viewonline -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c1758f3d8ff62f5d07e0dbd2f37ae91e81fc7978/ttc-qeel.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c9d7e802efd98d6e49bd9c255b8152360a8f8260/ttc-title-metallic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@bbd06dcd7df491c91bdb3decc4e85138e100828e/ttc-title-metallic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@35810cb0c28acf8036592c91f81431a26f7b0f41/ttc-light-palette.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
