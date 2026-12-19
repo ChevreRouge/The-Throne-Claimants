@@ -3158,20 +3158,32 @@ b{color: var(--textColor)}
 
 
 
-/* Thème sombre — titres des catégories en rouge franc.
-   Le h2 global utilise un texte transparent peint par background :
-   on neutralise explicitement cet effet pour éviter qu'un gradient/une règle externe
-   ne conserve le bleu. */
-[data-color-scheme="dark"] .cate_title h2 {
-  color: #A60000 !important;
-  -webkit-text-fill-color: #A60000 !important;
-  background: none !important;
-  background-image: none !important;
-}
 
 /* Thème sombre — bleu réservé aux blocs des catégories, sans recolorer les listes de sujets. */
 [data-color-scheme="dark"] .cat_p1,
 [data-color-scheme="dark"] .forum,
 [data-color-scheme="dark"] .forum_lastpost {
   background: var(--accent2);
+}
+
+
+/* Correction ciblée : les grands titres de catégories restent dorés.
+   Les titres des forums et les emplacements d'avatar vides utilisent un rouge doux. */
+[data-color-scheme="dark"] .cate_title h2 {
+  background: #C6A36B !important;
+  background-image: none !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+[data-color-scheme="dark"] a.forumtitle,
+[data-color-scheme="dark"] a.forumtitle:visited {
+  color: #F58E8E !important;
+  -webkit-text-fill-color: #F58E8E !important;
+}
+
+[data-color-scheme="dark"] .forum_avatar {
+  background: #F58E8E !important;
 }
