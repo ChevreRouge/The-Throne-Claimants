@@ -200,3 +200,11 @@ a.mainmenu img { display: none; }
   .ttc-navbar-tagline { display: none; }
   .ttc-navbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 }
+
+
+/* Couleur dorée pour le message de bienvenue et le nom du membre connecté. */
+.ttc-navbar-tagline,
+.ttc-navbar-tagline .tagline-username {
+  color: #C6A36B !important;
+  -webkit-text-fill-color: #C6A36B !important;
+}
