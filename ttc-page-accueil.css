@@ -2793,14 +2793,14 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
 }
 
 
-/* TTC — Agrandissement des boutons de la fiche Staff.
-   La colonne est élargie pour accueillir deux icônes de 64px sans contact. */
-@media (min-width: 900px) {
-  #ttc-pa .ttc-columns.has-staff-open .ttc-left-column {
-    grid-template-columns: minmax(0, 2.35fr) minmax(165px, 1fr) !important;
-  }
+/* TTC — Boutons agrandis sans modifier la largeur de la colonne ni le portrait.
+   Le rôle conserve sa taille lisible de 12px, malgré les anciennes règles desktop. */
+#ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-role {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
 }
 
+/* Conserver les boutons à 64px ; ne pas contraindre la colonne de la fiche. */
 #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-actions {
   display: flex !important;
   flex: 0 0 64px !important;
