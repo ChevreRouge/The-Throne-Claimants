@@ -1,5 +1,5 @@
-/* THE THRONE CLAIMANTS — Reflet blanc ultra-fin pour les textes métallisés du thème clair.
-   Le bronze reste dominant ; le thème sombre et les titres de forums colorés sont exclus. */
+/* THE THRONE CLAIMANTS — Filet gravé dans les caractères du thème clair.
+   Aucun halo ni ombre portée : le relief reste au contact du tracé des lettres. */
 
 :root:not([data-color-scheme="dark"]) h1,
 :root:not([data-color-scheme="dark"]) h1.page-title,
@@ -13,29 +13,14 @@
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap,
 :root:not([data-color-scheme="dark"]) .ttc-qeel-newest,
-:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a {
-  -webkit-text-stroke: 0 !important;
-  paint-order: normal !important;
-  text-shadow:
-    0 0 .05px rgba(255, 255, 255, .18),
-    0 0 .1px rgba(255, 255, 255, .076),
-    0 1px 0 rgba(91, 61, 35, .14),
-    0 -1px 0 rgba(255, 255, 255, .16) !important;
-  filter: none !important;
-}
-
-/* QEEL — le titre « Qui est en ligne ? » reçoit explicitement le même filet très fin. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:link,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:visited,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:hover,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:focus {
-  -webkit-text-stroke: 0 !important;
-  paint-order: normal !important;
-  text-shadow:
-    0 0 .25px rgba(255, 255, 255, .9),
-    0 0 .5px rgba(255, 255, 255, .38),
-    0 1px 0 rgba(91, 61, 35, .14),
-    0 -1px 0 rgba(255, 255, 255, .16) !important;
+  -webkit-text-stroke: .35px rgba(255, 255, 255, .52) !important;
+  paint-order: fill stroke !important;
+  text-shadow: none !important;
   filter: none !important;
 }
