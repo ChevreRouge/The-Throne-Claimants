@@ -2710,3 +2710,18 @@
 #ttc-pa .ttc-actor-group h3 {
   border-bottom: 1px solid #C6A36B !important;
 }
+
+/* TTC — Rouge profond du QEEL pour le panneau Staff et les pistes de défilement. */
+#ttc-pa .ttc-staff-panel {
+  background: var(--fond, #1A0000) !important;
+}
+#ttc-pa .ttc-story-scroll,
+#ttc-pa .ttc-news-scroll,
+#ttc-pa .ttc-tags-scroll {
+  scrollbar-color: var(--pa-gold) var(--fond, #1A0000) !important;
+}
+#ttc-pa .ttc-story-scroll::-webkit-scrollbar-track,
+#ttc-pa .ttc-news-scroll::-webkit-scrollbar-track,
+#ttc-pa .ttc-tags-scroll::-webkit-scrollbar-track {
+  background: var(--fond, #1A0000) !important;
+}
