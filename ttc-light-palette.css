@@ -493,7 +493,7 @@ html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:
 
 :root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction {
   color: var(--ttc-faction-color) !important;
-  background: color-mix(in srgb, var(--ttc-faction-color) 24%, #F3E5FA 76%) !important;
+  background: color-mix(in srgb, var(--ttc-faction-color) 14%, #F3E5FA 86%) !important;
   border-color: var(--ttc-faction-color) !important;
   border-left-color: var(--ttc-faction-color) !important;
 }
