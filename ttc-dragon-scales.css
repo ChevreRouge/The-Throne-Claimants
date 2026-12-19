@@ -23,6 +23,25 @@ html {
   background-attachment: fixed !important;
 }
 
+/* Mode clair : écailles plus douces et plus lumineuses. */
+html:not([data-color-scheme="dark"]) {
+  background-image:
+    radial-gradient(
+      ellipse 15px 11px at 50% 0%,
+      transparent 60%,
+      rgba(73, 48, 77, .10) 64%,
+      rgba(255, 255, 255, .14) 68%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 15px 11px at 50% 0%,
+      transparent 60%,
+      rgba(73, 48, 77, .10) 64%,
+      rgba(255, 255, 255, .14) 68%,
+      transparent 74%
+    ) !important;
+}
+
 /* Mode sombre : écailles légèrement plus lisibles sur le bordeaux profond. */
 html[data-color-scheme="dark"] {
   background-image:
