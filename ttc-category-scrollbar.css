@@ -3,6 +3,7 @@
    automatiquement adaptée au thème clair ou sombre. */
 
 .category .desc {
+  padding-right: 5px;
   scrollbar-color: var(--accent2) transparent;
   scrollbar-width: thin;
 }
