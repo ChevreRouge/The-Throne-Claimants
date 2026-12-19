@@ -1,6 +1,6 @@
-/* THE THRONE CLAIMANTS — Filet clair autour des textes métallisés du thème clair.
-   Le thème sombre reste inchangé : il conserve la finition or métallisé.
-   Les titres de forums rouges (.forumtitle) sont volontairement exclus. */
+/* THE THRONE CLAIMANTS — Reflet intérieur simulé pour les textes métallisés du thème clair.
+   Le bronze reste visible ; le blanc est limité à un fin éclat au bord des glyphes.
+   Le thème sombre et les titres de forums colorés restent inchangés. */
 
 :root:not([data-color-scheme="dark"]) h1,
 :root:not([data-color-scheme="dark"]) h1.page-title,
@@ -17,8 +17,12 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel-title,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title a {
-  -webkit-text-stroke: 1.15px rgba(255, 255, 255, .96) !important;
-  paint-order: stroke fill !important;
-  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  paint-order: normal !important;
+  text-shadow:
+    0 0 .45px rgba(255, 255, 255, .96),
+    0 0 .9px rgba(255, 255, 255, .52),
+    0 1px 0 rgba(91, 61, 35, .18),
+    0 -1px 0 rgba(255, 255, 255, .22) !important;
   filter: none !important;
 }
