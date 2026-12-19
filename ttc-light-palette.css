@@ -35,13 +35,13 @@
   /* Dégradé bronze partagé par les titres, le pseudo et les éléments PA/QEEL. */
   --ttc-title-gold-gradient: linear-gradient(
     180deg,
-    #F5E7D1 0%,
-    #D8B88D 18%,
-    #F0D8B2 34%,
-    #A87945 52%,
-    #D5B181 68%,
-    #8B5C34 84%,
-    #E8CCA5 100%
+    #F7ECDA 0%,
+    #E1C5A2 18%,
+    #F2DFC1 34%,
+    #B78F68 52%,
+    #DEC19A 68%,
+    #A07856 84%,
+    #EDD7B6 100%
   );
 }
 
