@@ -315,14 +315,16 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-top-grid .ttc-staff-panel
   background-image: none !important;
 }
 
-/* Premier bandeau : dégradé strictement horizontal, sombre à gauche et clair à droite. */
-html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-header {
-  background-color: #E1BBF2 !important;
-  background-image: linear-gradient(
-    to right,
-    #C598D9 0%,
-    #E1BBF2 48%,
-    #EFDDF8 100%
+/* Premier bandeau PA — contraste volontairement marqué :
+   mauve soutenu à gauche, mauve très clair à droite.
+   Le shorthand background neutralise aussi tout ancien fond/gradient. */
+html:root:not([data-color-scheme="dark"]) body #ttc-pa > header.ttc-header {
+  background: linear-gradient(
+    90deg,
+    #A65CC5 0%,
+    #D7A7EB 50%,
+    #F5E9FB 100%
   ) !important;
+  background-color: #D7A7EB !important;
   background-repeat: no-repeat !important;
 }
