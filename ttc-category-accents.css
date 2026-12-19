@@ -25,3 +25,8 @@
 .category .cat_p2 .forum_lastpost {
   background: var(--mutedDark) !important;
 }
+
+/* TTC — Bandeau du titre de catégorie : même bleu que le cadre extérieur. */
+.cate_title {
+  background: var(--accent2) !important;
+}
