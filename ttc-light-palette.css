@@ -368,3 +368,75 @@ html:root:not([data-color-scheme="dark"]) body #ttc-pa > header.ttc-header {
   -webkit-background-clip: border-box !important;
   text-shadow: none !important;
 }
+
+/* QEEL — Reprise exacte de la hiérarchie chromatique de la PA en thème clair.
+   Extérieur mauve soutenu, panneaux mauve clair, contenus très pâles,
+   titres verts et séparateurs bronze. Aucun sélecteur du thème sombre. */
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel {
+  background: #B871DE !important;
+  background-color: #B871DE !important;
+  border-color: #A87945 !important;
+}
+
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-welcome,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-credits,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-panel,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-activity {
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
+  border-color: #A87945 !important;
+}
+
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-activity-current,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-activity-recent,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-credits-content,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-stat-values > div,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-description {
+  background: #F3E5FA !important;
+  background-color: #F3E5FA !important;
+  border-color: #C6A36B !important;
+}
+
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-title {
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
+  border-color: #A87945 !important;
+  color: #66875C !important;
+  -webkit-text-fill-color: #66875C !important;
+  text-shadow: none !important;
+}
+
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel h2,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-welcome-subtitle {
+  color: #66875C !important;
+  -webkit-text-fill-color: #66875C !important;
+  text-shadow: none !important;
+}
+
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-credits h2,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-panel h2 {
+  border-bottom-color: #A87945 !important;
+}
+
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-label,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-activity-current,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-activity-recent,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-credits-content,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-description {
+  color: #312B36 !important;
+}
+
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button {
+  background: #F3E5FA !important;
+  background-color: #F3E5FA !important;
+  border-color: #A87945 !important;
+  color: #A87945 !important;
+  -webkit-text-fill-color: #A87945 !important;
+  box-shadow: inset 0 0 10px rgba(168, 121, 69, .10) !important;
+}
+
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:hover {
+  border-color: #66875C !important;
+  box-shadow: inset 0 0 12px rgba(168, 121, 69, .16), 0 0 9px rgba(168, 121, 69, .16) !important;
+}
+
