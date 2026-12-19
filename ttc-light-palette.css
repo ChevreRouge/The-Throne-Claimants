@@ -327,3 +327,19 @@ html:root:not([data-color-scheme="dark"]) body #ttc-pa > header.ttc-header {
   background-color: #E1BBF2 !important;
   background-repeat: no-repeat !important;
 }
+
+/* Titres PA et QEEL — même finition que « Nos postes vacants ».
+   Une couleur verte unie, sans dégradé métallique ni ombre concurrente. */
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label,
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-panel h2,
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-credits h2 {
+  color: #80A774 !important;
+  -webkit-text-fill-color: #80A774 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
