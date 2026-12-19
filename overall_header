@@ -35,7 +35,7 @@
 	{T_HEAD_STYLESHEET}
 	{CSS}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@396ba3eeb38d55c1d4a4fa7b9fcbc08947b884b5/ttc-action-alignment.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4fd4c9c817a80b733c6a61c11ad562bb50a99bdc/ttc-navigation.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6e8f05d10516f9425ae407c8abad9b40b610ff66/ttc-navigation.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c6b4ca1b8fa5794185937b59bfda4876032037c3/ttc-username-gold.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1bc96c9ad5f5b5c8be7c78d3f29f3c56f71f77b3/ttc-title-metallic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ec1264c1203732add4f60cdd680ce0dff767ab61/ttc-banner-frame.css">
