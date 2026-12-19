@@ -367,8 +367,7 @@
       :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
       :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap,
       :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
-      :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title .ttc-qeel-title-text,
-      {
+      :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title .ttc-qeel-title-text {
         filter: url(#ttc-bronze-inline) !important;
       }
 
