@@ -305,13 +305,14 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners {
   background-color: #E1BBF2 !important;
 }
 
-/* Surfaces ciblées de la zone contexte et du staff : éclaircies d'environ 35%.
-   Les autres panneaux de la PA conservent leur teinte actuelle. */
-html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll,
-html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-tags-scroll,
-html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-staff-panel {
-  background: #ECD3F7 !important;
-  background-color: #ECD3F7 !important;
+/* Surfaces intérieures du contexte et panneau Staff.
+   Teinte nettement éclaircie par rapport aux panneaux mauves environnants. */
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-story-scroll,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-tags-scroll,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-top-grid .ttc-staff-panel {
+  background: #F3E5FA !important;
+  background-color: #F3E5FA !important;
+  background-image: none !important;
 }
 
 /* Premier bandeau : dégradé inversé, du plus sombre à gauche au plus clair à droite. */
