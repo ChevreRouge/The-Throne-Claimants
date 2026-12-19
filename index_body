@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4d21c07a16fe215ecd6cc5ac27fec67f0dce0e72/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b33cdc039ddb2f9877387a03dd66fa05a593486e/ttc-qeel.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Manufacturing+Consent&display=swap" rel="stylesheet">
@@ -117,12 +117,14 @@
 
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
           <h2>Anniversaires</h2>
-          <table class="ttc-qeel-birthday-table" id="qeel-birthday-today">
-            {L_WHOSBIRTHDAY_TODAY}
-          </table>
-          <table class="ttc-qeel-birthday-table ttc-qeel-birthdays-upcoming" id="qeel-birthday-week">
-            {L_WHOSBIRTHDAY_WEEK}
-          </table>
+          <div class="ttc-qeel-birthdays-content">
+            <table class="ttc-qeel-birthday-table" id="qeel-birthday-today">
+              {L_WHOSBIRTHDAY_TODAY}
+            </table>
+            <table class="ttc-qeel-birthday-table ttc-qeel-birthdays-upcoming" id="qeel-birthday-week">
+              {L_WHOSBIRTHDAY_WEEK}
+            </table>
+          </div>
         </section>
       </div>
 
