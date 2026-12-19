@@ -6,25 +6,25 @@
 :root:not([data-color-scheme="dark"]) {
   /* Couleurs maîtresses */
   --accent1: #9857A1; /* Mauve */
-  --accent2: #72A365; /* Vert */
+  --accent2: #86B77A; /* Vert */
   --accent3: #A87945; /* Bronze */
 
   /* Fonds clairs et surfaces */
-  --bg: #D8BEDC;
-  --bg1: #E2CDE5;
-  --bg2: #E9DCEB;
-  --categories: #D9BFDD;
-  --fond: #DCC5DF;
-  --boxcol: #E4D0E7;
-  --forums: #E0CBE3;
-  --muted: #C5A7CA;
+  --bg: #B58ABC;
+  --bg1: #C19AC7;
+  --bg2: #C9A4CF;
+  --categories: #B68BBC;
+  --fond: #BC91C2;
+  --boxcol: #C5A0CB;
+  --forums: #BD93C3;
+  --muted: #A77BAC;
   --mutedDark: #DCE8D8;
-  --mutedDarker: #486B43;
+  --mutedDarker: #64865D;
 
   /* Texte et détails */
   --textColor: #332B36;
   --textAccent2: #332B36;
-  --titleGradient: linear-gradient(90deg, #9857A1 0%, #77427F 48%, #72A365 100%);
+  --titleGradient: linear-gradient(90deg, #9857A1 0%, #77427F 48%, #86B77A 100%);
   --border: 1px solid #D7C8D8;
   --neutral: #D8BEDC;
   --neutralDark: #C5A7CA;
@@ -100,7 +100,7 @@
 
 :root:not([data-color-scheme="dark"]) .navbar-right > .nav-dropdown > .dropdown-menu > li > a:hover,
 :root:not([data-color-scheme="dark"]) .navbar-right > .nav-dropdown > .dropdown-menu > li > a:focus-visible {
-  background: #4F7848 !important;
+  background: #6D965F !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
@@ -162,8 +162,8 @@
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 {
-  color: #4F7848 !important;
-  -webkit-text-fill-color: #4F7848 !important;
+  color: #6D965F !important;
+  -webkit-text-fill-color: #6D965F !important;
 }
 
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
@@ -208,8 +208,8 @@
 
 /* QEEL : titres verts, éléments nobles et reflets en bronze. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel h2 {
-  color: #4F7848 !important;
-  -webkit-text-fill-color: #4F7848 !important;
+  color: #6D965F !important;
+  -webkit-text-fill-color: #6D965F !important;
 }
 
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-welcome-subtitle {
