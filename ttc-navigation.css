@@ -48,6 +48,7 @@ html body #page-header > nav.navbar {
 .navbar-welcome {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   line-height: 1;
 }
 .tagline-username {
