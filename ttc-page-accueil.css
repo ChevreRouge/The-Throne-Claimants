@@ -2800,13 +2800,13 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
   line-height: 1.2 !important;
 }
 
-/* Conserver les boutons à 64px ; ne pas contraindre la colonne de la fiche. */
+/* Conserver les boutons à 67px ; ne pas contraindre la colonne de la fiche. */
 #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-actions {
   display: flex !important;
-  flex: 0 0 64px !important;
+  flex: 0 0 67px !important;
   width: 100% !important;
-  height: 64px !important;
-  min-height: 64px !important;
+  height: 67px !important;
+  min-height: 67px !important;
   gap: 8px !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2814,12 +2814,12 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
 
 #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-actions a {
   display: block !important;
-  flex: 0 0 64px !important;
-  width: 64px !important;
-  min-width: 64px !important;
-  max-width: 64px !important;
-  height: 64px !important;
-  min-height: 64px !important;
+  flex: 0 0 67px !important;
+  width: 67px !important;
+  min-width: 67px !important;
+  max-width: 67px !important;
+  height: 67px !important;
+  min-height: 67px !important;
   box-sizing: border-box !important;
   overflow: visible !important;
 }
