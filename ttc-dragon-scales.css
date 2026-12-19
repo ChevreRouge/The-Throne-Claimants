@@ -14,8 +14,9 @@ html:root {
 
 /* Thème clair : éclaircissement du motif, sans changer la couleur de base. */
 html:root:not([data-color-scheme="dark"]) {
+  background-color: #E4D8E5 !important;
   background-image:
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(73,48,77,.075) 64%, rgba(255,255,255,.22) 68%, transparent 74%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(73,48,77,.045) 64%, rgba(255,255,255,.32) 68%, transparent 74%),
     radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(73,48,77,.075) 64%, rgba(255,255,255,.22) 68%, transparent 74%) !important;
 }
 
