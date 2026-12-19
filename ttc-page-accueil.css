@@ -2730,3 +2730,10 @@
 #ttc-pa .ttc-tags-scroll {
   background: var(--pa-panel-deep) !important;
 }
+
+/* TTC — Étiquettes : 2px d'espace rouge supplémentaires en haut et en bas, angles arrondis. */
+#ttc-pa .ttc-tags-scroll {
+  padding-top: 7px !important;
+  padding-bottom: calc(8px + 2px) !important;
+  border-radius: 6px !important;
+}
