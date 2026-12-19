@@ -17,8 +17,8 @@ html:root {
 html:root:not([data-color-scheme="dark"]) {
   background-color: #D2B2E3 !important;
   background-image:
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(119, 94, 136,.42) 64%, rgba(135, 105, 154,.34) 68%, transparent 75%),
-    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(95, 65, 115,.42) 64%, rgba(113, 78, 136,.34) 68%, transparent 75%) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(119, 94, 136,.34) 64%, rgba(135, 105, 154,.28) 68%, transparent 75%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(95, 65, 115,.34) 64%, rgba(113, 78, 136,.28) 68%, transparent 75%) !important;
 }
 
 /* Thème sombre : aspect actuel conservé. */
