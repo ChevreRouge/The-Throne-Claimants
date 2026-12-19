@@ -2832,3 +2832,21 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
   max-height: none !important;
   object-fit: contain !important;
 }
+
+/* TTC — Extension verticale du portrait et repositionnement des éléments de la fiche staff. */
+@media (min-width: 900px) {
+  /* Boutons : +10px par rapport à leur position actuelle. */
+  #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-actions {
+    top: 24px !important;
+  }
+
+  /* Rôle : +21px par rapport à sa position actuelle. */
+  #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-role {
+    top: 33px !important;
+  }
+
+  /* Extension du portrait uniquement vers le bas : haut et côtés fixes. */
+  #ttc-pa .ttc-columns.has-staff-open .ttc-staff-detail .ttc-detail-portrait {
+    margin-bottom: -31px !important;
+  }
+}
