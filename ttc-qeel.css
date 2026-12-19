@@ -328,9 +328,31 @@
 }
 
 .ttc-qeel-birthdays h2 {
-  height: 26px;
-  margin-bottom: 0;
-  padding-bottom: 0;
+  height: 42px;
+  margin: 0 0 8px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ttc-qeel-birthdays-content {
+  max-height: 125px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--fond);
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.ttc-qeel-birthdays-content::-webkit-scrollbar { width: 6px; }
+.ttc-qeel-birthdays-content::-webkit-scrollbar-track { background: transparent; }
+.ttc-qeel-birthdays-content::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: var(--muted);
 }
 
 .ttc-qeel-birthday-table {
