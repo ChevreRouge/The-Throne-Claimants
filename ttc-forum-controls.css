@@ -17,15 +17,23 @@
 /* Liens de la seconde barre de gestion — même bronze que les liens de recherche. */
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=activetopics"],
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=today_posters"],
-:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=overall_posters"],
-:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=delete_cookies"] {
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=overall_posters"] {
   color: #866137 !important;
   -webkit-text-fill-color: #866137 !important;
 }
 
-/* Liens du pied de page Forumactif — même bronze que les commandes du forum. */
-:root:not([data-color-scheme="dark"]) #page-footer a,
-:root:not([data-color-scheme="dark"]) #page-footer a:visited {
+/* Liens textuels du pied de page — bronze. Les trois contrôles en bouton sont exclus. */
+:root:not([data-color-scheme="dark"]) #page-footer .right a,
+:root:not([data-color-scheme="dark"]) #page-footer .right a:visited {
   color: #866137 !important;
   -webkit-text-fill-color: #866137 !important;
+}
+
+/* Même fond violet que « Tout marquer comme lu » pour les trois contrôles concernés. */
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=delete_cookies"],
+:root:not([data-color-scheme="dark"]) #page-footer .admin-actions-bar a,
+:root:not([data-color-scheme="dark"]) #page-footer #bottom a.specials_links {
+  background: #bb57e6 !important;
+  background-color: #bb57e6 !important;
+  background-image: none !important;
 }
