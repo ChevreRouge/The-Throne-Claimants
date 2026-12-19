@@ -95,7 +95,7 @@
   --forums: #1A0000;
 
   /* Tons secondaires : rouge profond et bleu acier ponctuel */
-  --muted: #401014;
+  --muted: #2F0000;
   --mutedDark: #2D3D4C;
   --mutedDarker: #B8BEC9;
 
@@ -124,7 +124,7 @@
   --reserv: #4FC8FF;
   
   /*Border*/
-  --border: 1px solid #59313F;
+  --border: 1px solid #2F0000;
   
   /* Typographie */
   --large-size: 16px;
@@ -3157,6 +3157,17 @@ b{color: var(--textColor)}
 /* FEUILLE CSS EXTERNE — PAGE DES TAGS SUIVIS */
 
 
+
+/* Thème sombre — titres des catégories en rouge franc.
+   Le h2 global utilise un texte transparent peint par background :
+   on neutralise explicitement cet effet pour éviter qu'un gradient/une règle externe
+   ne conserve le bleu. */
+[data-color-scheme="dark"] .cate_title h2 {
+  color: #A60000 !important;
+  -webkit-text-fill-color: #A60000 !important;
+  background: none !important;
+  background-image: none !important;
+}
 
 /* Thème sombre — bleu réservé aux blocs des catégories, sans recolorer les listes de sujets. */
 [data-color-scheme="dark"] .cat_p1,
