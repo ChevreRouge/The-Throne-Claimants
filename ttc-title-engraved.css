@@ -26,14 +26,17 @@ h1.page-title,
 .ttc-qeel-title:hover,
 .ttc-qeel-title:focus,
 .tabs label {
-  -webkit-text-stroke: .45px rgba(83, 55, 19, .58) !important;
+  -webkit-text-stroke: .8px rgba(72, 45, 12, .72) !important;
   text-shadow:
-    0 -1px 0 rgba(255, 249, 220, .66),
-    0 1px 0 rgba(74, 47, 14, .72),
-    1px 0 0 rgba(83, 55, 19, .24),
-    -1px 0 0 rgba(255, 247, 215, .28),
-    0 2px 3px rgba(25, 15, 5, .28),
-    0 0 1px rgba(55, 35, 10, .42) !important;
+    0 -1px 0 rgba(255, 252, 226, .82),
+    0 -2px 2px rgba(255, 247, 210, .58),
+    0 -4px 4px rgba(255, 244, 202, .28),
+    0 1px 0 rgba(65, 40, 10, .86),
+    0 2px 2px rgba(65, 40, 10, .72),
+    0 4px 5px rgba(25, 15, 5, .52),
+    2px 0 2px rgba(67, 42, 12, .46),
+    -2px 0 2px rgba(255, 246, 213, .42),
+    0 0 2px rgba(55, 35, 10, .58) !important;
 }
 
 /* Surfaces claires : bronze plus doux, contour moins dense,
@@ -60,12 +63,15 @@ h1.page-title,
 :root:not([data-color-scheme="dark"]) .ttc-qeel-title:hover,
 :root:not([data-color-scheme="dark"]) .ttc-qeel-title:focus,
 :root:not([data-color-scheme="dark"]) .tabs label {
-  -webkit-text-stroke: .4px rgba(111, 73, 43, .48) !important;
+  -webkit-text-stroke: .7px rgba(111, 73, 43, .58) !important;
   text-shadow:
-    0 -1px 0 rgba(255, 255, 255, .86),
-    0 1px 0 rgba(112, 75, 43, .56),
-    1px 0 0 rgba(112, 75, 43, .18),
-    -1px 0 0 rgba(255, 255, 255, .52),
-    0 2px 3px rgba(88, 59, 35, .18),
-    0 0 1px rgba(94, 62, 37, .32) !important;
+    0 -1px 0 rgba(255, 255, 255, .96),
+    0 -2px 2px rgba(255, 255, 255, .72),
+    0 -4px 4px rgba(255, 255, 255, .42),
+    0 1px 0 rgba(105, 68, 39, .70),
+    0 2px 2px rgba(105, 68, 39, .52),
+    0 4px 5px rgba(88, 59, 35, .32),
+    2px 0 2px rgba(112, 75, 43, .32),
+    -2px 0 2px rgba(255, 255, 255, .72),
+    0 0 2px rgba(94, 62, 37, .42) !important;
 }
