@@ -16,3 +16,8 @@
 .category .cat_p1 {
   background: var(--accent2) !important;
 }
+
+/* TTC — Colonne de droite (dernier message/avatar) : même fond que la navigation. */
+.category .cat_p2 {
+  background: var(--accent2) !important;
+}
