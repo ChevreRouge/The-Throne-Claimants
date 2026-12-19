@@ -647,3 +647,42 @@
 .ttc-qeel-panel h2 {
   border-bottom-color: #C6A36B !important;
 }
+
+
+/* ANNIVERSAIRES — même surface défilante que les Crédits, sans justification forcée. */
+.ttc-qeel-birthdays-content {
+  padding: 8px;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--fond);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  text-justify: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+.ttc-qeel-birthday-table {
+  text-align: left !important;
+}
+
+.ttc-qeel-birthday-table td {
+  text-align: left !important;
+}
+
+.ttc-qeel-birthdays-content::-webkit-scrollbar { width: 6px; }
+.ttc-qeel-birthdays-content::-webkit-scrollbar-track { background: transparent; }
+.ttc-qeel-birthdays-content::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: var(--muted);
+}
+
+/* En thème clair, la zone reprend exactement la surface pâle des autres
+   contenus défilants du QEEL (Crédits et activité). */
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-birthdays-content {
+  background: #F3E5FA !important;
+  background-color: #F3E5FA !important;
+  border-color: #C6A36B !important;
+  color: #312B36 !important;
+}
