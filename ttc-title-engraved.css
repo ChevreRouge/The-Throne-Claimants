@@ -16,7 +16,6 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  -webkit-text-stroke: 1.15px #A87549 !important;
   paint-order: stroke fill !important;
   text-shadow: none !important;
   filter: url("#ttc-bronze-inline") !important;
@@ -39,7 +38,6 @@
   -webkit-background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  -webkit-text-stroke: 1.15px #A87549 !important;
   paint-order: stroke fill !important;
   text-shadow: none !important;
   filter: url("#ttc-bronze-inline") !important;
