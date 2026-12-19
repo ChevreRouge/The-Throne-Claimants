@@ -177,3 +177,13 @@ tw:hover {
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* TTC — Bouton fixe des notifications : reprend le fond général de la PA
+   dans chaque thème, sans modifier le panneau ni les autres commandes. */
+html:root:not([data-color-scheme="dark"]) #notiffi_button {
+  background: #B871DE !important;
+}
+
+html:root[data-color-scheme="dark"] #notiffi_button {
+  background: var(--bg2, #0A0610) !important;
+}
