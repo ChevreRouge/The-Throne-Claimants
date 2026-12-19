@@ -24,7 +24,7 @@ html {
 }
 
 /* Mode sombre : écailles légèrement plus lisibles sur le bordeaux profond. */
-[data-color-scheme="dark"] html {
+html[data-color-scheme="dark"] {
   background-image:
     radial-gradient(
       ellipse 15px 11px at 50% 0%,
