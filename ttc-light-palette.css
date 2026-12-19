@@ -278,25 +278,15 @@
   background: #F9F7FB !important;
 }
 
-/* QEEL — pseudo du dernier membre : bronze métallique en thème clair.
-   Dégradé défini directement ici pour ne pas dépendre de la portée d'une variable.
-   Le fond translucide reste exclusivement porté par #newest_user. */
+/* QEEL — pseudo du dernier membre : même bronze métallique que les autres titres.
+   Le dégradé et le relief utilisent la variable commune ; le fond noir reste
+   exclusivement porté par le conteneur #newest_user. */
 :root:not([data-color-scheme="dark"]) #newest_user a,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a:link,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a:visited,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a:hover,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a:focus {
-  background-image: linear-gradient(
-    180deg,
-    #E0C39B 0%,
-    #A87945 18%,
-    #E9D1AE 34%,
-    #FFF3DF 38%,
-    #80502E 52%,
-    #D9B184 68%,
-    #684329 84%,
-    #DAB88D 100%
-  ) !important;
+  background-image: var(--ttc-title-gold-gradient) !important;
   background-color: transparent !important;
   background-repeat: no-repeat !important;
   background-size: 100% 100% !important;
@@ -309,7 +299,6 @@
     0 -1px 0 rgba(255, 244, 225, .42),
     0 0 8px rgba(201, 154, 104, .24) !important;
 }
-
 
 
 /* TTC — PA : mauve violet unifié, avec dégradé réservé au bandeau supérieur.
