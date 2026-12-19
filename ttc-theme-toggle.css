@@ -1,4 +1,4 @@
-/* Centrage optique des icônes soleil/lune dans le bouton de thème. */
+/* Bouton de thème : une seule icône visible, alternée selon le thème actif. */
 .sidebar_bottom .color-scheme-toggle {
   display: flex !important;
   align-items: center !important;
@@ -7,12 +7,23 @@
   line-height: 1 !important;
 }
 
+/* Masque les deux icônes par défaut : les règles d'état ci-dessous en affichent une seule. */
 .sidebar_bottom .color-scheme-toggle .icon {
-  display: flex;
+  display: none !important;
   align-items: center;
   justify-content: center;
   width: 100%;
   line-height: 1;
+}
+
+/* Thème sombre : soleil seul, pour proposer le retour au thème clair. */
+[data-color-scheme="dark"] .sidebar_bottom .color-scheme-toggle .icon.light {
+  display: flex !important;
+}
+
+/* Thème clair : lune seule, pour proposer le passage au thème sombre. */
+[data-color-scheme="light"] .sidebar_bottom .color-scheme-toggle .icon.dark {
+  display: flex !important;
 }
 
 .sidebar_bottom .color-scheme-toggle .icon i {
