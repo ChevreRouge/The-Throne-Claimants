@@ -1,6 +1,22 @@
 /* THE THRONE CLAIMANTS — Commandes du forum (thème clair uniquement).
    Feuille isolée : ne modifie ni la navigation ni la page d'accueil. */
 
+/* Deux barres de gestion de l'index : fond mauve sombre pour les détacher
+   du fond général, sans modifier leur géométrie ni leurs marges. */
+:root:not([data-color-scheme="dark"]) #main-content .links_bar {
+  background: #8945ad !important;
+  background-color: #8945ad !important;
+  background-image: none !important;
+  border: 1px solid #6E348D !important;
+}
+
+/* Contraste des liens sur le nouveau fond mauve. */
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a:not(.specials_links),
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a:not(.specials_links):visited {
+  color: #FFF3DF !important;
+  -webkit-text-fill-color: #FFF3DF !important;
+}
+
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=newposts"],
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=egosearch"],
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=unanswered"] {
