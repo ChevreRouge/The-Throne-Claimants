@@ -42,7 +42,6 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@08a783e630ae3d851d511553ad18ca33e0b894ee/ttc-category-accents.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1fc2c78a287d5e682bdcd32af2f921ae4f1aff66/ttc-dragon-scales.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5ceaf3f35cc7d18605eae05b274b324d74151835/ttc-light-palette.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@edd8ed0038923957b2f9fecf59b87eede551dc8c/ttc-title-engraved.css">
 	<link rel="search" type="application/opensearchdescription+xml" href="/improvedsearch.xml" title="{SITENAME}"/>
 	<link rel="search" type="application/opensearchdescription+xml" href="{URL_BOARD_DIRECTORY}/search/improvedsearch.xml" title="{SEARCH_FORUMS}"/>
 	<script src="{JQUERY_PATH}" type="text/javascript"></script>
@@ -339,47 +338,9 @@
 	<!-- NOTIFFIN --> 
 
     <!-- Structure du forum -->
-    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
-      <defs>
-        <filter id="ttc-bronze-inline" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-          <!-- Le cœur blanc est davantage resserré : le bronze occupe plus de place,
-               sans jamais dépasser les limites du glyphe d'origine. -->
-          <feMorphology in="SourceAlpha" operator="erode" radius="1.8" result="ttc-white-core-alpha" />
-          <feFlood flood-color="#FFFFFF" result="ttc-white" />
-          <feComposite in="ttc-white" in2="ttc-white-core-alpha" operator="in" result="ttc-white-core" />
-          <feMerge>
-            <feMergeNode in="SourceGraphic" />
-            <feMergeNode in="ttc-white-core" />
-          </feMerge>
-        </filter>
-      </defs>
-    </svg>
 
-    <style>
-      :root:not([data-color-scheme="dark"]) h1,
-      :root:not([data-color-scheme="dark"]) h1.page-title,
-      :root:not([data-color-scheme="dark"]) h2:not(#ttc-pa h2):not(.ttc-qeel h2),
-      :root:not([data-color-scheme="dark"]) .cate_title h2,
-      :root:not([data-color-scheme="dark"]) .userlist_pseudo,
-      :root:not([data-color-scheme="dark"]) .fichetitre,
-      :root:not([data-color-scheme="dark"]) .fichepetitre,
-      :root:not([data-color-scheme="dark"]) .encyclotitle,
-      :root:not([data-color-scheme="dark"]) .navbar .navbar-welcome > .tagline-username,
-      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
-      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap,
-      :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
-      :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title .ttc-qeel-title-text {
-        filter: url(#ttc-bronze-inline) !important;
-      }
 
-      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
-      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3,
-      :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label,
-      :root:not([data-color-scheme="dark"]) .ttc-qeel h2,
-      :root:not([data-color-scheme="dark"]) .ttc-qeel h2 * {
-        filter: none !important;
-      }
-    </style>
+
 
     <div class="main_forum">
 
