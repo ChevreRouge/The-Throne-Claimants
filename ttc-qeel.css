@@ -40,7 +40,7 @@
   flex: 1 1 auto;
   min-height: 0;
   flex-direction: column;
-  padding: 8px 8px 84px;
+  padding: 8px 8px 24px;
   border: 1px solid var(--muted);
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.12);
@@ -290,15 +290,17 @@
 
 .ttc-qeel-lower {
   display: grid;
-  min-height: 245px;
+  min-height: 0;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+  align-items: start;
   gap: 10px;
 }
 
 .ttc-qeel-left-lower {
   display: grid;
   min-width: 0;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: auto auto;
+  align-content: start;
   gap: 10px;
 }
 
