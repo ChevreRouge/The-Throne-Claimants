@@ -40,8 +40,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e8d52c59ca0640f8458fe5493756d504b0c2f194/ttc-title-metallic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ec1264c1203732add4f60cdd680ce0dff767ab61/ttc-banner-frame.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@08a783e630ae3d851d511553ad18ca33e0b894ee/ttc-category-accents.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1fc2c78a287d5e682bdcd32af2f921ae4f1aff66/ttc-dragon-scales.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b6cd6b8c0edd35abfb4e467128729179cf69a1be/ttc-light-palette.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f4fa89faa6fb86335e30d7c015ce2f75c95c440b/ttc-dragon-scales.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@83cd1796ed0b1486ed1930927800e5603c619b22/ttc-light-palette.css">
 	<link rel="search" type="application/opensearchdescription+xml" href="/improvedsearch.xml" title="{SITENAME}"/>
 	<link rel="search" type="application/opensearchdescription+xml" href="{URL_BOARD_DIRECTORY}/search/improvedsearch.xml" title="{SEARCH_FORUMS}"/>
 	<script src="{JQUERY_PATH}" type="text/javascript"></script>
