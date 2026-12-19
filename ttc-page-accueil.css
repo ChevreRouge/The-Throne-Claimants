@@ -1,8 +1,19 @@
 /* =========================================================
    THE THRONE CLAIMANTS — CSS DE LA PAGE D'ACCUEIL
-   CSS autonome : tous les sélecteurs sont limités à #ttc-pa.
+   CSS autonome : styles limités à la PA et à son enveloppe dédiée.
    Palette reprise des variables du thème sombre du forum.
 ========================================================= */
+/* Retire uniquement le cadre natif du conteneur Forumactif qui enveloppe la PA.
+   Les marges du bloc #ttc-pa restent responsables de son espacement extérieur. */
+.ttc-pa-host {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
 #ttc-pa {
   --pa-bg: var(--bg2, #0A0610);
   --pa-panel: var(--bg1, #241A36);
