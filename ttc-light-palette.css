@@ -137,11 +137,15 @@
 
 :root:not([data-color-scheme="dark"]) #subforum,
 :root:not([data-color-scheme="dark"]) #subforum a,
-:root:not([data-color-scheme="dark"]) #subforum a:visited,
-:root:not([data-color-scheme="dark"]) #subforum a:hover,
-:root:not([data-color-scheme="dark"]) #subforum a:focus {
+:root:not([data-color-scheme="dark"]) #subforum a:visited {
   color: #997358 !important;
   -webkit-text-fill-color: #997358 !important;
+}
+
+:root:not([data-color-scheme="dark"]) #subforum a:hover,
+:root:not([data-color-scheme="dark"]) #subforum a:focus-visible {
+  color: #8957A1 !important;
+  -webkit-text-fill-color: #8957A1 !important;
 }
 
 :root:not([data-color-scheme="dark"]) #subforum a::before {
