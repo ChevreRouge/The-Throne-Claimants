@@ -1,14 +1,15 @@
-/* TTC — Cadre acier bleuté de la bannière, assorti à la barre de navigation. */
+/* TTC — Option 1 : acier bleuté qui s'adoucit vers l'extérieur. */
 #header {
   position: relative !important;
   border: 10px solid var(--accent2) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .16),
-    inset 0 -1px 0 rgba(0, 0, 0, .20),
-    0 3px 12px rgba(0, 0, 0, .18) !important;
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    inset 0 -1px 0 rgba(0, 0, 0, .14),
+    0 2px 8px rgba(0, 0, 0, .12),
+    0 8px 20px rgba(0, 0, 0, .08) !important;
 }
 
-/* Dégradé métallique appliqué uniquement au contour, sans recouvrir la bannière. */
+/* Reflet acier près de la bannière, puis assombrissement progressif vers le bord extérieur. */
 #header::after {
   content: "";
   position: absolute;
@@ -17,12 +18,11 @@
   border: 10px solid transparent;
   border-radius: 10px;
   background: linear-gradient(
-    112deg,
-    rgba(255, 255, 255, .105) 0%,
-    rgba(255, 255, 255, .025) 24%,
-    rgba(0, 0, 0, .085) 51%,
-    rgba(255, 255, 255, .045) 76%,
-    rgba(0, 0, 0, .075) 100%
+    135deg,
+    rgba(255, 255, 255, .15) 0%,
+    rgba(255, 255, 255, .045) 28%,
+    rgba(0, 0, 0, .12) 68%,
+    rgba(0, 0, 0, .30) 100%
   ) border-box;
   -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
