@@ -66,8 +66,23 @@
 <!-- BEGIN disable_viewonline -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3e0c6e942d26ba96fc81224d7556b2f62d5ffc88/ttc-qeel.css">
 <style id="ttc-qeel-faction-name-colors">
-/* Thème clair uniquement : les noms de la description reprennent les couleurs
-   réellement appliquées aux bordures gauches des cinq boutons de faction. */
+/* Thème clair uniquement : bordures gauches des boutons et noms de leur description
+   partagent chacun la même valeur explicite, sans dépendre de la cascade de palette. */
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-blue {
+  border-left-color: #2878C7 !important;
+}
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-pink {
+  border-left-color: #D44783 !important;
+}
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-red {
+  border-left-color: #D93645 !important;
+}
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-green {
+  border-left-color: #388B48 !important;
+}
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-purple {
+  border-left-color: #8744B5 !important;
+}
 html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-description .ttc-qeel-name-blue {
   color: #2878C7 !important;
   -webkit-text-fill-color: #2878C7 !important;
