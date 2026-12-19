@@ -295,3 +295,22 @@
     0 -1px 0 rgba(255, 244, 225, .42),
     0 0 8px rgba(201, 154, 104, .24) !important;
 }
+
+
+/* TTC — Ajustement des surfaces de la PA en thème clair.
+   Le panneau général reçoit le mauve demandé, les blocs un mauve plus clair
+   et la zone de lecture une teinte presque blanche. */
+:root:not([data-color-scheme="dark"]) #ttc-pa {
+  background: #D2AED6 !important;
+  border-color: #B88DBE !important;
+}
+
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners,
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-staff-panel {
+  background: #E7C7EB !important;
+}
+
+:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll {
+  background: #FAE3FC !important;
+}
