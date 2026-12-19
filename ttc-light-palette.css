@@ -35,13 +35,13 @@
   /* Dégradé bronze partagé par les titres, le pseudo et les éléments PA/QEEL. */
   --ttc-title-gold-gradient: linear-gradient(
     180deg,
-    #F7ECDA 0%,
-    #E1C5A2 18%,
-    #F2DFC1 34%,
-    #B78F68 52%,
-    #DEC19A 68%,
-    #A07856 84%,
-    #EDD7B6 100%
+    #FFF9EA 0%,
+    #DDB98C 18%,
+    #FFF1D8 34%,
+    #A87549 52%,
+    #E9C69B 68%,
+    #8B5C3C 84%,
+    #F4DFC0 100%
   );
 }
 
@@ -64,8 +64,9 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title {
   text-shadow:
-    0 1px 0 rgba(91, 61, 35, .22),
-    0 0 7px rgba(168, 121, 69, .13) !important;
+    0 1px 0 rgba(91, 61, 35, .32),
+    0 -1px 0 rgba(255, 255, 255, .48),
+    0 0 8px rgba(168, 121, 69, .22) !important;
 }
 
 /* Navigation verte : texte sombre lisible, bienvenue et pseudo en bronze. */
