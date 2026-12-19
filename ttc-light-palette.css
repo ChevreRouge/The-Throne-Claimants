@@ -497,6 +497,29 @@ html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.62), 0 1px 3px rgba(65,42,70,.18) !important;
 }
 
+/* Descriptions des factions — reprendre exactement la teinte du contour gauche
+   des boutons correspondants (palette claire uniquement). */
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-name-blue {
+  color: #2878C7 !important;
+  -webkit-text-fill-color: #2878C7 !important;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-name-pink {
+  color: #D44783 !important;
+  -webkit-text-fill-color: #D44783 !important;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-name-red {
+  color: #D93645 !important;
+  -webkit-text-fill-color: #D93645 !important;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-name-green {
+  color: #388B48 !important;
+  -webkit-text-fill-color: #388B48 !important;
+}
+:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-name-purple {
+  color: #8744B5 !important;
+  -webkit-text-fill-color: #8744B5 !important;
+}
+
 /* Factions — thème sombre : tons mieux équilibrés avec les bleus et rouges du DA. */
 [data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction.ttc-qeel-blue {
   --ttc-faction-color: #7FA9D0;
