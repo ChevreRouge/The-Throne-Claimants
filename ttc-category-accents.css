@@ -1,0 +1,13 @@
+/* TTC — Accents rouges des titres de forums et avatars du dernier message.
+   Les titres des grandes catégories (.cate_title) restent dorés. */
+.category .cat_p1 .forumtitle > a.forumtitle,
+.category .cat_p1 .forumtitle > a.forumtitle:visited,
+.category .cat_p1 .forumtitle > a.forumtitle:hover,
+.category .cat_p1 .forumtitle > a.forumtitle:focus {
+  color: #f58e8e !important;
+  -webkit-text-fill-color: #f58e8e !important;
+}
+
+.category .cat_p2 .forum_avatar {
+  background-color: #f58e8e !important;
+}
