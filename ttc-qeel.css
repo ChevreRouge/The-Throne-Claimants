@@ -328,8 +328,8 @@
 }
 
 .ttc-qeel-birthdays h2 {
-  height: 42px;
-  margin: 0 0 8px;
+  height: 32px;
+  margin: 0;
   padding: 0;
   align-items: center;
   justify-content: center;
@@ -337,9 +337,10 @@
 }
 
 .ttc-qeel-birthdays-content {
-  max-height: 125px;
+  max-height: 76px;
   overflow-x: hidden;
   overflow-y: auto;
+  text-align: justify;
   padding: 8px;
   border: 1px solid var(--muted);
   border-radius: 4px;
