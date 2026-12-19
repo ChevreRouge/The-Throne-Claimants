@@ -185,8 +185,8 @@
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 {
-  color: #7A9F6E !important;
-  -webkit-text-fill-color: #7A9F6E !important;
+  color: #66875C !important;
+  -webkit-text-fill-color: #66875C !important;
 }
 
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
@@ -220,8 +220,8 @@
 
 /* QEEL : titres verts, éléments nobles et reflets en bronze. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel h2 {
-  color: #7A9F6E !important;
-  -webkit-text-fill-color: #7A9F6E !important;
+  color: #66875C !important;
+  -webkit-text-fill-color: #66875C !important;
 }
 
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-welcome-subtitle {
@@ -335,8 +335,8 @@ html:root:not([data-color-scheme="dark"]) body #ttc-pa > header.ttc-header {
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-panel h2,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-credits h2 {
-  color: #7A9F6E !important;
-  -webkit-text-fill-color: #7A9F6E !important;
+  color: #66875C !important;
+  -webkit-text-fill-color: #66875C !important;
   background: none !important;
   background-image: none !important;
   background-clip: border-box !important;
