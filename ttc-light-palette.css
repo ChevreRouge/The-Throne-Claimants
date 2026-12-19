@@ -35,14 +35,14 @@
   /* Bronze poli : alternance nette d'ombre, de bronze chaud et d'un reflet champagne concentré. */
   --ttc-title-gold-gradient: linear-gradient(
     180deg,
-    #E0C39B 0%,
-    #A87945 18%,
-    #E9D1AE 34%,
+    #ECC58F 0%,
+    #B97A34 18%,
+    #F3D3A4 34%,
     #FFF3DF 38%,
-    #80502E 52%,
-    #D9B184 68%,
-    #684329 84%,
-    #DAB88D 100%
+    #8E4E20 52%,
+    #E8B275 68%,
+    #73411E 84%,
+    #E7BA80 100%
   );
 }
 
