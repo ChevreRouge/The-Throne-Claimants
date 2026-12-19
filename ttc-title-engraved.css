@@ -1,10 +1,10 @@
-/* THE THRONE CLAIMANTS — Filet clair à l'intérieur, bronze à l'extérieur.
-   Le texte reste blanc net ; le contour bronze reste volontairement très fin.
-   Aucun halo ni ombre portée sur les titres du thème clair. */
+/* THE THRONE CLAIMANTS — Bronze dominant, filet blanc très fin.
+   Le dégradé métallique reste fourni par ttc-title-metallic.css.
+   Cette feuille ajoute uniquement un filet clair discret, sans remplacer le bronze. */
 
 :root:not([data-color-scheme="dark"]) h1,
 :root:not([data-color-scheme="dark"]) h1.page-title,
-:root:not([data-color-scheme="dark"]) h2:not(#ttc-pa h2),
+:root:not([data-color-scheme="dark"]) h2:not(#ttc-pa h2):not(.ttc-qeel h2),
 :root:not([data-color-scheme="dark"]) .cate_title h2,
 :root:not([data-color-scheme="dark"]) .userlist_pseudo,
 :root:not([data-color-scheme="dark"]) .fichetitre,
@@ -20,16 +20,13 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:visited,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:hover,
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:focus {
-  background-image: none !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
-  -webkit-text-stroke: .35px #A87549 !important;
-  paint-order: stroke fill !important;
+  -webkit-text-stroke: .25px rgba(255, 255, 255, .92) !important;
+  paint-order: fill stroke !important;
   text-shadow: none !important;
   filter: none !important;
 }
 
-/* PA — préserver les titres verts : aucun filet blanc/bronze ni halo. */
+/* PA — préserver intégralement les titres verts, sans filet ni halo. */
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label {
@@ -38,9 +35,10 @@
   filter: none !important;
 }
 
-/* QEEL — les titres verts restent nets, sans flou blanc derrière eux. */
+/* QEEL — préserver la couleur verte définie par la palette, sans filet ni halo. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel h2,
 :root:not([data-color-scheme="dark"]) .ttc-qeel h2 * {
+  -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
   filter: none !important;
 }
