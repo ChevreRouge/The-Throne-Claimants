@@ -474,26 +474,26 @@ html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:
   text-shadow: none !important;
 }
 
-/* Factions — thème clair : tons assourdis et profonds, lisibles sur le mauve. */
+/* Factions — thème clair : couleurs plus franches et lumineuses sur le mauve. */
 :root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-blue {
-  --ttc-faction-color: #55789B;
+  --ttc-faction-color: #2878C7;
 }
 :root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-pink {
-  --ttc-faction-color: #A45F7D;
+  --ttc-faction-color: #D44783;
 }
 :root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-red {
-  --ttc-faction-color: #A94F57;
+  --ttc-faction-color: #D93645;
 }
 :root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-green {
-  --ttc-faction-color: #5D805B;
+  --ttc-faction-color: #388B48;
 }
 :root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction.ttc-qeel-purple {
-  --ttc-faction-color: #79558D;
+  --ttc-faction-color: #8744B5;
 }
 
 :root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction {
   color: var(--ttc-faction-color) !important;
-  background: color-mix(in srgb, var(--ttc-faction-color) 13%, #F3E5FA 87%) !important;
+  background: color-mix(in srgb, var(--ttc-faction-color) 24%, #F3E5FA 76%) !important;
   border-color: var(--ttc-faction-color) !important;
   border-left-color: var(--ttc-faction-color) !important;
 }
@@ -502,10 +502,10 @@ html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:
   -webkit-text-fill-color: var(--ttc-faction-color) !important;
 }
 :root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-faction-count {
-  background: color-mix(in srgb, var(--ttc-faction-color) 18%, #F3E5FA 82%) !important;
+  background: color-mix(in srgb, var(--ttc-faction-color) 34%, #F3E5FA 66%) !important;
   border-color: var(--ttc-faction-color) !important;
-  color: #312B36 !important;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 1px 3px rgba(65,42,70,.14) !important;
+  color: #211B24 !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.62), 0 1px 3px rgba(65,42,70,.18) !important;
 }
 
 /* Factions — thème sombre : tons mieux équilibrés avec les bleus et rouges du DA. */
@@ -541,3 +541,12 @@ html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.18), 0 1px 4px rgba(0,0,0,.32) !important;
 }
 
+/* QEEL uniquement — priorité finale pour « Bienvenue » en thème clair.
+   Cette règle neutralise le titre vert générique défini plus haut. */
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-welcome > .ttc-qeel-welcome-subtitle {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: none !important;
+  background-image: none !important;
+  text-shadow: none !important;
+}
