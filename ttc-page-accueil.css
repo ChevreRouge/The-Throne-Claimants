@@ -2635,12 +2635,26 @@
 }
 
 
-/* TTC — Titres de la page d'accueil en bleu sombre, pour contraster avec les panneaux rouges. */
-#ttc-pa .ttc-panel > h2,
+/* Titres explicitement demandés — PA */
+#ttc-pa .ttc-panel > h2 {
+  color: #B9D8F2 !important;
+  -webkit-text-fill-color: #B9D8F2 !important;
+}
 #ttc-pa .ttc-actor-group h3 {
-  color: var(--accent2) !important;
-  -webkit-text-fill-color: var(--accent2) !important;
+  color: #EEF6FC !important;
+  -webkit-text-fill-color: #EEF6FC !important;
 }
 #ttc-pa .ttc-partners-label {
-  color: var(--accent2) !important;
+  color: #B9D8F2 !important;
+  -webkit-text-fill-color: #B9D8F2 !important;
+}
+/* Séparateurs des titres de panneaux et des partenaires : or */
+#ttc-pa .ttc-panel > h2 {
+  border-bottom-color: #C6A36B !important;
+}
+#ttc-pa .ttc-partners {
+  border-color: #C6A36B !important;
+}
+#ttc-pa .ttc-partners-label {
+  border-right-color: #C6A36B !important;
 }
