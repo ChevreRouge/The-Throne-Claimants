@@ -70,6 +70,12 @@
     0 0 8px rgba(201, 154, 104, .24) !important;
 }
 
+/* QEEL — bandeau du dernier membre : transparence renforcée uniquement en thème clair. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel-newest {
+  background: rgba(0, 0, 0, .46) !important;
+  background-color: rgba(0, 0, 0, .46) !important;
+}
+
 /* QEEL — le titre « Qui est en ligne ? » reçoit directement le bronze sur son texte.
    Le fond du bandeau reste indépendant du dégradé typographique. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title {
