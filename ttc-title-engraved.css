@@ -13,13 +13,30 @@
 :root:not([data-color-scheme="dark"]) .navbar .navbar-welcome > .tagline-username,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-brand-text strong,
 :root:not([data-color-scheme="dark"]) #ttc-pa .ttc-context .ttc-dropcap,
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest,
-:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title,
-:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:link,
-:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:visited,
-:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:hover,
-:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title:focus,
-:root:not([data-color-scheme="dark"]) .tabs label {
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 1.15px #A87549 !important;
+  paint-order: stroke fill !important;
+  text-shadow: none !important;
+  filter: url("#ttc-bronze-inline") !important;
+}
+
+/* QEEL : isoler le texte du fond de panneau pour ne pas appliquer le filet au rectangle. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title {
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 !important;
+  filter: none !important;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-title .ttc-qeel-title-text {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   -webkit-text-stroke: 1.15px #A87549 !important;
