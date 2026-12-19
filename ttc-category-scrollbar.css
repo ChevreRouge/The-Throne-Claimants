@@ -1,0 +1,31 @@
+/* THE THRONE CLAIMANTS — Scrollbar des descriptions de forums.
+   La teinte suit --accent2 : la couleur du fond des catégories,
+   automatiquement adaptée au thème clair ou sombre. */
+
+.category .desc {
+  scrollbar-color: var(--accent2) transparent;
+  scrollbar-width: thin;
+}
+
+.category .desc::-webkit-scrollbar {
+  width: 8px;
+}
+
+.category .desc::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.category .desc::-webkit-scrollbar-thumb {
+  background-color: var(--accent2);
+  border-radius: 20px;
+}
+
+/* Flèches haut et bas de la scrollbar verticale (navigateurs WebKit). */
+.category .desc::-webkit-scrollbar-button:single-button:vertical:decrement,
+.category .desc::-webkit-scrollbar-button:single-button:vertical:increment {
+  display: block;
+  height: 8px;
+  background-color: var(--accent2);
+  background-image: none;
+  border: 0;
+}
