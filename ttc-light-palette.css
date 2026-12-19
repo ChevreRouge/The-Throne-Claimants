@@ -263,3 +263,17 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel {
   background: #FAF7FB !important;
 }
+
+/* QEEL — pseudo du dernier membre : finition bronze métallique du thème clair.
+   Seul le texte reçoit le dégradé ; le fond translucide reste indépendant. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-newest a {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(68, 42, 24, .38),
+    0 -1px 0 rgba(255, 244, 225, .42),
+    0 0 8px rgba(201, 154, 104, .24) !important;
+}
