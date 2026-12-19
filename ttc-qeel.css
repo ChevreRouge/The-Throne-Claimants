@@ -328,7 +328,8 @@
   display: flex;
   min-height: 0;
   flex-direction: column;
-  padding-bottom: 13px;
+  /* Rééquilibrage intérieur uniquement : le panneau conserve sa taille extérieure. */
+  padding: 7px 13px;
 }
 
 .ttc-qeel-birthdays h2 {
@@ -338,8 +339,8 @@
   box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  margin: 0 0 10px;
-  padding: 0 0 8px;
+  margin: 0 0 7px;
+  padding: 0 0 4px;
   text-align: center;
 }
 
@@ -349,7 +350,7 @@
   max-height: none;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border: 1px solid rgba(160, 145, 190, 0.28);
   border-radius: 4px;
   background: var(--fond);
