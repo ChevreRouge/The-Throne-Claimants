@@ -30,6 +30,7 @@
 .ttc-qeel-sidebar {
   display: flex;
   min-width: 0;
+  align-self: start;
   flex-direction: column;
   align-content: start;
   gap: 10px;
@@ -37,7 +38,7 @@
 
 .ttc-qeel-welcome {
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
   flex-direction: column;
   padding: 8px 8px 0;
@@ -64,7 +65,7 @@
   align-self: center;
   width: 200px;
   max-width: 100%;
-  height: 316px;
+  height: 291px;
   min-height: 0;
   overflow: visible;
   border: 0;
@@ -351,10 +352,12 @@
 .ttc-qeel-birthday-table.ttc-qeel-birthday-empty,
 .ttc-qeel-birthday-table.ttc-qeel-birthday-empty * {
   font-size: 19px !important;
+  line-height: 1.15 !important;
 }
 .ttc-qeel-birthday-table.ttc-qeel-birthday-empty.ttc-qeel-birthdays-upcoming,
 .ttc-qeel-birthday-table.ttc-qeel-birthday-empty.ttc-qeel-birthdays-upcoming * {
   font-size: 16px !important;
+  line-height: 1.15 !important;
 }
 
 .ttc-qeel-birthdays-upcoming {
