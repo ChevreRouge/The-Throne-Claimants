@@ -95,3 +95,38 @@ a.forumtitle:focus,
   background-clip: text, padding-box !important;
   -webkit-background-clip: text, padding-box !important;
 }
+
+
+/* PA — éléments utilisant Manufacturing Consent. */
+#ttc-pa .ttc-brand-text strong,
+#ttc-pa .ttc-context .ttc-dropcap {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(91, 61, 20, .30),
+    0 0 7px rgba(238, 198, 108, .16) !important;
+}
+
+/* QEEL — appliquer le dégradé au lien du dernier membre lui-même. */
+.ttc-qeel .ttc-qeel-newest a,
+.ttc-qeel .ttc-qeel-newest a:link,
+.ttc-qeel .ttc-qeel-newest a:visited,
+.ttc-qeel .ttc-qeel-newest a:hover,
+.ttc-qeel .ttc-qeel-newest a:focus,
+.ttc-qeel .ttc-qeel-title,
+.ttc-qeel .ttc-qeel-title:link,
+.ttc-qeel .ttc-qeel-title:visited,
+.ttc-qeel .ttc-qeel-title:hover,
+.ttc-qeel .ttc-qeel-title:focus {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(91, 61, 20, .30),
+    0 0 7px rgba(238, 198, 108, .16) !important;
+}
