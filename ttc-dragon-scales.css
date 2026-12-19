@@ -1,62 +1,27 @@
-/* TTC — Motif d'écailles de dragon, statique et discret.
-   Les couleurs restent liées au fond de chaque thème. */
-html {
+/* TTC — Motif d'écailles du fond du forum.
+   Le sélecteur renforcé évite que le background-image générique de html
+   dans le CSS principal ne remplace le motif chargé depuis overall_header. */
+html:root {
   background-color: var(--bg) !important;
   background-image:
-    radial-gradient(
-      ellipse 15px 11px at 50% 0%,
-      transparent 60%,
-      rgba(0, 0, 0, .24) 64%,
-      rgba(255, 255, 255, .075) 68%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 15px 11px at 50% 0%,
-      transparent 60%,
-      rgba(0, 0, 0, .24) 64%,
-      rgba(255, 255, 255, .075) 68%,
-      transparent 74%
-    ) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(0,0,0,.24) 64%, rgba(255,255,255,.075) 68%, transparent 74%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(0,0,0,.24) 64%, rgba(255,255,255,.075) 68%, transparent 74%) !important;
   background-size: 30px 17.5px, 30px 17.5px !important;
   background-position: 0 0, 15px 8.75px !important;
   background-repeat: repeat !important;
   background-attachment: fixed !important;
 }
 
-/* Mode clair : écailles plus douces et plus lumineuses. */
-html:not([data-color-scheme="dark"]) {
+/* Thème clair : éclaircissement du motif, sans changer la couleur de base. */
+html:root:not([data-color-scheme="dark"]) {
   background-image:
-    radial-gradient(
-      ellipse 15px 11px at 50% 0%,
-      transparent 60%,
-      rgba(73, 48, 77, .10) 64%,
-      rgba(255, 255, 255, .14) 68%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 15px 11px at 50% 0%,
-      transparent 60%,
-      rgba(73, 48, 77, .10) 64%,
-      rgba(255, 255, 255, .14) 68%,
-      transparent 74%
-    ) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(73,48,77,.075) 64%, rgba(255,255,255,.22) 68%, transparent 74%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(73,48,77,.075) 64%, rgba(255,255,255,.22) 68%, transparent 74%) !important;
 }
 
-/* Mode sombre : écailles légèrement plus lisibles sur le bordeaux profond. */
-html[data-color-scheme="dark"] {
+/* Thème sombre : aspect actuel conservé. */
+html:root[data-color-scheme="dark"] {
   background-image:
-    radial-gradient(
-      ellipse 15px 11px at 50% 0%,
-      transparent 59%,
-      rgba(0, 0, 0, .42) 64%,
-      rgba(104, 35, 42, .34) 68%,
-      transparent 75%
-    ),
-    radial-gradient(
-      ellipse 15px 11px at 50% 0%,
-      transparent 59%,
-      rgba(0, 0, 0, .42) 64%,
-      rgba(104, 35, 42, .34) 68%,
-      transparent 75%
-    ) !important;
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(0,0,0,.42) 64%, rgba(104,35,42,.34) 68%, transparent 75%),
+    radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(0,0,0,.42) 64%, rgba(104,35,42,.34) 68%, transparent 75%) !important;
 }
