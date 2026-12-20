@@ -699,30 +699,36 @@
   border-color: var(--muted) !important;
 }
 
-/* QEEL — Répartition verticale du bloc de bienvenue.
-   Les marges compensent le débordement réel du cadre, dont le ratio diffère
-   légèrement selon le thème. Le fond et les dimensions du bloc restent inchangés. */
+/* QEEL — Trois marges verticales strictement égales dans le bloc de bienvenue.
+   Le cadre déborde du conteneur de portrait : les marges du conteneur réservent
+   exactement ce débordement pour aligner les espaces sur les limites visibles. */
 .ttc-qeel-welcome {
-  justify-content: space-evenly;
+  display: grid;
+  grid-template-rows:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+  align-items: center;
+  padding: 0 8px;
 }
 
 .ttc-qeel-welcome-subtitle {
+  grid-row: 2;
   top: 0;
-  margin: -8px 0 13px;
+  margin: 0;
+  line-height: 1;
 }
 
 .ttc-qeel-portrait {
+  grid-row: 4;
   top: 0;
-  margin: var(--ttc-frame-overflow-top) 0
-          calc(var(--ttc-frame-overflow-bottom) - 24px);
+  margin: 22.02px 0 56.02px;
 }
 
-.ttc-qeel-portrait {
-  --ttc-frame-overflow-top: -22.05px;
-  --ttc-frame-overflow-bottom: 56.05px;
-}
-
+/* Le cadre sombre étant légèrement plus haut, ses débordements sont compensés séparément. */
 [data-color-scheme="dark"] .ttc-qeel-portrait {
-  --ttc-frame-overflow-top: -24.47px;
-  --ttc-frame-overflow-bottom: 58.47px;
+  margin-top: 24.50px;
+  margin-bottom: 58.50px;
 }
