@@ -698,3 +698,31 @@
 [data-color-scheme="dark"] .ttc-qeel .ttc-qeel-stat-values > div {
   border-color: var(--muted) !important;
 }
+
+/* QEEL — Répartition verticale du bloc de bienvenue.
+   Les marges compensent le débordement réel du cadre, dont le ratio diffère
+   légèrement selon le thème. Le fond et les dimensions du bloc restent inchangés. */
+.ttc-qeel-welcome {
+  justify-content: space-evenly;
+}
+
+.ttc-qeel-welcome-subtitle {
+  top: 0;
+  margin: -8px 0 13px;
+}
+
+.ttc-qeel-portrait {
+  top: 0;
+  margin: calc(-1 * var(--ttc-frame-overflow-top)) 0
+          calc(var(--ttc-frame-overflow-bottom) - 24px);
+}
+
+.ttc-qeel-portrait {
+  --ttc-frame-overflow-top: 22.05px;
+  --ttc-frame-overflow-bottom: 56.05px;
+}
+
+[data-color-scheme="dark"] .ttc-qeel-portrait {
+  --ttc-frame-overflow-top: 24.47px;
+  --ttc-frame-overflow-bottom: 58.47px;
+}
