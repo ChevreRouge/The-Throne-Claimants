@@ -308,6 +308,14 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa {
   background-color: #B871DE !important;
 }
 
+/* Étire uniquement l'enveloppe mauve de 8 px vers le haut.
+   La marge supérieure diminue de 8 px et le padding supérieur augmente d'autant :
+   le contenu intérieur conserve exactement sa position. */
+html:root:not([data-color-scheme="dark"]) #ttc-pa {
+  margin-top: 14px !important;
+  padding-top: 22px !important;
+}
+
 /* Tous les blocs de la PA gardent le même aplat, sans dégradé. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel,
 html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-story-scroll,
