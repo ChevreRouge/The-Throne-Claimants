@@ -36,3 +36,8 @@
     inset 0 1px 0 rgba(255, 255, 255, .13),
     inset 0 -1px 0 rgba(0, 0, 0, .16) !important;
 }
+
+/* Titres des sujets : taille normale, cohérente avec le texte courant du forum. */
+.ttc-viewforum-topics .topictitle {
+  font-size: var(--normal-size) !important;
+}
