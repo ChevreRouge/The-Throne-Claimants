@@ -78,14 +78,16 @@
 
 <!-- BEGIN switch_on_index -->
 <div class="links_bar">
-    <!-- Sujets actifs du jour -->
-    <a href="{U_TODAY_ACTIVE}">{L_TODAY_ACTIVE}</a> &nbsp; • &nbsp;
+    <span>
+        <!-- Sujets actifs du jour -->
+        <a href="{U_TODAY_ACTIVE}">{L_TODAY_ACTIVE}</a>&nbsp;•&nbsp;
 
-    <!-- Top 20 des posteurs du jour -->
-    <a href="{U_TODAY_POSTERS}">{L_TODAY_POSTERS}</a> &nbsp; • &nbsp;
+        <!-- Top 20 des posteurs du jour -->
+        <a href="{U_TODAY_POSTERS}">{L_TODAY_POSTERS}</a>&nbsp;•&nbsp;
 
-    <!-- Top 20 des posteurs du forum -->
-    <a href="{U_OVERALL_POSTERS}">{L_OVERALL_POSTERS}</a>
+        <!-- Top 20 des posteurs du forum -->
+        <a href="{U_OVERALL_POSTERS}">{L_OVERALL_POSTERS}</a>
+    </span>
 
     <!-- Supprimer des cookies du forum -->
     <!-- BEGIN switch_delete_cookies -->
