@@ -41,3 +41,20 @@
 .ttc-viewforum-topics .topictitle {
   font-size: var(--normal-size) !important;
 }
+
+/* Titres des sujets : graisse renforcée dans les deux thèmes. */
+.ttc-viewforum-topics .topictitle,
+.ttc-viewforum-topics .topictitle:visited,
+.ttc-viewforum-topics .topictitle:hover,
+.ttc-viewforum-topics .topictitle:focus {
+  font-weight: 700 !important;
+}
+
+/* Thème clair : contraste renforcé sur les panneaux vert pâle. */
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-topics .topictitle,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-topics .topictitle:visited,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-topics .topictitle:hover,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-topics .topictitle:focus {
+  color: #241D2B !important;
+  -webkit-text-fill-color: #241D2B !important;
+}
