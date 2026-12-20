@@ -1,0 +1,102 @@
+/* THE THRONE CLAIMANTS — Couleurs natives des pseudos par groupe.
+   Forumactif injecte la couleur du groupe dans le balisage du pseudo.
+   Cette feuille définit uniquement la couleur neutre des membres sans groupe coloré
+   et laisse les couleurs natives des groupes prendre le dessus. */
+
+/* Pseudos ordinaires : noir en thème clair, blanc en thème sombre.
+   Les zones décoratives métalliques sont volontairement absentes de cette liste :
+   navigation, dernier membre du QEEL et liste des membres. */
+:where(
+  .post_pseudo,
+  .lastpost_info,
+  .topicslist-lastpost,
+  #users_here,
+  #online_users,
+  .postsearch_infos,
+  .topic-author,
+  .author,
+  .postbody,
+  .ttc-qeel .ttc-qeel-activity,
+  .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] {
+  color: #000000;
+  -webkit-text-fill-color: currentColor;
+}
+
+[data-color-scheme="dark"] :where(
+  .post_pseudo,
+  .lastpost_info,
+  .topicslist-lastpost,
+  #users_here,
+  #online_users,
+  .postsearch_infos,
+  .topic-author,
+  .author,
+  .postbody,
+  .ttc-qeel .ttc-qeel-activity,
+  .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] {
+  color: #FFFFFF;
+}
+
+/* Forumactif peut placer la couleur du groupe sur un élément parent du lien.
+   Dans ce cas, le lien hérite de cette couleur au lieu d'imposer le noir ou le blanc. */
+:where(
+  .post_pseudo,
+  .lastpost_info,
+  .topicslist-lastpost,
+  #users_here,
+  #online_users,
+  .postsearch_infos,
+  .topic-author,
+  .author,
+  .postbody,
+  .ttc-qeel .ttc-qeel-activity,
+  .ttc-qeel .ttc-qeel-birthdays-content
+)[style*="color" i] a[href^="/u"],
+:where(
+  .post_pseudo,
+  .lastpost_info,
+  .topicslist-lastpost,
+  #users_here,
+  #online_users,
+  .postsearch_infos,
+  .topic-author,
+  .author,
+  .postbody,
+  .ttc-qeel .ttc-qeel-activity,
+  .ttc-qeel .ttc-qeel-birthdays-content
+) [style*="color" i] a[href^="/u"] {
+  color: inherit !important;
+}
+
+/* Si la couleur native est portée par un élément coloré (parent, lien ou enfant),
+   le remplissage du texte suit sa propre couleur et non une éventuelle couleur héritée. */
+:where(
+  .post_pseudo,
+  .lastpost_info,
+  .topicslist-lastpost,
+  #users_here,
+  #online_users,
+  .postsearch_infos,
+  .topic-author,
+  .author,
+  .postbody,
+  .ttc-qeel .ttc-qeel-activity,
+  .ttc-qeel .ttc-qeel-birthdays-content
+)[style*="color" i],
+:where(
+  .post_pseudo,
+  .lastpost_info,
+  .topicslist-lastpost,
+  #users_here,
+  #online_users,
+  .postsearch_infos,
+  .topic-author,
+  .author,
+  .postbody,
+  .ttc-qeel .ttc-qeel-activity,
+  .ttc-qeel .ttc-qeel-birthdays-content
+) [style*="color" i] {
+  -webkit-text-fill-color: currentColor !important;
+}
