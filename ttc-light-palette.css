@@ -136,14 +136,11 @@
 }
 
 /* Liens des sous-forums affichés en bas de chaque bloc de forum.
-   Cible uniquement les liens générés par {L_LINKS}{LINKS}, en thème clair. */
+   Tous les liens générés par {L_LINKS}{LINKS} gardent la teinte terre cuite ;
+   le survol et le focus passent en blanc, uniquement dans le thème clair. */
 :root:not([data-color-scheme="dark"]) .forum_details #subforum a,
 :root:not([data-color-scheme="dark"]) .forum_details #subforum a:link,
-:root:not([data-color-scheme="dark"]) .forum_details #subforum a:visited,
-:root:not([data-color-scheme="dark"]) .forum_details #subforum a:hover,
-:root:not([data-color-scheme="dark"]) .forum_details #subforum a:focus,
-:root:not([data-color-scheme="dark"]) .forum_details #subforum a:focus-visible,
-:root:not([data-color-scheme="dark"]) .forum_details #subforum a:active {
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:visited {
   color: #965B43 !important;
   background: none !important;
   background-image: none !important;
@@ -151,6 +148,15 @@
   -webkit-background-clip: border-box !important;
   -webkit-text-fill-color: #965B43 !important;
   text-shadow: 0 1px 1px rgba(67, 39, 29, .12) !important;
+}
+
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:hover,
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:focus,
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:focus-visible,
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:active {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: none !important;
 }
 
 :root:not([data-color-scheme="dark"]) #subforum a::before {
