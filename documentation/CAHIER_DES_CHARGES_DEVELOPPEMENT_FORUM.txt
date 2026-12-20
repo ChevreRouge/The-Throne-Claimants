@@ -118,13 +118,14 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 11. COLORATION DES PSEUDOS PAR GROUPE
 - Forumactif continue de gérer l'appartenance aux groupes et injecte dans le balisage des pseudos la couleur de référence configurée pour chaque groupe.
 - Le thème doit reconnaître ces couleurs sources et les remapper vers la palette utilisée par les boutons de la section « Factions & Groupes » du QEEL.
-- En thème clair, les cinq factions reprennent exactement les couleurs définies dans ttc-light-palette.css :
+- Les couleurs des cinq factions sont harmonisées entre les descriptions du QEEL, les boutons et les pseudos des membres :
+- En thème clair, les couleurs définies dans ttc-light-palette.css sont :
   - Bleus (#81A9E5) : #2878C7
-  - Roses (#CA909D) : #B84F87 en thème clair et #D58AB4 en thème sombre, identiques aux boutons/descriptions du QEEL
+  - Roses (#CA909D) : #B84F87 en thème clair et #D58AB4 en thème sombre
   - Rouges (#CC5757) : #C62845
   - Verts (#47AE69) : #388B48
   - Violets (#AA7EC3) : #8744B5
-- En thème sombre, conserver les couleurs de faction actuellement validées par l'utilisateur, avec le rose harmonisé sur #D58AB4 pour correspondre au bouton et à la description du QEEL.
+- En thème sombre, conserver les autres couleurs de faction actuellement validées par l'utilisateur. Le rose (#D58AB4) doit être identique sur le bouton, la description et les pseudos des membres.
 - PNJ (#FF8000) : conserver le mapping existant vers --endom dans les zones ordinaires et en thème sombre. Exception : dans la liste des membres connectés du QEEL, conserver l'orange source #FF8000 en thème clair, car --endom y est brun ; ne pas aligner les PNJ sur les cinq factions.
 - Les membres sans faction/groupe coloré doivent avoir un pseudo noir (#000000) en thème clair et blanc (#FFFFFF) en thème sombre.
 - Les effets métalliques déjà appliqués à certains pseudos ou textes décoratifs (notamment le pseudo de bienvenue dans la navigation, le pseudo du dernier membre dans le QEEL et les pseudos de la liste des membres) doivent rester strictement inchangés et être exclus des règles générales de coloration.
