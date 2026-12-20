@@ -200,9 +200,18 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-nav a:hover {
   text-align: justify;
 }
 
-/* Mise en valeur du contexte : les mots en gras reprennent l'accent principal
-   du thème actif (mauve en clair, rouge en sombre). */
-#ttc-pa .ttc-intro strong {
+/* Mise en valeur du contexte : même couleur que le fond extérieur de la PA
+   en thème clair ; accent rouge conservé en thème sombre. */
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-intro strong {
+  color: #B871DE !important;
+  -webkit-text-fill-color: #B871DE !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
+html:root[data-color-scheme="dark"] #ttc-pa .ttc-intro strong {
   color: var(--accent1) !important;
   -webkit-text-fill-color: var(--accent1) !important;
   background: none !important;
