@@ -93,6 +93,7 @@
 :root:not([data-color-scheme="dark"]) .forum-actions-bar a.buttons,
 :root:not([data-color-scheme="dark"]) #sort-topics.button,
 :root:not([data-color-scheme="dark"]) .ttc-viewforum-jumpbox input[type="submit"],
+:root:not([data-color-scheme="dark"]) #sort-topics .sort-form input[type="submit"],
 :root:not([data-color-scheme="dark"]) #moderation_forum_tools a {
   background: #bb57e6 !important;
   background-color: #bb57e6 !important;
@@ -136,6 +137,7 @@
 :root:not([data-color-scheme="dark"]) #sort-topics.button:hover,
 :root:not([data-color-scheme="dark"]) .forum-actions-bar a.buttons:hover,
 :root:not([data-color-scheme="dark"]) .ttc-viewforum-jumpbox input[type="submit"]:hover,
+:root:not([data-color-scheme="dark"]) #sort-topics .sort-form input[type="submit"]:hover,
 :root:not([data-color-scheme="dark"]) #moderation_forum_tools a:hover {
   background: #98C189 !important;
   background-color: #98C189 !important;
