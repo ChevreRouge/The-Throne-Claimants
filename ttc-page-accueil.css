@@ -12,6 +12,10 @@
   outline: 0 !important;
   box-shadow: none !important;
   padding: 0 !important;
+  /* Ne pas découper le haut de #ttc-pa : celui-ci remonte de 10px
+     au-dessus du conteneur Forumactif pour conserver son espacement extérieur. */
+  overflow: visible !important;
+  border-radius: 0 !important;
 }
 
 #ttc-pa {
