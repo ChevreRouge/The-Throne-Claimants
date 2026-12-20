@@ -554,13 +554,13 @@ html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-welcome > .ttc-qeel-welc
 
 /* Liens utilitaires Forumactif — bronze lumineux en thème clair uniquement.
    Ciblage par URL exacte : indépendant des conteneurs HTML générés par Forumactif. */
-html[data-color-scheme="light"] body a[href*="/search?search_id=newposts"],
-html[data-color-scheme="light"] body a[href*="/search?search_id=egosearch"],
-html[data-color-scheme="light"] body a[href*="/search?search_id=unanswered"],
-html[data-color-scheme="light"] body a[href*="/search?search_id=activetopics"],
-html[data-color-scheme="light"] body a[href*="/memberlist?mode=today_posters"],
-html[data-color-scheme="light"] body a[href*="/memberlist?mode=overall_posters"],
-html[data-color-scheme="light"] body #page-footer #bottom.links_bar > .right a {
+html:not([data-color-scheme="dark"]) body a[href*="/search?search_id=newposts"],
+html:not([data-color-scheme="dark"]) body a[href*="/search?search_id=egosearch"],
+html:not([data-color-scheme="dark"]) body a[href*="/search?search_id=unanswered"],
+html:not([data-color-scheme="dark"]) body a[href*="/search?search_id=activetopics"],
+html:not([data-color-scheme="dark"]) body a[href*="/memberlist?mode=today_posters"],
+html:not([data-color-scheme="dark"]) body a[href*="/memberlist?mode=overall_posters"],
+html:not([data-color-scheme="dark"]) body #page-footer #bottom.links_bar > .right a {
   color: #A0601C !important;
   -webkit-text-fill-color: #A0601C !important;
 }
