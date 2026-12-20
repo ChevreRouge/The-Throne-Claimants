@@ -49,3 +49,24 @@
   background-color: #bb57e6 !important;
   background-image: none !important;
 }
+
+
+/* Survol des liens utilitaires dans les deux barres à contour mauve.
+   La teinte verte ne s'applique qu'au thème clair ; les couleurs normales
+   bronze et la mise en page des barres restent inchangées. */
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=newposts"]:hover,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=newposts"]:focus-visible,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=egosearch"]:hover,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=egosearch"]:focus-visible,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=unanswered"]:hover,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=unanswered"]:focus-visible,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=activetopics"]:hover,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=activetopics"]:focus-visible,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=today_posters"]:hover,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=today_posters"]:focus-visible,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=overall_posters"]:hover,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=overall_posters"]:focus-visible {
+  color: #477A4A !important;
+  -webkit-text-fill-color: #477A4A !important;
+  text-shadow: none !important;
+}
