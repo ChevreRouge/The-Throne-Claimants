@@ -468,7 +468,7 @@ html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:
 /* Thème clair : une seule palette de variables alimente boutons ET descriptions. */
 :root:not([data-color-scheme="dark"]) body .ttc-qeel {
   --ttc-faction-blue: #2878C7;
-  --ttc-faction-pink: #B84F87;
+  --ttc-faction-pink: #FF4FBC;
   --ttc-faction-red: #C62845;
   --ttc-faction-green: #388B48;
   --ttc-faction-purple: #8744B5;
