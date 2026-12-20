@@ -225,8 +225,8 @@
   .postsearch_infos, .topic-author, .author, .postbody,
   .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
 ) a[href^="/u"] > .usr_grp_clr[style*="#CC5757" i] {
-  color: #D93645 !important;
-  -webkit-text-fill-color: #D93645 !important;
+  color: #C62845 !important;
+  -webkit-text-fill-color: #C62845 !important;
 }
 
 :root:not([data-color-scheme="dark"]) :where(
