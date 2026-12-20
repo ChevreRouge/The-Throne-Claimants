@@ -121,7 +121,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les couleurs des cinq factions sont harmonisées entre les descriptions du QEEL, les boutons et les pseudos des membres.
 - La modification du rose demandée ici s'applique uniquement au thème clair. En thème clair, les couleurs définies dans ttc-light-palette.css sont :
   - Bleus (#81A9E5) : #2878C7
-  - Roses (#CA909D) : #B84F87
+  - Roses (#CA909D) : #FF4FBC
   - Rouges (#CC5757) : #C62845
   - Verts (#47AE69) : #388B48
   - Violets (#AA7EC3) : #8744B5
