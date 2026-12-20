@@ -125,7 +125,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
   - Verts (#47AE69) : #388B48
   - Violets (#AA7EC3) : #8744B5
 - En thème sombre, conserver les couleurs de faction actuellement validées par l'utilisateur.
-- PNJ (#FF8000) : conserver le mapping existant vers --endom ; ne pas l'aligner sur les cinq factions.
+- PNJ (#FF8000) : conserver le mapping existant vers --endom dans les zones ordinaires et en thème sombre. Exception : dans la liste des membres connectés du QEEL, conserver l'orange source #FF8000 en thème clair, car --endom y est brun ; ne pas aligner les PNJ sur les cinq factions.
 - Les membres sans faction/groupe coloré doivent avoir un pseudo noir (#000000) en thème clair et blanc (#FFFFFF) en thème sombre.
 - Les effets métalliques déjà appliqués à certains pseudos ou textes décoratifs (notamment le pseudo de bienvenue dans la navigation, le pseudo du dernier membre dans le QEEL et les pseudos de la liste des membres) doivent rester strictement inchangés et être exclus des règles générales de coloration.
 - Ne pas modifier les couleurs des groupes dans les réglages Forumactif : les valeurs sources servent uniquement à identifier chaque groupe sur le forum test.
