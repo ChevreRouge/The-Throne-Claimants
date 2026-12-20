@@ -550,31 +550,3 @@ html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-welcome > .ttc-qeel-welc
   background-image: none !important;
   text-shadow: none !important;
 }
-
-
-/* PA — léger retrait latéral du cadre supérieur, sans toucher
-   aux marges verticales : l'écart avec la bannière reste strictement identique.
-   Le retrait reprend l'encadrement arrondi du QEEL. */
-@media (min-width: 621px) {
-  html:root:not([data-color-scheme="dark"]) body #ttc-pa {
-    width: calc(100% - 16px) !important;
-    max-width: calc(100% - 16px) !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    border-radius: 9px !important;
-  }
-}
-
-/* PA — retrait latéral du bloc complet en thème clair.
-   Cette règle est chargée globalement par overall_header :
-   elle ne dépend donc pas du lien CSS embarqué dans le contenu de la PA.
-   Aucune marge verticale ni aucun padding intérieur n'est modifié. */
-@media (min-width: 621px) {
-  html:root:not([data-color-scheme="dark"]) body #ttc-pa {
-    width: calc(100% - 16px) !important;
-    max-width: calc(100% - 16px) !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    border-radius: 9px !important;
-  }
-}
