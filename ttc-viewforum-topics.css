@@ -84,7 +84,6 @@
 /* Commandes situées autour de la liste des sujets — thème clair uniquement.
    Reprise de la palette des contrôles de la page principale :
    cadre mauve, boutons violets, liens bronze et survol vert. */
-:root:not([data-color-scheme="dark"]) .ttc-viewforum-topics ~ .forum-actions-bar,
 :root:not([data-color-scheme="dark"]) .forum-actions-bar {
   border-color: #8945ad !important;
 }
