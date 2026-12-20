@@ -32,7 +32,10 @@ E. Auditer les dépendances et interactions possibles dans le dépôt :
    - responsive, états interactifs, accessibilité et compatibilité ModernBB.
 F. Rechercher les occurrences des sélecteurs, IDs, classes, variables, fonctions et fragments HTML concernés dans l'ensemble du dépôt, pas uniquement dans le fichier cible.
 G. Vérifier les contraintes propres à Forumactif/ModernBB et les limites de ce qui peut être testé depuis le dépôt.
-H. Si une fiche de code, une capture, un extrait du panneau ou une information indispensable manque, la demander à l'utilisateur AVANT de modifier. Ne pas combler les inconnues par des suppositions.
+H. Avant de demander une capture, un extrait du panneau ou un diagnostic de console, exploiter d'abord les éléments déjà disponibles : dépôt complet, templates HTML, feuilles CSS, scripts JavaScript, ordre de chargement, historique des changements et informations déjà données par l'utilisateur. Ne pas demander une image de référence, une capture F12 ou des commandes de console par réflexe ou par facilité.
+   - Si le code du dépôt permet d'identifier la cause et de construire une correction fiable, effectuer le diagnostic et la correction sans transférer cette tâche à l'utilisateur.
+   - Ne demander une capture ou un diagnostic navigateur que si une information réellement indispensable ne peut pas être déduite ou vérifiée depuis les fichiers et les accès disponibles, et expliquer précisément ce que cette information permettra de trancher.
+   - Une image de référence n'est à demander que si l'apparence attendue est ambiguë ou inconnue ; ne pas la demander lorsque l'utilisateur l'a déjà décrite ou montrée suffisamment clairement.
 I. Établir un plan bref : fichiers concernés, cause identifiée, modification proposée, risques et tests prévus.
 J. Si le périmètre ou le risque est incertain, suspendre la modification et demander confirmation.
 
@@ -65,8 +68,8 @@ Après chaque changement :
 - L'absence d'erreur détectée par analyse statique ne prouve pas l'absence de régression à l'exécution.
 - Distinguer clairement : vérifié par lecture/recherche, vérifié automatiquement, vérifié sur le forum réel, non vérifiable avec les accès disponibles.
 - Ne jamais garantir « zéro erreur » ou « aucun conflit » lorsque l'environnement réel n'a pas été testé.
-- En cas de doute ou d'échec de diagnostic, demander d'abord une capture d'écran si cela est possible.
-- Si aucune capture ne peut être fournie (par exemple quota d'images atteint), organiser un diagnostic guidé avec les outils développeur du navigateur (F12). Fournir à l'utilisateur des instructions et des commandes précises à exécuter dans la console, lui demander de transmettre les résultats, puis les analyser avant de proposer une correction.
+- En cas de doute ou d'échec de diagnostic, demander d'abord une capture d'écran si cela est possible, mais seulement après avoir exploité les fichiers et vérifications accessibles conformément à la section 2.H.
+- Si aucune capture ne peut être fournie (par exemple quota d'images atteint), organiser un diagnostic guidé avec les outils développeur du navigateur (F12). Fournir à l'utilisateur des instructions et des commandes précises à exécuter dans la console, lui demander de transmettre les résultats, puis les analyser avant de proposer une correction. Cette procédure est un dernier recours lorsque l'analyse du code ne suffit pas, pas une étape systématique.
 - Les commandes de diagnostic doivent être adaptées au problème, non destructives autant que possible, et ne doivent pas modifier le forum ou ses données sans avertissement et accord explicites.
 - Ne pas improviser une correction à l'aveugle. Identifier les hypothèses, les confirmer, puis agir.
 
@@ -97,7 +100,7 @@ Ne pas fournir uniquement des liens vers des CSS externes si l'utilisateur doit 
 - Ne pas considérer automatiquement le forum actif comme le modèle final à reproduire : certains éléments y sont conservés provisoirement, et l'objectif est de remplacer progressivement l'ensemble des codes par ceux du forum test une fois ce dernier stabilisé.
 - Lorsqu'une fonctionnalité existante sur le forum actif régresse sur le forum test, comparer les versions, structures, sélecteurs, scripts et résultats de diagnostic pour isoler les différences. L'utilisateur peut effectuer des diagnostics comparatifs entre les deux forums si nécessaire.
 - Pour les nouveaux composants ou codes qui n'existent pas sur le forum actif, ne pas inventer de comparaison. Définir les critères attendus, auditer les dépendances et diagnostiquer directement le code nouveau.
-- Si le problème n'est pas compris après l'analyse des fichiers, demander une capture d'écran. Si elle n'est pas disponible, passer à un diagnostic guidé par F12/console : donner des commandes ciblées, non destructives autant que possible, recueillir les sorties et les interpréter avant de modifier le code.
+- Si le problème n'est pas compris après l'analyse des fichiers, demander une capture d'écran. Si elle n'est pas disponible, passer à un diagnostic guidé par F12/console : donner des commandes ciblées, non destructives autant que possible, recueillir les sorties et les interpréter avant de modifier le code. Cette demande n'est justifiée qu'après l'audit préalable des fichiers ; ne pas la déclencher systématiquement.
 
 9. CONTEXTE FONCTIONNEL ACTUEL
 - Plateforme : Forumactif.
