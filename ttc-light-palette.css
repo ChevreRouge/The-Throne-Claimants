@@ -498,7 +498,7 @@ html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:
   --ttc-faction-color: #D49AB2;
 }
 [data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction.ttc-qeel-red {
-  --ttc-faction-color: #D4777B;
+  --ttc-faction-color: #E07A7A;
 }
 [data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction.ttc-qeel-green {
   --ttc-faction-color: #91B38A;
