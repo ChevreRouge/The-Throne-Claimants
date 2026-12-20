@@ -151,12 +151,16 @@
   -webkit-text-fill-color: #8957A1 !important;
 }
 
-/* Titres de forums : terre cuite inspirée de #A66B51, légèrement assombrie pour le contraste. */
+/* Titres de catégories et de forums : terre cuite inspirée de #A66B51,
+   légèrement assombrie pour le contraste. Le titre de catégorie est le h2
+   du bandeau .cate_title ; les forums individuels sont les liens .forumtitle. */
+:root:not([data-color-scheme="dark"]) .cate_title h2,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:visited,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:hover,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:focus {
   color: #965B43 !important;
+  background: none !important;
   background-image: none !important;
   background-clip: border-box !important;
   -webkit-background-clip: border-box !important;
