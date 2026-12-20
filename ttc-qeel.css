@@ -723,6 +723,7 @@
 
 .ttc-qeel-portrait {
   grid-row: 4;
+  justify-self: center;
   top: 0;
   margin: 22.02px 0 56.02px;
 }
