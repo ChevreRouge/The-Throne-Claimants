@@ -490,6 +490,11 @@ html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-event-button:
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.62), 0 1px 3px rgba(65,42,70,.18) !important;
 }
 
+/* La description du groupe et son bouton partagent exactement le même rose. */
+[data-color-scheme="dark"] body .ttc-qeel {
+  --ttc-faction-pink: #D58AB4;
+}
+
 /* Factions — thème sombre : tons mieux équilibrés avec les bleus et rouges du DA. */
 [data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-faction.ttc-qeel-blue {
   --ttc-faction-color: #7FA9D0;
