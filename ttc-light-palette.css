@@ -135,13 +135,20 @@
   border-top-color: #8957A1 !important;
 }
 
-/* Liens de sous-forums : terre cuite plus saturée, uniquement en thème clair. */
-:root:not([data-color-scheme="dark"]) #subforum,
-:root:not([data-color-scheme="dark"]) #subforum a,
-:root:not([data-color-scheme="dark"]) #subforum a:visited,
-:root:not([data-color-scheme="dark"]) #subforum a:hover,
-:root:not([data-color-scheme="dark"]) #subforum a:focus-visible {
+/* Liens des sous-forums affichés en bas de chaque bloc de forum.
+   Cible uniquement les liens générés par {L_LINKS}{LINKS}, en thème clair. */
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a,
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:link,
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:visited,
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:hover,
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:focus,
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:focus-visible,
+:root:not([data-color-scheme="dark"]) .forum_details #subforum a:active {
   color: #965B43 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
   -webkit-text-fill-color: #965B43 !important;
   text-shadow: 0 1px 1px rgba(67, 39, 29, .12) !important;
 }
@@ -151,22 +158,6 @@
   -webkit-text-fill-color: #8957A1 !important;
 }
 
-/* Titres de catégories et de forums : terre cuite inspirée de #A66B51,
-   légèrement assombrie pour le contraste. Le titre de catégorie est le h2
-   du bandeau .cate_title ; les forums individuels sont les liens .forumtitle. */
-:root:not([data-color-scheme="dark"]) .cate_title h2,
-:root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle,
-:root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:visited,
-:root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:hover,
-:root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:focus {
-  color: #965B43 !important;
-  background: none !important;
-  background-image: none !important;
-  background-clip: border-box !important;
-  -webkit-background-clip: border-box !important;
-  -webkit-text-fill-color: #965B43 !important;
-  text-shadow: 0 1px 1px rgba(67, 39, 29, .12) !important;
-}
 
 :root:not([data-color-scheme="dark"]) .category .cat_p2 .forum_avatar {
   background-color: #D0B7DD !important;
