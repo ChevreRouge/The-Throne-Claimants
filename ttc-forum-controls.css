@@ -10,8 +10,9 @@
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=newposts"],
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=egosearch"],
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=unanswered"] {
-  color: #A0601C !important;
-  -webkit-text-fill-color: #A0601C !important;
+  color: #75420F !important;
+  -webkit-text-fill-color: #75420F !important;
+  font-weight: 600 !important;
 }
 
 :root:not([data-color-scheme="dark"]) #main-content a[href*="mark=forums"] {
@@ -24,15 +25,17 @@
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="search_id=activetopics"],
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=today_posters"],
 :root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=overall_posters"] {
-  color: #A0601C !important;
-  -webkit-text-fill-color: #A0601C !important;
+  color: #75420F !important;
+  -webkit-text-fill-color: #75420F !important;
+  font-weight: 600 !important;
 }
 
 /* Liens textuels du pied de page — bronze. Les trois contrôles en bouton sont exclus. */
 :root:not([data-color-scheme="dark"]) #page-footer .right a,
 :root:not([data-color-scheme="dark"]) #page-footer .right a:visited {
-  color: #A0601C !important;
-  -webkit-text-fill-color: #A0601C !important;
+  color: #75420F !important;
+  -webkit-text-fill-color: #75420F !important;
+  font-weight: 600 !important;
 }
 
 /* Même fond violet que « Tout marquer comme lu » pour les trois contrôles concernés. */
