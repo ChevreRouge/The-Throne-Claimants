@@ -116,14 +116,14 @@ Après toute mise à jour, relire le document complet pour vérifier sa cohéren
 Ce cahier des charges est un garde-fou de processus ; il réduit les risques mais ne remplace ni les tests réels ni le jugement technique.
 
 11. COLORATION DES PSEUDOS PAR GROUPE
-- La coloration des membres appartenant à un groupe est gérée nativement par Forumactif via l'option « Colorer les membres de ce groupe ». Le code du thème doit préserver et laisser apparaître cette couleur native, sans recréer une seconde logique de correspondance des groupes.
-- Couleurs actuellement configurées sur le forum actif et reportées sur le forum test :
-  - PNJ : #FF8000
-  - Bleus : #81A9E5
-  - Roses : #CA909D
-  - Rouges : #CC5757
-  - Verts : #47AE69
-  - Violets : #AA7EC3
+- Forumactif continue de gérer l'appartenance aux groupes et injecte dans le balisage des pseudos la couleur de référence configurée pour chaque groupe.
+- Le thème doit reconnaître ces couleurs sources et les remapper vers les variables de faction déjà définies dans le CSS principal. Les variables doivent fournir automatiquement la déclinaison attendue selon le thème actif :
+  - PNJ (#FF8000) : --endom
+  - Bleus (#81A9E5) : --bleu
+  - Roses (#CA909D) : --rose
+  - Rouges (#CC5757) : --rouge
+  - Verts (#47AE69) : --vert
+  - Violets (#AA7EC3) : --violet
 - Les membres sans faction/groupe coloré doivent avoir un pseudo noir (#000000) en thème clair et blanc (#FFFFFF) en thème sombre.
 - Les effets métalliques déjà appliqués à certains pseudos ou textes décoratifs (notamment le pseudo de bienvenue dans la navigation, le pseudo du dernier membre dans le QEEL et les pseudos de la liste des membres) doivent rester strictement inchangés et être exclus des règles générales de coloration.
-- Ne pas modifier les couleurs des groupes dans les réglages Forumactif : les valeurs ci-dessus servent de référence pour vérifier le rendu natif sur le forum test.
+- Ne pas modifier les couleurs des groupes dans les réglages Forumactif : les valeurs ci-dessus sont les couleurs sources servant à identifier chaque groupe sur le forum test.
