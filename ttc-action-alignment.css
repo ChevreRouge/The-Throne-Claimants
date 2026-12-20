@@ -34,3 +34,10 @@ body {
   margin: 0;
   text-align: initial;
 }
+
+/* Le second groupe de liens utilitaires ne doit pas répartir les liens
+   sur toute la largeur : il conserve un espacement compact, comme un texte continu. */
+#main-content > .links_bar:has(a[href*="search_id=activetopics"]) {
+  justify-content: flex-start;
+  gap: 12px;
+}
