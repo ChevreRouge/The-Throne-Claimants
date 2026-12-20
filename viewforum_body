@@ -1,5 +1,5 @@
 <!-- Affichage des sous forums (template : index_box) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3f6f911b705f33498b8bf5f546692d1f289f5c87/ttc-viewforum-topics.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@fb5cc2855c7b1e3b9586acd64ec77ce7a414d798/ttc-viewforum-topics.css">
 {BOARD_INDEX}
 <br />
 
@@ -159,9 +159,11 @@
 <!----------------------------------------------->
 <!-- LIENS UTILES -------------->
 
-<a href="{U_EGOSEARCH_JS_PLUS_MENU}">Voir ses messages</a><br />
-<a href="{U_NEWPOSTS_JS_PLUS_MENU}">Nouveaux messages depuis la dernière visite</a><br />
-<a href="{U_UNANSWERED_JS_PLUS_MENU}">Messages sans réponses</a>
+<div class="ttc-viewforum-utility-links">
+    <a href="{U_EGOSEARCH_JS_PLUS_MENU}">Voir ses messages</a><br />
+    <a href="{U_NEWPOSTS_JS_PLUS_MENU}">Nouveaux messages depuis la dernière visite</a><br />
+    <a href="{U_UNANSWERED_JS_PLUS_MENU}">Messages sans réponses</a>
+</div>
 
 <br /><br />
 
