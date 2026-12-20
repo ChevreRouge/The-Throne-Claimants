@@ -121,7 +121,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - En thème clair, les cinq factions reprennent exactement les couleurs définies dans ttc-light-palette.css :
   - Bleus (#81A9E5) : #2878C7
   - Roses (#CA909D) : #D44783
-  - Rouges (#CC5757) : #D93645
+  - Rouges (#CC5757) : #C62845
   - Verts (#47AE69) : #388B48
   - Violets (#AA7EC3) : #8744B5
 - En thème sombre, conserver les couleurs de faction actuellement validées par l'utilisateur.
