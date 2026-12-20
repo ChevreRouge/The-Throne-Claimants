@@ -191,3 +191,51 @@
   -webkit-text-fill-color: var(--violet) !important;
 }
 
+/* Thème clair : les pseudos reprennent exactement les teintes des cinq
+   boutons de « Factions & Groupes » définies dans ttc-light-palette.css.
+   Le thème sombre conserve les variables de faction déjà validées. */
+:root:not([data-color-scheme="dark"]) :where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#81A9E5" i] {
+  color: #2878C7 !important;
+  -webkit-text-fill-color: #2878C7 !important;
+}
+
+:root:not([data-color-scheme="dark"]) :where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#CA909D" i] {
+  color: #D44783 !important;
+  -webkit-text-fill-color: #D44783 !important;
+}
+
+:root:not([data-color-scheme="dark"]) :where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#CC5757" i] {
+  color: #D93645 !important;
+  -webkit-text-fill-color: #D93645 !important;
+}
+
+:root:not([data-color-scheme="dark"]) :where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#47AE69" i] {
+  color: #388B48 !important;
+  -webkit-text-fill-color: #388B48 !important;
+}
+
+:root:not([data-color-scheme="dark"]) :where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#AA7EC3" i] {
+  color: #8744B5 !important;
+  -webkit-text-fill-color: #8744B5 !important;
+}
+
