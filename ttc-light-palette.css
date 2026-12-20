@@ -310,9 +310,9 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa {
 
 /* Étire uniquement l'enveloppe mauve de 5 px vers le haut.
    Le padding compense le déplacement pour conserver la position du contenu.
-   La marge sous la PA est réduite de 2 px. */
+   La marge sous la PA est réduite de 5 px supplémentaires. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa {
-  margin: 17px auto 20px !important;
+  margin: 17px auto 15px !important;
   padding-top: 19px !important;
 }
 
