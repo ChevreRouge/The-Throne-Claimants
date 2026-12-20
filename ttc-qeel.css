@@ -77,13 +77,22 @@
   z-index: 2;
   top: calc(50% + 17px);
   left: 50%;
-  display: block;
+  display: none;
   width: 255px;
-  height: 436px;
+  height: auto;
   max-width: none !important;
   transform: translate(-50%, -50%);
-  object-fit: fill;
+  object-fit: contain;
   pointer-events: none;
+}
+
+/* Un cadre dédié à chaque thème ; le thème clair est le comportement par défaut. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel-portrait-frame--light {
+  display: block;
+}
+
+[data-color-scheme="dark"] .ttc-qeel-portrait-frame--dark {
+  display: block;
 }
 
 
