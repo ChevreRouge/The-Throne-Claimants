@@ -308,12 +308,12 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa {
   background-color: #B871DE !important;
 }
 
-/* Étire uniquement l'enveloppe mauve de 8 px vers le haut.
-   La marge supérieure diminue de 8 px et le padding supérieur augmente d'autant :
-   le contenu intérieur conserve exactement sa position. */
+/* Étire uniquement l'enveloppe mauve de 5 px vers le haut.
+   Le padding compense le déplacement pour conserver la position du contenu.
+   La marge sous la PA est réduite de 2 px. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa {
-  margin-top: 14px !important;
-  padding-top: 22px !important;
+  margin: 17px auto 20px !important;
+  padding-top: 19px !important;
 }
 
 /* Tous les blocs de la PA gardent le même aplat, sans dégradé. */
