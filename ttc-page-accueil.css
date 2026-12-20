@@ -199,6 +199,18 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-nav a:hover {
   font: 600 clamp(13px, calc(1.8vw - 4px), 18px)/1.32 var(--font, Georgia, serif);
   text-align: justify;
 }
+
+/* Mise en valeur du contexte : les mots en gras reprennent l'accent principal
+   du thème actif (mauve en clair, rouge en sombre). */
+#ttc-pa .ttc-intro strong {
+  color: var(--accent1) !important;
+  -webkit-text-fill-color: var(--accent1) !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
 #ttc-pa .ttc-dropcap {
   float: left;
   margin: -7px 7px -5px 0;
