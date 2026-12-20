@@ -71,13 +71,9 @@ function customContactField_inTopic(customFields, selector) {
  * @param {{urlImg, text, info}[]} customFields - The contact fields list
  * @param {string} selector - The selector need to target the contact fields' links
  */
-function customContactField_inProfile(customFields, selector) {
-  const contactFields = document.querySelector(selector);
+function customContactField_inProfile(customFields, selector, root = document) {
+  const contactFields = root.querySelector(selector);
   if (!contactFields) {
-    console.log(
-      "%c ⚠️ Script des champs de contact personnalisés — Aucun champ de profil n'a été trouvé sur cette page. Vérifiez le sélecteur contactFields_selectorinProfile dans la configuration du script.",
-      logStyle
-    );
     return;
   }
 
@@ -86,11 +82,11 @@ function customContactField_inProfile(customFields, selector) {
     if (!field.querySelector("a")) field.parentElement.remove();
   });
 
-  /* Suppression du champs "email" */
+  /* Suppression du champ email lorsqu'il existe */
   const emailField = contactFields.querySelector(`div:has(a[href^='/profile?mode=email&u='])`);
-  if (!emailField) return;
-  emailField.remove();
+  if (emailField) emailField.remove();
 
+  /* La personnalisation doit aussi fonctionner si aucun champ email n'est présent */
   customContactField(customFields, contactFields.querySelectorAll("a"));
 }
 
@@ -140,4 +136,23 @@ document.addEventListener("DOMContentLoaded", () => {
   } else if (document.URL.includes("/t")) {
     customContactField_inTopic(contactFields_list, contactFields_selectorInTopic);
   }
+
+  /*
+   * Wombat récupère /u{id} avec fetch puis injecte #wombat dans une fenêtre.
+   * L'URL courante ne devient donc jamais /u{id} et DOMContentLoaded a déjà eu lieu.
+   * Observer l'ajout du panneau permet d'appliquer les mêmes traitements au profil injecté.
+   */
+  const wombatObserver = new MutationObserver((mutations, observer) => {
+    const aside = document.querySelector(".wombat-aside");
+    if (!aside) return;
+
+    const profile = aside.querySelector("#wombat");
+    if (!profile || profile.dataset.contactFieldsProcessed === "true") return;
+
+    customContactField_inProfile(contactFields_list, contactFields_selectorInProfile, profile);
+    profile.dataset.contactFieldsProcessed = "true";
+    observer.disconnect();
+  });
+
+  wombatObserver.observe(document.body, { childList: true, subtree: true });
 });
