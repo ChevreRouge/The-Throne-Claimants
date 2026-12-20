@@ -1,0 +1,101 @@
+CAHIER DES CHARGES — THE THRONE CLAIMANTS
+Projet : thème Forumactif ModernBB (forum de test)
+Dépôt autorisé : ChevreRouge/The-Throne-Claimants
+Branche de référence : main
+Langue de travail : français
+
+0. RÈGLE PRIORITAIRE
+Ce document est la référence obligatoire pour toute intervention future sur ce projet.
+Avant CHAQUE modification de code, relire intégralement ce cahier des charges depuis le dépôt, puis examiner l'état actuel de la branche et les fichiers concernés. Ne jamais supposer que les règles ou le contexte d'une session précédente sont encore présents.
+En cas de contradiction entre une demande ponctuelle et ce document, demander une clarification avant d'agir. Une instruction explicite plus récente de l'utilisateur peut modifier ce cahier, mais ne doit pas être interprétée implicitement.
+
+1. PÉRIMÈTRE STRICT
+- Travailler exclusivement dans le dépôt GitHub ChevreRouge/The-Throne-Claimants.
+- Ne jamais modifier un autre dépôt, même s'il porte un nom similaire.
+- Ne pas modifier la configuration du forum ni publier de changement directement sur Forumactif, sauf demande explicite.
+- Distinguer les fichiers sources/dépendances (CSS externes, bibliothèques, ressources de travail) des fichiers directement intégrables dans le panneau d'administration Forumactif.
+- Dans le compte rendu, fournir prioritairement les liens GitHub des seuls fichiers directement remplaçables/intégrables dans le panneau Forumactif. Mentionner séparément les dépendances modifiées si nécessaire à la compréhension, sans les présenter comme des fichiers à coller dans le panneau.
+- Ne jamais inventer un chemin, un fichier, une URL, une fonction ou un comportement.
+
+2. PROCÉDURE OBLIGATOIRE AVANT CHAQUE MODIFICATION
+A. Relire ce document en entier.
+B. Vérifier la branche active, le dernier commit et l'état récent du dépôt. Ne pas écraser des changements intervenus depuis la dernière lecture.
+C. Reformuler l'objectif exact et définir le résultat visuel/fonctionnel attendu.
+D. Identifier le ou les fichiers directement concernés.
+E. Auditer les dépendances et interactions possibles dans le dépôt :
+   - HTML/templates Forumactif et balises/variables de template ;
+   - CSS principal et feuilles CSS externes importées ou liées ;
+   - ordre de chargement, spécificité, héritage, cascade, !important, media queries et sélecteurs concurrents ;
+   - variables CSS, thèmes clair/sombre, attributs/classes qui activent le thème ;
+   - JavaScript qui crée, déplace, masque ou modifie les éléments ciblés ;
+   - sélecteurs/classes/IDs générés ou attendus par d'autres fichiers ;
+   - responsive, états interactifs, accessibilité et compatibilité ModernBB.
+F. Rechercher les occurrences des sélecteurs, IDs, classes, variables, fonctions et fragments HTML concernés dans l'ensemble du dépôt, pas uniquement dans le fichier cible.
+G. Vérifier les contraintes propres à Forumactif/ModernBB et les limites de ce qui peut être testé depuis le dépôt.
+H. Si une fiche de code, une capture, un extrait du panneau ou une information indispensable manque, la demander à l'utilisateur AVANT de modifier. Ne pas combler les inconnues par des suppositions.
+I. Établir un plan bref : fichiers concernés, cause identifiée, modification proposée, risques et tests prévus.
+J. Si le périmètre ou le risque est incertain, suspendre la modification et demander confirmation.
+
+3. PRINCIPES DE MODIFICATION
+- Faire le changement minimal qui répond réellement à la demande.
+- Préserver les comportements existants, la structure, les noms, les variables Forumactif et les conventions déjà en place, sauf nécessité démontrée.
+- Ne pas réécrire, nettoyer, renommer ou reformater des parties sans rapport avec la demande.
+- Ne pas supprimer une règle parce qu'elle semble redondante sans avoir vérifié ses effets et ses usages.
+- Ne pas ajouter de correctif CSS/JS de contournement avant d'avoir identifié la cause racine.
+- Pour chaque règle ajoutée, vérifier qu'elle cible bien l'élément réel et qu'aucune règle plus prioritaire ou chargée ensuite ne l'annule.
+- Préserver le fonctionnement du thème clair ET du thème sombre. Une modification de palette doit être vérifiée dans les deux modes.
+- Préserver le responsive et les autres pages/composants qui partagent les mêmes sélecteurs.
+- Garder les fichiers externes et leur rôle cohérents ; ne pas déplacer du code entre fichiers sans raison et sans vérifier les appels/imports.
+- Ne jamais prétendre qu'un rendu est validé visuellement sans test réel sur le forum.
+
+4. AUDIT OBLIGATOIRE APRÈS MODIFICATION
+Après chaque changement :
+- Relire le diff complet et vérifier qu'il ne contient que les changements prévus.
+- Vérifier la syntaxe adaptée au langage (HTML, CSS, JavaScript, etc.) et les fermetures/structures.
+- Rechercher à nouveau les sélecteurs, IDs, classes, variables et fonctions modifiés dans tout le dépôt.
+- Contrôler les collisions, doublons, règles concurrentes, ordre de chargement et dépendances.
+- Vérifier les deux thèmes, les états concernés, les résolutions responsive pertinentes et les composants/pages partageant le code.
+- Effectuer les validations automatisables disponibles (recherche, analyse statique, parsing/lint si possible). Ne pas annoncer un test qui n'a pas été exécuté.
+- Si une vérification nécessite le forum réel, le navigateur connecté, une capture ou une action dans le panneau d'administration, le signaler explicitement et demander le matériel ou le test nécessaire.
+- Si une anomalie est détectée, ne pas déclarer la modification terminée. Corriger puis reprendre l'audit complet.
+- Si un problème apparaît après intégration, analyser d'abord la modification et ses interactions ; élargir ensuite l'audit à tout le dépôt si la cause n'est pas isolée. Ne pas présumer que le fichier modifié est l'unique responsable.
+
+5. GESTION DES INCERTITUDES ET DES ERREURS
+- L'absence d'erreur détectée par analyse statique ne prouve pas l'absence de régression à l'exécution.
+- Distinguer clairement : vérifié par lecture/recherche, vérifié automatiquement, vérifié sur le forum réel, non vérifiable avec les accès disponibles.
+- Ne jamais garantir « zéro erreur » ou « aucun conflit » lorsque l'environnement réel n'a pas été testé.
+- En cas de doute sur le DOM réellement produit par ModernBB, demander le HTML rendu ou une capture/inspection du forum.
+- Ne pas improviser une correction à l'aveugle. Identifier les hypothèses, les confirmer, puis agir.
+
+6. COMPTE RENDU OBLIGATOIRE À CHAQUE DEMANDE
+Fournir systématiquement :
+1. Objectif traité.
+2. Diagnostic et fichiers audités (y compris les dépendances pertinentes).
+3. Fichiers modifiés.
+4. Résumé précis des changements.
+5. Résultats des contrôles réellement exécutés.
+6. Points restant à tester sur le forum, le cas échéant.
+7. Liens GitHub vers les fichiers directement intégrables dans le panneau Forumactif, et uniquement ceux-ci dans la liste principale.
+8. Le commit GitHub correspondant.
+Ne pas fournir uniquement des liens vers des CSS externes si l'utilisateur doit remplacer un template HTML dans le panneau : fournir le template intégrable concerné. Si seuls des fichiers externes changent, l'expliquer clairement et préciser comment ils sont consommés par le forum, sans les faire passer pour des templates à coller.
+
+7. RÈGLES DE COMMUNICATION
+- Travailler étape par étape et expliquer les raisons techniques sans noyer l'utilisateur sous du jargon inutile.
+- Poser une seule question ciblée à la fois lorsqu'une information essentielle manque.
+- Ne pas demander à l'utilisateur de répéter une information déjà vérifiée dans le dépôt ou fournie dans la conversation.
+- Avant une modification à risque ou une refonte dépassant le périmètre demandé, présenter le plan et obtenir l'accord.
+- Ne jamais annoncer une modification comme terminée avant les contrôles post-modification.
+- Ne jamais changer de méthode de travail en cours de projet sans l'expliquer et obtenir l'accord de l'utilisateur.
+
+8. CONTEXTE FONCTIONNEL ACTUEL
+- Plateforme : Forumactif.
+- Version du thème : ModernBB.
+- Le projet vise un thème général fonctionnel en mode clair et sombre.
+- Le système de bascule clair/sombre existe déjà et fonctionne ; ne pas le remplacer ni le refondre sans demande explicite.
+- Le travail immédiat concerne la finition et la cohérence des couleurs/styles existants, avant la création de nouvelles pages.
+- Les futures pages devront respecter les fondations visuelles et les deux palettes.
+
+9. MISE À JOUR DU CAHIER DES CHARGES
+Toute règle nouvelle ou précision durable demandée par l'utilisateur doit être intégrée à ce document avant ou en même temps que la prochaine intervention de code.
+Après toute mise à jour, relire le document complet pour vérifier sa cohérence.
+Ce cahier des charges est un garde-fou de processus ; il réduit les risques mais ne remplace ni les tests réels ni le jugement technique.
