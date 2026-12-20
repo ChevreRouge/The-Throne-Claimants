@@ -135,17 +135,15 @@
   border-top-color: #8957A1 !important;
 }
 
+/* Liens de sous-forums : terre cuite plus saturée, uniquement en thème clair. */
 :root:not([data-color-scheme="dark"]) #subforum,
 :root:not([data-color-scheme="dark"]) #subforum a,
-:root:not([data-color-scheme="dark"]) #subforum a:visited {
-  color: #997358 !important;
-  -webkit-text-fill-color: #997358 !important;
-}
-
+:root:not([data-color-scheme="dark"]) #subforum a:visited,
 :root:not([data-color-scheme="dark"]) #subforum a:hover,
 :root:not([data-color-scheme="dark"]) #subforum a:focus-visible {
-  color: #E1BBF2 !important;
-  -webkit-text-fill-color: #E1BBF2 !important;
+  color: #965B43 !important;
+  -webkit-text-fill-color: #965B43 !important;
+  text-shadow: 0 1px 1px rgba(67, 39, 29, .12) !important;
 }
 
 :root:not([data-color-scheme="dark"]) #subforum a::before {
@@ -153,26 +151,17 @@
   -webkit-text-fill-color: #8957A1 !important;
 }
 
-/* Titres de forums et cadres d'avatars : déclinaison mauve des accents rouges. */
+/* Titres de forums : terre cuite inspirée de #A66B51, légèrement assombrie pour le contraste. */
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:visited,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:hover,
 :root:not([data-color-scheme="dark"]) .category .cat_p1 .forumtitle > a.forumtitle:focus {
-  color: #8957A1 !important;
-  background-image: linear-gradient(
-    180deg,
-    #E1CDEB 0%,
-    #B58AC9 30%,
-    #8957A1 54%,
-    #A97EC0 76%,
-    #7E4B96 100%
-  ) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  text-shadow:
-    0 1px 0 rgba(67, 39, 82, .15),
-    0 0 5px rgba(137, 87, 161, .10) !important;
+  color: #965B43 !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: #965B43 !important;
+  text-shadow: 0 1px 1px rgba(67, 39, 29, .12) !important;
 }
 
 :root:not([data-color-scheme="dark"]) .category .cat_p2 .forum_avatar {
