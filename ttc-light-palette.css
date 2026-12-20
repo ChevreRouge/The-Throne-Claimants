@@ -308,15 +308,16 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa {
   background-color: #B871DE !important;
 }
 
-/* PA — valeurs alignées sur les marges réellement définies dans
-   ttc-page-accueil.css (-13px), avec -5px supplémentaires en haut
-   et en bas dans les deux thèmes. Le padding supérieur +5px compense
-   la remontée du fond sans déplacer le contenu intérieur. */
+/* PA — enveloppe extérieure équilibrée dans les deux thèmes.
+   Le bord supérieur retrouve 18px d'écart avec la bannière (au lieu de 10px).
+   Le padding supérieur de 14px donne 15px d'espace intérieur, comme en bas.
+   Le rayon reste uniforme sur les quatre coins. */
 html:root[data-color-scheme="dark"] #ttc-pa,
 html:root:not([data-color-scheme="dark"]) #ttc-pa {
-  margin-top: -18px !important;
+  margin-top: -10px !important;
   margin-bottom: -18px !important;
-  padding-top: 19px !important;
+  padding-top: 14px !important;
+  border-radius: 9px !important;
 }
 
 /* Tous les blocs de la PA gardent le même aplat, sans dégradé. */
