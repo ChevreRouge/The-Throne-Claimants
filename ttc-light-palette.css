@@ -308,11 +308,10 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa {
   background-color: #B871DE !important;
 }
 
-/* Étire uniquement l'enveloppe mauve de 5 px vers le haut.
-   Le padding compense le déplacement pour conserver la position du contenu.
-   La marge sous la PA est réduite de 5 px supplémentaires. */
+/* Thème clair — conserve l'extension supérieure de 5px sans déplacer le contenu.
+   Réduit de 5px l'espace sous la PA. */
 html:root:not([data-color-scheme="dark"]) #ttc-pa {
-  margin: 17px auto 15px !important;
+  margin: 17px auto 10px !important;
   padding-top: 19px !important;
 }
 
