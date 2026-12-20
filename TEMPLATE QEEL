@@ -119,12 +119,14 @@
 
         <section class="ttc-qeel-panel ttc-qeel-birthdays">
           <h2>Anniversaires</h2>
-          <table class="ttc-qeel-birthday-table" id="qeel-birthday-today">
-            {L_WHOSBIRTHDAY_TODAY}
-          </table>
-          <table class="ttc-qeel-birthday-table ttc-qeel-birthdays-upcoming" id="qeel-birthday-week">
-            {L_WHOSBIRTHDAY_WEEK}
-          </table>
+          <div class="ttc-qeel-birthdays-content">
+            <table class="ttc-qeel-birthday-table" id="qeel-birthday-today">
+              {L_WHOSBIRTHDAY_TODAY}
+            </table>
+            <table class="ttc-qeel-birthday-table ttc-qeel-birthdays-upcoming" id="qeel-birthday-week">
+              {L_WHOSBIRTHDAY_WEEK}
+            </table>
+          </div>
         </section>
       </div>
 
