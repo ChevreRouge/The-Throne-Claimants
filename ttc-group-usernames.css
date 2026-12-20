@@ -1,11 +1,10 @@
-/* THE THRONE CLAIMANTS — Couleurs natives des pseudos par groupe.
-   Forumactif injecte la couleur du groupe dans le balisage du pseudo.
-   Cette feuille définit uniquement la couleur neutre des membres sans groupe coloré
-   et laisse les couleurs natives des groupes prendre le dessus. */
+/* THE THRONE CLAIMANTS — Couleurs des pseudos par groupe.
+   Forumactif injecte les couleurs sources configurées dans les groupes.
+   Elles servent ici d'identifiants pour appliquer la palette du thème actif. */
 
-/* Pseudos ordinaires : noir en thème clair, blanc en thème sombre.
-   Les zones décoratives métalliques sont volontairement absentes de cette liste :
-   navigation, dernier membre du QEEL et liste des membres. */
+/* Zones ordinaires où les pseudos de membres sont affichés.
+   Les zones décoratives métalliques (navigation, pseudo du dernier membre du QEEL
+   et liste des membres) sont volontairement exclues. */
 :where(
   .post_pseudo,
   .lastpost_info,
@@ -23,6 +22,7 @@
   -webkit-text-fill-color: currentColor;
 }
 
+/* Membres sans groupe coloré : blanc en thème sombre. */
 [data-color-scheme="dark"] :where(
   .post_pseudo,
   .lastpost_info,
@@ -37,66 +37,99 @@
   .ttc-qeel .ttc-qeel-birthdays-content
 ) a[href^="/u"] {
   color: #FFFFFF;
+  -webkit-text-fill-color: currentColor;
 }
 
-/* Forumactif peut placer la couleur du groupe sur un élément parent du lien.
-   Dans ce cas, le lien hérite de cette couleur au lieu d'imposer le noir ou le blanc. */
+/* Remappage des couleurs sources Forumactif vers les variables de faction du thème.
+   Le sélecteur couvre la couleur injectée directement sur le lien ou sur un parent.
+   !important est nécessaire pour remplacer la couleur inline source de Forumactif. */
+
+/* PNJ — orange source */
 :where(
-  .post_pseudo,
-  .lastpost_info,
-  .topicslist-lastpost,
-  #users_here,
-  #online_users,
-  .postsearch_infos,
-  .topic-author,
-  .author,
-  .postbody,
-  .ttc-qeel .ttc-qeel-activity,
-  .ttc-qeel .ttc-qeel-birthdays-content
-)[style*="color" i] a[href^="/u"],
-:where(
-  .post_pseudo,
-  .lastpost_info,
-  .topicslist-lastpost,
-  #users_here,
-  #online_users,
-  .postsearch_infos,
-  .topic-author,
-  .author,
-  .postbody,
-  .ttc-qeel .ttc-qeel-activity,
-  .ttc-qeel .ttc-qeel-birthdays-content
-) [style*="color" i] a[href^="/u"] {
-  color: inherit !important;
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) :is(
+  a[href^="/u"][style*="#FF8000" i],
+  a[href^="/u"][color="#FF8000" i],
+  [style*="#FF8000" i] a[href^="/u"],
+  [color="#FF8000" i] a[href^="/u"]
+) {
+  color: var(--endom) !important;
+  -webkit-text-fill-color: var(--endom) !important;
 }
 
-/* Si la couleur native est portée par un élément coloré (parent, lien ou enfant),
-   le remplissage du texte suit sa propre couleur et non une éventuelle couleur héritée. */
+/* Bleus */
 :where(
-  .post_pseudo,
-  .lastpost_info,
-  .topicslist-lastpost,
-  #users_here,
-  #online_users,
-  .postsearch_infos,
-  .topic-author,
-  .author,
-  .postbody,
-  .ttc-qeel .ttc-qeel-activity,
-  .ttc-qeel .ttc-qeel-birthdays-content
-)[style*="color" i],
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) :is(
+  a[href^="/u"][style*="#81A9E5" i],
+  a[href^="/u"][color="#81A9E5" i],
+  [style*="#81A9E5" i] a[href^="/u"],
+  [color="#81A9E5" i] a[href^="/u"]
+) {
+  color: var(--bleu) !important;
+  -webkit-text-fill-color: var(--bleu) !important;
+}
+
+/* Roses */
 :where(
-  .post_pseudo,
-  .lastpost_info,
-  .topicslist-lastpost,
-  #users_here,
-  #online_users,
-  .postsearch_infos,
-  .topic-author,
-  .author,
-  .postbody,
-  .ttc-qeel .ttc-qeel-activity,
-  .ttc-qeel .ttc-qeel-birthdays-content
-) [style*="color" i] {
-  -webkit-text-fill-color: currentColor !important;
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) :is(
+  a[href^="/u"][style*="#CA909D" i],
+  a[href^="/u"][color="#CA909D" i],
+  [style*="#CA909D" i] a[href^="/u"],
+  [color="#CA909D" i] a[href^="/u"]
+) {
+  color: var(--rose) !important;
+  -webkit-text-fill-color: var(--rose) !important;
+}
+
+/* Rouges */
+:where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) :is(
+  a[href^="/u"][style*="#CC5757" i],
+  a[href^="/u"][color="#CC5757" i],
+  [style*="#CC5757" i] a[href^="/u"],
+  [color="#CC5757" i] a[href^="/u"]
+) {
+  color: var(--rouge) !important;
+  -webkit-text-fill-color: var(--rouge) !important;
+}
+
+/* Verts */
+:where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) :is(
+  a[href^="/u"][style*="#47AE69" i],
+  a[href^="/u"][color="#47AE69" i],
+  [style*="#47AE69" i] a[href^="/u"],
+  [color="#47AE69" i] a[href^="/u"]
+) {
+  color: var(--vert) !important;
+  -webkit-text-fill-color: var(--vert) !important;
+}
+
+/* Violets */
+:where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) :is(
+  a[href^="/u"][style*="#AA7EC3" i],
+  a[href^="/u"][color="#AA7EC3" i],
+  [style*="#AA7EC3" i] a[href^="/u"],
+  [color="#AA7EC3" i] a[href^="/u"]
+) {
+  color: var(--violet) !important;
+  -webkit-text-fill-color: var(--violet) !important;
 }
