@@ -2885,7 +2885,7 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
    Forumactif. Aucune propriété verticale n'est modifiée : l'écart
    avec la bannière et la position du contenu restent inchangés. */
 @media (min-width: 621px) {
-  html:root:not([data-color-scheme="dark"]) body .ttc-pa-host > #ttc-pa {
+  html:root:not([data-color-scheme="dark"]) body .ttc-pa-host .mes-txt #ttc-pa {
     width: calc(100% - 16px) !important;
     max-width: calc(100% - 16px) !important;
     margin-left: auto !important;
