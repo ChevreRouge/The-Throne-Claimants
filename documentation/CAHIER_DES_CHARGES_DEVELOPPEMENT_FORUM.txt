@@ -151,3 +151,15 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne jamais considérer une page validée comme un terrain de test ou une variable d'ajustement pour réparer une autre page. Si la correction d'un problème exige une modification partagée, isoler la règle au maximum et prévoir explicitement les vérifications des pages déjà validées.
 - Si un changement provoque une régression sur un élément validé, arrêter les ajustements périphériques, revenir à l'état stable de cet élément puis reprendre le diagnostic avec une correction isolée. Ne pas empiler de correctifs qui masquent la régression.
 - La validation d'une nouvelle modification ne remplace pas les validations précédentes : chaque élément validé conserve son statut de référence jusqu'à ce que l'utilisateur demande explicitement sa modification.
+
+
+7.1. CONTINUITÉ DU TRAVAIL — NE PAS S'ARRÊTER SUR UN SIMPLE CONSTAT
+- Lorsqu'une demande nécessite une recherche, un diagnostic, une correction ou une mise à jour documentaire, poursuivre le travail de manière autonome tant qu'une question réellement indispensable n'est pas à poser ou qu'un résultat utile et vérifié n'est pas prêt à être communiqué.
+- Ne pas interrompre la tâche après avoir seulement annoncé une piste, une hypothèse, un constat intermédiaire ou un plan de travail. Ces éléments ne constituent pas un résultat final et ne justifient pas de rendre la main à l'utilisateur.
+- Après chaque constat intermédiaire, enchaîner sur les vérifications, recherches dans le dépôt, comparaisons, analyses de dépendances et tests statiques encore possibles avec les accès disponibles.
+- Si une hypothèse est infirmée, l'écarter et poursuivre le diagnostic au lieu de s'arrêter ou de proposer immédiatement une demande de capture/console.
+- Ne poser une question que lorsqu'une information précise, indispensable à la suite, ne peut réellement pas être obtenue par l'analyse des fichiers, de l'historique ou des outils disponibles. Poser alors une seule question ciblée et expliquer ce qu'elle débloque.
+- Ne pas demander à l'utilisateur d'effectuer des manipulations ou de fournir des éléments uniquement pour compenser une recherche qui peut encore être menée côté assistant.
+- Le quota ou l'indisponibilité temporaire d'un type de pièce jointe (notamment les captures d'écran) ne doit pas provoquer l'arrêt du travail : exploiter les autres moyens de diagnostic disponibles et ne demander un élément utilisateur que si celui-ci est absolument indispensable.
+- Communiquer à l'utilisateur un résultat concret lorsque le travail est suffisamment abouti : correction intégrable, mise à jour documentaire, diagnostic étayé avec limites clairement établies, ou question indispensable. Ne pas envoyer de message de fin prématuré qui ne contient qu'une promesse de poursuivre.
+- Cette règle n'autorise jamais à modifier le code à l'aveugle : poursuivre les investigations jusqu'à une correction fondée, et respecter toutes les étapes d'audit, de validation et de non-régression déjà définies dans ce cahier.
