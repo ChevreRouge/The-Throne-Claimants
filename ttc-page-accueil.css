@@ -2624,6 +2624,14 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-nav a:hover {
   margin-bottom: -13px !important;
 }
 
+/* Thème sombre — fond prolongé de 5px vers le haut, sans déplacer le contenu.
+   La marge inférieure est également réduite de 5px. */
+html:root[data-color-scheme="dark"] #ttc-pa {
+  margin-top: -18px !important;
+  margin-bottom: -18px !important;
+  padding-top: 19px !important;
+}
+
 /* TTC — Empêcher les boutons Profil/Contacter de s'étirer sur toute la largeur.
    La règle initiale flex: 1 était encore active malgré les corrections de hauteur. */
 @media (min-width: 900px) {
