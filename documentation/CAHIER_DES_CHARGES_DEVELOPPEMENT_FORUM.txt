@@ -56,7 +56,8 @@ Après chaque changement :
 - Contrôler les collisions, doublons, règles concurrentes, ordre de chargement et dépendances.
 - Vérifier les deux thèmes, les états concernés, les résolutions responsive pertinentes et les composants/pages partageant le code.
 - Effectuer les validations automatisables disponibles (recherche, analyse statique, parsing/lint si possible). Ne pas annoncer un test qui n'a pas été exécuté.
-- Si une vérification nécessite le forum réel, le navigateur connecté, une capture ou une action dans le panneau d'administration, le signaler explicitement et demander le matériel ou le test nécessaire.
+- Le test visuel et fonctionnel final sur le forum réel est effectué par l'utilisateur après intégration. L'assistant n'a pas à prétendre effectuer ce test lui-même : il doit fournir les éléments nécessaires et attendre le retour de l'utilisateur.
+- Si le retour utilisateur indique que le rendu ne fonctionne pas ou ne correspond pas à l'attendu, reprendre le diagnostic avant toute nouvelle correction. Demander une capture d'écran si elle peut clarifier le problème.
 - Si une anomalie est détectée, ne pas déclarer la modification terminée. Corriger puis reprendre l'audit complet.
 - Si un problème apparaît après intégration, analyser d'abord la modification et ses interactions ; élargir ensuite l'audit à tout le dépôt si la cause n'est pas isolée. Ne pas présumer que le fichier modifié est l'unique responsable.
 
@@ -64,7 +65,9 @@ Après chaque changement :
 - L'absence d'erreur détectée par analyse statique ne prouve pas l'absence de régression à l'exécution.
 - Distinguer clairement : vérifié par lecture/recherche, vérifié automatiquement, vérifié sur le forum réel, non vérifiable avec les accès disponibles.
 - Ne jamais garantir « zéro erreur » ou « aucun conflit » lorsque l'environnement réel n'a pas été testé.
-- En cas de doute sur le DOM réellement produit par ModernBB, demander le HTML rendu ou une capture/inspection du forum.
+- En cas de doute ou d'échec de diagnostic, demander d'abord une capture d'écran si cela est possible.
+- Si aucune capture ne peut être fournie (par exemple quota d'images atteint), organiser un diagnostic guidé avec les outils développeur du navigateur (F12). Fournir à l'utilisateur des instructions et des commandes précises à exécuter dans la console, lui demander de transmettre les résultats, puis les analyser avant de proposer une correction.
+- Les commandes de diagnostic doivent être adaptées au problème, non destructives autant que possible, et ne doivent pas modifier le forum ou ses données sans avertissement et accord explicites.
 - Ne pas improviser une correction à l'aveugle. Identifier les hypothèses, les confirmer, puis agir.
 
 6. COMPTE RENDU OBLIGATOIRE À CHAQUE DEMANDE
@@ -87,7 +90,16 @@ Ne pas fournir uniquement des liens vers des CSS externes si l'utilisateur doit 
 - Ne jamais annoncer une modification comme terminée avant les contrôles post-modification.
 - Ne jamais changer de méthode de travail en cours de projet sans l'expliquer et obtenir l'accord de l'utilisateur.
 
-8. CONTEXTE FONCTIONNEL ACTUEL
+8. ORGANISATION DES TESTS ET RÉFÉRENCES ENTRE FORUMS
+- Le forum test est l'environnement de développement destiné à devenir, à terme, entièrement fonctionnel avec les codes créés dans ce projet.
+- L'utilisateur réalise les tests visuels et fonctionnels réels après avoir intégré les fichiers dans le panneau Forumactif. Il transmet ensuite son constat à l'assistant. Le retour utilisateur constitue la validation du rendu réel ; l'assistant ne doit jamais prétendre avoir effectué lui-même ce test.
+- Le forum actif sert de référence de comparaison pour les principes, éléments et codes qui y sont déjà fonctionnels et que l'utilisateur souhaite conserver pendant la transition.
+- Ne pas considérer automatiquement le forum actif comme le modèle final à reproduire : certains éléments y sont conservés provisoirement, et l'objectif est de remplacer progressivement l'ensemble des codes par ceux du forum test une fois ce dernier stabilisé.
+- Lorsqu'une fonctionnalité existante sur le forum actif régresse sur le forum test, comparer les versions, structures, sélecteurs, scripts et résultats de diagnostic pour isoler les différences. L'utilisateur peut effectuer des diagnostics comparatifs entre les deux forums si nécessaire.
+- Pour les nouveaux composants ou codes qui n'existent pas sur le forum actif, ne pas inventer de comparaison. Définir les critères attendus, auditer les dépendances et diagnostiquer directement le code nouveau.
+- Si le problème n'est pas compris après l'analyse des fichiers, demander une capture d'écran. Si elle n'est pas disponible, passer à un diagnostic guidé par F12/console : donner des commandes ciblées, non destructives autant que possible, recueillir les sorties et les interpréter avant de modifier le code.
+
+9. CONTEXTE FONCTIONNEL ACTUEL
 - Plateforme : Forumactif.
 - Version du thème : ModernBB.
 - Le projet vise un thème général fonctionnel en mode clair et sombre.
@@ -95,7 +107,7 @@ Ne pas fournir uniquement des liens vers des CSS externes si l'utilisateur doit 
 - Le travail immédiat concerne la finition et la cohérence des couleurs/styles existants, avant la création de nouvelles pages.
 - Les futures pages devront respecter les fondations visuelles et les deux palettes.
 
-9. MISE À JOUR DU CAHIER DES CHARGES
+10. MISE À JOUR DU CAHIER DES CHARGES
 Toute règle nouvelle ou précision durable demandée par l'utilisateur doit être intégrée à ce document avant ou en même temps que la prochaine intervention de code.
 Après toute mise à jour, relire le document complet pour vérifier sa cohérence.
 Ce cahier des charges est un garde-fou de processus ; il réduit les risques mais ne remplace ni les tests réels ni le jugement technique.
