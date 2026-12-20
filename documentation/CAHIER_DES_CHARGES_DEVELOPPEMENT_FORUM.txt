@@ -115,6 +115,16 @@ Toute règle nouvelle ou précision durable demandée par l'utilisateur doit êt
 Après toute mise à jour, relire le document complet pour vérifier sa cohérence.
 Ce cahier des charges est un garde-fou de processus ; il réduit les risques mais ne remplace ni les tests réels ni le jugement technique.
 
+
+3.2. ORGANISATION DU CSS — PROTECTION DU CSS PRINCIPAL
+- Ne jamais ajouter de nouveaux blocs de styles, de nouveaux sélecteurs ou de nouvelles fonctionnalités CSS directement dans le fichier « CSS principal ».
+- Le fichier « CSS principal » est réservé à l'entretien du code qui s'y trouve déjà : modifier ou corriger des règles existantes, par exemple pour réparer un bug, ajuster une déclaration déjà en place ou résoudre un comportement incorrect provenant de ce code.
+- Une demande qui nécessite un nouveau style, un nouveau composant, une nouvelle fonctionnalité ou des règles CSS qui ne correspondent pas à une modification d'un code déjà présent doit toujours donner lieu à la création d'une nouvelle feuille CSS externe dédiée.
+- Organiser chaque nouvelle feuille externe autour de son périmètre fonctionnel ou de la page/composant concerné, avec un nom explicite. Ne pas gonfler progressivement le « CSS principal » en y accumulant des ajouts ponctuels.
+- Lorsqu'une feuille CSS externe est créée ou modifiée, vérifier son intégration réelle dans les templates concernés, son ordre de chargement, ses dépendances et ses sélecteurs. Si son URL CDN est utilisée, l'épingler sur le commit exact qui contient la version livrée et mettre à jour le ou les templates qui la chargent.
+- Avant toute intervention, vérifier si le code à modifier existe déjà dans le « CSS principal ». Si la demande relève d'un ajout plutôt que de la modification/correction d'un code existant, créer une feuille externe au lieu d'ajouter du contenu au fichier principal.
+- Cette règle s'applique à toutes les futures interventions CSS, y compris les petites retouches visuelles ; la taille réduite d'un ajout ne justifie pas de le placer dans le « CSS principal ».
+
 11. COLORATION DES PSEUDOS PAR GROUPE
 - Forumactif continue de gérer l'appartenance aux groupes et injecte dans le balisage des pseudos la couleur de référence configurée pour chaque groupe.
 - Le thème doit reconnaître ces couleurs sources et les remapper vers la palette utilisée par les boutons de la section « Factions & Groupes » du QEEL.
