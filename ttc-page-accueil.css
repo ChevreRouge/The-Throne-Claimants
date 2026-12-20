@@ -16,6 +16,9 @@
      au-dessus du conteneur Forumactif pour conserver son espacement extérieur. */
   overflow: visible !important;
   border-radius: 0 !important;
+  /* Compense la marge basse négative de #ttc-pa pour conserver 25px
+     d'espace avant le contenu qui suit la page d'accueil. */
+  margin-bottom: 43px !important;
 }
 
 #ttc-pa {
