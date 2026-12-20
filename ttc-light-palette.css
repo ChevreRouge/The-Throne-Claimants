@@ -551,3 +551,16 @@ html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-welcome > .ttc-qeel-welc
   background-image: none !important;
   text-shadow: none !important;
 }
+
+/* Liens utilitaires et crédits Forumactif — bronze plus lumineux en thème clair uniquement.
+   Les sélecteurs limitent la règle aux six liens de recherche et au bloc de crédits du pied de page. */
+:root:not([data-color-scheme="dark"]) .links_bar a[href*="search_id=newposts"],
+:root:not([data-color-scheme="dark"]) .links_bar a[href*="search_id=egosearch"],
+:root:not([data-color-scheme="dark"]) .links_bar a[href*="search_id=unanswered"],
+:root:not([data-color-scheme="dark"]) .links_bar a[href*="search_id=activetopics"],
+:root:not([data-color-scheme="dark"]) .links_bar a[href*="mode=today_posters"],
+:root:not([data-color-scheme="dark"]) .links_bar a[href*="mode=overall_posters"],
+:root:not([data-color-scheme="dark"]) #page-footer #bottom.links_bar > .right a {
+  color: #A0601C !important;
+  -webkit-text-fill-color: #A0601C !important;
+}
