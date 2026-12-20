@@ -680,3 +680,12 @@
   background:#F3E5FA !important; background-color:#F3E5FA !important;
   border-color:#C6A36B !important; color:#312B36 !important;
 }
+
+
+/* Thème sombre — harmonisation des quatre encadrements de statistiques et d'activité.
+   Ils reprennent le rouge profond des autres cadres du QEEL via --muted. */
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-activity-current,
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-activity-recent,
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-stat-values > div {
+  border-color: var(--muted) !important;
+}
