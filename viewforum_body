@@ -1,5 +1,5 @@
 <!-- Affichage des sous forums (template : index_box) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4b0cd2bff986e3f3a517b8895538ba6e2e778166/ttc-viewforum-topics.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3f6f911b705f33498b8bf5f546692d1f289f5c87/ttc-viewforum-topics.css">
 {BOARD_INDEX}
 <br />
 
@@ -144,7 +144,7 @@
 <!----------------------------------------------->
 <!-- SAUTER VERS UN FORUM -------------->
 
-<div class="right">
+<div class="right ttc-viewforum-jumpbox">
     <form action="{S_JUMPBOX_ACTION}" method="get" name="jumpbox"
         onsubmit="if(document.jumpbox.f.value == -1){return false;}">
         <fieldset class="vf_jumpbox">
