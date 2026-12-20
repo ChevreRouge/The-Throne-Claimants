@@ -1,7 +1,7 @@
 <!-- THE THRONE CLAIMANTS — PAGE D'ACCUEIL -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@692bfd082de44b2e9a45e302b900c196d6bdb415/ttc-page-accueil.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d53cb84118bc48be4edb13c32a364dc20a6466cd/ttc-page-accueil.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4e0c0b9c9507e7997bdf31b65c4634ca2f58bd4f/ttc-title-metallic.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@15e4d0313cf3e4791b5e5ab47a2d08adfc224a4f/ttc-light-palette.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@536001cee244ddf6f5865f3b312a5047dc866255/ttc-light-palette.css">
 <div id="ttc-pa">
 
   <header class="ttc-header">
