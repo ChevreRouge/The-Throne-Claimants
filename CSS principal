@@ -3087,3 +3087,96 @@ b{color: var(--textColor)}
   -webkit-background-clip: text;
 }
 a.forumtitle { color: var(--accent1); }
+
+/*** CORRECTION CIBLEE — PROFIL DANS LA FENETRE WOMBAT ----------------
+     Le plugin déplace #wombat hors de #main-content et l'insère dans
+     .wombat-aside. On contraint donc la grille et les débordements
+     uniquement dans cette fenêtre, sans modifier la page de profil normale. */
+
+.wombat-aside {
+  box-sizing: border-box;
+  max-height: 90vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.wombat-aside #wombat {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.wombat-aside #wombat *,
+.wombat-aside #wombat *::before,
+.wombat-aside #wombat *::after {
+  box-sizing: border-box;
+}
+
+.wombat-aside .user_profile {
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-width: 0;
+}
+
+.wombat-aside .profile_avatar,
+.wombat-aside .profile_infos {
+  min-width: 0;
+}
+
+.wombat-aside .profile_avatar img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.wombat-aside .profile_contact {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.wombat-aside .profile_content {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.wombat-aside .profile_field {
+  grid-template-columns: minmax(0, 135px) minmax(0, 1fr);
+  min-width: 0;
+}
+
+.wombat-aside .profile_field label,
+.wombat-aside .profile_field field {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media (max-width: 640px) {
+  .wombat-aside {
+    width: 94%;
+    max-height: 92vh;
+  }
+
+  .wombat-aside .user_profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .wombat-aside .profile_avatar {
+    width: 100%;
+    max-width: 200px;
+    justify-self: center;
+  }
+
+  .wombat-aside .profile_contact {
+    float: none;
+    justify-content: flex-start;
+  }
+
+  .wombat-aside .profile_field {
+    grid-template-columns: minmax(0, 110px) minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
