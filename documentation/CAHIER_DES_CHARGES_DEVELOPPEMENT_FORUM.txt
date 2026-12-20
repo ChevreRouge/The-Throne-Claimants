@@ -125,7 +125,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
   - Rouges (#CC5757) : #C62845
   - Verts (#47AE69) : #388B48
   - Violets (#AA7EC3) : #8744B5
-- En thème sombre, conserver intégralement les couleurs de faction déjà validées par l'utilisateur : le bouton Rose reste #D49AB2 et les pseudos conservent leur mapping historique var(--rose). Ne pas modifier le thème sombre lors d'une demande de changement limitée au thème clair.
+- En thème sombre, conserver les couleurs de faction déjà validées par l'utilisateur. Le bouton Rose reste #D49AB2 et les pseudos conservent leur mapping historique var(--rose). Pour les Rouges, la couleur de référence est celle des pseudos membres, soit var(--rouge) = #E07A7A ; le bouton et sa description doivent utiliser cette même valeur. Ne pas modifier le thème sombre lors d'une demande de changement limitée au thème clair.
 - PNJ (#FF8000) : conserver le mapping existant vers --endom dans les zones ordinaires et en thème sombre. Exception : dans la liste des membres connectés du QEEL, conserver l'orange source #FF8000 en thème clair, car --endom y est brun ; ne pas aligner les PNJ sur les cinq factions.
 - Les membres sans faction/groupe coloré doivent avoir un pseudo noir (#000000) en thème clair et blanc (#FFFFFF) en thème sombre.
 - Les effets métalliques déjà appliqués à certains pseudos ou textes décoratifs (notamment le pseudo de bienvenue dans la navigation, le pseudo du dernier membre dans le QEEL et les pseudos de la liste des membres) doivent rester strictement inchangés et être exclus des règles générales de coloration.
