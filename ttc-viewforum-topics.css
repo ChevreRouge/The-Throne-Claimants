@@ -70,3 +70,13 @@
   filter: brightness(0) saturate(100%) invert(78%) sepia(39%) saturate(515%)
     hue-rotate(3deg) brightness(94%) contrast(89%) !important;
 }
+
+
+/* Libellé « Sauter vers » : taille et couleur du texte courant,
+   pilotées par les variables des thèmes clair et sombre. */
+.ttc-viewforum-jumpbox .vf_jumpbox > label {
+  font-size: var(--normal-size) !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+  font-weight: 400 !important;
+}
