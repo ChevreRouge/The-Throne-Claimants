@@ -137,7 +137,7 @@ function customContactField(customFields, allFields) {
 /**
  * Script exécuté après le chargement de la page
  */
-document.addEventListener("DOMContentLoaded", () => {
+const initializeContactFields = () => {
   if (document.URL.includes("/u")) {
     customContactField_inProfile(contactFields_list, contactFields_selectorInProfile);
   } else if (document.URL.includes("/t")) {
@@ -146,8 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /*
    * Wombat récupère /u{id} avec fetch puis injecte #wombat dans une fenêtre.
-   * L'URL courante ne devient donc jamais /u{id} et DOMContentLoaded a déjà eu lieu.
-   * Observer l'ajout du panneau permet d'appliquer les mêmes traitements au profil injecté.
+   * L'URL courante ne devient donc jamais /u{id} : traiter le profil à son insertion.
    */
   const processWombatProfiles = () => {
     document.querySelectorAll(".wombat-aside #wombat:not([data-contact-fields-processed='true'])").forEach((profile) => {
@@ -160,4 +159,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const wombatObserver = new MutationObserver(processWombatProfiles);
   wombatObserver.observe(document.body, { childList: true, subtree: true });
   processWombatProfiles();
-});
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initializeContactFields, { once: true });
+} else {
+  initializeContactFields();
+}
