@@ -182,3 +182,17 @@
   -webkit-text-fill-color: #312B36 !important;
 }
 
+/* Sous-forums affichés au-dessus de la liste des sujets : mauve de la palette claire.
+   Le wrapper dédié évite de modifier les titres de la page principale ou d'autres pages. */
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-board-index .category .cat_p1 .forumtitle > a.forumtitle,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-board-index .category .cat_p1 .forumtitle > a.forumtitle:visited,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-board-index .category .cat_p1 .forumtitle > a.forumtitle:hover,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-board-index .category .cat_p1 .forumtitle > a.forumtitle:focus {
+  color: #8957A1 !important;
+  -webkit-text-fill-color: #8957A1 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
