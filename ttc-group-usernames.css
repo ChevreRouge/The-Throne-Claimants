@@ -191,6 +191,14 @@
   -webkit-text-fill-color: var(--violet) !important;
 }
 
+/* Thème clair : les PNJ de la liste des membres connectés restent orange.
+   --endom est volontairement brun en thème clair ; on conserve ici la couleur
+   orange source de Forumactif sans modifier les autres zones ni le thème sombre. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-activity a[href^="/u"] > .usr_grp_clr[style*="#FF8000" i] {
+  color: #FF8000 !important;
+  -webkit-text-fill-color: #FF8000 !important;
+}
+
 /* Thème clair : les pseudos reprennent exactement les teintes des cinq
    boutons de « Factions & Groupes » définies dans ttc-light-palette.css.
    Le thème sombre conserve les variables de faction déjà validées. */
