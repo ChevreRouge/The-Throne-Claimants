@@ -2879,3 +2879,17 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
     margin-bottom: -31px !important;
   }
 }
+
+/* PA — cadre extérieur clair : retrait latéral réel, coins arrondis.
+   Ciblage du conteneur effectivement rendu dans le message d'accueil
+   Forumactif. Aucune propriété verticale n'est modifiée : l'écart
+   avec la bannière et la position du contenu restent inchangés. */
+@media (min-width: 621px) {
+  html:root:not([data-color-scheme="dark"]) body .ttc-pa-host > #ttc-pa {
+    width: calc(100% - 16px) !important;
+    max-width: calc(100% - 16px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border-radius: 9px !important;
+  }
+}
