@@ -1,0 +1,89 @@
+/* THE THRONE CLAIMANTS — Ajustements du profil dans la fenêtre Wombat.
+   Ciblage exclusif au panneau déplacé par Wombat : le profil normal reste intact. */
+
+/* Avatar : rester dans la colonne de gauche sans déborder sur les informations.
+   L'image entière est conservée (pas de rognage ni de déformation). */
+.wombat-aside #wombat .user_profile {
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  align-items: start;
+}
+
+.wombat-aside #wombat .profile_avatar {
+  width: 100%;
+  max-width: 200px;
+  min-width: 0;
+  overflow: hidden;
+  align-self: start;
+}
+
+.wombat-aside #wombat .profile_avatar > a {
+  display: block;
+  max-width: 100%;
+}
+
+.wombat-aside #wombat .profile_avatar img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 265px;
+  height: auto;
+  object-fit: contain;
+  object-position: top left;
+}
+
+/* Icônes de contact : conserver leur taille, les espacer et autoriser
+   un retour à la ligne plutôt que de les laisser se faire tronquer. */
+.wombat-aside #wombat .profile_contact {
+  display: flex;
+  float: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.wombat-aside #wombat .profile_contact > div {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.wombat-aside #wombat .profile_contact a {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.wombat-aside #wombat .profile_contact img {
+  display: block;
+  flex: 0 0 auto;
+  max-width: 32px;
+  max-height: 32px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Sur les petits écrans, le profil est déjà empilé : centrer l'avatar
+   et garder les icônes regroupées sans débordement horizontal. */
+@media (max-width: 640px) {
+  .wombat-aside #wombat .profile_avatar {
+    justify-self: center;
+    margin-inline: auto;
+  }
+
+  .wombat-aside #wombat .profile_avatar img {
+    object-position: center top;
+  }
+
+  .wombat-aside #wombat .profile_contact {
+    justify-content: flex-start;
+  }
+}
