@@ -308,10 +308,13 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa {
   background-color: #B871DE !important;
 }
 
-/* Thème clair — conserve l'extension supérieure de 5px sans déplacer le contenu.
-   Réduit de 5px l'espace sous la PA. */
+/* PA — même ajustement géométrique dans les deux thèmes.
+   Le bloc remonte de 5px et son padding supérieur augmente de 5px :
+   le contenu intérieur conserve donc exactement sa position.
+   La marge basse passe de 22px à 17px (-5px). */
+html:root[data-color-scheme="dark"] #ttc-pa,
 html:root:not([data-color-scheme="dark"]) #ttc-pa {
-  margin: 17px auto 10px !important;
+  margin: 17px auto 17px !important;
   padding-top: 19px !important;
 }
 
