@@ -80,3 +80,66 @@
   -webkit-text-fill-color: var(--textColor) !important;
   font-weight: 400 !important;
 }
+
+/* Commandes situées autour de la liste des sujets — thème clair uniquement.
+   Reprise de la palette des contrôles de la page principale :
+   cadre mauve, boutons violets, liens bronze et survol vert. */
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-topics ~ .forum-actions-bar,
+:root:not([data-color-scheme="dark"]) .forum-actions-bar {
+  border-color: #8945ad !important;
+}
+
+/* Boutons d'action : même violet que les boutons de l'index. */
+:root:not([data-color-scheme="dark"]) .forum-actions-bar a.buttons,
+:root:not([data-color-scheme="dark"]) #sort-topics.button,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-jumpbox input[type="submit"],
+:root:not([data-color-scheme="dark"]) #moderation_forum_tools a {
+  background: #bb57e6 !important;
+  background-color: #bb57e6 !important;
+  background-image: none !important;
+  color: #312B36 !important;
+  -webkit-text-fill-color: #312B36 !important;
+}
+
+/* Liens textuels des barres d'action et des outils : bronze, puis vert au survol. */
+:root:not([data-color-scheme="dark"]) .forum-actions-bar .right a,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-utility-links a {
+  color: #60340C !important;
+  -webkit-text-fill-color: #60340C !important;
+  font-weight: 600 !important;
+  text-shadow: 0 1px 2px rgba(55, 32, 14, .16) !important;
+}
+
+:root:not([data-color-scheme="dark"]) .forum-actions-bar .right a:hover,
+:root:not([data-color-scheme="dark"]) .forum-actions-bar .right a:focus-visible,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-utility-links a:hover,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-utility-links a:focus-visible {
+  color: #477A4A !important;
+  -webkit-text-fill-color: #477A4A !important;
+  text-shadow: none !important;
+}
+
+/* Cadres fins des contrôles de tri et de saut de forum. */
+:root:not([data-color-scheme="dark"]) #sort-topics .sort-form,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-jumpbox .vf_jumpbox {
+  border: 1px solid #8945ad !important;
+  border-radius: 5px;
+}
+
+:root:not([data-color-scheme="dark"]) #sort-topics .sort-form select,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-jumpbox select {
+  border-color: #8945ad !important;
+  color: #312B36 !important;
+}
+
+/* Le bouton de tri conserve le contraste de la palette claire. */
+:root:not([data-color-scheme="dark"]) #sort-topics.button:hover,
+:root:not([data-color-scheme="dark"]) .forum-actions-bar a.buttons:hover,
+:root:not([data-color-scheme="dark"]) .ttc-viewforum-jumpbox input[type="submit"]:hover,
+:root:not([data-color-scheme="dark"]) #moderation_forum_tools a:hover {
+  background: #98C189 !important;
+  background-color: #98C189 !important;
+  color: #312B36 !important;
+  -webkit-text-fill-color: #312B36 !important;
+}
+
