@@ -35,3 +35,42 @@ body {
   text-align: initial;
 }
 
+
+
+/* Seconde barre de l'index : liens regroupés à gauche, suppression des cookies à droite. */
+#main-content .ttc-index-secondary-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#main-content .ttc-index-secondary-links > .ttc-index-secondary-links-list {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  white-space: nowrap;
+  gap: 0;
+}
+
+#main-content .ttc-index-secondary-links-list > .ttc-index-separator {
+  display: inline-block;
+  padding: 0 7px;
+}
+
+#main-content .ttc-index-secondary-links > a.specials_links {
+  float: none !important;
+  flex: 0 0 auto;
+  margin-left: auto !important;
+}
+
+@media (max-width: 640px) {
+  #main-content .ttc-index-secondary-links {
+    flex-wrap: wrap;
+  }
+
+  #main-content .ttc-index-secondary-links > .ttc-index-secondary-links-list {
+    white-space: normal;
+    flex-wrap: wrap;
+  }
+}
