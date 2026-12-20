@@ -2907,3 +2907,16 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
     margin-bottom: -31px !important;
   }
 }
+
+/* TTC — Alignement desktop de la PA sur les blocs de 900px.
+   Le conteneur Forumactif .mes-txt réserve 10px de chaque côté :
+   on compense cet espace sans modifier les autres éléments ni le mobile. */
+@media (min-width: 900px) {
+  #ttc-pa {
+    width: calc(100% + 20px) !important;
+    max-width: calc(100% + 20px) !important;
+    margin-left: -10px !important;
+    margin-right: -10px !important;
+    box-sizing: border-box !important;
+  }
+}
