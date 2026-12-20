@@ -2,7 +2,8 @@
    Feuille isolée : ne modifie ni la navigation ni la page d'accueil. */
 
 /* Cadre fin des deux barres de gestion de l'index : seule la bordure change. */
-:root:not([data-color-scheme="dark"]) #main-content .links_bar {
+:root:not([data-color-scheme="dark"]) #main-content .links_bar,
+:root:not([data-color-scheme="dark"]) #page-footer #bottom.links_bar {
   border-color: #8945ad !important;
 }
 
