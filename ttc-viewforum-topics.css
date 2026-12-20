@@ -50,11 +50,36 @@
   font-weight: 700 !important;
 }
 
-/* Thème clair : contraste renforcé sur les panneaux vert pâle. */
+/* Titres des sujets : finition métallisée identique aux autres titres du forum.
+   La variable est dorée en thème sombre et bronze en thème clair. */
+.ttc-viewforum-topics .topictitle,
+.ttc-viewforum-topics .topictitle:visited,
+.ttc-viewforum-topics .topictitle:hover,
+.ttc-viewforum-topics .topictitle:focus {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Relief métallique adapté à chaque palette. */
+:root[data-color-scheme="dark"] .ttc-viewforum-topics .topictitle,
+:root[data-color-scheme="dark"] .ttc-viewforum-topics .topictitle:visited,
+:root[data-color-scheme="dark"] .ttc-viewforum-topics .topictitle:hover,
+:root[data-color-scheme="dark"] .ttc-viewforum-topics .topictitle:focus {
+  text-shadow:
+    0 1px 0 rgba(75, 48, 12, .38),
+    0 -1px 0 rgba(255, 250, 220, .30),
+    0 0 8px rgba(238, 198, 108, .24) !important;
+}
+
 :root:not([data-color-scheme="dark"]) .ttc-viewforum-topics .topictitle,
 :root:not([data-color-scheme="dark"]) .ttc-viewforum-topics .topictitle:visited,
 :root:not([data-color-scheme="dark"]) .ttc-viewforum-topics .topictitle:hover,
 :root:not([data-color-scheme="dark"]) .ttc-viewforum-topics .topictitle:focus {
-  color: #241D2B !important;
-  -webkit-text-fill-color: #241D2B !important;
+  text-shadow:
+    0 1px 0 rgba(68, 42, 24, .38),
+    0 -1px 0 rgba(255, 244, 225, .42),
+    0 0 8px rgba(201, 154, 104, .24) !important;
 }
