@@ -160,8 +160,8 @@
   .postsearch_infos, .topic-author, .author, .postbody,
   .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
 ) a[href^="/u"] > .usr_grp_clr[style*="#CA909D" i] {
-  color: var(--rose) !important;
-  -webkit-text-fill-color: var(--rose) !important;
+  color: #D58AB4 !important;
+  -webkit-text-fill-color: #D58AB4 !important;
 }
 
 :where(
@@ -199,9 +199,8 @@
   -webkit-text-fill-color: #FF8000 !important;
 }
 
-/* Thème clair : les pseudos reprennent exactement les teintes des cinq
-   boutons de « Factions & Groupes » définies dans ttc-light-palette.css.
-   Le thème sombre conserve les variables de faction déjà validées. */
+/* Les pseudos des factions reprennent exactement les teintes des boutons
+   de « Factions & Groupes » dans les deux thèmes. */
 :root:not([data-color-scheme="dark"]) :where(
   .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
   .postsearch_infos, .topic-author, .author, .postbody,
@@ -216,8 +215,8 @@
   .postsearch_infos, .topic-author, .author, .postbody,
   .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
 ) a[href^="/u"] > .usr_grp_clr[style*="#CA909D" i] {
-  color: #D44783 !important;
-  -webkit-text-fill-color: #D44783 !important;
+  color: #B84F87 !important;
+  -webkit-text-fill-color: #B84F87 !important;
 }
 
 :root:not([data-color-scheme="dark"]) :where(
