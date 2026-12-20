@@ -33,6 +33,7 @@
   background: var(--pa-bg);
   border: 1px solid var(--pa-line);
   border-radius: 9px;
+  overflow: hidden;
   font-family: var(--font, "Crimson Text", Georgia, serif);
   font-size: 14px;
   line-height: 1.4;
