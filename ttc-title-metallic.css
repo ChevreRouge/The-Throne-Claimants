@@ -131,3 +131,9 @@ a.forumtitle:focus,
     0 -1px 0 rgba(255, 250, 220, .30),
     0 0 8px rgba(238, 198, 108, .24) !important;
 }
+
+/* Thème sombre — flèche « Voir le dernier message » dans les blocs de forums.
+   Le filtre recolore uniquement l'icône Forumactif, sans toucher au lien ni au texte. */
+[data-color-scheme="dark"] .forum_lastpost img[src*="icon_topic_latest"] {
+  filter: brightness(0) saturate(100%) invert(72%) sepia(29%) saturate(521%) hue-rotate(5deg) brightness(91%) contrast(88%) !important;
+}
