@@ -70,3 +70,16 @@
   -webkit-text-fill-color: #477A4A !important;
   text-shadow: none !important;
 }
+
+
+/* Copyright Forumactif — même survol vert que les liens utilitaires.
+   Le ciblage reste limité aux liens textuels du bloc de copyright ; les boutons
+   du footer (Accueil, administration, etc.) ne sont pas concernés. */
+:root:not([data-color-scheme="dark"]) #page-footer #bottom.links_bar > .right a:hover,
+:root:not([data-color-scheme="dark"]) #page-footer #bottom.links_bar > .right a:focus,
+:root:not([data-color-scheme="dark"]) #page-footer #bottom.links_bar > .right a:focus-visible,
+:root:not([data-color-scheme="dark"]) #page-footer #bottom.links_bar > .right a:active {
+  color: #477A4A !important;
+  -webkit-text-fill-color: #477A4A !important;
+  text-shadow: none !important;
+}
