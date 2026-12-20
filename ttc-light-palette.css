@@ -308,19 +308,14 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa {
   background-color: #B871DE !important;
 }
 
-/* PA — géométrie vérifiée séparément pour chaque thème.
-   Le thème sombre conserve sa marge extérieure déjà validée.
-   Dans le thème clair, seul l'espace sous la PA est réduit de 5px.
-   Le padding supérieur de 19px compense le décalage haut de 5px :
-   les éléments intérieurs gardent leur position. */
-html:root[data-color-scheme="dark"] #ttc-pa {
+/* PA — valeurs alignées sur les marges réellement définies dans
+   ttc-page-accueil.css (-13px), avec -5px supplémentaires en haut
+   et en bas dans les deux thèmes. Le padding supérieur +5px compense
+   la remontée du fond sans déplacer le contenu intérieur. */
+html:root[data-color-scheme="dark"] #ttc-pa,
+html:root:not([data-color-scheme="dark"]) #ttc-pa {
   margin-top: -18px !important;
   margin-bottom: -18px !important;
-  padding-top: 19px !important;
-}
-html:root:not([data-color-scheme="dark"]) #ttc-pa {
-  margin-top: 17px !important;
-  margin-bottom: 5px !important;
   padding-top: 19px !important;
 }
 
