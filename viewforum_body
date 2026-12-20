@@ -1,4 +1,5 @@
 <!-- Affichage des sous forums (template : index_box) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@af29d5879e4ead3ae1c15f872ccd41e73ad3d42e/ttc-viewforum-topics.css">
 {BOARD_INDEX}
 <br />
 
@@ -46,7 +47,7 @@
 <!-- LISTE DES SUJETS -------------->
 <!--(template: topics_list_box) -->
 
-<div class="container">
+<div class="container ttc-viewforum-topics">
 
     <!-- Titre liste des sujets -->
     <h1 class="page-title">{FORUM_NAME}</h1>
