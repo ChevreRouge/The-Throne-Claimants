@@ -133,3 +133,61 @@
   color: var(--violet) !important;
   -webkit-text-fill-color: var(--violet) !important;
 }
+
+/* Forumactif place la couleur de groupe sur un span interne (.usr_grp_clr),
+   et non sur le lien du membre. Remapper directement cet élément permet
+   d'écraser sa couleur inline sans toucher aux pseudos métalliques exclus. */
+:where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#FF8000" i] {
+  color: var(--endom) !important;
+  -webkit-text-fill-color: var(--endom) !important;
+}
+
+:where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#81A9E5" i] {
+  color: var(--bleu) !important;
+  -webkit-text-fill-color: var(--bleu) !important;
+}
+
+:where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#CA909D" i] {
+  color: var(--rose) !important;
+  -webkit-text-fill-color: var(--rose) !important;
+}
+
+:where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#CC5757" i] {
+  color: var(--rouge) !important;
+  -webkit-text-fill-color: var(--rouge) !important;
+}
+
+:where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#47AE69" i] {
+  color: var(--vert) !important;
+  -webkit-text-fill-color: var(--vert) !important;
+}
+
+:where(
+  .post_pseudo, .lastpost_info, .topicslist-lastpost, #users_here, #online_users,
+  .postsearch_infos, .topic-author, .author, .postbody,
+  .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
+) a[href^="/u"] > .usr_grp_clr[style*="#AA7EC3" i] {
+  color: var(--violet) !important;
+  -webkit-text-fill-color: var(--violet) !important;
+}
+
