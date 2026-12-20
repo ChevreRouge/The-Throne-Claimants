@@ -160,8 +160,8 @@
   .postsearch_infos, .topic-author, .author, .postbody,
   .ttc-qeel .ttc-qeel-activity, .ttc-qeel .ttc-qeel-birthdays-content
 ) a[href^="/u"] > .usr_grp_clr[style*="#CA909D" i] {
-  color: #D58AB4 !important;
-  -webkit-text-fill-color: #D58AB4 !important;
+  color: var(--rose) !important;
+  -webkit-text-fill-color: var(--rose) !important;
 }
 
 :where(
