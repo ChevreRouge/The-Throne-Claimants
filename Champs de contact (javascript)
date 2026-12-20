@@ -97,7 +97,7 @@ function customContactField_inProfile(customFields, selector, root = document) {
  * @param {HTMLObjectElement[]} allFields - The array of contact field links
  */
 function customContactField(customFields, allFields) {
-  let listByUrl = {};
+  const listByUrl = {};
   for (let i = 1; i < customFields.length; i++) {
     listByUrl[customFields[i].urlImg] = customFields[i];
   }
@@ -105,14 +105,21 @@ function customContactField(customFields, allFields) {
   const missingFields = [];
 
   allFields.forEach((field) => {
+    /* Le lien MP peut déjà être textuel : le traiter avant de chercher une image. */
+    if (field.href.includes("/privmsg?mode=post&u=")) {
+      field.innerHTML = customFields[0].text;
+      return;
+    }
+
     const fieldImg = field.querySelector("img");
-    if (!fieldImg) console.error("Il n'y a aucune image dans le champ " + field);
+    /* Certains champs peuvent ne pas contenir d'image : ne pas interrompre tout le traitement. */
+    if (!fieldImg) {
+      return;
+    }
 
     const fieldImgUrl = fieldImg.src.substring(fieldImg.src.lastIndexOf("/") + 1);
 
-    if (field.href.includes("/privmsg?mode=post&u=")) {
-      field.innerHTML = customFields[0].text;
-    } else if (!listByUrl[fieldImgUrl]) {
+    if (!listByUrl[fieldImgUrl]) {
       if (!missingFields.includes(fieldImgUrl)) missingFields.push(fieldImgUrl);
     } else if (fieldImg.src.includes(listByUrl[fieldImgUrl].urlImg)) {
       customizeField(listByUrl[fieldImgUrl], fieldImg);
