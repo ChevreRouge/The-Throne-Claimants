@@ -1,5 +1,5 @@
 <!-- Affichage des sous forums (template : index_box) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@af29d5879e4ead3ae1c15f872ccd41e73ad3d42e/ttc-viewforum-topics.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0ef4b81efd7d1b8b9f450f1f211d3f90164e9dec/ttc-viewforum-topics.css">
 {BOARD_INDEX}
 <br />
 
