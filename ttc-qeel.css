@@ -713,16 +713,16 @@
 
 .ttc-qeel-portrait {
   top: 0;
-  margin: calc(-1 * var(--ttc-frame-overflow-top)) 0
+  margin: var(--ttc-frame-overflow-top) 0
           calc(var(--ttc-frame-overflow-bottom) - 24px);
 }
 
 .ttc-qeel-portrait {
-  --ttc-frame-overflow-top: 22.05px;
+  --ttc-frame-overflow-top: -22.05px;
   --ttc-frame-overflow-bottom: 56.05px;
 }
 
 [data-color-scheme="dark"] .ttc-qeel-portrait {
-  --ttc-frame-overflow-top: 24.47px;
+  --ttc-frame-overflow-top: -24.47px;
   --ttc-frame-overflow-bottom: 58.47px;
 }
