@@ -551,9 +551,7 @@ body .cate_title {
     0 3px 9px rgba(0,0,0,.12) !important;
 }
 body .category.ttc-forum-card {
-  box-shadow:
-    inset 0 -1px 0 rgba(0,0,0,.22),
-    0 3px 9px rgba(0,0,0,.12) !important;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.22) !important;
 }
 body .category.ttc-forum-card .ttc-forum-main,
 body .category.ttc-forum-card .cat_p2 .lastpost_info,
@@ -574,8 +572,8 @@ body .category.ttc-forum-card .cat_p2 .forum_avatar {
 }
 body .category.ttc-forum-card:hover {
   box-shadow:
-    0 0 14px color-mix(in srgb, var(--accent2) 48%, transparent),
-    0 7px 16px rgba(0,0,0,.14) !important;
+    inset 0 0 14px color-mix(in srgb, var(--accent2) 28%, transparent),
+    inset 0 -1px 0 rgba(0,0,0,.22) !important;
 }
 
 /* Sur petit écran, l'image reste dans le panneau d'illustration sans déborder. */
@@ -782,10 +780,10 @@ body .category.ttc-forum-card::after {
   content: "" !important;
   position: absolute !important;
   z-index: 8 !important;
-  inset: 7px !important;
+  inset: 0 !important;
   display: block !important;
   border: 1px solid color-mix(in srgb, var(--accent2) 88%, #172719) !important;
-  border-radius: 8px !important;
+  border-radius: 12px !important;
   box-shadow: none !important;
   pointer-events: none !important;
 }
