@@ -251,6 +251,12 @@
   border-bottom-color: #A87945 !important;
 }
 
+/* QEEL — les séparateurs Event et Factions reprennent le bronze des autres traits. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel-stats .ttc-qeel-event,
+:root:not([data-color-scheme="dark"]) .ttc-qeel-faction-description-wrap {
+  border-top-color: #A87945 !important;
+}
+
 :root:not([data-color-scheme="dark"]) .ttc-qeel-event-button::before {
   background: linear-gradient(
     90deg,
