@@ -776,11 +776,18 @@ body .category.ttc-forum-card .ttc-forum-illustration {
 }
 
 
-/* Le cadre intérieur superposé est supprimé.
-   Le contour extérieur de .ttc-forum-card reste le seul cadre de la carte. */
+/* Cadre intérieur continu : même retrait sur les quatre côtés
+   par rapport au contour extérieur de la carte, dans les deux thèmes. */
 body .category.ttc-forum-card::after {
-  content: none !important;
-  display: none !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 8px !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--accent2) !important;
+  border-radius: 8px !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
 }
 
 
@@ -1336,7 +1343,7 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img.ttc-for
    Les séparations horizontales du mode mobile restent inchangées. */
 @media (min-width: 561px) {
   body .category.ttc-forum-card .ttc-forum-main {
-    border-left: 1px solid var(--accent2) !important;
+    border-left: 0 !important;
   }
   body .category.ttc-forum-card .cat_p2 .forum_avatar {
     border-left: 0 !important;
