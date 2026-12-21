@@ -1435,34 +1435,17 @@ body .category.ttc-forum-card::before {
   background-color: #dde9d9 !important;
   background-image:
     linear-gradient(
-      180deg,
-      rgba(255,255,255,.32) 0%,
-      rgba(255,255,255,.06) 24%,
-      rgba(0,0,0,.10) 58%,
-      rgba(255,255,255,.22) 100%
-    ),
-    linear-gradient(
       112deg,
-      rgba(255,255,255,.38) 0%,
-      rgba(255,255,255,.12) 13%,
-      rgba(0,0,0,.14) 31%,
-      rgba(255,255,255,.25) 47%,
-      rgba(0,0,0,.11) 64%,
-      rgba(255,255,255,.19) 80%,
-      rgba(0,0,0,.18) 100%
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255,255,255,.045) 0,
-      rgba(255,255,255,.045) 1px,
-      rgba(0,0,0,.025) 1px,
-      rgba(0,0,0,.025) 3px
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.07) 18%,
+      rgba(0,0,0,.075) 43%,
+      rgba(255,255,255,.10) 66%,
+      rgba(0,0,0,.11) 100%
     ) !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.38),
-    inset 0 -2px 4px rgba(0,0,0,.14) !important;
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -1px 0 rgba(0,0,0,.22),
+    0 3px 9px rgba(0,0,0,.12) !important;
   pointer-events: none !important;
   z-index: 1 !important;
 }
