@@ -81,7 +81,13 @@
 (function () {
   document.querySelectorAll(".cate_title").forEach(function (title) {
     var heading = title.querySelector("h2");
-    if (!heading || heading.textContent.trim().toLocaleLowerCase("fr") !== "la brochure") return;
+    if (!heading) return;
+    var headingText = (heading.innerText || heading.textContent || "")
+      .replace(/\u00a0/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLocaleLowerCase("fr-FR");
+    if (headingText !== "la brochure" && !headingText.includes("la brochure")) return;
     title.classList.add("ttc-brochure-category");
     if (title.querySelector(".ttc-brochure-art")) return;
     var image = document.createElement("img");
