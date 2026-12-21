@@ -34,43 +34,37 @@
 <!-- END tablehead -->
 
 <!-- BEGIN forumrow -->
-<div class="category ttc-forum-card" data-forum-id="{catrow.forumrow.FORUM_ID}">
-    <div class="ttc-forum-illustration" aria-hidden="true"></div>
-
-    <div class="ttc-forum-main">
+<div class="category">
+    <div class="cat_p1">
         <div class="forumtitle">
             <a href="{catrow.forumrow.U_VIEWFORUM}" class="forumtitle">{catrow.forumrow.FORUM_NAME}</a>
         </div>
-        <div class="description">
-            <div class="desc-texte">
-                <div class="desc">{catrow.forumrow.FORUM_DESC}</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="ttc-forum-lastpost">
-        <div class="forum_avatar lastpostavatar">
-            <!-- BEGIN avatar -->
-            {catrow.forumrow.avatar.LAST_POST_AVATAR}
-            <!-- END avatar -->
-        </div>
-        <div class="ttc-forum-lastpost-info">
-            <!-- BEGIN switch_topic_title -->
-            <a href="{catrow.forumrow.U_LATEST_TOPIC}" title="{catrow.forumrow.LATEST_TOPIC_TITLE}" class="lastpost_link">{catrow.forumrow.LATEST_TOPIC_NAME}</a>
-            <!-- END switch_topic_title -->
-            <span class="lastpost_info">{catrow.forumrow.USER_LAST_POST}</span>
-        </div>
-    </div>
-
-    <div class="ttc-forum-stats">
-        <span>{catrow.forumrow.TOPICS}&nbsp;{L_TOPICS}</span>
-        <span>{catrow.forumrow.POSTS}&nbsp;{L_POSTS}</span>
+       <div class="description">
+    <div class="desc-texte">
+        <div class="desc">{catrow.forumrow.FORUM_DESC}</div>
     </div>
 </div>
-
-
-<div class="ttc-forum-subforums">
-    <span id="subforum">{catrow.forumrow.L_LINKS}{catrow.forumrow.LINKS}</span>
+    </div>
+    <div class="cat_p2">
+        <div class="forum_lastpost lastpost">
+            <div class="forum_avatar lastpostavatar">
+                <!-- BEGIN avatar -->
+                {catrow.forumrow.avatar.LAST_POST_AVATAR}
+                <!-- END avatar -->
+            </div>
+            <span class="lastpost_info">
+                <!-- BEGIN switch_topic_title -->
+                <a href="{catrow.forumrow.U_LATEST_TOPIC}" title="{catrow.forumrow.LATEST_TOPIC_TITLE}"
+                    class="lastpost_link">{catrow.forumrow.LATEST_TOPIC_NAME}</a><br />
+                <!-- END switch_topic_title -->
+                {catrow.forumrow.USER_LAST_POST}
+            </span>
+        </div>
+    </div>
+    <div class="forum_details">
+        <span id="subforum">{catrow.forumrow.L_LINKS}{catrow.forumrow.LINKS}</span>
+        <span class="forum_stats">{catrow.forumrow.TOPICS}&nbsp;{L_TOPICS}&nbsp; • &nbsp;{catrow.forumrow.POSTS}&nbsp;{L_POSTS}</span>
+    </div>
 </div>
 <!-- END forumrow -->
 
