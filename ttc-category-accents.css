@@ -1372,6 +1372,11 @@ body .category.ttc-forum-card .ttc-forum-illustration,
 body .category.ttc-forum-card .ttc-forum-illustration::before,
 body .category.ttc-forum-card .ttc-forum-main,
 body .category.ttc-forum-card .cat_p2 .forum_avatar,
+body .category.ttc-forum-card .cat_p2 .forum_avatar:has(img),
+body .category.ttc-forum-card .cat_p2 .forum_avatar img,
 body .category.ttc-forum-card .cat_p2 .lastpost_info {
   background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
 }
