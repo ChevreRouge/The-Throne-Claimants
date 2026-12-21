@@ -211,8 +211,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas modifier les statistiques générales du panneau « Stats & Events », ni les autres textes ou éléments du QEEL.
 
 
-16. SUPPRESSION DE L'OMBRE SOUS LA PAGE D'ACCUEIL (PA)
-- Aucune ombre portée ne doit apparaître sous le bloc global de la PA ni dans l'espace qui le sépare du bloc suivant, en thème clair comme en thème sombre.
-- La cible est l'enveloppe Forumactif rendue par `.panel.introduction.ttc-pa-host`, pas les cartes, catégories ou panneaux internes qui suivent la PA.
-- Neutraliser les ombres et filtres d'ombre éventuels sur l'enveloppe de la PA, ses pseudo-éléments propres et son conteneur de contenu direct `.mes-txt`, avec une spécificité suffisante pour primer sur les styles génériques Forumactif.
-- Ne pas supprimer les ombres internes voulues des portraits, boutons ou autres éléments de la PA ; ne pas modifier les ombres des catégories, du QEEL ou des autres composants du forum.
+16. SUPPRESSION DU BLOC DE FOND QUI DÉPASSE SOUS LA PAGE D'ACCUEIL (PA)
+- Aucun second fond, cadre ou bloc visuel ne doit apparaître derrière ou sous le fond principal de la PA, ni dépasser sous son bord inférieur, en thème clair comme en thème sombre.
+- La structure à distinguer est l'enveloppe Forumactif `.panel.introduction.ttc-pa-host`, son conteneur de contenu direct `.mes-txt`, puis le composant de PA `#ttc-pa`. Le fond et le cadre visibles de la PA doivent être ceux de `#ttc-pa`, sans seconde surface portée par l'enveloppe ou `.mes-txt`.
+- Neutraliser sur l'enveloppe et `.mes-txt` les fonds, images de fond, bordures, contours, ombres et filtres éventuels, ainsi que les pseudo-éléments décoratifs propres à ces deux conteneurs, avec une spécificité suffisante pour primer sur les styles génériques Forumactif.
+- Conserver les dimensions, le positionnement et l'espacement nécessaires au contenu ; ne pas modifier le fond, le cadre ou les ombres des éléments internes à `#ttc-pa`.
+- Ne pas modifier les ombres des catégories, du QEEL ou des autres composants du forum.
