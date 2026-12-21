@@ -285,7 +285,7 @@
         "position", "left", "top", "right", "bottom", "width", "height",
         "max-width", "max-height", "min-width", "min-height",
         "box-sizing", "object-fit", "object-position", "border-radius",
-        "margin", "padding"
+        "transform", "margin", "padding"
       ].forEach(function (property) {
         layer.style.setProperty(property, computed.getPropertyValue(property), "important");
       });
