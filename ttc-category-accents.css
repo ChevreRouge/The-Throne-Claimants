@@ -953,3 +953,118 @@ body .ttc-forum-subforums #subforum a:visited {
     min-height: 100px !important;
   }
 }
+
+
+/* =========================================================
+   TTC — CORRECTION DES HAUTEURS ET DU CALAGE DES ILLUSTRATIONS
+   Recalage des contenus sur leurs cases réelles après réduction verticale.
+========================================================= */
+
+/* Le bandeau était encore épaissi par les marges/hauteur du titre. */
+body .cate_title {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+body .cate_title h2 {
+  margin: 0 !important;
+  line-height: 1.12 !important;
+}
+
+/* Hauteur de carte desktop : les quatre panneaux partagent exactement
+   la même hauteur, sans conserver l'ancien minimum de 156 px. */
+body .category.ttc-forum-card {
+  grid-template-rows: 144px !important;
+}
+body .category.ttc-forum-card .ttc-forum-illustration,
+body .category.ttc-forum-card .ttc-forum-main,
+body .category.ttc-forum-card .cat_p2 .forum_avatar,
+body .category.ttc-forum-card .cat_p2 .lastpost_info {
+  height: 144px !important;
+  min-height: 144px !important;
+}
+body .category.ttc-forum-card .ttc-forum-main > .description,
+body .category.ttc-forum-card .ttc-forum-main .desc {
+  height: 88px !important;
+  max-height: 88px !important;
+}
+
+/* L'illustration doit correspondre à la largeur de la première colonne,
+   et non à 22 % de toute la carte en plus de son décalage gauche. */
+body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+  left: 9px !important;
+  top: 9px !important;
+  width: calc(22% - 18px) !important;
+  height: calc(100% - 18px) !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* L'avatar couvre strictement sa case, sans padding interne ni débordement. */
+body .category.ttc-forum-card .cat_p2 .forum_avatar {
+  position: relative !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+body .category.ttc-forum-card .cat_p2 .forum_avatar img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* Tablette : les deux rangées gardent leurs hauteurs distinctes ;
+   image et avatar suivent chacune leur propre case. */
+@media (max-width: 900px) {
+  body .category.ttc-forum-card {
+    grid-template-rows: 122px 96px !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-illustration,
+  body .category.ttc-forum-card .ttc-forum-main {
+    height: 122px !important;
+    min-height: 122px !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .forum_avatar,
+  body .category.ttc-forum-card .cat_p2 .lastpost_info {
+    height: 96px !important;
+    min-height: 96px !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+    left: 9px !important;
+    top: 9px !important;
+    width: calc(32% - 18px) !important;
+    height: calc(50% - 9px) !important;
+    max-height: none !important;
+  }
+}
+
+/* Mobile : conserver les panneaux empilés et la grande illustration ;
+   seule sa largeur est corrigée pour épouser la case pleine largeur. */
+@media (max-width: 560px) {
+  body .category.ttc-forum-card {
+    grid-template-rows: auto !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+    left: 9px !important;
+    top: 9px !important;
+    width: calc(100% - 18px) !important;
+    height: 132px !important;
+    max-height: 132px !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .forum_avatar,
+  body .category.ttc-forum-card .cat_p2 .lastpost_info {
+    height: 120px !important;
+    min-height: 120px !important;
+  }
+}
