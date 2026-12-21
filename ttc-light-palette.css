@@ -571,6 +571,16 @@ html:not([data-color-scheme="dark"]) body #page-footer #bottom.links_bar > .righ
   background-color: #98C189 !important;
 }
 
+/* Thème clair — le conteneur de l'avatar de remplacement doit rester transparent.
+   Le fond vert/mauve du panneau était réappliqué par une règle plus spécifique
+   de ttc-category-accents.css ; le motif lui-même reste porté par ::before. */
+html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 .forum_avatar:not(:has(img)) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
 /* Cartes de forum — avatar de remplacement sans dernier post.
    Reprend exactement le motif mauve des avatars de la palette claire.
    Le thème sombre conserve son motif rouge défini dans ttc-category-accents.css. */
