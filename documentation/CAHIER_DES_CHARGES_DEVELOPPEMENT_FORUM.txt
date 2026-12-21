@@ -163,3 +163,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le quota ou l'indisponibilité temporaire d'un type de pièce jointe (notamment les captures d'écran) ne doit pas provoquer l'arrêt du travail : exploiter les autres moyens de diagnostic disponibles et ne demander un élément utilisateur que si celui-ci est absolument indispensable.
 - Communiquer à l'utilisateur un résultat concret lorsque le travail est suffisamment abouti : correction intégrable, mise à jour documentaire, diagnostic étayé avec limites clairement établies, ou question indispensable. Ne pas envoyer de message de fin prématuré qui ne contient qu'une promesse de poursuivre.
 - Cette règle n'autorise jamais à modifier le code à l'aveugle : poursuivre les investigations jusqu'à une correction fondée, et respecter toutes les étapes d'audit, de validation et de non-régression déjà définies dans ce cahier.
+
+7.2. COMMUNICATION — PAS DE BLABLA D'ANNONCE
+- Interdiction d'envoyer un message qui se contente d'annoncer qu'une tâche va être réalisée (« je vais faire ceci », « je m'en occupe », « je vais vérifier ») alors que l'action peut être effectuée immédiatement avec les outils disponibles.
+- Ne pas gaspiller une réponse en promesses, commentaires de progression ou reformulations inutiles. Exécuter directement les recherches, vérifications, modifications et contrôles prévus, puis communiquer le résultat concret.
+- Si le travail doit nécessairement continuer après une première étape, ne communiquer entre-temps que si un résultat partiel est réellement utile et durable pour l'utilisateur, ou si une décision/information indispensable est requise.
+- Cette règle ne dispense jamais des audits, précautions, validations et demandes de clarification réellement nécessaires ; elle impose simplement de les effectuer plutôt que de les annoncer.
