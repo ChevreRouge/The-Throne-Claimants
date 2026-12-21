@@ -209,14 +209,8 @@ body .category.ttc-forum-card .ttc-forum-illustration {
   border: 1px solid var(--accent2) !important;
   border-right: 0 !important;
   border-radius: 8px 0 0 8px !important;
-  background-color: var(--mutedDark) !important;
-  background-image:
-    linear-gradient(var(--ttc-forum-tint, #527B50), var(--ttc-forum-tint, #527B50)),
-    var(--ttc-forum-image, linear-gradient(135deg, var(--mutedDark), var(--accent2))) !important;
-  background-blend-mode: color, normal !important;
-  background-position: center !important;
-  background-size: cover !important;
-  background-repeat: no-repeat !important;
+  background-color: var(--accent2) !important;
+  background-image: none !important;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 2px 6px rgba(0,0,0,.12) !important;
   transition: background-blend-mode .35s ease, filter .35s ease !important;
 }
@@ -829,7 +823,7 @@ body .category.ttc-forum-card .cat_p2 .forum_avatar {
 }
 
 body .category.ttc-forum-card .cat_p2 .forum_avatar:has(img) {
-  background-color: transparent !important;
+  background-color: var(--accent2) !important;
   background-image: none !important;
   box-shadow: none !important;
 }
@@ -857,7 +851,7 @@ body .category.ttc-forum-card .cat_p2 .forum_avatar img {
    dans overall_header : la spécificité garantit l'absence de motif derrière
    un avatar réel, sans modifier le motif de secours des forums vides. */
 html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 .forum_avatar:has(img) {
-  background-color: transparent !important;
+  background-color: var(--accent2) !important;
   background-image: none !important;
   box-shadow: none !important;
 }
