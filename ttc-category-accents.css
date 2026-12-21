@@ -600,3 +600,34 @@ body .category.ttc-forum-card:hover {
     padding-top: 165px !important;
   }
 }
+
+
+/* Priorité sur les règles du thème clair chargées après cette feuille :
+   les onglets restent bien opaques et verts dans les deux palettes. */
+html:root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a,
+html:root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a:link,
+html:root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a:visited {
+  background-color: var(--accent2) !important;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.20) 0%,
+      rgba(255,255,255,.06) 24%,
+      rgba(0,0,0,.06) 55%,
+      rgba(0,0,0,.14) 100%
+    ) !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+}
+html:root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a:hover,
+html:root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a:focus-visible {
+  background-color: var(--accent2) !important;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.24) 0%,
+      rgba(255,255,255,.08) 24%,
+      rgba(0,0,0,.05) 55%,
+      rgba(0,0,0,.12) 100%
+    ) !important;
+}
