@@ -275,7 +275,7 @@
    couche couleur révélée en fondu au survol. */
 (function () {
   function addColorLayers() {
-    document.querySelectorAll("body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type").forEach(function (image) {
+    document.querySelectorAll("body .category.ttc-forum-card .ttc-forum-illustration > img:first-of-type").forEach(function (image) {
       if (image.dataset.ttcColorLayerReady === "1") return;
       image.dataset.ttcColorLayerReady = "1";
 
