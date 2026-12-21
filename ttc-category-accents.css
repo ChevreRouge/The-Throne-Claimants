@@ -1480,3 +1480,12 @@ body .category.ttc-forum-card .cat_p2 .lastpost_info {
   background: transparent !important;
   box-shadow: none !important;
 }
+
+
+/* TTC — Fond de référence final pour la fusion Luminosité en thème clair.
+   Placé après les neutralisations globales des fonds de panneaux pour rester prioritaire. */
+html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .ttc-forum-illustration {
+  background: #dde9d9 !important;
+  background-color: #dde9d9 !important;
+  background-image: none !important;
+}
