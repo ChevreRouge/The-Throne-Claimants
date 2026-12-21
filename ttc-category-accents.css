@@ -1416,3 +1416,44 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration::before {
   background-image: none !important;
   box-shadow: none !important;
 }
+
+
+/* TTC — Fond métallisé uniforme à l'intérieur du cadre des cartes forum.
+   Les panneaux restent transparents afin de laisser apparaître une seule
+   surface continue, sans rupture entre illustration, description, avatar
+   et dernier message. Les couleurs sont définies par thème. */
+html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card {
+  background-color: #dde9d9 !important;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.07) 18%,
+      rgba(0,0,0,.075) 43%,
+      rgba(255,255,255,.10) 66%,
+      rgba(0,0,0,.11) 100%
+    ) !important;
+}
+html:root[data-color-scheme="dark"] body .category.ttc-forum-card {
+  background-color: #1c2a3b !important;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.07) 18%,
+      rgba(0,0,0,.075) 43%,
+      rgba(255,255,255,.10) 66%,
+      rgba(0,0,0,.11) 100%
+    ) !important;
+}
+html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .ttc-forum-illustration,
+html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .ttc-forum-main,
+html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 .forum_avatar,
+html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 .lastpost_info,
+html:root[data-color-scheme="dark"] body .category.ttc-forum-card .ttc-forum-illustration,
+html:root[data-color-scheme="dark"] body .category.ttc-forum-card .ttc-forum-main,
+html:root[data-color-scheme="dark"] body .category.ttc-forum-card .cat_p2 .forum_avatar,
+html:root[data-color-scheme="dark"] body .category.ttc-forum-card .cat_p2 .lastpost_info {
+  background: transparent !important;
+  box-shadow: none !important;
+}
