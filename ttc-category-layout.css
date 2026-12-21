@@ -181,7 +181,7 @@
   width: max-content;
   max-width: 100%;
   min-height: 0;
-  margin: 0 0 16px;
+  margin: 0;
   padding: 0;
 }
 .ttc-forum-subforums:empty,
