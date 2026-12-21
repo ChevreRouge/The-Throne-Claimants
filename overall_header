@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c6b4ca1b8fa5794185937b59bfda4876032037c3/ttc-username-gold.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@188a8232dd8e567efbf85a3868a830ee94adaeaf/ttc-title-metallic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ec1264c1203732add4f60cdd680ce0dff767ab61/ttc-banner-frame.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c450a6ce1276c3cec57e58c5a79972db71e0c787/ttc-category-accents.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@11821d9ce8e98e48992c07aa76273e6ac4e31647/ttc-category-accents.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e7bb7c82756c4b74a9b18c47d9205e3f1de10408/ttc-category-scrollbar.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@26bf1faf4b0faa5d08978058c9b8df01f712af16/ttc-dragon-scales.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ef0fc43e8d6e60819012fff7f59d314072b5e1ac/ttc-light-palette.css">
@@ -270,6 +270,47 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d1aa12c71d285f86732233603edfd36c6e6a2732/ttc-theme-toggle.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e69994f2ee2e6df8f54be2b9a3e58711025506f5/ttc-wombat-profile.css">
+<script>
+/* TTC — Dupliquer les illustrations : fusion Luminosité en base,
+   couche couleur révélée en fondu au survol. */
+(function () {
+  function addColorLayers() {
+    document.querySelectorAll("body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type").forEach(function (image) {
+      if (image.dataset.ttcColorLayerReady === "1") return;
+      image.dataset.ttcColorLayerReady = "1";
+
+      var layer = image.cloneNode(false);
+      var computed = window.getComputedStyle(image);
+      [
+        "position", "left", "top", "right", "bottom", "width", "height",
+        "max-width", "max-height", "min-width", "min-height",
+        "box-sizing", "object-fit", "object-position", "border-radius",
+        "margin", "padding"
+      ].forEach(function (property) {
+        layer.style.setProperty(property, computed.getPropertyValue(property), "important");
+      });
+
+      layer.classList.add("ttc-forum-color-layer");
+      layer.removeAttribute("id");
+      layer.setAttribute("alt", "");
+      layer.setAttribute("aria-hidden", "true");
+      layer.style.setProperty("position", "absolute", "important");
+      layer.style.setProperty("z-index", "5", "important");
+      layer.style.setProperty("mix-blend-mode", "normal", "important");
+      layer.style.setProperty("opacity", "0", "important");
+      layer.style.setProperty("transition", "opacity .6s ease-in-out", "important");
+      layer.style.setProperty("pointer-events", "none", "important");
+      image.parentNode.insertBefore(layer, image.nextSibling);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addColorLayers, { once: true });
+  } else {
+    addColorLayers();
+  }
+})();
+</script>
 </head>
 
 <body id="blanktheme">
