@@ -211,9 +211,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas modifier les statistiques générales du panneau « Stats & Events », ni les autres textes ou éléments du QEEL.
 
 
-16. SUPPRESSION DU BLOC QUI DÉPASSE SOUS LE FOND DE LA PAGE D'ACCUEIL (PA)
-- Aucun bloc de fond secondaire ne doit dépasser sous le fond principal de la PA, en thème clair comme en thème sombre.
-- La structure comprend l'enveloppe Forumactif `.panel.introduction.ttc-pa-host`, son contenu direct `.mes-txt`, puis le composant visible `#ttc-pa`.
-- La marge inférieure négative de `#ttc-pa` définie dans la palette claire/sombre ne doit pas faire remonter le bloc suivant sous la PA. Neutraliser cette marge uniquement dans le contexte de la PA, en conservant l'espacement extérieur géré par son enveloppe.
-- Les fonds, bordures et effets propres aux wrappers Forumactif ne doivent pas créer de seconde surface derrière la PA ; préserver le fond, le cadre et les ombres internes de `#ttc-pa`.
-- Ne pas modifier les ombres des catégories, du QEEL ou des autres composants du forum.
+16. SUPPRESSION DE L'OMBRE SOUS LA PAGE D'ACCUEIL (PA)
+- Supprimer l'ombre portée visible uniquement sous le bord inférieur de la PA, sur toute sa largeur, dans les thèmes clair et sombre.
+- Le diagnostic du DOM réel identifie la source : le parent Forumactif direct de `#ttc-pa`, qui contient `.mes-txt` et porte les classes `.panel.introduction`, calcule `box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06)`.
+- Dans le DOM réellement rendu, ce parent ne porte pas la classe personnalisée `.ttc-pa-host` présente dans le template du dépôt. Les règles qui ciblent uniquement `.ttc-pa-host` ne neutralisent donc pas son ombre.
+- Neutraliser uniquement l'ombre du parent Forumactif qui contient directement la PA, en l'identifiant par sa structure réelle : `#main-content .panel.introduction:has(> .mes-txt > #ttc-pa)`.
+- Ne pas modifier la bordure, le fond, le cadre ni les ombres internes de `#ttc-pa`, ni les ombres des catégories, du QEEL ou des autres composants du forum.
+- Conserver les marges de `#ttc-pa` définies par la palette : elles ne sont pas la source de l'ombre diagnostiquée.
