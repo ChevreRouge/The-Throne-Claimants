@@ -21,21 +21,30 @@
   margin-bottom: 28px !important;
 }
 
-/* Neutralisation prioritaire de l'ombre portée de l'enveloppe Forumactif.
-   Le ciblage depuis #main-content renforce la spécificité face aux règles génériques
-   du thème ; les pseudo-éléments sont couverts sans toucher aux enfants internes. */
+/* Neutralise les deux couches Forumactif situées derrière le composant PA.
+   Le fond et le cadre visibles sont portés uniquement par #ttc-pa.
+   Les dimensions et espacements des wrappers sont conservés. */
 #main-content .panel.introduction.ttc-pa-host,
 #main-content .panel.introduction.ttc-pa-host::before,
-#main-content .panel.introduction.ttc-pa-host::after {
+#main-content .panel.introduction.ttc-pa-host::after,
+#main-content .panel.introduction.ttc-pa-host > .mes-txt,
+#main-content .panel.introduction.ttc-pa-host > .mes-txt::before,
+#main-content .panel.introduction.ttc-pa-host > .mes-txt::after {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
   box-shadow: none !important;
   filter: none !important;
   -webkit-filter: none !important;
 }
 
-#main-content .panel.introduction.ttc-pa-host > .mes-txt {
-  box-shadow: none !important;
-  filter: none !important;
-  -webkit-filter: none !important;
+#main-content .panel.introduction.ttc-pa-host::before,
+#main-content .panel.introduction.ttc-pa-host::after,
+#main-content .panel.introduction.ttc-pa-host > .mes-txt::before,
+#main-content .panel.introduction.ttc-pa-host > .mes-txt::after {
+  content: none !important;
+  display: none !important;
 }
 
 #ttc-pa {
