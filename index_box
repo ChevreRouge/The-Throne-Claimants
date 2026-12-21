@@ -58,7 +58,7 @@
             <span class="lastpost_info">
                 <!-- BEGIN switch_topic_title -->
                 <a href="{catrow.forumrow.U_LATEST_TOPIC}" title="{catrow.forumrow.LATEST_TOPIC_TITLE}"
-                    class="lastpost_link">{catrow.forumrow.LATEST_TOPIC_NAME}</a><br />
+                    class="lastpost_link">{catrow.forumrow.LATEST_TOPIC_NAME}</a>
                 <!-- END switch_topic_title -->
                 {catrow.forumrow.USER_LAST_POST}
                 <span class="forum_stats">{catrow.forumrow.TOPICS}&nbsp;{L_TOPICS}&nbsp; • &nbsp;{catrow.forumrow.POSTS}&nbsp;{L_POSTS}</span>
