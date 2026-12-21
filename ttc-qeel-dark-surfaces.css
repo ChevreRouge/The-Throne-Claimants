@@ -1,23 +1,24 @@
-/* QEEL — surfaces du thème sombre.
-   Les couleurs restent liées aux variables actives du thème sombre :
-   fond du thème, accent secondaire et accent de bordure. */
+/* QEEL — cadres et fonds du thème sombre.
+   Reprise stricte des couleurs définies dans CSS principal :
+   --boxcol (#2E0000), --fond (#1A0000), --muted (#2F0000).
+   Aucun accent doré ou bleu n'est ajouté aux surfaces. */
 
 html[data-color-scheme="dark"] body .ttc-qeel {
   background: var(--boxcol) !important;
   background-color: var(--boxcol) !important;
-  border: 1px solid var(--accent3) !important;
+  border: 1px solid var(--muted) !important;
 }
 
-/* Enveloppe des deux blocs d'activité. */
+/* Enveloppe des deux blocs d'activité : voile discret déjà utilisé dans le QEEL. */
 html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-activity {
-  background: color-mix(in srgb, var(--accent2) 32%, var(--boxcol) 68%) !important;
-  background-color: color-mix(in srgb, var(--accent2) 32%, var(--boxcol) 68%) !important;
-  border: 1px solid var(--accent3) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  background-color: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid var(--muted) !important;
 }
 
-/* Bandeau « Qui est en ligne ? » : même fond et même cadre que l'enveloppe d'activité. */
+/* Bandeau « Qui est en ligne ? » : fond sombre du thème et cadre assorti. */
 html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-title {
-  background: color-mix(in srgb, var(--accent2) 32%, var(--boxcol) 68%) !important;
-  background-color: color-mix(in srgb, var(--accent2) 32%, var(--boxcol) 68%) !important;
-  border: 1px solid var(--accent3) !important;
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
+  border: 1px solid var(--muted) !important;
 }
