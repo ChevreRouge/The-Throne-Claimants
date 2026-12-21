@@ -297,8 +297,6 @@
       layer.style.setProperty("position", "absolute", "important");
       layer.style.setProperty("z-index", "5", "important");
       layer.style.setProperty("mix-blend-mode", "normal", "important");
-      layer.style.setProperty("opacity", "0", "important");
-      layer.style.setProperty("transition", "opacity .6s ease-in-out", "important");
       layer.style.setProperty("pointer-events", "none", "important");
       image.parentNode.insertBefore(layer, image.nextSibling);
     });
