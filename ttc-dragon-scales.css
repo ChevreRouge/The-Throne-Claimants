@@ -6,8 +6,8 @@ html:root {
   background-image:
     radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(0, 0, 0,.24) 64%, rgba(255, 255, 255,.075) 68%, transparent 74%),
     radial-gradient(ellipse 15px 11px at 50% 0%, transparent 60%, rgba(0, 0, 0,.24) 64%, rgba(255, 255, 255,.075) 68%, transparent 74%) !important;
-  background-size: 24px 16.5px, 24px 16.5px !important;
-  background-position: 0 0, 12px 8.25px !important;
+  background-size: 25.5px 15.8125px, 25.5px 15.8125px !important;
+  background-position: 0 0, 12.75px 7.90625px !important;
   background-repeat: repeat !important;
   background-attachment: fixed !important;
 }
