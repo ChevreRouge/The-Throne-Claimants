@@ -1,7 +1,7 @@
 /* QEEL — surfaces du thème sombre.
    Le fond général du QEEL conserve sa couleur d'origine.
    Seuls le bandeau titre et le cadre enveloppant les deux blocs de membres
-   reçoivent le fond #230000. */
+   reprennent exactement le fond des panneaux « Stats & Events » : rgba(0, 0, 0, 0.12). */
 
 html[data-color-scheme="dark"] body .ttc-qeel {
   background: var(--boxcol) !important;
@@ -11,19 +11,19 @@ html[data-color-scheme="dark"] body .ttc-qeel {
 
 /* Fond qui englobe les membres actuellement en ligne et les connexions récentes. */
 html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-activity {
-  background: #230000 !important;
-  background-color: #230000 !important;
+  background: rgba(0, 0, 0, 0.12) !important;
+  background-color: rgba(0, 0, 0, 0.12) !important;
   border: 1px solid var(--muted) !important;
 }
 
-/* Bandeau « Qui est en ligne ? » : fond #230000 et lettrage or métallique. */
+/* Bandeau « Qui est en ligne ? » : même fond que « Stats & Events », lettrage or métallique. */
 html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-title {
   background-image:
     var(--ttc-title-gold-gradient),
-    linear-gradient(#230000, #230000) !important;
+    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12)) !important;
   background-clip: text, padding-box !important;
   -webkit-background-clip: text, padding-box !important;
-  background-color: #230000 !important;
+  background-color: rgba(0, 0, 0, 0.12) !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   border: 1px solid var(--muted) !important;
