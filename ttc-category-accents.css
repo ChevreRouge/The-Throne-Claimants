@@ -1531,11 +1531,11 @@ body .cate_title[data-category*="Brochure" i] {
   background-image:
     linear-gradient(
       112deg,
-      rgba(255,255,255,.105) 0%,
-      rgba(255,255,255,.025) 24%,
-      rgba(0,0,0,.085) 51%,
-      rgba(255,255,255,.045) 76%,
-      rgba(0,0,0,.075) 100%
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.07) 18%,
+      rgba(0,0,0,.075) 43%,
+      rgba(255,255,255,.10) 66%,
+      rgba(0,0,0,.11) 100%
     ),
     url("https://i52.servimg.com/u/f52/20/60/71/02/test210.png") !important;
   background-blend-mode: soft-light, luminosity !important;
