@@ -795,19 +795,26 @@ body .category.ttc-forum-card::after {
 }
 
 
-/* TTC — Passage progressif du monochrome à la couleur au survol.
-   Contrairement à mix-blend-mode, grayscale() est interpolable :
-   la couleur revient donc progressivement pendant la transition. */
+/* TTC — La première couche conserve en permanence la fusion Luminosité.
+   Une copie couleur superposée révèle progressivement ses couleurs au survol. */
 body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
-  filter: grayscale(1) !important;
-  transition: filter .6s ease-in-out !important;
+  mix-blend-mode: luminosity !important;
+  filter: none !important;
+  transition: none !important;
 }
-body .category.ttc-forum-card:hover .ttc-forum-main .desc img:first-of-type,
-body .category.ttc-forum-card:focus-within .ttc-forum-main .desc img:first-of-type {
-  filter: grayscale(0) !important;
+body .category.ttc-forum-card .ttc-forum-main .desc img.ttc-forum-color-layer {
+  z-index: 5 !important;
+  mix-blend-mode: normal !important;
+  opacity: 0 !important;
+  transition: opacity .6s ease-in-out !important;
+  pointer-events: none !important;
+}
+body .category.ttc-forum-card:hover .ttc-forum-main .desc img.ttc-forum-color-layer,
+body .category.ttc-forum-card:focus-within .ttc-forum-main .desc img.ttc-forum-color-layer {
+  opacity: 1 !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+  body .category.ttc-forum-card .ttc-forum-main .desc img.ttc-forum-color-layer {
     transition: none !important;
   }
 }
