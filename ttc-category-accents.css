@@ -531,8 +531,7 @@ body .ttc-forum-subforums #subforum a:focus-visible {
 
 /* Reflets métalliques restaurés sur le bandeau de catégorie et le cadre forum.
    On conserve les couleurs pilotées par les variables de chaque thème. */
-body .cate_title,
-body .category.ttc-forum-card {
+body .cate_title {
   background-color: var(--accent2) !important;
   background-image:
     linear-gradient(
@@ -543,6 +542,10 @@ body .category.ttc-forum-card {
       rgba(255,255,255,.10) 66%,
       rgba(0,0,0,.11) 100%
     ) !important;
+}
+/* Le fond clair ne doit pas remplir la marge intérieure autour du contour. */
+body .category.ttc-forum-card {
+  background: transparent !important;
 }
 body .cate_title {
   box-shadow:
@@ -780,7 +783,7 @@ body .category.ttc-forum-card::after {
   content: "" !important;
   position: absolute !important;
   z-index: 8 !important;
-  inset: 0 !important;
+  inset: 7px !important;
   display: block !important;
   border: 1px solid color-mix(in srgb, var(--accent2) 88%, #172719) !important;
   border-radius: 12px !important;
