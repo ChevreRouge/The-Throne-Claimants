@@ -568,3 +568,38 @@ html:not([data-color-scheme="dark"]) body #page-footer #bottom.links_bar > .righ
 :root:not([data-color-scheme="dark"])::-webkit-scrollbar-thumb {
   background-color: #98C189 !important;
 }
+
+/* Cartes de forum — avatar de remplacement sans dernier post.
+   Reprend exactement le motif mauve des avatars de la palette claire.
+   Le thème sombre conserve son motif rouge défini dans ttc-category-accents.css. */
+:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 .forum_avatar:not(:has(img))::before {
+  background-color: #D0B7DD !important;
+  background-image:
+    radial-gradient(
+      ellipse 10px 8px at 50% 0%,
+      transparent 49%,
+      rgba(73, 43, 91, .68) 57%,
+      rgba(247, 235, 251, .90) 64%,
+      rgba(154, 103, 176, .58) 72%,
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 10px 8px at 50% 0%,
+      transparent 49%,
+      rgba(73, 43, 91, .68) 57%,
+      rgba(247, 235, 251, .90) 64%,
+      rgba(154, 103, 176, .58) 72%,
+      transparent 80%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(254, 250, 255, .42) 0%,
+      rgba(255, 255, 255, .08) 42%,
+      rgba(73, 43, 91, .18) 100%
+    ) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(254, 250, 255, .72),
+    inset 0 -2px 3px rgba(73, 43, 91, .34),
+    0 1px 2px rgba(65, 35, 82, .16) !important;
+}
+
