@@ -1,28 +1,28 @@
 /* QEEL — surfaces du thème sombre.
-   Les deux fonds demandés utilisent exactement #280000.
-   Le titre reprend le dégradé or métallique commun aux grands titres du forum. */
+   Les fonds à l'intérieur des cadres utilisent exactement #230000.
+   Le titre conserve le dégradé or métallique commun aux grands titres du forum. */
 
 html[data-color-scheme="dark"] body .ttc-qeel {
-  background: #280000 !important;
-  background-color: #280000 !important;
+  background: #230000 !important;
+  background-color: #230000 !important;
   border: 1px solid var(--muted) !important;
 }
 
 /* Fond qui englobe les membres actuellement en ligne et les connexions récentes. */
 html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-activity {
-  background: #280000 !important;
-  background-color: #280000 !important;
+  background: #230000 !important;
+  background-color: #230000 !important;
   border: 1px solid var(--muted) !important;
 }
 
-/* Bandeau « Qui est en ligne ? » : fond #280000 et lettrage or métallique identique aux grands titres. */
+/* Bandeau « Qui est en ligne ? » : fond #230000 et lettrage or métallique. */
 html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-title {
   background-image:
     var(--ttc-title-gold-gradient),
-    linear-gradient(#280000, #280000) !important;
+    linear-gradient(#230000, #230000) !important;
   background-clip: text, padding-box !important;
   -webkit-background-clip: text, padding-box !important;
-  background-color: #280000 !important;
+  background-color: #230000 !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   border: 1px solid var(--muted) !important;
