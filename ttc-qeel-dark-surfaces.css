@@ -1,10 +1,11 @@
 /* QEEL — surfaces du thème sombre.
-   Les fonds à l'intérieur des cadres utilisent exactement #230000.
-   Le titre conserve le dégradé or métallique commun aux grands titres du forum. */
+   Le fond général du QEEL conserve sa couleur d'origine.
+   Seuls le bandeau titre et le cadre enveloppant les deux blocs de membres
+   reçoivent le fond #230000. */
 
 html[data-color-scheme="dark"] body .ttc-qeel {
-  background: #230000 !important;
-  background-color: #230000 !important;
+  background: var(--boxcol) !important;
+  background-color: var(--boxcol) !important;
   border: 1px solid var(--muted) !important;
 }
 
