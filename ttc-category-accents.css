@@ -1521,3 +1521,25 @@ body .cate_title > h2 {
   font-size: clamp(30px, 4.9vw, 44px) !important;
   line-height: 1.1 !important;
 }
+
+/* TTC — Illustration monochrome métallisée du bandeau « La Brochure ».
+   Ciblage direct par le nom de catégorie rendu dans index_box.
+   La règle est volontairement plus spécifique que le fond générique
+   de .cate_title et conserve la hauteur, le centrage et les deux thèmes. */
+body .cate_title[data-category="La Brochure" i] {
+  background-color: var(--accent2) !important;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.105) 0%,
+      rgba(255,255,255,.025) 24%,
+      rgba(0,0,0,.085) 51%,
+      rgba(255,255,255,.045) 76%,
+      rgba(0,0,0,.075) 100%
+    ),
+    url("https://i52.servimg.com/u/f52/20/60/71/02/test110.png") !important;
+  background-blend-mode: soft-light, luminosity !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center center, center center !important;
+  background-size: 100% 100%, cover !important;
+}
