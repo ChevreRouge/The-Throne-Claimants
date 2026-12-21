@@ -209,3 +209,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas afficher en plus le total global des utilisateurs en ligne sous un libellé distinct : ce total est redondant avec le détail des personnes connectées.
 - Conserver les compteurs distincts des utilisateurs invisibles (« Fantôme(s) ») et des invités (« Visiteur(s) »).
 - Ne pas modifier les statistiques générales du panneau « Stats & Events », ni les autres textes ou éléments du QEEL.
+
+
+16. SUPPRESSION DE L'OMBRE SOUS LA PAGE D'ACCUEIL (PA)
+- Aucune ombre portée ne doit apparaître sous le bloc global de la PA, en thème clair comme en thème sombre.
+- Neutraliser l'ombre sur l'enveloppe Forumactif `.ttc-pa-host` et sur son conteneur de contenu direct `.mes-txt`, sans modifier les ombres internes voulues des portraits, boutons ou autres éléments de la PA.
+- La correction reste strictement limitée à l'enveloppe de la PA ; ne pas modifier les ombres des autres panneaux, pages ou composants du forum.
