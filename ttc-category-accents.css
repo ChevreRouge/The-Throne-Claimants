@@ -346,7 +346,7 @@ body .category.ttc-forum-card > .forum_details > #subforum {
   background: var(--mutedDark) !important;
   border-radius: 0 0 0 8px !important;
 }
-body .category.ttc-forum-card > .forum_details > #subforum a {
+html:root body .category.ttc-forum-card > .forum_details > #subforum a {
   display: inline-block !important;
   margin: 0 !important;
   padding: 8px 12px !important;
@@ -357,7 +357,7 @@ body .category.ttc-forum-card > .forum_details > #subforum a {
   text-decoration: none !important;
   transition: filter .2s ease, box-shadow .2s ease !important;
 }
-body .category.ttc-forum-card > .forum_details > #subforum a:hover {
+html:root html:root body .category.ttc-forum-card > .forum_details > #subforum a:hover {
   filter: brightness(1.08);
   box-shadow: 0 3px 8px rgba(0,0,0,.12) !important;
 }
@@ -424,5 +424,5 @@ body .category.ttc-forum-card + .category.ttc-forum-card {
 
 /* Attribution d'une image par forum : renseigner l'URL dans la règle correspondant
    à son identifiant, par exemple :
-   .ttc-forum-card[data-forum-id="ID"] { --ttc-forum-image: url("https://..."); }
+   .category.ttc-forum-card:has(.ttc-forum-main a[href*="/fID-"]) { --ttc-forum-image: url("https://..."); }
 */
