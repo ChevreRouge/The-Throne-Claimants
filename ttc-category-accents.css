@@ -1296,3 +1296,21 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img.ttc-for
     transition: none !important;
   }
 }
+
+
+/* TTC — SUPPRESSION DES SÉPARATEURS INTERNES IMAGE / TEXTE / AVATAR */
+/* On conserve le contour décoratif global de la carte, mais on retire
+   les bordures latérales des panneaux qui créent les trois traits internes.
+   Les séparations horizontales du mode mobile restent inchangées. */
+@media (min-width: 561px) {
+  body .category.ttc-forum-card .ttc-forum-main {
+    border-left: 0 !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .forum_avatar {
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .lastpost_info {
+    border-left: 0 !important;
+  }
+}
