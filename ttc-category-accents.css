@@ -134,20 +134,21 @@
 }
 
 
+
 /* =========================================================
-   TTC — REFONTE DES CARTES DE CATÉGORIES/FORUMS
-   S'appuie sur les blocs natifs cat_p1, cat_p2 et forum_details.
-   Les couleurs viennent des variables du thème clair/sombre.
+   TTC — DISPOSITION CALÉE SUR LA MAQUETTE DE RÉFÉRENCE
+   Les wrappers natifs sont conservés dans le template ;
+   display:contents expose leurs éléments internes à la grille.
 ========================================================= */
 
-/* Bandeau de catégorie et premier forum : un ensemble continu. */
+/* Le bandeau de catégorie reste joint au premier forum. */
 body .cate_title {
   margin: 26px 0 0 !important;
   padding: 16px 20px !important;
   border: 1px solid var(--accent2) !important;
   border-bottom: 0 !important;
   border-radius: 13px 13px 0 0 !important;
-  background-color: var(--accent2) !important;
+  background: var(--accent2) !important;
 }
 body .cate_title + .category.ttc-forum-card {
   margin-top: 0 !important;
@@ -155,17 +156,21 @@ body .cate_title + .category.ttc-forum-card {
   border-radius: 0 0 12px 12px !important;
 }
 
-/* Chaque forum devient une carte autonome, avec une ligne principale
-   et une ligne basse pour les sous-forums et les statistiques. */
+/* Quatre colonnes sur une seule ligne : illustration, texte,
+   avatar du dernier posteur, puis informations du dernier sujet. */
 body .category.ttc-forum-card {
   display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(270px, 31%) !important;
+  grid-template-columns:
+    minmax(150px, 22%)
+    minmax(220px, 1fr)
+    minmax(90px, 12%)
+    minmax(145px, 19%) !important;
   grid-template-rows: minmax(150px, auto) auto !important;
   grid-template-areas:
-    "main lastpost"
-    "subforums stats" !important;
+    "illustration main avatar lastpost"
+    "subforums subforums stats stats" !important;
   align-items: stretch !important;
-  gap: 0 12px !important;
+  gap: 0 !important;
   box-sizing: border-box !important;
   width: 100% !important;
   margin: 18px 0 0 !important;
@@ -175,9 +180,6 @@ body .category.ttc-forum-card {
   background: var(--accent2) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 4px 12px rgba(0,0,0,.10) !important;
   transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease !important;
-}
-body .cate_title + .category.ttc-forum-card {
-  margin-top: 0 !important;
 }
 body .category.ttc-forum-card + .category.ttc-forum-card {
   margin-top: 18px !important;
@@ -192,62 +194,69 @@ body .category.ttc-forum-card:hover {
   transform: translateY(-1px);
 }
 
-/* Partie gauche : illustration + titre/description. */
-body .category.ttc-forum-card > .cat_p1 {
-  grid-area: main !important;
-  display: grid !important;
-  grid-template-columns: minmax(145px, 31%) minmax(0, 1fr) !important;
-  align-items: stretch !important;
-  gap: 16px !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  height: auto !important;
-  min-width: 0 !important;
-  padding: 8px !important;
-  border: 1px solid color-mix(in srgb, var(--accent2) 70%, transparent) !important;
-  border-radius: 8px 0 0 0 !important;
-  background: var(--mutedDark) !important;
-  box-shadow: none !important;
-}
-body .ttc-forum-illustration {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 150px;
-  border: 1px solid var(--accent2);
-  border-radius: 8px;
-  background-color: var(--mutedDark);
-  background-image:
-    linear-gradient(var(--ttc-forum-tint, #527B50), var(--ttc-forum-tint, #527B50)),
-    var(--ttc-forum-image, linear-gradient(135deg, var(--mutedDark), var(--accent2)));
-  background-blend-mode: color, normal;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 2px 6px rgba(0,0,0,.12);
-  transition: background-image .4s ease, background-blend-mode .4s ease, filter .4s ease;
-}
-body .category.ttc-forum-card:hover .ttc-forum-illustration {
-  background-image: var(--ttc-forum-image, linear-gradient(135deg, var(--mutedDark), var(--accent2)));
-  background-blend-mode: normal;
+/* Les wrappers restent dans le HTML Forumactif, mais ne créent
+   plus de colonnes ou de lignes supplémentaires dans la grille. */
+body .category.ttc-forum-card > .cat_p1,
+body .category.ttc-forum-card > .cat_p2,
+body .category.ttc-forum-card .forum_lastpost,
+body .category.ttc-forum-card > .forum_details {
+  display: contents !important;
 }
 
-/* La description garde sa scrollbar native, mais reste contenue et justifiée. */
-body .category.ttc-forum-card > .cat_p1 > .ttc-forum-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  padding: 4px 6px 4px 0;
+/* Illustration à gauche. */
+body .category.ttc-forum-card .ttc-forum-illustration {
+  grid-area: illustration !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 150px !important;
+  margin: 0 !important;
+  border: 1px solid var(--accent2) !important;
+  border-right: 0 !important;
+  border-radius: 8px 0 0 8px !important;
+  background-color: var(--mutedDark) !important;
+  background-image:
+    linear-gradient(var(--ttc-forum-tint, #527B50), var(--ttc-forum-tint, #527B50)),
+    var(--ttc-forum-image, linear-gradient(135deg, var(--mutedDark), var(--accent2))) !important;
+  background-blend-mode: color, normal !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 2px 6px rgba(0,0,0,.12) !important;
+  transition: background-blend-mode .35s ease, filter .35s ease !important;
+}
+body .category.ttc-forum-card:hover .ttc-forum-illustration {
+  background-image: var(--ttc-forum-image, linear-gradient(135deg, var(--mutedDark), var(--accent2))) !important;
+  background-blend-mode: normal !important;
+}
+
+/* Titre et description au centre. */
+body .category.ttc-forum-card .ttc-forum-main {
+  grid-area: main !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 150px !important;
+  padding: 10px 14px !important;
+  border: 1px solid var(--accent2) !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+  background: var(--mutedDark) !important;
 }
 body .category.ttc-forum-card .ttc-forum-main > .forumtitle {
   margin: 0 0 7px !important;
+  min-width: 0 !important;
 }
 body .category.ttc-forum-card .ttc-forum-main > .description {
   display: block !important;
+  box-sizing: border-box !important;
   width: 100% !important;
-  height: auto !important;
+  height: 104px !important;
   min-height: 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
 }
 body .category.ttc-forum-card .ttc-forum-main .desc-texte {
@@ -257,96 +266,92 @@ body .category.ttc-forum-card .ttc-forum-main .desc-texte {
 }
 body .category.ttc-forum-card .ttc-forum-main .desc {
   box-sizing: border-box !important;
+  width: 100% !important;
   height: 104px !important;
   max-height: 104px !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
-  padding-right: 7px !important;
+  padding: 0 8px 0 0 !important;
   text-align: justify !important;
   line-height: 1.55 !important;
 }
 
-/* Partie droite : avatar et données du dernier message. */
-body .category.ttc-forum-card > .cat_p2 {
-  grid-area: lastpost !important;
-  display: flex !important;
-  align-items: stretch !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  height: auto !important;
-  min-width: 0 !important;
-  padding: 8px !important;
-  border: 1px solid color-mix(in srgb, var(--accent2) 70%, transparent) !important;
-  border-left: 0 !important;
-  border-radius: 0 8px 0 0 !important;
-  background: var(--mutedDark) !important;
-}
-body .category.ttc-forum-card .cat_p2 .forum_lastpost {
-  display: grid !important;
-  grid-template-columns: minmax(82px, 38%) minmax(0, 1fr) !important;
-  align-items: center !important;
-  align-content: center !important;
-  gap: 10px !important;
-  width: 100% !important;
-  height: auto !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  text-align: center !important;
-}
+/* Avatar placé dans sa propre colonne, à côté du dernier sujet. */
 body .category.ttc-forum-card .cat_p2 .forum_avatar {
+  grid-area: avatar !important;
+  display: block !important;
+  align-self: stretch !important;
+  justify-self: stretch !important;
   box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 112px !important;
-  height: 150px !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 150px !important;
+  margin: 0 !important;
   padding: 3px !important;
-  justify-self: center;
   overflow: hidden !important;
   border: 1px solid var(--accent2) !important;
-  border-radius: 9px !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+  background-color: var(--mutedDark) !important;
+  box-shadow: none !important;
 }
 body .category.ttc-forum-card .cat_p2 .forum_avatar img {
   display: block !important;
+  box-sizing: border-box !important;
   width: 100% !important;
   height: 100% !important;
+  min-height: 142px !important;
   object-fit: cover !important;
+  object-position: center !important;
   border-radius: 6px !important;
 }
+
+/* Dernier sujet, date et membre, dans la colonne la plus à droite. */
 body .category.ttc-forum-card .cat_p2 .lastpost_info {
-  display: block !important;
+  grid-area: lastpost !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
   min-width: 0 !important;
-  width: 100% !important;
+  min-height: 150px !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
   overflow-wrap: anywhere !important;
+  border: 1px solid var(--accent2) !important;
+  border-left: 0 !important;
+  border-radius: 0 8px 0 0 !important;
+  background: var(--mutedDark) !important;
   text-align: center !important;
   line-height: 1.45 !important;
 }
 body .category.ttc-forum-card .cat_p2 .lastpost_link {
-  display: block;
-  margin-bottom: 4px;
+  display: block !important;
+  margin: 0 0 5px !important;
 }
 
-/* La ligne basse est générée par les deux enfants du bloc natif forum_details.
-   display:contents les place dans la grille sans supprimer leurs variables. */
-body .category.ttc-forum-card > .forum_details {
-  display: contents !important;
-}
+/* Onglets sous la partie gauche ; statistiques sous la partie droite.
+   Si aucun sous-forum n'existe, la cellule reste vide sans casser la grille. */
 body .category.ttc-forum-card > .forum_details > #subforum {
   grid-area: subforums !important;
   display: flex !important;
-  align-items: center !important;
+  align-items: flex-start !important;
+  align-content: flex-start !important;
   flex-wrap: wrap !important;
   gap: 0 !important;
+  box-sizing: border-box !important;
   min-width: 0 !important;
+  min-height: 40px !important;
+  margin: 0 !important;
   padding: 0 8px !important;
-  border-top: 1px solid var(--accent2) !important;
-  background: var(--mutedDark) !important;
+  border: 1px solid var(--accent2) !important;
+  border-top: 0 !important;
   border-radius: 0 0 0 8px !important;
+  background: var(--mutedDark) !important;
 }
-html:root body .category.ttc-forum-card > .forum_details > #subforum a {
+body .category.ttc-forum-card > .forum_details > #subforum a {
   display: inline-block !important;
   margin: 0 !important;
   padding: 8px 12px !important;
@@ -357,8 +362,8 @@ html:root body .category.ttc-forum-card > .forum_details > #subforum a {
   text-decoration: none !important;
   transition: filter .2s ease, box-shadow .2s ease !important;
 }
-html:root html:root body .category.ttc-forum-card > .forum_details > #subforum a:hover {
-  filter: brightness(1.08);
+body .category.ttc-forum-card > .forum_details > #subforum a:hover {
+  filter: brightness(1.08) !important;
   box-shadow: 0 3px 8px rgba(0,0,0,.12) !important;
 }
 body .category.ttc-forum-card > .forum_details > .forum_stats {
@@ -366,37 +371,88 @@ body .category.ttc-forum-card > .forum_details > .forum_stats {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  float: none !important;
+  box-sizing: border-box !important;
   min-width: 0 !important;
+  min-height: 40px !important;
   margin: 0 !important;
   padding: 8px 5px !important;
-  border-top: 1px solid var(--accent2) !important;
-  background: var(--mutedDark) !important;
+  border: 1px solid var(--accent2) !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
   border-radius: 0 0 8px 0 !important;
+  background: var(--mutedDark) !important;
   text-align: center !important;
 }
 
-/* Le bandeau de catégorie reste directement collé au premier forum.
-   Les cartes suivantes gardent un espacement constant. */
-body .category.ttc-forum-card + .category.ttc-forum-card {
-  margin-top: 18px !important;
-}
-
-/* Écrans intermédiaires : le dernier message passe sous la partie principale. */
+/* Tablette : on conserve une lecture horizontale en deux rangées.
+   Mobile : les quatre éléments s'empilent sans débordement. */
 @media (max-width: 900px) {
   body .category.ttc-forum-card {
-    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-columns: minmax(130px, 32%) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(140px, auto) minmax(110px, auto) auto !important;
     grid-template-areas:
+      "illustration main"
+      "avatar lastpost"
+      "subforums stats" !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-illustration {
+    border-right: 0 !important;
+    border-radius: 8px 0 0 0 !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-main {
+    border-radius: 0 8px 0 0 !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .forum_avatar {
+    min-height: 110px !important;
+    border-right: 0 !important;
+    border-radius: 0 0 0 8px !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .forum_avatar img {
+    min-height: 102px !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .lastpost_info {
+    min-height: 110px !important;
+    border-left: 0 !important;
+    border-radius: 0 0 8px 0 !important;
+  }
+  body .category.ttc-forum-card > .forum_details > #subforum {
+    border-radius: 0 0 0 8px !important;
+  }
+  body .category.ttc-forum-card > .forum_details > .forum_stats {
+    border-radius: 0 0 8px 0 !important;
+  }
+}
+@media (max-width: 560px) {
+  body .category.ttc-forum-card {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    grid-template-areas:
+      "illustration"
       "main"
+      "avatar"
       "lastpost"
       "subforums"
       "stats" !important;
   }
-  body .category.ttc-forum-card > .cat_p1 {
+  body .category.ttc-forum-card .ttc-forum-illustration {
+    min-height: 165px !important;
+    border-right: 1px solid var(--accent2) !important;
     border-radius: 8px 8px 0 0 !important;
   }
-  body .category.ttc-forum-card > .cat_p2 {
-    border-left: 1px solid color-mix(in srgb, var(--accent2) 70%, transparent) !important;
+  body .category.ttc-forum-card .ttc-forum-main {
+    border: 1px solid var(--accent2) !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .forum_avatar {
+    min-height: 120px !important;
+    border: 1px solid var(--accent2) !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .lastpost_info {
+    min-height: 90px !important;
+    border: 1px solid var(--accent2) !important;
     border-top: 0 !important;
     border-radius: 0 !important;
   }
@@ -404,25 +460,10 @@ body .category.ttc-forum-card + .category.ttc-forum-card {
     border-radius: 0 !important;
   }
   body .category.ttc-forum-card > .forum_details > .forum_stats {
+    border-left: 1px solid var(--accent2) !important;
     border-radius: 0 0 8px 8px !important;
   }
 }
-@media (max-width: 560px) {
-  body .category.ttc-forum-card > .cat_p1 {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  body .ttc-forum-illustration {
-    min-height: 165px;
-  }
-  body .category.ttc-forum-card .cat_p2 .forum_lastpost {
-    grid-template-columns: 90px minmax(0, 1fr) !important;
-  }
-  body .category.ttc-forum-card .cat_p2 .forum_avatar {
-    height: 120px !important;
-  }
-}
 
-/* Attribution d'une image par forum : renseigner l'URL dans la règle correspondant
-   à son identifiant, par exemple :
-   .category.ttc-forum-card:has(.ttc-forum-main a[href*="/fID-"]) { --ttc-forum-image: url("https://..."); }
-*/
+/* Attribution d'une image : une règle par forum sera ajoutée une fois
+   les URLs d'illustration définies, sans toucher au template. */
