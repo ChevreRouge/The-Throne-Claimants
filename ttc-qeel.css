@@ -52,7 +52,7 @@
   margin: 3px 0 12px;
   text-align: center;
   color: var(--accent3);
-  font-size: 17px;
+  font-size: 27px;
   letter-spacing: 3px;
   opacity: 1;
 }
@@ -645,8 +645,8 @@
   -webkit-text-fill-color: var(--textColor) !important;
 }
 [data-color-scheme="dark"] .ttc-qeel h2 {
-  color: #8EB9FA !important;
-  -webkit-text-fill-color: #8EB9FA !important;
+  color: #ff5e5e !important;
+  -webkit-text-fill-color: #ff5e5e !important;
 }
 .ttc-qeel-welcome {
   background: color-mix(in srgb, var(--muted) 14%, var(--fond) 86%);
