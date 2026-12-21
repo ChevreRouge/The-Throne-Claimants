@@ -1315,20 +1315,3 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img.ttc-for
   }
 }
 
-
-/* TTC — Fond propre à la case illustration et révélation couleur au survol.
-   Le panneau texte conserve --mutedDark ; l'illustration utilise --forums.
-   Les dimensions et le cadrage validés de l'image ne sont pas modifiés. */
-@media (min-width: 901px) {
-  body .category.ttc-forum-card .ttc-forum-illustration::before {
-    background-color: var(--forums) !important;
-  }
-}
-body .category.ttc-forum-card .ttc-forum-illustration > img.ttc-forum-color-layer {
-  opacity: 0 !important;
-  transition: opacity .6s ease-in-out !important;
-}
-body .category.ttc-forum-card:hover .ttc-forum-illustration > img.ttc-forum-color-layer,
-body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img.ttc-forum-color-layer {
-  opacity: 1 !important;
-}
