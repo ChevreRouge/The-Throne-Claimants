@@ -1418,16 +1418,6 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration::before {
 }
 
 
-/* TTC — Teinte de fusion de l'illustration.
-   Le conteneur fournit le fond de référence à mix-blend-mode: luminosity :
-   la photo reprend ainsi la teinte du thème sans filtre monochrome artificiel. */
-body .category.ttc-forum-card .ttc-forum-illustration {
-  background-color: #dde9d9 !important;
-}
-html[data-color-scheme="dark"] body .category.ttc-forum-card .ttc-forum-illustration {
-  background-color: #152332 !important;
-}
-
 /* TTC — Surface métallisée continue sur toute la carte forum.
    Le fond de catégorie reste visible dans la bordure extérieure et la marge
    entre les deux cadres. Le pseudo-élément couvre toute la surface intérieure ;
@@ -1473,10 +1463,3 @@ body .category.ttc-forum-card .cat_p2 .lastpost_info {
 }
 
 
-/* TTC — Fond de référence final pour la fusion Luminosité en thème clair.
-   Placé après les neutralisations globales des fonds de panneaux pour rester prioritaire. */
-html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .ttc-forum-illustration {
-  background: #dde9d9 !important;
-  background-color: #dde9d9 !important;
-  background-image: none !important;
-}
