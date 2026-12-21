@@ -34,7 +34,7 @@
 <!-- END tablehead -->
 
 <!-- BEGIN forumrow -->
-<div class="category ttc-forum-card" data-forum-id="{catrow.forumrow.FORUM_ID}">
+<div class="category ttc-forum-card">
     <div class="cat_p1">
         <div class="ttc-forum-illustration" aria-hidden="true"></div>
         <div class="ttc-forum-main">
