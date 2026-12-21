@@ -1526,7 +1526,7 @@ body .cate_title > h2 {
    Ciblage direct par le nom de catégorie rendu dans index_box.
    La règle est volontairement plus spécifique que le fond générique
    de .cate_title et conserve la hauteur, le centrage et les deux thèmes. */
-body .cate_title[data-category="La Brochure" i] {
+body .cate_title[data-category*="Brochure" i] {
   background-color: var(--accent2) !important;
   background-image:
     linear-gradient(
