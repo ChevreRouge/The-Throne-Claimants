@@ -793,3 +793,14 @@ body .category.ttc-forum-card::after {
     0 0 0 1px rgba(255,255,255,.10) !important;
   pointer-events: none !important;
 }
+
+
+/* TTC — Illustration monochrome par fusion luminosité, couleurs au survol. */
+body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+  mix-blend-mode: luminosity !important;
+  transition: mix-blend-mode .4s ease, filter .4s ease !important;
+}
+body .category.ttc-forum-card:hover .ttc-forum-main .desc img:first-of-type {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+}
