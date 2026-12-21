@@ -631,3 +631,99 @@ html:root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a:
       rgba(0,0,0,.12) 100%
     ) !important;
 }
+
+
+/* =========================================================
+   TTC — AJUSTEMENTS DEMANDÉS
+   - Illustration sans cadre, couvrant toute la colonne gauche.
+   - Sous-forums sur une seule rangée, sans retour à la ligne.
+========================================================= */
+
+/* L'image est positionnée au-dessus de la zone d'illustration vide.
+   Elle remplit la colonne, sans bordure, marge ni encadrement interne. */
+body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+  position: absolute !important;
+  z-index: 4 !important;
+  left: 9px !important;
+  top: 9px !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 22% !important;
+  height: calc(100% - 18px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Le conteneur d'illustration ne rajoute aucun cadre autour de l'image. */
+body .category.ttc-forum-card .ttc-forum-illustration {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Les onglets occupent toute la largeur disponible et restent strictement
+   sur une seule ligne. En cas d'excès, le rail défile horizontalement. */
+body .ttc-forum-subforums {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: calc(100% - 16px) !important;
+  max-width: none !important;
+  margin: 0 8px 20px !important;
+  overflow: hidden !important;
+}
+body .ttc-forum-subforums #subforum {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+  scrollbar-width: thin;
+}
+body .ttc-forum-subforums #subforum a,
+body .ttc-forum-subforums #subforum a:link,
+body .ttc-forum-subforums #subforum a:visited {
+  display: block !important;
+  flex: 1 0 max-content !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+/* La colonne d'illustration change de largeur sur tablette :
+   l'image suit exactement la première colonne de la grille responsive. */
+@media (max-width: 900px) {
+  body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+    left: 9px !important;
+    top: 9px !important;
+    width: 32% !important;
+    height: calc(50% - 9px) !important;
+  }
+}
+@media (max-width: 560px) {
+  body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+    left: 9px !important;
+    top: 9px !important;
+    width: calc(100% - 18px) !important;
+    height: 147px !important;
+  }
+  body .ttc-forum-subforums {
+    width: calc(100% - 16px) !important;
+    max-width: none !important;
+  }
+}
