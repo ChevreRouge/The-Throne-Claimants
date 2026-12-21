@@ -61,12 +61,12 @@
                     class="lastpost_link">{catrow.forumrow.LATEST_TOPIC_NAME}</a><br />
                 <!-- END switch_topic_title -->
                 {catrow.forumrow.USER_LAST_POST}
+                <span class="forum_stats">{catrow.forumrow.TOPICS}&nbsp;{L_TOPICS}&nbsp; • &nbsp;{catrow.forumrow.POSTS}&nbsp;{L_POSTS}</span>
             </span>
         </div>
     </div>
     <div class="forum_details">
         <span id="subforum">{catrow.forumrow.L_LINKS}{catrow.forumrow.LINKS}</span>
-        <span class="forum_stats">{catrow.forumrow.TOPICS}&nbsp;{L_TOPICS}&nbsp; • &nbsp;{catrow.forumrow.POSTS}&nbsp;{L_POSTS}</span>
     </div>
 </div>
 <!-- END forumrow -->
