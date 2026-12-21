@@ -1506,9 +1506,11 @@ body .cate_title {
   padding: 0 20px !important;
 }
 body .cate_title h2 {
+  display: block !important;
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 !important;
+  text-align: center !important;
   font-size: clamp(30px, 4.9vw, 44px) !important;
   line-height: 1.1 !important;
 }
