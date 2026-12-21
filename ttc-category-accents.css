@@ -776,19 +776,11 @@ body .category.ttc-forum-card .ttc-forum-illustration {
 }
 
 
-/* Contour décoratif continu autour de toute la surface vert clair du forum.
-   Le trait suit le périmètre intérieur des quatre panneaux réunis,
-   sans ajouter de séparation ni modifier leurs dimensions. */
+/* Le cadre intérieur superposé est supprimé.
+   Le contour extérieur de .ttc-forum-card reste le seul cadre de la carte. */
 body .category.ttc-forum-card::after {
-  content: "" !important;
-  position: absolute !important;
-  z-index: 8 !important;
-  inset: 7px !important;
-  display: block !important;
-  border: 1px solid color-mix(in srgb, var(--accent2) 88%, #172719) !important;
-  border-radius: 12px !important;
-  box-shadow: none !important;
-  pointer-events: none !important;
+  content: none !important;
+  display: none !important;
 }
 
 
