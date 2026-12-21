@@ -22,8 +22,11 @@
   font-family: "Crimson Text", serif !important;
   color: var(--textColor) !important;
   -webkit-text-fill-color: currentColor !important;
-  background: none;
-  -webkit-background-clip: border-box;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
 }
 
 
