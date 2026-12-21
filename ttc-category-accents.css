@@ -151,9 +151,9 @@ body .cate_title {
   background: var(--accent2) !important;
 }
 body .cate_title + .category.ttc-forum-card {
-  margin-top: 18px !important;
-  border-top: 1px solid var(--accent2) !important;
-  border-radius: 12px !important;
+  margin-top: 0 !important;
+  border-top: 0 !important;
+  border-radius: 0 0 12px 12px !important;
 }
 
 /* La carte ne contient que les quatre panneaux de la ligne supérieure. */
@@ -179,7 +179,7 @@ body .category.ttc-forum-card {
   box-shadow: 0 4px 12px rgba(0,0,0,.10) !important;
   transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease !important;
 }
-body .cate_title + .category.ttc-forum-card { margin-top: 18px !important; }
+body .cate_title + .category.ttc-forum-card { margin-top: 0 !important; }
 body .category.ttc-forum-card:hover {
   border-color: color-mix(in srgb, var(--accent2) 68%, white) !important;
   box-shadow:
