@@ -1418,11 +1418,19 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration::before {
 }
 
 
-/* TTC — Fond métallisé uniforme à l'intérieur du cadre des cartes forum.
-   Les panneaux restent transparents afin de laisser apparaître une seule
-   surface continue, sans rupture entre illustration, description, avatar
-   et dernier message. Les couleurs sont définies par thème. */
-html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card {
+/* TTC — Fond métallisé limité à la surface intérieure du cadre.
+   La carte conserve la couleur de fond de catégorie sur sa bordure extérieure
+   et dans la marge de 6 px séparant les deux cadres. Le ::before porte seul
+   le dégradé métallisé continu derrière les quatre panneaux transparents. */
+body .category.ttc-forum-card {
+  background: var(--accent2) !important;
+}
+body .category.ttc-forum-card::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 7px !important;
+  display: block !important;
+  border-radius: 6px !important;
   background-color: #dde9d9 !important;
   background-image:
     linear-gradient(
@@ -1433,27 +1441,18 @@ html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card {
       rgba(255,255,255,.10) 66%,
       rgba(0,0,0,.11) 100%
     ) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
 }
-html:root[data-color-scheme="dark"] body .category.ttc-forum-card {
+html:root[data-color-scheme="dark"] body .category.ttc-forum-card::before {
   background-color: #1c2a3b !important;
-  background-image:
-    linear-gradient(
-      112deg,
-      rgba(255,255,255,.22) 0%,
-      rgba(255,255,255,.07) 18%,
-      rgba(0,0,0,.075) 43%,
-      rgba(255,255,255,.10) 66%,
-      rgba(0,0,0,.11) 100%
-    ) !important;
 }
-html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .ttc-forum-illustration,
-html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .ttc-forum-main,
-html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 .forum_avatar,
-html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 .lastpost_info,
-html:root[data-color-scheme="dark"] body .category.ttc-forum-card .ttc-forum-illustration,
-html:root[data-color-scheme="dark"] body .category.ttc-forum-card .ttc-forum-main,
-html:root[data-color-scheme="dark"] body .category.ttc-forum-card .cat_p2 .forum_avatar,
-html:root[data-color-scheme="dark"] body .category.ttc-forum-card .cat_p2 .lastpost_info {
+body .category.ttc-forum-card .ttc-forum-illustration,
+body .category.ttc-forum-card .ttc-forum-main,
+body .category.ttc-forum-card .cat_p2 .forum_avatar,
+body .category.ttc-forum-card .cat_p2 .lastpost_info {
+  position: relative !important;
+  z-index: 1 !important;
   background: transparent !important;
   box-shadow: none !important;
 }
