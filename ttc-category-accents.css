@@ -1068,3 +1068,47 @@ body .category.ttc-forum-card .cat_p2 .forum_avatar img {
     min-height: 120px !important;
   }
 }
+
+
+/* =========================================================
+   TTC — AJUSTEMENT FIN APRÈS RETOUR VISUEL
+   Carte desktop raccourcie de 8 px ; texte resserré sans couper sa dernière ligne.
+   L'illustration reste strictement à l'intérieur du contour sombre.
+========================================================= */
+@media (min-width: 901px) {
+  body .category.ttc-forum-card {
+    grid-template-rows: 136px !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-illustration,
+  body .category.ttc-forum-card .ttc-forum-main,
+  body .category.ttc-forum-card .cat_p2 .forum_avatar,
+  body .category.ttc-forum-card .cat_p2 .lastpost_info {
+    height: 136px !important;
+    min-height: 136px !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-main {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-main > .forumtitle {
+    margin-bottom: 4px !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-main > .description,
+  body .category.ttc-forum-card .ttc-forum-main .desc {
+    height: 84px !important;
+    max-height: 84px !important;
+    line-height: 1.28 !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+    left: 7px !important;
+    top: 7px !important;
+    width: calc(22% - 14px) !important;
+    height: calc(100% - 14px) !important;
+    border-radius: 7px 0 0 7px !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-illustration {
+    overflow: hidden !important;
+  }
+}
