@@ -179,7 +179,7 @@
   $("#qeel_members").html($("#qeel_members").html().replace("Nous avons", "").replace("membres enregistrés", "explorateurs"));
   $("#total_users").html(function(_, html) {
     return html
-      .replace(/^[\\s\\S]*?::\\s*/, "")
+      .replace(/^[\s\S]*?::\s*/, "")
       .replace("Enregistrés", "Explorateurs")
       .replace("Enregistré", "Explorateur")
       .replace("Invisibles", "Fantômes")
