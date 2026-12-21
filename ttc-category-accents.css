@@ -215,7 +215,8 @@ body .category.ttc-forum-card .ttc-forum-illustration {
   transition: background-blend-mode .35s ease, filter .35s ease !important;
 }
 body .category.ttc-forum-card:hover .ttc-forum-illustration {
-  background-image: var(--ttc-forum-image, linear-gradient(135deg, var(--mutedDark), var(--accent2))) !important;
+  background-color: var(--accent2) !important;
+  background-image: none !important;
   background-blend-mode: normal !important;
 }
 
