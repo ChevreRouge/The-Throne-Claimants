@@ -564,7 +564,7 @@
 .ttc-qeel-stats .ttc-qeel-event {
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid var(--muted);
+  border-top: 1px solid #C6A36B;
 }
 .ttc-qeel-event-button {
   position: relative;
