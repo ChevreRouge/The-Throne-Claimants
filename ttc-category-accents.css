@@ -1428,15 +1428,6 @@ html[data-color-scheme="dark"] body .category.ttc-forum-card .ttc-forum-illustra
   background-color: #152332 !important;
 }
 
-/* TTC — Priorité du fond de fusion en thème clair.
-   La remise à transparent des panneaux, plus haut dans la feuille, ne doit
-   pas annuler le fond de référence de l'image utilisée en fusion Luminosité. */
-html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .ttc-forum-illustration {
-  background: #dde9d9 !important;
-  background-color: #dde9d9 !important;
-  background-image: none !important;
-}
-
 /* TTC — Surface métallisée continue sur toute la carte forum.
    Le fond de catégorie reste visible dans la bordure extérieure et la marge
    entre les deux cadres. Le pseudo-élément couvre toute la surface intérieure ;
