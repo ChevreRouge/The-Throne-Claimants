@@ -1408,9 +1408,7 @@ body .category.ttc-forum-card .cat_p2 .forum_avatar:not(:has(img))::before {
 /* TTC — Aucun fond ne doit apparaître derrière l'illustration au survol
    d'une carte forum, quel que soit le thème. */
 body .category.ttc-forum-card:hover .ttc-forum-illustration,
-body .category.ttc-forum-card:focus-within .ttc-forum-illustration,
-body .category.ttc-forum-card:hover .ttc-forum-illustration::before,
-body .category.ttc-forum-card:focus-within .ttc-forum-illustration::before {
+body .category.ttc-forum-card:focus-within .ttc-forum-illustration {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -1462,4 +1460,35 @@ body .category.ttc-forum-card .cat_p2 .lastpost_info {
   box-shadow: none !important;
 }
 
-
+/* TTC — Fond de fusion strictement limité à la surface de la photo.
+   Ce pseudo-élément sert uniquement de support au mode luminosité de l'image :
+   ses dimensions épousent celles de l'image, sans teinter le conteneur ni ses marges. */
+body .category.ttc-forum-card .ttc-forum-illustration::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  background: #dde9d9 !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+html[data-color-scheme="dark"] body .category.ttc-forum-card .ttc-forum-illustration::before {
+  background: #152332 !important;
+}
+body .category.ttc-forum-card .ttc-forum-illustration > img {
+  z-index: 1 !important;
+}
+@media (min-width: 901px) {
+  body .category.ttc-forum-card .ttc-forum-illustration::before {
+    inset: auto !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100% - 20px) !important;
+    height: auto !important;
+    max-height: calc(100% - 20px) !important;
+    aspect-ratio: 16 / 10 !important;
+    border-radius: 4px !important;
+  }
+}
