@@ -567,9 +567,6 @@ body .category.ttc-forum-card .cat_p2 .forum_avatar {
 }
 body .category.ttc-forum-card:hover {
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.32),
-    inset 0 -1px 0 rgba(0,0,0,.22),
-    0 0 0 1px color-mix(in srgb, var(--accent2) 72%, transparent),
     0 0 14px color-mix(in srgb, var(--accent2) 48%, transparent),
     0 7px 16px rgba(0,0,0,.14) !important;
 }
@@ -782,9 +779,7 @@ body .category.ttc-forum-card::after {
   display: block !important;
   border: 1px solid color-mix(in srgb, var(--accent2) 88%, #172719) !important;
   border-radius: 8px !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.16),
-    0 0 0 1px rgba(255,255,255,.10) !important;
+  box-shadow: none !important;
   pointer-events: none !important;
 }
 
@@ -1238,7 +1233,7 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img {
     margin: auto !important;
     object-fit: cover !important;
     object-position: center !important;
-    border-radius: 4px !important;
+    border-radius: 12px !important;
   }
 }
 
