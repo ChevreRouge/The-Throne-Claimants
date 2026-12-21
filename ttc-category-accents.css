@@ -757,3 +757,21 @@ body .ttc-forum-subforums #subforum a:visited {
   max-width: none !important;
   white-space: nowrap !important;
 }
+
+
+/* Arrondir aussi le coin inférieur gauche de la case d'illustration
+   (la surface qui reste visible sous/derrière l'image). */
+body .category.ttc-forum-card .ttc-forum-illustration {
+  border-radius: 8px 0 0 8px !important;
+  overflow: hidden !important;
+}
+@media (max-width: 900px) {
+  body .category.ttc-forum-card .ttc-forum-illustration {
+    border-radius: 8px 0 0 0 !important;
+  }
+}
+@media (max-width: 560px) {
+  body .category.ttc-forum-card .ttc-forum-illustration {
+    border-radius: 8px 8px 0 0 !important;
+  }
+}
