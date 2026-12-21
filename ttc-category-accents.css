@@ -1493,23 +1493,28 @@ body .category.ttc-forum-card .ttc-forum-illustration > img {
   }
 }
 
-/* TTC — Bandeau de catégorie agrandi, sans modifier les cartes forum.
-   La largeur reste celle du conteneur existant ; seule la hauteur et
-   l'échelle du titre sont augmentées. */
+/* TTC — Bandeau de catégorie agrandi ; titre centré indépendamment
+   des flottants et positionnements hérités du thème Forumactif. */
 body .cate_title {
   box-sizing: border-box !important;
   height: 100px !important;
   min-height: 100px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  display: grid !important;
+  place-items: center !important;
+  text-align: center !important;
   padding: 0 20px !important;
 }
-body .cate_title h2 {
+body .cate_title > h2 {
   display: block !important;
-  width: 100% !important;
+  position: static !important;
+  float: none !important;
+  inset: auto !important;
+  transform: none !important;
+  justify-self: center !important;
+  width: max-content !important;
   max-width: 100% !important;
-  margin: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
   text-align: center !important;
   font-size: clamp(30px, 4.9vw, 44px) !important;
   line-height: 1.1 !important;
