@@ -28,7 +28,7 @@
 <!-- BEGIN catrow -->
 
 <!-- BEGIN tablehead -->
-<div class="cate_title">
+<div class="cate_title" data-category="{catrow.tablehead.L_FORUM}">
     <h2>{catrow.tablehead.L_FORUM}</h2>
 </div>
 <!-- END tablehead -->
@@ -75,31 +75,6 @@
 <!-- END tablefoot -->
 
 <!-- END catrow -->
-
-<!-- TTC — Appliquer l'illustration de fond uniquement à la catégorie « La Brochure ». -->
-<script>
-(function () {
-  document.querySelectorAll(".cate_title").forEach(function (title) {
-    var heading = title.querySelector("h2");
-    if (!heading) return;
-    var headingText = (heading.innerText || heading.textContent || "")
-      .replace(/\u00a0/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()
-      .toLocaleLowerCase("fr-FR");
-    if (headingText !== "la brochure" && !headingText.includes("la brochure")) return;
-    title.classList.add("ttc-brochure-category");
-    if (title.querySelector(".ttc-brochure-art")) return;
-    var image = document.createElement("img");
-    image.className = "ttc-brochure-art";
-    image.src = "https://i52.servimg.com/u/f52/20/60/71/02/test110.png";
-    image.alt = "";
-    image.setAttribute("aria-hidden", "true");
-    image.draggable = false;
-    title.insertBefore(image, heading);
-  });
-})();
-</script>
 
 <!-- TTC — Déplacer l'image de description dans sa case d'illustration dédiée. -->
 <script>
