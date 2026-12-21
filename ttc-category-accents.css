@@ -795,12 +795,19 @@ body .category.ttc-forum-card::after {
 }
 
 
-/* TTC — Illustration monochrome par fusion luminosité, couleurs au survol. */
+/* TTC — Passage progressif du monochrome à la couleur au survol.
+   Contrairement à mix-blend-mode, grayscale() est interpolable :
+   la couleur revient donc progressivement pendant la transition. */
 body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
-  mix-blend-mode: luminosity !important;
-  transition: mix-blend-mode .4s ease, filter .4s ease !important;
+  filter: grayscale(1) !important;
+  transition: filter .6s ease-in-out !important;
 }
-body .category.ttc-forum-card:hover .ttc-forum-main .desc img:first-of-type {
-  mix-blend-mode: normal !important;
-  filter: none !important;
+body .category.ttc-forum-card:hover .ttc-forum-main .desc img:first-of-type,
+body .category.ttc-forum-card:focus-within .ttc-forum-main .desc img:first-of-type {
+  filter: grayscale(0) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+    transition: none !important;
+  }
 }
