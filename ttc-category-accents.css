@@ -727,3 +727,33 @@ body .ttc-forum-subforums #subforum a:visited {
     max-width: none !important;
   }
 }
+
+
+/* =========================================================
+   TTC — FINITION : ARRONDI DE L'ILLUSTRATION ET ONGLET À TAILLE NATURELLE
+========================================================= */
+
+/* L'illustration épouse les coins gauches du cadre foncé du forum. */
+body .category.ttc-forum-card .ttc-forum-main .desc img:first-of-type {
+  border-radius: 8px 0 0 8px !important;
+  overflow: hidden !important;
+}
+
+/* Le rail reste sur une ligne, mais chaque onglet conserve sa largeur naturelle.
+   Il ne s'étire pas artificiellement pour remplir les espaces vides.
+   Si le total dépasse la largeur disponible, le rail défile horizontalement. */
+body .ttc-forum-subforums #subforum {
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+body .ttc-forum-subforums #subforum a,
+body .ttc-forum-subforums #subforum a:link,
+body .ttc-forum-subforums #subforum a:visited {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+}
