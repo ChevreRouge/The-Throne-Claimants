@@ -1328,20 +1328,16 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img.ttc-for
 }
 
 
-/* TTC — SUPPRESSION DES SÉPARATEURS INTERNES IMAGE / TEXTE / AVATAR */
-/* On conserve le contour décoratif global de la carte, mais on retire
-   les bordures latérales des panneaux qui créent les trois traits internes.
+/* TTC — SUPPRESSION DU CADRE INTÉRIEUR INCOMPLET
+   Les bordures des panneaux internes sont toutes retirées sur desktop/tablette.
+   Seul le contour extérieur de .ttc-forum-card reste visible.
    Les séparations horizontales du mode mobile restent inchangées. */
 @media (min-width: 561px) {
-  body .category.ttc-forum-card .ttc-forum-main {
-    border-left: 0 !important;
-  }
-  body .category.ttc-forum-card .cat_p2 .forum_avatar {
-    border-left: 0 !important;
-    border-right: 0 !important;
-  }
+  body .category.ttc-forum-card .ttc-forum-illustration,
+  body .category.ttc-forum-card .ttc-forum-main,
+  body .category.ttc-forum-card .cat_p2 .forum_avatar,
   body .category.ttc-forum-card .cat_p2 .lastpost_info {
-    border-left: 0 !important;
+    border: 0 !important;
   }
 }
 
