@@ -194,3 +194,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ces titres doivent être affichés en couleur unie, sans dégradé métallique, sans transparence typographique et sans ombre portée héritée des styles globaux.
 - Le titre « Bienvenue » conserve ses règles chromatiques propres au thème ; en thème clair, il utilise également #6f2b87.
 - Ces changements sont strictement limités au QEEL ; ne pas modifier les titres de la PA, des catégories, des forums ou des autres pages.
+
+14. TYPOGRAPHIE ET COULEURS DES TITRES DE LA PAGE D'ACCUEIL (PA)
+- Les titres de la PA qui utilisent actuellement le bleu en thème sombre ou le vert en thème clair adoptent la même palette que les titres de panneaux du QEEL : #ff5e5e en thème sombre et #6f2b87 en thème clair.
+- Le périmètre comprend les titres des panneaux (.ttc-panel > h2), les sous-titres des groupes d'acteurs (.ttc-actor-group h3) et le libellé des partenaires (.ttc-partners-label), uniquement dans #ttc-pa.
+- Ces titres doivent être affichés en couleur unie, sans dégradé métallique, sans transparence typographique et sans ombre portée héritée des styles globaux.
+- Les sous-titres secondaires, les éléments dorés, le titre de marque, la date, les séparateurs, les surfaces et tous les autres éléments de la PA conservent leurs styles actuels.
+- La correction doit être chargée après les feuilles CSS de la PA, des titres métalliques et de la palette claire afin de neutraliser leurs règles concurrentes sans modifier ces feuilles partagées ni le QEEL.
+- Ne pas modifier les titres des catégories, des forums, du QEEL ou des autres pages.
