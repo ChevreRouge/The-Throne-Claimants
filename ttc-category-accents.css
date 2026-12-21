@@ -1169,3 +1169,11 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img {
     border-radius: 8px 8px 0 0 !important;
   }
 }
+
+@media (max-width: 560px) {
+  /* L'image étant désormais dans sa propre rangée, le grand décalage
+     auparavant réservé à l'image absolue dans le texte n'est plus utile. */
+  body .category.ttc-forum-card .ttc-forum-main {
+    padding-top: 10px !important;
+  }
+}
