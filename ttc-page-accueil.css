@@ -21,10 +21,21 @@
   margin-bottom: 28px !important;
 }
 
-/* Le thème Forumactif peut aussi porter une ombre sur le contenu .mes-txt.
-   La neutraliser dans la seule enveloppe de la PA, quel que soit le thème. */
-.ttc-pa-host > .mes-txt {
+/* Neutralisation prioritaire de l'ombre portée de l'enveloppe Forumactif.
+   Le ciblage #main-content + .panel.introduction prime sur les règles génériques
+   du thème ; les pseudo-éléments sont couverts sans toucher aux enfants internes. */
+#main-content .panel.introduction.ttc-pa-host,
+#main-content .panel.introduction.ttc-pa-host::before,
+#main-content .panel.introduction.ttc-pa-host::after {
   box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+#main-content .panel.introduction.ttc-pa-host > .mes-txt {
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
 }
 
 #ttc-pa {
