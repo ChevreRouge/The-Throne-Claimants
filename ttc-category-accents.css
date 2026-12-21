@@ -1548,6 +1548,80 @@ body .cate_title[data-category*="Brochure" i] {
 }
 
 
+/* TTC — Images de fond des autres bandeaux de catégories.
+   Paramètres identiques à « La Brochure » ; seule l'image change. */
+body .cate_title[data-category*="Espace détente" i] {
+  background-color: var(--accent2) !important;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.07) 18%,
+      rgba(0,0,0,.075) 43%,
+      rgba(255,255,255,.10) 66%,
+      rgba(0,0,0,.11) 100%
+    ),
+    url("https://i52.servimg.com/u/f52/20/60/71/02/jeux10.png") !important;
+  background-blend-mode: soft-light, luminosity !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center center, center center !important;
+  background-size: 100% 100%, cover !important;
+}
+
+body .cate_title[data-category*="les consacrés" i] {
+  background-color: var(--accent2) !important;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.07) 18%,
+      rgba(0,0,0,.075) 43%,
+      rgba(255,255,255,.10) 66%,
+      rgba(0,0,0,.11) 100%
+    ),
+    url("https://i52.servimg.com/u/f52/20/60/71/02/les_pr10.png") !important;
+  background-blend-mode: soft-light, luminosity !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center center, center center !important;
+  background-size: 100% 100%, cover !important;
+}
+
+body .cate_title[data-category*="Les royaumes" i] {
+  background-color: var(--accent2) !important;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.07) 18%,
+      rgba(0,0,0,.075) 43%,
+      rgba(255,255,255,.10) 66%,
+      rgba(0,0,0,.11) 100%
+    ),
+    url("https://i52.servimg.com/u/f52/20/60/71/02/wes10.png") !important;
+  background-blend-mode: soft-light, luminosity !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center center, center center !important;
+  background-size: 100% 100%, cover !important;
+}
+
+body .cate_title[data-category*="autres contrées" i] {
+  background-color: var(--accent2) !important;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.07) 18%,
+      rgba(0,0,0,.075) 43%,
+      rgba(255,255,255,.10) 66%,
+      rgba(0,0,0,.11) 100%
+    ),
+    url("https://i52.servimg.com/u/f52/20/60/71/02/essos10.png") !important;
+  background-blend-mode: soft-light, luminosity !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center center, center center !important;
+  background-size: 100% 100%, cover !important;
+}
+
 /* TTC — Ombre portée discrète sur les images des cartes forum.
    Le léger retrait intérieur évite que l'ombre soit coupée par overflow:hidden.
    Sur desktop, les marges plus larges déjà définies sont conservées. */
