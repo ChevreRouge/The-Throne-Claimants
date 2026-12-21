@@ -76,6 +76,23 @@
 
 <!-- END catrow -->
 
+<!-- TTC — Déplacer l'image de description dans sa case d'illustration dédiée. -->
+<script>
+(function () {
+  document.querySelectorAll(".category.ttc-forum-card").forEach(function (card) {
+    var illustration = card.querySelector(".ttc-forum-illustration");
+    var description = card.querySelector(".ttc-forum-main .desc");
+    if (!illustration || !description || illustration.querySelector("img")) return;
+
+    var image = description.querySelector("img:first-of-type");
+    if (!image) return;
+
+    image.classList.add("ttc-forum-slot-image");
+    illustration.appendChild(image);
+  });
+})();
+</script>
+
 <!----------------------------------------------->
 <!-- BARRE DE GESTION -------------->
 
