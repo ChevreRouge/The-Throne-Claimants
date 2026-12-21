@@ -109,7 +109,7 @@ Ne pas fournir uniquement des liens vers des CSS externes si l'utilisateur doit 
 - Le système de bascule clair/sombre existe déjà et fonctionne ; ne pas le remplacer ni le refondre sans demande explicite.
 - Le travail immédiat concerne la finition et la cohérence des couleurs/styles existants, avant la création de nouvelles pages.
 - Les futures pages devront respecter les fondations visuelles et les deux palettes.
-- Les cartes forum conservent une surface intérieure métallisée continue sur toute leur zone de contenu, sans recouvrir la marge de fond de catégorie entre le cadre extérieur et le cadre intérieur. Couleur de base intérieure : #dde9d9 en thème clair et #152332 en thème sombre ; l'effet métallique doit rester clairement perceptible sur toute la surface, dans les deux thèmes.
+- Les cartes forum conservent une surface intérieure métallisée continue sur toute leur zone de contenu, sans recouvrir la marge de fond de catégorie entre le cadre extérieur et le cadre intérieur. Couleur de base intérieure : #dde9d9 en thème clair et #152332 en thème sombre. Réutiliser strictement le même dégradé métallique et les mêmes ombres que ceux déjà appliqués au bandeau .cate_title ; ne pas créer d'effet métallique distinct, de texture, de stries ou de couches supplémentaires.
 
 10. MISE À JOUR DU CAHIER DES CHARGES
 Toute règle nouvelle ou précision durable demandée par l'utilisateur doit être intégrée à ce document avant ou en même temps que la prochaine intervention de code.
