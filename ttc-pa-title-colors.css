@@ -1,0 +1,27 @@
+/* THE THRONE CLAIMANTS — Couleurs unies des titres de la page d'accueil.
+   Chargé après les feuilles de styles partagées pour neutraliser uniquement
+   les effets métalliques des titres internes à #ttc-pa. */
+
+html:root[data-color-scheme="dark"] #ttc-pa .ttc-panel > h2,
+html:root[data-color-scheme="dark"] #ttc-pa .ttc-actor-group h3,
+html:root[data-color-scheme="dark"] #ttc-pa .ttc-partners-label {
+  color: #ff5e5e !important;
+  -webkit-text-fill-color: #ff5e5e !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
+
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-panel > h2,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3,
+html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-partners-label {
+  color: #6f2b87 !important;
+  -webkit-text-fill-color: #6f2b87 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
