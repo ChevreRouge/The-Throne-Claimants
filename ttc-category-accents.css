@@ -1322,7 +1322,7 @@ body .category.ttc-forum-card .ttc-forum-illustration > img.ttc-forum-color-laye
   z-index: 2 !important;
   mix-blend-mode: normal !important;
   opacity: 0 !important;
-  transition: opacity .6s ease-in-out !important;
+  transition: opacity .4s ease-in-out !important;
   pointer-events: none !important;
 }
 body .category.ttc-forum-card:hover .ttc-forum-illustration > img.ttc-forum-color-layer,
@@ -1417,6 +1417,16 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration::before {
   box-shadow: none !important;
 }
 
+
+/* TTC — Teinte de fusion de l'illustration.
+   Le conteneur fournit le fond de référence à mix-blend-mode: luminosity :
+   la photo reprend ainsi la teinte du thème sans filtre monochrome artificiel. */
+body .category.ttc-forum-card .ttc-forum-illustration {
+  background-color: #dde9d9 !important;
+}
+html[data-color-scheme="dark"] body .category.ttc-forum-card .ttc-forum-illustration {
+  background-color: #152332 !important;
+}
 
 /* TTC — Surface métallisée continue sur toute la carte forum.
    Le fond de catégorie reste visible dans la bordure extérieure et la marge
