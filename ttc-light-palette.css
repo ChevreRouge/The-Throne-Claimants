@@ -165,7 +165,7 @@
 }
 
 
-:root:not([data-color-scheme="dark"]) .category .cat_p2 .forum_avatar {
+:root:not([data-color-scheme="dark"]) .category:not(.ttc-forum-card) .cat_p2 .forum_avatar {
   background-color: #D0B7DD !important;
   background-image:
     radial-gradient(
