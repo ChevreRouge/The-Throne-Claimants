@@ -29,3 +29,11 @@
   pointer-events: none;
   z-index: 5;
 }
+
+
+/* La bannière est déjà rendue par --header en arrière-plan.
+   L'image {LOGO} du template Forumactif la superposait et débordait du cadre,
+   donnant l'impression d'une bannière géante répétée. */
+#header > img {
+  display: none !important;
+}
