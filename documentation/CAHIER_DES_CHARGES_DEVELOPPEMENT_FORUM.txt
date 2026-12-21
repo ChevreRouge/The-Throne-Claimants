@@ -218,3 +218,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Neutraliser uniquement l'ombre du parent Forumactif qui contient directement la PA, en l'identifiant par sa structure réelle : `#main-content .panel.introduction:has(> .mes-txt > #ttc-pa)`.
 - Ne pas modifier la bordure, le fond, le cadre ni les ombres internes de `#ttc-pa`, ni les ombres des catégories, du QEEL ou des autres composants du forum.
 - Conserver les marges de `#ttc-pa` définies par la palette : elles ne sont pas la source de l'ombre diagnostiquée.
+
+17. IMAGES DE FOND DES BANDEAUX DE CATÉGORIES
+- Le bandeau de catégorie « La Brochure » sert de référence pour le traitement des images de fond des bandeaux de catégories.
+- Reproduire strictement les mêmes paramètres CSS que sur « La Brochure » : couleur de fond var(--accent2), même dégradé métallique superposé, background-blend-mode: soft-light, luminosity, background-repeat: no-repeat, background-position: center center et background-size: 100% 100%, cover.
+- Images à appliquer aux catégories qui n'en possèdent pas encore : « Espace détente » → https://i52.servimg.com/u/f52/20/60/71/02/jeux10.png ; « les consacrés » → https://i52.servimg.com/u/f52/20/60/71/02/les_pr10.png ; « Les royaumes » → https://i52.servimg.com/u/f52/20/60/71/02/wes10.png ; « autres contrées » → https://i52.servimg.com/u/f52/20/60/71/02/essos10.png.
+- Le ciblage se fait sur l'attribut data-category du bandeau .cate_title. Chaque image reste limitée à sa catégorie ; ne pas modifier les fonds des autres catégories ni les cartes de forum.
+- Conserver le bandeau « La Brochure » et son image actuels sans modification, ainsi que la hauteur, le centrage, les bordures, les ombres, la typographie et les comportements des thèmes clair/sombre et responsive.
