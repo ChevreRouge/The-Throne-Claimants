@@ -1,15 +1,23 @@
-/* QEEL — rétablir les deux couches de surface en thème sombre.
-   Les règles du thème clair sont volontairement conservées dans ttc-light-palette.css.
-   Ici, seuls le cadre extérieur du QEEL et l'enveloppe d'activité sont concernés. */
+/* QEEL — surfaces du thème sombre.
+   Les couleurs restent liées aux variables actives du thème sombre :
+   fond du thème, accent secondaire et accent de bordure. */
 
 html[data-color-scheme="dark"] body .ttc-qeel {
   background: var(--boxcol) !important;
   background-color: var(--boxcol) !important;
-  border-color: var(--accent3) !important;
+  border: 1px solid var(--accent3) !important;
 }
 
+/* Enveloppe des deux blocs d'activité. */
 html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-activity {
   background: color-mix(in srgb, var(--accent2) 32%, var(--boxcol) 68%) !important;
   background-color: color-mix(in srgb, var(--accent2) 32%, var(--boxcol) 68%) !important;
-  border-color: var(--accent3) !important;
+  border: 1px solid var(--accent3) !important;
+}
+
+/* Bandeau « Qui est en ligne ? » : même fond et même cadre que l'enveloppe d'activité. */
+html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-title {
+  background: color-mix(in srgb, var(--accent2) 32%, var(--boxcol) 68%) !important;
+  background-color: color-mix(in srgb, var(--accent2) 32%, var(--boxcol) 68%) !important;
+  border: 1px solid var(--accent3) !important;
 }
