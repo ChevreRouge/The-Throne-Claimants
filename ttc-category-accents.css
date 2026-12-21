@@ -1499,8 +1499,9 @@ body .cate_title {
   box-sizing: border-box !important;
   height: 100px !important;
   min-height: 100px !important;
-  display: grid !important;
-  place-items: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   text-align: center !important;
   padding: 0 20px !important;
 }
@@ -1510,10 +1511,11 @@ body .cate_title > h2 {
   float: none !important;
   inset: auto !important;
   transform: none !important;
-  justify-self: center !important;
+  flex: 0 0 auto !important;
+  align-self: center !important;
   width: max-content !important;
   max-width: 100% !important;
-  margin: 0 auto !important;
+  margin: 0 !important;
   padding: 0 !important;
   text-align: center !important;
   font-size: clamp(30px, 4.9vw, 44px) !important;
