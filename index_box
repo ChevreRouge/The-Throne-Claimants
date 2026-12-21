@@ -89,8 +89,7 @@
     if (!heading) return;
 
     var label = (heading.textContent || "")
-      .replace(/\\u00a0/g, " ")
-      .replace(/\\s+/g, " ")
+      .replaceAll(String.fromCharCode(160), " ")
       .trim()
       .toLocaleLowerCase("fr");
 
