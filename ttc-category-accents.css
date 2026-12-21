@@ -1180,56 +1180,71 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img {
 
 
 /* =========================================================
-   TTC — PROPORTIONS DES DEUX IMAGES SELON LA RÉFÉRENCE
-   Illustration forum : paysage 16:10.
-   Avatar dernier posteur : carré, centré dans sa colonne.
-   Desktop uniquement ; le responsive conserve sa disposition propre.
+   TTC — PROPORTIONS DES IMAGES SELON LA RÉFÉRENCE VISUELLE
+   Illustration : paysage, avec une marge régulière dans sa case.
+   Avatar : portrait vertical, centré dans sa colonne étroite.
+   Desktop uniquement ; la disposition responsive reste inchangée.
 ========================================================= */
 @media (min-width: 901px) {
   body .category.ttc-forum-card .ttc-forum-illustration {
-    width: 100% !important;
-    height: auto !important;
+    position: relative !important;
+    width: auto !important;
+    height: 136px !important;
     min-height: 0 !important;
     max-height: 136px !important;
-    aspect-ratio: 16 / 10 !important;
-    align-self: center !important;
+    aspect-ratio: auto !important;
+    align-self: stretch !important;
     justify-self: stretch !important;
     overflow: hidden !important;
+    border-radius: 8px 0 0 8px !important;
   }
   body .category.ttc-forum-card .ttc-forum-illustration > img {
     position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
+    inset: auto !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100% - 20px) !important;
+    height: auto !important;
     min-width: 0 !important;
     min-height: 0 !important;
     max-width: none !important;
-    max-height: none !important;
+    max-height: calc(100% - 20px) !important;
+    aspect-ratio: 16 / 10 !important;
     object-fit: cover !important;
     object-position: center !important;
+    border-radius: 4px !important;
   }
+
   body .category.ttc-forum-card .cat_p2 .forum_avatar {
-    width: 100% !important;
-    height: auto !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    height: 136px !important;
     min-height: 0 !important;
     max-height: 136px !important;
-    aspect-ratio: 1 / 1 !important;
-    align-self: center !important;
+    aspect-ratio: auto !important;
+    align-self: stretch !important;
     justify-self: stretch !important;
-    padding: 3px !important;
+    padding: 0 !important;
     overflow: hidden !important;
   }
   body .category.ttc-forum-card .cat_p2 .forum_avatar img {
-    position: absolute !important;
-    inset: 3px !important;
-    width: calc(100% - 6px) !important;
-    height: calc(100% - 6px) !important;
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: calc(100% - 8px) !important;
     min-width: 0 !important;
     min-height: 0 !important;
     max-width: none !important;
     max-height: none !important;
+    margin: auto !important;
     object-fit: cover !important;
     object-position: center !important;
+    border-radius: 4px !important;
   }
 }
 
