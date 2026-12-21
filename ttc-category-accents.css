@@ -1523,53 +1523,23 @@ body .cate_title > h2 {
 }
 
 
-/* TTC — Illustration de fond réservée à la catégorie « La Brochure ».
-   L'image N&B fournit uniquement la luminosité ; la teinte vient de
-   --accent2 et le reflet reprend le dégradé métallique des bandeaux. */
-body .cate_title.ttc-brochure-category {
-  position: relative !important;
-  isolation: isolate !important;
-  overflow: hidden !important;
+/* TTC — Image monochrome métallisée du bandeau « La Brochure ».
+   La variable --accent2 fournit la teinte propre à chaque thème.
+   Le reflet reprend exactement le dégradé métallique standard des catégories. */
+body .cate_title[data-category="La Brochure" i] {
   background-color: var(--accent2) !important;
-}
-body .cate_title.ttc-brochure-category > .ttc-brochure-art {
-  position: absolute !important;
-  z-index: 0 !important;
-  inset: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  object-fit: cover !important;
-  object-position: center 50% !important;
-  mix-blend-mode: luminosity !important;
-  opacity: 1 !important;
-  pointer-events: none !important;
-}
-body .cate_title.ttc-brochure-category::after {
-  content: "" !important;
-  position: absolute !important;
-  z-index: 1 !important;
-  inset: 0 !important;
-  display: block !important;
   background-image:
     linear-gradient(
       112deg,
-      rgba(255,255,255,.105) 0%,
-      rgba(255,255,255,.025) 24%,
-      rgba(0,0,0,.085) 51%,
-      rgba(255,255,255,.045) 76%,
-      rgba(0,0,0,.075) 100%
-    ) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.16),
-    inset 0 -1px 0 rgba(0,0,0,.20) !important;
-  mix-blend-mode: soft-light !important;
-  opacity: .9 !important;
-  pointer-events: none !important;
-}
-body .cate_title.ttc-brochure-category > h2 {
-  position: relative !important;
-  z-index: 2 !important;
+      rgba(255, 255, 255, .105) 0%,
+      rgba(255, 255, 255, .025) 24%,
+      rgba(0, 0, 0, .085) 51%,
+      rgba(255, 255, 255, .045) 76%,
+      rgba(0, 0, 0, .075) 100%
+    ),
+    url("https://i52.servimg.com/u/f52/20/60/71/02/test110.png") !important;
+  background-blend-mode: soft-light, luminosity !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center center, center center !important;
+  background-size: cover, cover !important;
 }
