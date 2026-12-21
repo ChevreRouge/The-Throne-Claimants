@@ -166,7 +166,7 @@
 
 
 :root:not([data-color-scheme="dark"]) .category:not(.ttc-forum-card) .cat_p2 .forum_avatar {
-  background-color: transparent !important;
+  background-color: #D0B7DD !important;
   background-image:
     radial-gradient(
       ellipse 10px 8px at 50% 0%,
@@ -585,7 +585,7 @@ html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 
    Reprend exactement le motif mauve des avatars de la palette claire.
    Le thème sombre conserve son motif rouge défini dans ttc-category-accents.css. */
 :root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 .forum_avatar:not(:has(img))::before {
-  background-color: transparent !important;
+  background-color: #D0B7DD !important;
   background-image:
     radial-gradient(
       ellipse 10px 8px at 50% 0%,
