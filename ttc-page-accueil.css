@@ -47,6 +47,13 @@
   display: none !important;
 }
 
+/* La palette applique une marge basse négative à #ttc-pa dans les deux thèmes.
+   Elle faisait remonter le bloc suivant sous le fond de la PA.
+   L'espacement après la PA reste porté par .ttc-pa-host. */
+#main-content .panel.introduction.ttc-pa-host #ttc-pa {
+  margin-bottom: 0 !important;
+}
+
 #ttc-pa {
   --pa-bg: var(--bg2, #0A0610);
   --pa-panel: var(--bg1, #241A36);
