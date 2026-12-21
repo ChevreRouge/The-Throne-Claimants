@@ -1,24 +1,33 @@
-/* QEEL — cadres et fonds du thème sombre.
-   Reprise stricte des couleurs définies dans CSS principal :
-   --boxcol (#2E0000), --fond (#1A0000), --muted (#2F0000).
-   Aucun accent doré ou bleu n'est ajouté aux surfaces. */
+/* QEEL — surfaces du thème sombre.
+   Les deux fonds demandés utilisent exactement #280000.
+   Le titre reprend le dégradé or métallique commun aux grands titres du forum. */
 
 html[data-color-scheme="dark"] body .ttc-qeel {
-  background: var(--boxcol) !important;
-  background-color: var(--boxcol) !important;
+  background: #280000 !important;
+  background-color: #280000 !important;
   border: 1px solid var(--muted) !important;
 }
 
-/* Enveloppe des deux blocs d'activité : voile discret déjà utilisé dans le QEEL. */
+/* Fond qui englobe les membres actuellement en ligne et les connexions récentes. */
 html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-activity {
-  background: rgba(255, 255, 255, 0.035) !important;
-  background-color: rgba(255, 255, 255, 0.035) !important;
+  background: #280000 !important;
+  background-color: #280000 !important;
   border: 1px solid var(--muted) !important;
 }
 
-/* Bandeau « Qui est en ligne ? » : fond sombre du thème et cadre assorti. */
+/* Bandeau « Qui est en ligne ? » : fond #280000 et lettrage or métallique identique aux grands titres. */
 html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-title {
-  background: var(--fond) !important;
-  background-color: var(--fond) !important;
+  background-image:
+    var(--ttc-title-gold-gradient),
+    linear-gradient(#280000, #280000) !important;
+  background-clip: text, padding-box !important;
+  -webkit-background-clip: text, padding-box !important;
+  background-color: #280000 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
   border: 1px solid var(--muted) !important;
+  text-shadow:
+    0 1px 0 rgba(75, 48, 12, .38),
+    0 -1px 0 rgba(255, 250, 220, .30),
+    0 0 8px rgba(238, 198, 108, .24) !important;
 }
