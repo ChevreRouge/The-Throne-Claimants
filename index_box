@@ -68,8 +68,6 @@
     </div>
 </div>
 
-<!-- BEGIN switch_forum_link -->
-<!-- END switch_forum_link -->
 
 <div class="ttc-forum-subforums">
     <span id="subforum">{catrow.forumrow.L_LINKS}{catrow.forumrow.LINKS}</span>
