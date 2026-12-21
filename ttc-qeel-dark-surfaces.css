@@ -16,17 +16,28 @@ html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-activity {
   border: 1px solid var(--muted) !important;
 }
 
-/* Bandeau « Qui est en ligne ? » : même fond que « Stats & Events », lettrage or métallique. */
-html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-title {
-  background-image:
-    var(--ttc-title-gold-gradient),
-    linear-gradient(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12)) !important;
-  background-clip: text, padding-box !important;
-  -webkit-background-clip: text, padding-box !important;
-  background-color: rgba(0, 0, 0, 0.12) !important;
+/* Bandeau « Qui est en ligne ? ».
+   Le fond est porté par le lien ; le dégradé métallique est porté séparément
+   par le texte pour éviter que le background-clip:text masque le fond du bandeau. */
+html[data-color-scheme="dark"] body .ttc-qeel a.ttc-qeel-title,
+html[data-color-scheme="dark"] body .ttc-qeel a.ttc-qeel-title:link,
+html[data-color-scheme="dark"] body .ttc-qeel a.ttc-qeel-title:visited,
+html[data-color-scheme="dark"] body .ttc-qeel a.ttc-qeel-title:hover,
+html[data-color-scheme="dark"] body .ttc-qeel a.ttc-qeel-title:focus {
+  background: rgba(0, 0, 0, 0.12) !important;
+  background-image: none !important;
+  color: var(--accent3) !important;
+  -webkit-text-fill-color: var(--accent3) !important;
+  border: 1px solid var(--muted) !important;
+  text-shadow: none !important;
+}
+
+html[data-color-scheme="dark"] body .ttc-qeel .ttc-qeel-title-text {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  border: 1px solid var(--muted) !important;
   text-shadow:
     0 1px 0 rgba(75, 48, 12, .38),
     0 -1px 0 rgba(255, 250, 220, .30),
