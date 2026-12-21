@@ -1410,3 +1410,15 @@ body .category.ttc-forum-card .cat_p2 .forum_avatar:not(:has(img))::before {
     border-radius: 12px !important;
   }
 }
+
+/* TTC — Aucun fond ne doit apparaître derrière l'illustration au survol
+   d'une carte forum, quel que soit le thème. */
+body .category.ttc-forum-card:hover .ttc-forum-illustration,
+body .category.ttc-forum-card:focus-within .ttc-forum-illustration,
+body .category.ttc-forum-card:hover .ttc-forum-illustration::before,
+body .category.ttc-forum-card:focus-within .ttc-forum-illustration::before {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
