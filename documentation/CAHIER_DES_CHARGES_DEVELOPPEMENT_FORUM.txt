@@ -212,6 +212,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 
 16. SUPPRESSION DE L'OMBRE SOUS LA PAGE D'ACCUEIL (PA)
-- Aucune ombre portée ne doit apparaître sous le bloc global de la PA, en thème clair comme en thème sombre.
-- Neutraliser l'ombre sur l'enveloppe Forumactif `.ttc-pa-host` et sur son conteneur de contenu direct `.mes-txt`, sans modifier les ombres internes voulues des portraits, boutons ou autres éléments de la PA.
-- La correction reste strictement limitée à l'enveloppe de la PA ; ne pas modifier les ombres des autres panneaux, pages ou composants du forum.
+- Aucune ombre portée ne doit apparaître sous le bloc global de la PA ni dans l'espace qui le sépare du bloc suivant, en thème clair comme en thème sombre.
+- La cible est l'enveloppe Forumactif rendue par `.panel.introduction.ttc-pa-host`, pas les cartes, catégories ou panneaux internes qui suivent la PA.
+- Neutraliser les ombres et filtres d'ombre éventuels sur l'enveloppe de la PA, ses pseudo-éléments propres et son conteneur de contenu direct `.mes-txt`, avec une spécificité suffisante pour primer sur les styles génériques Forumactif.
+- Ne pas supprimer les ombres internes voulues des portraits, boutons ou autres éléments de la PA ; ne pas modifier les ombres des catégories, du QEEL ou des autres composants du forum.
