@@ -168,7 +168,7 @@ body .category.ttc-forum-card {
   grid-template-rows: minmax(150px, auto) auto !important;
   grid-template-areas:
     "illustration main avatar lastpost"
-    "subforums subforums stats stats" !important;
+    "subforums subforums . lastpost" !important;
   align-items: stretch !important;
   gap: 0 !important;
   box-sizing: border-box !important;
@@ -316,13 +316,14 @@ body .category.ttc-forum-card .cat_p2 .lastpost_info {
   justify-content: center !important;
   box-sizing: border-box !important;
   min-width: 0 !important;
-  min-height: 150px !important;
+  min-height: 190px !important;
+  height: 100% !important;
   margin: 0 !important;
-  padding: 8px 10px !important;
+  padding: 12px 10px !important;
   overflow-wrap: anywhere !important;
   border: 1px solid var(--accent2) !important;
   border-left: 0 !important;
-  border-radius: 0 8px 0 0 !important;
+  border-radius: 0 8px 8px 0 !important;
   background: var(--mutedDark) !important;
   text-align: center !important;
   line-height: 1.45 !important;
@@ -330,6 +331,17 @@ body .category.ttc-forum-card .cat_p2 .lastpost_info {
 body .category.ttc-forum-card .cat_p2 .lastpost_link {
   display: block !important;
   margin: 0 0 5px !important;
+}
+body .category.ttc-forum-card .cat_p2 .forum_stats {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 12px 0 0 !important;
+  padding: 9px 2px 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--accent2) 55%, transparent) !important;
+  font-size: .92em !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
 }
 
 /* Onglets sous la partie gauche ; statistiques sous la partie droite.
@@ -366,23 +378,7 @@ body .category.ttc-forum-card > .forum_details > #subforum a:hover {
   filter: brightness(1.08) !important;
   box-shadow: 0 3px 8px rgba(0,0,0,.12) !important;
 }
-body .category.ttc-forum-card > .forum_details > .forum_stats {
-  grid-area: stats !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  min-width: 0 !important;
-  min-height: 40px !important;
-  margin: 0 !important;
-  padding: 8px 5px !important;
-  border: 1px solid var(--accent2) !important;
-  border-top: 0 !important;
-  border-left: 0 !important;
-  border-radius: 0 0 8px 0 !important;
-  background: var(--mutedDark) !important;
-  text-align: center !important;
-}
+/* Les statistiques sont désormais intégrées sous la dernière réponse. */
 
 /* Tablette : on conserve une lecture horizontale en deux rangées.
    Mobile : les quatre éléments s'empilent sans débordement. */
@@ -393,7 +389,7 @@ body .category.ttc-forum-card > .forum_details > .forum_stats {
     grid-template-areas:
       "illustration main"
       "avatar lastpost"
-      "subforums stats" !important;
+      "subforums lastpost" !important;
   }
   body .category.ttc-forum-card .ttc-forum-illustration {
     border-right: 0 !important;
@@ -411,15 +407,13 @@ body .category.ttc-forum-card > .forum_details > .forum_stats {
     min-height: 102px !important;
   }
   body .category.ttc-forum-card .cat_p2 .lastpost_info {
-    min-height: 110px !important;
+    grid-row: 2 / 4 !important;
+    min-height: 150px !important;
     border-left: 0 !important;
     border-radius: 0 0 8px 0 !important;
   }
   body .category.ttc-forum-card > .forum_details > #subforum {
     border-radius: 0 0 0 8px !important;
-  }
-  body .category.ttc-forum-card > .forum_details > .forum_stats {
-    border-radius: 0 0 8px 0 !important;
   }
 }
 @media (max-width: 560px) {
@@ -431,8 +425,7 @@ body .category.ttc-forum-card > .forum_details > .forum_stats {
       "main"
       "avatar"
       "lastpost"
-      "subforums"
-      "stats" !important;
+      "subforums" !important;
   }
   body .category.ttc-forum-card .ttc-forum-illustration {
     min-height: 165px !important;
@@ -451,17 +444,14 @@ body .category.ttc-forum-card > .forum_details > .forum_stats {
     border-radius: 0 !important;
   }
   body .category.ttc-forum-card .cat_p2 .lastpost_info {
-    min-height: 90px !important;
+    grid-row: auto !important;
+    min-height: 120px !important;
     border: 1px solid var(--accent2) !important;
     border-top: 0 !important;
     border-radius: 0 !important;
   }
   body .category.ttc-forum-card > .forum_details > #subforum {
     border-radius: 0 !important;
-  }
-  body .category.ttc-forum-card > .forum_details > .forum_stats {
-    border-left: 1px solid var(--accent2) !important;
-    border-radius: 0 0 8px 8px !important;
   }
 }
 
