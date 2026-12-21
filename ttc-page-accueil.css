@@ -21,6 +21,12 @@
   margin-bottom: 28px !important;
 }
 
+/* Le thème Forumactif peut aussi porter une ombre sur le contenu .mes-txt.
+   La neutraliser dans la seule enveloppe de la PA, quel que soit le thème. */
+.ttc-pa-host > .mes-txt {
+  box-shadow: none !important;
+}
+
 #ttc-pa {
   --pa-bg: var(--bg2, #0A0610);
   --pa-panel: var(--bg1, #241A36);
