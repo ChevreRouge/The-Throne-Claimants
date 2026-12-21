@@ -626,8 +626,16 @@ html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 
 
 
 
-/* QEEL — titres des panneaux en violet, thème clair uniquement. */
-html:root:not([data-color-scheme="dark"]) body .ttc-qeel h2 {
+/* QEEL — titres violets unis, thème clair uniquement.
+   Spécificité alignée sur les règles de palette des panneaux et crédits. */
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-panel h2,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-credits h2,
+html:root:not([data-color-scheme="dark"]) body .ttc-qeel .ttc-qeel-welcome-subtitle {
   color: #6f2b87 !important;
   -webkit-text-fill-color: #6f2b87 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
 }
