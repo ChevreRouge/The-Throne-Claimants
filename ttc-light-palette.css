@@ -166,7 +166,7 @@
 
 
 :root:not([data-color-scheme="dark"]) .category:not(.ttc-forum-card) .cat_p2 .forum_avatar {
-  background-color: #D0B7DD !important;
+  background-color: transparent !important;
   background-image:
     radial-gradient(
       ellipse 10px 8px at 50% 0%,
@@ -190,8 +190,8 @@
       rgba(255, 255, 255, .08) 42%,
       rgba(73, 43, 91, .18) 100%
     ) !important;
-  background-size: 16px 12px, 16px 12px, 100% 100% !important;
-  background-position: 0 0, 8px 6px, 0 0 !important;
+  background-size: 19px 10.5px, 19px 10.5px, 100% 100% !important;
+  background-position: 0 0, 9.5px 5.25px, 0 0 !important;
   box-shadow:
     inset 0 2px 2px rgba(254, 250, 255, .72),
     inset 0 -2px 3px rgba(73, 43, 91, .34),
@@ -575,7 +575,7 @@ html:not([data-color-scheme="dark"]) body #page-footer #bottom.links_bar > .righ
    Reprend exactement le motif mauve des avatars de la palette claire.
    Le thème sombre conserve son motif rouge défini dans ttc-category-accents.css. */
 :root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .cat_p2 .forum_avatar:not(:has(img))::before {
-  background-color: #D0B7DD !important;
+  background-color: transparent !important;
   background-image:
     radial-gradient(
       ellipse 10px 8px at 50% 0%,
@@ -599,8 +599,8 @@ html:not([data-color-scheme="dark"]) body #page-footer #bottom.links_bar > .righ
       rgba(255, 255, 255, .08) 42%,
       rgba(73, 43, 91, .18) 100%
     ) !important;
-  background-size: 16px 12px, 16px 12px, 100% 100% !important;
-  background-position: 0 0, 8px 6px, 0 0 !important;
+  background-size: 19px 10.5px, 19px 10.5px, 100% 100% !important;
+  background-position: 0 0, 9.5px 5.25px, 0 0 !important;
   background-repeat: repeat, repeat, no-repeat !important;
   box-shadow:
     inset 0 2px 2px rgba(254, 250, 255, .72),
