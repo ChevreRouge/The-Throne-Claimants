@@ -186,3 +186,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Vérifier explicitement, avant et après, les effets de chaque règle concernée sur les thèmes clair et sombre, les breakpoints responsive, les états interactifs et les pages/composants réutilisant ces règles. Effectuer les contrôles syntaxiques et automatisables disponibles et conserver la liste exacte des contrôles exécutés.
 - Si l'outil ou l'accès disponible ne permet pas d'inventorier ou de lire l'intégralité du dépôt, le signaler clairement. Ne jamais prétendre avoir vérifié chaque fichier ou chaque ligne ; ne pas présenter un audit partiel comme exhaustif. Dans ce cas, limiter les affirmations à ce qui a réellement été consulté et suspendre toute correction dont la fiabilité dépend des fichiers non accessibles.
 - Après la mise à jour de ce cahier des charges, relire le document entier et vérifier que la nouvelle règle ne contredit pas les procédures existantes. Cette exigence d'audit exhaustif s'ajoute à toutes les autres règles et ne les remplace pas.
+
+
+13. TYPOGRAPHIE ET COULEURS DES TITRES DU QEEL
+- Le titre « Bienvenue » du QEEL est agrandi de 10 px par rapport à sa taille de référence de 17 px, soit 27 px, dans les thèmes clair et sombre.
+- Les titres de type h2 du QEEL utilisent #6f2b87 en thème clair et #ff5e5e en thème sombre.
+- Ces changements sont strictement limités au QEEL ; ne pas modifier les titres de la PA, des catégories, des forums ou des autres pages.
