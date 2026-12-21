@@ -22,7 +22,7 @@
 }
 
 /* Neutralisation prioritaire de l'ombre portée de l'enveloppe Forumactif.
-   Le ciblage #main-content + .panel.introduction prime sur les règles génériques
+   Le ciblage depuis #main-content renforce la spécificité face aux règles génériques
    du thème ; les pseudo-éléments sont couverts sans toucher aux enfants internes. */
 #main-content .panel.introduction.ttc-pa-host,
 #main-content .panel.introduction.ttc-pa-host::before,
