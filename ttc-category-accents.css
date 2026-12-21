@@ -1255,8 +1255,8 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img {
     content: "" !important;
     position: absolute !important;
     z-index: 0 !important;
-    inset: 1px 0 1px 1px !important;
-    border-radius: 7px 0 0 7px !important;
+    inset: 2px 0 2px 2px !important;
+    border-radius: 6px 0 0 6px !important;
     background-color: var(--mutedDark) !important;
     background-image:
       linear-gradient(
