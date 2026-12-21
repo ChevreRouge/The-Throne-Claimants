@@ -76,6 +76,39 @@
 
 <!-- END catrow -->
 
+<!-- TTC — Appliquer directement l'image au bandeau « La Brochure ».
+     Le ciblage se fait sur le texte réellement rendu par le titre Forumactif,
+     sans dépendre d'un attribut de template ou d'un sélecteur CSS indirect. -->
+<script>
+(function () {
+  var imageUrl = "https://i52.servimg.com/u/f52/20/60/71/02/test110.png";
+  var metallic = "linear-gradient(112deg, rgba(255,255,255,.105) 0%, rgba(255,255,255,.025) 24%, rgba(0,0,0,.085) 51%, rgba(255,255,255,.045) 76%, rgba(0,0,0,.075) 100%)";
+
+  document.querySelectorAll(".cate_title").forEach(function (title) {
+    var heading = title.querySelector("h2");
+    if (!heading) return;
+
+    var label = (heading.textContent || "")
+      .replace(/\\u00a0/g, " ")
+      .replace(/\\s+/g, " ")
+      .trim()
+      .toLocaleLowerCase("fr");
+
+    if (label !== "la brochure") return;
+
+    title.classList.add("ttc-brochure-category");
+    title.style.setProperty("background-color", "var(--accent2)", "important");
+    title.style.setProperty("background-image", metallic + ', url("' + imageUrl + '")', "important");
+    title.style.setProperty("background-blend-mode", "soft-light, luminosity", "important");
+    title.style.setProperty("background-repeat", "no-repeat, no-repeat", "important");
+    title.style.setProperty("background-position", "center center, center center", "important");
+    title.style.setProperty("background-size", "100% 100%, cover", "important");
+  });
+})();
+</script>
+
+
+
 <!-- TTC — Déplacer l'image de description dans sa case d'illustration dédiée. -->
 <script>
 (function () {
