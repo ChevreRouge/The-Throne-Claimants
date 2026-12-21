@@ -202,3 +202,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les sous-titres secondaires, les éléments dorés, le titre de marque, la date, les séparateurs, les surfaces et tous les autres éléments de la PA conservent leurs styles actuels.
 - La correction doit être chargée après les feuilles CSS de la PA, des titres métalliques et de la palette claire afin de neutraliser leurs règles concurrentes sans modifier ces feuilles partagées ni le QEEL.
 - Ne pas modifier les titres des catégories, des forums, du QEEL ou des autres pages.
+
+
+15. LIBELLÉS DES COMPTEURS DU QEEL
+- Dans le compteur d'activité du QEEL, les membres enregistrés actuellement en ligne sont désignés par « Explorateur(s) », en cohérence avec la statistique générale des explorateurs.
+- Ne pas afficher en plus le total global des utilisateurs en ligne sous un libellé distinct : ce total est redondant avec le détail des personnes connectées.
+- Conserver les compteurs distincts des utilisateurs invisibles (« Fantôme(s) ») et des invités (« Visiteur(s) »).
+- Ne pas modifier les statistiques générales du panneau « Stats & Events », ni les autres textes ou éléments du QEEL.
