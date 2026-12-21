@@ -190,5 +190,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 13. TYPOGRAPHIE ET COULEURS DES TITRES DU QEEL
 - Le titre « Bienvenue » du QEEL est agrandi de 10 px par rapport à sa taille de référence de 17 px, soit 27 px, dans les thèmes clair et sombre.
-- Les titres de type h2 du QEEL utilisent #6f2b87 en thème clair et #ff5e5e en thème sombre.
+- Les titres de panneaux et de crédits du QEEL utilisent #6f2b87 en thème clair et #ff5e5e en thème sombre.
+- Ces titres doivent être affichés en couleur unie, sans dégradé métallique, sans transparence typographique et sans ombre portée héritée des styles globaux.
+- Le titre « Bienvenue » conserve ses règles chromatiques propres au thème ; en thème clair, il utilise également #6f2b87.
 - Ces changements sont strictement limités au QEEL ; ne pas modifier les titres de la PA, des catégories, des forums ou des autres pages.
