@@ -1336,7 +1336,7 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img.ttc-for
    Les séparations horizontales du mode mobile restent inchangées. */
 @media (min-width: 561px) {
   body .category.ttc-forum-card .ttc-forum-main {
-    border-left: 0 !important;
+    border-left: 1px solid var(--accent2) !important;
   }
   body .category.ttc-forum-card .cat_p2 .forum_avatar {
     border-left: 0 !important;
