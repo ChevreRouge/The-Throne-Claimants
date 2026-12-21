@@ -774,11 +774,19 @@ body .category.ttc-forum-card .ttc-forum-illustration {
 }
 
 
-/* Le cadre intérieur supplémentaire est supprimé.
-   Le contour extérieur de .ttc-forum-card reste conservé. */
+/* TTC — Cadre intérieur continu de la carte forum.
+   Le retrait correspond au padding de 6 px de la carte : le cadre suit
+   tout le périmètre des quatre panneaux, sans dépendre de leurs bordures. */
 body .category.ttc-forum-card::after {
-  content: none !important;
-  display: none !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 6px !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--accent2) !important;
+  border-radius: 7px !important;
+  pointer-events: none !important;
+  z-index: 20 !important;
 }
 
 
