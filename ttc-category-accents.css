@@ -421,8 +421,7 @@ body .ttc-forum-subforums #subforum a:hover {
     border-radius: 8px 8px 0 0 !important;
   }
   body .category.ttc-forum-card .ttc-forum-main {
-    border: 1px solid var(--accent2) !important;
-    border-top: 0 !important;
+    border: 0 !important;
     border-radius: 0 !important;
   }
   body .category.ttc-forum-card .cat_p2 .forum_avatar {
