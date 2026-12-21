@@ -1177,3 +1177,81 @@ body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img {
     padding-top: 10px !important;
   }
 }
+
+
+/* =========================================================
+   TTC — PROPORTIONS DES DEUX IMAGES SELON LA RÉFÉRENCE
+   Illustration forum : paysage 16:10.
+   Avatar dernier posteur : carré, centré dans sa colonne.
+   Desktop uniquement ; le responsive conserve sa disposition propre.
+========================================================= */
+@media (min-width: 901px) {
+  body .category.ttc-forum-card .ttc-forum-illustration {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 136px !important;
+    aspect-ratio: 16 / 10 !important;
+    align-self: center !important;
+    justify-self: stretch !important;
+    overflow: hidden !important;
+  }
+  body .category.ttc-forum-card .ttc-forum-illustration > img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .forum_avatar {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 136px !important;
+    aspect-ratio: 1 / 1 !important;
+    align-self: center !important;
+    justify-self: stretch !important;
+    padding: 3px !important;
+    overflow: hidden !important;
+  }
+  body .category.ttc-forum-card .cat_p2 .forum_avatar img {
+    position: absolute !important;
+    inset: 3px !important;
+    width: calc(100% - 6px) !important;
+    height: calc(100% - 6px) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+}
+
+/* La fusion Luminosité et son fondu couleur suivent désormais l'image
+   dans son vrai conteneur, et non plus dans la description du forum. */
+body .category.ttc-forum-card .ttc-forum-illustration > img:not(.ttc-forum-color-layer) {
+  mix-blend-mode: luminosity !important;
+  filter: none !important;
+}
+body .category.ttc-forum-card .ttc-forum-illustration > img.ttc-forum-color-layer {
+  z-index: 2 !important;
+  mix-blend-mode: normal !important;
+  opacity: 0 !important;
+  transition: opacity .6s ease-in-out !important;
+  pointer-events: none !important;
+}
+body .category.ttc-forum-card:hover .ttc-forum-illustration > img.ttc-forum-color-layer,
+body .category.ttc-forum-card:focus-within .ttc-forum-illustration > img.ttc-forum-color-layer {
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body .category.ttc-forum-card .ttc-forum-illustration > img.ttc-forum-color-layer {
+    transition: none !important;
+  }
+}
