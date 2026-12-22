@@ -1,161 +1,61 @@
 var wordcount_signaled = false;
 
 $(function () {
-  var attempts = 0;
-  var maxAttempts = 300;
-  var counterInitialized = false;
+  if (!$('#text_editor_textarea').length || !$.fn["sceditor"]) return;
 
-  function getEditor() {
-    var textarea = $('#text_editor_textarea');
-    if (!textarea.length || !$.fn || !$.fn.sceditor) return null;
-    try {
-      return textarea.sceditor('instance') || null;
-    } catch (e) {
-      return null;
+  var editor = $('#text_editor_textarea').sceditor('instance');
+  if (!editor) return;
+
+  var container = $('.sceditor-container').first();
+  if (!container.length) return;
+
+  var counter = $('<div class="word-count"></div>').appendTo(container);
+
+  /* Le contenu SCEditor vit dans une iframe : les règles CSS de la page
+     ne peuvent pas colorer son texte directement. On applique la couleur
+     du thème à son document interne, puis on la réactualise au changement
+     de thème. */
+  function applyEditorTheme() {
+    var editorBody = editor.getBody && editor.getBody();
+    if (!editorBody) return;
+
+    var rootStyle = window.getComputedStyle(document.documentElement);
+    var textColor = rootStyle.getPropertyValue('--textColor').trim();
+    if (textColor) {
+      editorBody.style.setProperty('color', textColor, 'important');
     }
+    editorBody.style.setProperty('font-family', 'Crimson Text, serif', 'important');
   }
 
-  /* Le document de saisie est interne à l'iframe SCEditor.
-     On conserve la typographie et la couleur du thème, et on applique
-     séparément le fond demandé à la zone de rédaction. */
-  function applyEditorAppearance() {
-    var container = $('#postingbox .sceditor-container').first();
-    if (!container.length) return;
-
-    container.css({
-      'background': '#1a0000',
-      'background-color': '#1a0000'
-    });
-
-    var frame = container.find('iframe').get(0);
-    if (!frame) {
-      container.find('textarea').css({
-        'background': '#1a0000',
-        'background-color': '#1a0000'
-      });
-      return;
-    }
-
-    try {
-      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-      if (!doc || !doc.documentElement) return;
-
-      var rootStyle = window.getComputedStyle(document.documentElement);
-      var textColor = rootStyle.getPropertyValue('--textColor').trim();
-
-      doc.documentElement.style.setProperty('background', '#1a0000', 'important');
-      doc.documentElement.style.setProperty('background-color', '#1a0000', 'important');
-
-      if (doc.head) {
-        var injected = doc.getElementById('ttc-editor-appearance');
-        if (!injected) {
-          injected = doc.createElement('style');
-          injected.id = 'ttc-editor-appearance';
-          doc.head.appendChild(injected);
-        }
-        injected.textContent =
-          'html, body { background: #1a0000 !important; background-color: #1a0000 !important; }' +
-          (textColor ? ' body { color: ' + textColor + ' !important; }' : '') +
-          ' body { font-family: Crimson Text, serif !important; }';
-      }
-
-      if (doc.body) {
-        doc.body.style.setProperty('background', '#1a0000', 'important');
-        doc.body.style.setProperty('background-color', '#1a0000', 'important');
-        doc.body.style.setProperty('background-image', 'none', 'important');
-        if (textColor) doc.body.style.setProperty('color', textColor, 'important');
-        doc.body.style.setProperty('font-family', 'Crimson Text, serif', 'important');
-      }
-    } catch (e) {
-      /* Le formulaire reste utilisable si l'accès à l'iframe échoue. */
-    }
-  }
-
-  function initializeCounter(editor) {
-    if (counterInitialized) return;
-
-    var container = $('#postingbox .sceditor-container').first();
-    if (!container.length) return;
-
-    var counter = container.children('.word-count').first();
-    if (!counter.length) counter = $('<div class="word-count"></div>').appendTo(container);
-
-    function updateCounter() {
-      var value = editor.val() || '';
-      value = value.replace(/\[.*?\]/g, ' ')
-        .replace(/<.*?>/g, ' ')
-        .replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g, ' ');
-
-      counter.text(
-        'Caractères : ' + (value.match(/\S/g) || []).length +
-        ' Mots : ' + (value.match(/\S{2,}/g) || []).length
-      );
-      wordcount_signaled = false;
-    }
-
-    /* SCEditor expose ses propres événements, mais on écoute aussi les
-       événements du champ et de l'iframe pour couvrir les variantes FA. */
-    editor.keyUp(updateCounter);
-    editor.keyDown(function () {
-      if (wordcount_signaled) return;
-      wordcount_signaled = true;
-      window.setTimeout(updateCounter, 250);
-    });
-    editor.blur(updateCounter);
-
-    container.find('textarea').off('.ttcWordCount')
-      .on('input.ttcWordCount keyup.ttcWordCount change.ttcWordCount', updateCounter);
-
-    var frame = container.find('iframe').get(0);
-    if (frame) {
-      try {
-        var frameBody = frame.contentDocument && frame.contentDocument.body;
-        if (frameBody) {
-          frameBody.addEventListener('input', updateCounter);
-          frameBody.addEventListener('keyup', updateCounter);
-          frameBody.addEventListener('paste', function () {
-            window.setTimeout(updateCounter, 50);
-          });
-        }
-      } catch (e) {}
-    }
-
-    counter.css({
-      display: 'flex',
-      visibility: 'visible',
-      width: '100%',
-      boxSizing: 'border-box'
-    });
-    updateCounter();
-    counterInitialized = true;
-  }
-
-  var editorWait = window.setInterval(function () {
-    attempts++;
-
-    var container = $('#postingbox .sceditor-container').first();
-    var frame = container.find('iframe').get(0);
-
-    applyEditorAppearance();
-
-    if (frame && !frame.getAttribute('data-ttc-appearance-listener')) {
-      frame.setAttribute('data-ttc-appearance-listener', '1');
-      frame.addEventListener('load', applyEditorAppearance);
-    }
-
-    var editor = getEditor();
-    if (editor) initializeCounter(editor);
-
-    if (attempts >= maxAttempts || (editor && counterInitialized)) {
-      window.clearInterval(editorWait);
-    }
-  }, 100);
+  applyEditorTheme();
 
   if (window.MutationObserver) {
-    var themeObserver = new MutationObserver(applyEditorAppearance);
+    var themeObserver = new MutationObserver(applyEditorTheme);
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-color-scheme']
     });
   }
+
+  function updateCounter() {
+    var value = editor.val().replace(/\[.*?\]/g, ' ')
+      .replace(/<.*?>/g, ' ')
+      .replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g, ' ');
+
+    counter.text(
+      'Caractères : ' + (value.match(/\S/g) || []).length +
+      ' Mots : ' + (value.match(/\S{2,}/g) || []).length
+    );
+    wordcount_signaled = false;
+  }
+
+  editor.keyUp(updateCounter);
+  editor.keyDown(function () {
+    if (wordcount_signaled) return;
+    wordcount_signaled = true;
+    window.setTimeout(updateCounter, 250);
+  });
+
+  editor.blur(updateCounter);
+  updateCounter();
 });
