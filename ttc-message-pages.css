@@ -1606,11 +1606,14 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
 }
 
 .post_details > .post_date {
-  display: flex !important;
-  align-items: center !important;
+  display: block !important;
   align-self: stretch !important;
   padding-top: 10px !important;
   padding-bottom: 10px !important;
+}
+
+.post_details > .like_button {
+  align-self: center !important;
 }
 
 .post_details > ul.profile-icons {
