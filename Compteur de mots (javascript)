@@ -24,6 +24,7 @@ $(function () {
     if (textColor) {
       editorBody.style.setProperty('color', textColor, 'important');
     }
+    editorBody.style.setProperty('background-color', '#1a0000', 'important');
     editorBody.style.setProperty('font-family', 'Crimson Text, serif', 'important');
   }
 
