@@ -1618,8 +1618,8 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   text-align: center !important;
 }
 
-/* Ligne indépendante, placée après le bandeau titre/date. */
-.post_row > .ttc-post-actions {
+/* Ligne indépendante sous le bandeau, ancrée dans la colonne du contenu. */
+.post_row > .post_message > .ttc-post-actions {
   display: flex !important;
   position: relative !important;
   flex-direction: row !important;
@@ -1630,15 +1630,17 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   width: 100% !important;
   min-height: 0 !important;
   margin: 0 !important;
-  padding: 7px 12px 9px !important;
+  padding: 0 0 10px !important;
+  margin: 0 0 12px !important;
   box-sizing: border-box !important;
   background: transparent !important;
   border: 0 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent1) 28%, transparent) !important;
   float: none !important;
   clear: both !important;
 }
 
-.post_row > .ttc-post-actions > ul.profile-icons {
+.post_row > .post_message > .ttc-post-actions > ul.profile-icons {
   display: flex !important;
   position: static !important;
   flex: 0 1 auto !important;
@@ -1656,7 +1658,7 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   box-sizing: border-box !important;
 }
 
-.post_row > .ttc-post-actions > ul.profile-icons > li {
+.post_row > .post_message > .ttc-post-actions > ul.profile-icons > li {
   display: block !important;
   position: static !important;
   flex: 0 0 auto !important;
@@ -1669,8 +1671,8 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   box-sizing: border-box !important;
 }
 
-.post_row > .ttc-post-actions > ul.profile-icons > li > a,
-.post_row > .ttc-post-actions > ul.profile-icons > li > span {
+.post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > a,
+.post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > span {
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: center !important;
@@ -1701,8 +1703,8 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
 }
 
-.post_row > .ttc-post-actions > ul.profile-icons > li > a::before,
-.post_row > .ttc-post-actions > ul.profile-icons > li > span::before {
+.post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > a::before,
+.post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > span::before {
   content: "◆" !important;
   display: inline-block !important;
   flex: 0 0 auto !important;
@@ -1711,8 +1713,8 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   opacity: .9 !important;
 }
 
-html[data-color-scheme="dark"] .post_row > .ttc-post-actions > ul.profile-icons > li > a:hover,
-html[data-color-scheme="dark"] .post_row > .ttc-post-actions > ul.profile-icons > li > a:focus-visible {
+html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > a:hover,
+html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > a:focus-visible {
   /* Le thème sombre reste rouge : pas de bascule vers le bleu au survol. */
   background: linear-gradient(
     180deg,
@@ -1725,8 +1727,8 @@ html[data-color-scheme="dark"] .post_row > .ttc-post-actions > ul.profile-icons 
   transform: translateY(-1px) !important;
 }
 
-:root:not([data-color-scheme="dark"]) .post_row > .ttc-post-actions > ul.profile-icons > li > a:hover,
-:root:not([data-color-scheme="dark"]) .post_row > .ttc-post-actions > ul.profile-icons > li > a:focus-visible {
+:root:not([data-color-scheme="dark"]) .post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > a:hover,
+:root:not([data-color-scheme="dark"]) .post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > a:focus-visible {
   background: linear-gradient(180deg, var(--muted), var(--fond)) !important;
   border-color: var(--accent1) !important;
   color: var(--textColor) !important;
@@ -1734,7 +1736,7 @@ html[data-color-scheme="dark"] .post_row > .ttc-post-actions > ul.profile-icons 
   transform: translateY(-1px) !important;
 }
 
-.post_row > .ttc-post-actions > .like_button {
+.post_row > .post_message > .ttc-post-actions > .like_button {
   position: static !important;
   display: flex !important;
   flex: 0 0 auto !important;
@@ -1744,49 +1746,21 @@ html[data-color-scheme="dark"] .post_row > .ttc-post-actions > ul.profile-icons 
 }
 
 @media (max-width: 700px) {
-  .post_row > .ttc-post-actions {
+  .post_row > .post_message > .ttc-post-actions {
     justify-content: center !important;
-    padding-right: 6px !important;
-    padding-left: 6px !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
   }
 
-  .post_row > .ttc-post-actions > ul.profile-icons {
+  .post_row > .post_message > .ttc-post-actions > ul.profile-icons {
     justify-content: center !important;
     gap: 5px !important;
   }
 
-  .post_row > .ttc-post-actions > ul.profile-icons > li > a,
-  .post_row > .ttc-post-actions > ul.profile-icons > li > span {
+  .post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > a,
+  .post_row > .post_message > .ttc-post-actions > ul.profile-icons > li > span {
     min-height: 27px !important;
     padding: 4px 9px !important;
     font-size: 12px !important;
   }
-}
-
-/* Les messages utilisent une grille profil/contenu sur deux colonnes.
-   Le bandeau et sa ligne d'actions occupent chacun une rangée complète ;
-   profil et contenu restent côte à côte sur la rangée suivante. */
-html[data-color-scheme="dark"] .post_row,
-:root:not([data-color-scheme="dark"]) .post_row {
-  grid-template-rows: max-content max-content auto !important;
-}
-
-.post_row > .post_details {
-  grid-column: 1 / -1 !important;
-  grid-row: 1 !important;
-}
-
-.post_row > .ttc-post-actions {
-  grid-column: 1 / -1 !important;
-  grid-row: 2 !important;
-}
-
-.post_row > .post_profile {
-  grid-column: 1 !important;
-  grid-row: 3 !important;
-}
-
-.post_row > .postbody {
-  grid-column: 2 !important;
-  grid-row: 3 !important;
 }
