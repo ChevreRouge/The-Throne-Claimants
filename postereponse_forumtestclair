@@ -1,0 +1,343 @@
+{
+  "capturedAt": "2026-12-22T19:06:00.091Z",
+  "url": "https://a-world-of-mist.forumactif.com/post",
+  "theme": "light",
+  "htmlAttributes": [
+    [
+      "xmlns",
+      "http://www.w3.org/1999/xhtml"
+    ],
+    [
+      "dir",
+      "ltr"
+    ],
+    [
+      "id",
+      "min-width"
+    ],
+    [
+      "lang",
+      "fr"
+    ],
+    [
+      "xml:lang",
+      "fr"
+    ],
+    [
+      "data-color-scheme",
+      "light"
+    ]
+  ],
+  "stylesheets": [
+    {
+      "href": "https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=UnifrakturMaguntia&display=swap",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a7ded31e743db5766922471ca54a4a62f3da8918/deco.css",
+      "disabled": false
+    },
+    {
+      "href": "https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.0/font/bootstrap-icons.css",
+      "disabled": false
+    },
+    {
+      "href": "https://fonts.googleapis.com/icon?family=Material+Icons",
+      "disabled": false
+    },
+    {
+      "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200",
+      "disabled": false
+    },
+    {
+      "href": "https://a-world-of-mist.forumactif.com/55-ltr.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b4a20f892b7119d62b39404d8face26c59754b0a/ttc-action-alignment.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6e8f05d10516f9425ae407c8abad9b40b610ff66/ttc-navigation.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c6b4ca1b8fa5794185937b59bfda4876032037c3/ttc-username-gold.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@188a8232dd8e567efbf85a3868a830ee94adaeaf/ttc-title-metallic.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ec1264c1203732add4f60cdd680ce0dff767ab61/ttc-banner-frame.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ff87b9310c1a5fbe11029083918ff7cfb87c3d52/ttc-category-accents.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e7bb7c82756c4b74a9b18c47d9205e3f1de10408/ttc-category-scrollbar.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@fe5d3fe9d58e70d6bdfacd55c6a136e9792f4233/ttc-dragon-scales.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6b4bec78474407dc29c4cdcd7150453abaf05451/ttc-light-palette.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4491b536b07dda6662134d9b8f05a8e0a2a5b9e3/ttc-forum-controls.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@669da3bf1f2e860120ccb329c95ad8b292888c2f/ttc-group-usernames.css",
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": "https://illipro.net/rs3/18/frm/mentions/tooltipster.css",
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d1aa12c71d285f86732233603edfd36c6e6a2732/ttc-theme-toggle.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e69994f2ee2e6df8f54be2b9a3e58711025506f5/ttc-wombat-profile.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c309e614a293b110ac9815695a2ce4bb48df4d2e/ttc-message-pages.css",
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": true
+    },
+    {
+      "href": "https://illipro.net/rs3/18/frm/SCEditor/src/themes/fa.default.min.css",
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    }
+  ],
+  "elements": [
+    {
+      "selector": ".postbody",
+      "index": 0,
+      "tag": "DIV",
+      "id": "",
+      "class": "postbody",
+      "rect": {
+        "x": 468,
+        "y": 21,
+        "width": 647,
+        "height": 73
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "647px",
+        "height": "73.4062px",
+        "margin": "0px 0px 0px 211px",
+        "padding": "12px 18px 18px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "19.2px"
+      },
+      "html": "<div class=\"postbody\"><div class=\"h3\">Prévisualisation</div><div class=\"content\"></div></div>"
+    },
+    {
+      "selector": ".postbody",
+      "index": 1,
+      "tag": "DIV",
+      "id": "",
+      "class": "postbody",
+      "rect": {
+        "x": 547,
+        "y": 1497,
+        "width": 489,
+        "height": 88
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "489px",
+        "height": "88.4219px",
+        "margin": "0px 0px 0px 211px",
+        "padding": "12px 18px 18px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "19.2px"
+      },
+      "html": "<div class=\"postbody\"><!--\n Sujet par - Auteur - le - date --><span> par <span class=\"group-2 usr_grp_clr\" style=\"color:#FF8000\"><strong>Three-Eyed Raven</strong></span> le Mar 22 Déc 2026 - 1:21</span><!--\n Message --><div class=\"content\">eheh</div></div>"
+    },
+    {
+      "selector": ".links_bar",
+      "index": 0,
+      "tag": "DIV",
+      "id": "bottom",
+      "class": "links_bar",
+      "rect": {
+        "x": 236,
+        "y": 1712,
+        "width": 900,
+        "height": 46
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "900px",
+        "height": "46.4062px",
+        "margin": "25px 0px",
+        "padding": "10px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "1px solid rgb(137, 69, 173)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "16px"
+      },
+      "html": "<div id=\"bottom\" class=\"links_bar\"><!--\n Liens : Panneau d'admin et modifier forum/profil --><a href=\"/\" class=\"specials_links\">Accueil</a><!--\n Liens de copyright de FA --><span class=\"right\"><strong><a href=\"https://www.forumactif.com/\" target=\"_blank\">Forumactif.com</a></strong>&nbsp;|&nbsp;<span class=\"gensmall\">©</span><a href=\"https://www.forumactif.com/phpbb\" target=\"_blank\">phpBB</a>&nbsp;|&nbsp;<a name=\"bottom\" href=\"https://forum.forumactif.com/\" target=\"_blank\">Forum gratuit d'entraide</a>&nbsp;|&nbsp;<a name=\"bottom\" href=\"/statistics\" rel=\"nofollow\">Statistiques</a>&nbsp;|&nbsp;<a name=\"bottom\" href=\"/contact\" rel=\"nofollow\">Contact</a>&nbsp;|&nbsp;<a href=\"/abuse\" rel=\"nofollow\">Signaler un abus</a>&nbsp;|&nbsp;<a href=\"javascript:window.Sddan.cmp.displayUI();\">Cookies</a></span></div>"
+    },
+    {
+      "selector": ".specials_links",
+      "index": 0,
+      "tag": "DIV",
+      "id": "",
+      "class": "specials_links adminlink admin-actions-bar",
+      "rect": {
+        "x": 236,
+        "y": 1662,
+        "width": 900,
+        "height": 24
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "900px",
+        "height": "24.4062px",
+        "margin": "0px",
+        "padding": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "16px"
+      },
+      "html": "<div class=\"specials_links adminlink admin-actions-bar\"><center><a href=\"/admin/?part=admin&amp;tid=d7dd6be0ff171836b4150d759510633f&amp;_tc=1797966355\">Panneau d'administration</a><br><br></center></div>"
+    },
+    {
+      "selector": ".specials_links",
+      "index": 1,
+      "tag": "A",
+      "id": "",
+      "class": "specials_links",
+      "rect": {
+        "x": 247,
+        "y": 1722,
+        "width": 62,
+        "height": 25
+      },
+      "computed": {
+        "display": "inline",
+        "position": "static",
+        "width": "auto",
+        "height": "auto",
+        "margin": "0px",
+        "padding": "2px 6px",
+        "background": "rgb(187, 87, 230)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "16px"
+      },
+      "html": "<a href=\"/\" class=\"specials_links\">Accueil</a>"
+    },
+    {
+      "selector": ".specials_links a",
+      "index": 0,
+      "tag": "A",
+      "id": "",
+      "class": "",
+      "rect": {
+        "x": 595,
+        "y": 1661,
+        "width": 181,
+        "height": 25
+      },
+      "computed": {
+        "display": "inline",
+        "position": "static",
+        "width": "auto",
+        "height": "auto",
+        "margin": "0px",
+        "padding": "2px 6px",
+        "background": "rgb(187, 87, 230)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "16px"
+      },
+      "html": "<a href=\"/admin/?part=admin&amp;tid=d7dd6be0ff171836b4150d759510633f&amp;_tc=1797966355\">Panneau d'administration</a>"
+    }
+  ],
+  "cssVariables": {
+    "--fond": "#C8B2D2",
+    "--accent1": "#8957A1",
+    "--accent2": "#98C189",
+    "--accent3": "#A87945",
+    "--textColor": "#312B36",
+    "--textAccent2": "#312B36"
+  }
+}
