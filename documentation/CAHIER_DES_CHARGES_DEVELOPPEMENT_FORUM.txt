@@ -382,3 +382,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Réduire les marges entre les capsules à 2px horizontalement et verticalement au maximum.
 - Ajouter un léger ombrage intérieur sur le bord supérieur de chaque capsule afin de suggérer qu'elle est glissée sous la carte de forum ; supprimer le relief extérieur inférieur qui donnerait l'impression que le bouton est posé au-dessus.
 - Préserver les couleurs et les interactions du thème clair, le losange décoratif, le responsive, le focus clavier et prefers-reduced-motion.
+- En thème sombre, ne pas afficher de cadre ou de contour blanc autour des capsules ; le bord au repos doit rester discret et appartenir à la gamme bleu marine.
+
+
+37. SUPPRESSION DU CADRE CLAIR ET HARMONISATION DE L'ANIMATION — ONGlets SOMBRES
+- Supprimer l'effet de cadre blanc autour des capsules du thème sombre : remplacer le contour trop clair par une bordure discrète dérivée de var(--accent2) et retirer le reflet blanc intérieur de l'état normal. Conserver uniquement la légère ombre intérieure supérieure sombre qui suggère que les onglets sont glissés sous la carte.
+- Le survol et le focus du thème sombre doivent reprendre exactement les mêmes mécanismes d'animation que le thème clair : même transition de 0,2s sur le fond, la bordure, l'ombre et la transformation ; même déplacement vertical de 1px ; même ombre intérieure supérieure et ombre extérieure au survol. Seule la palette change : le fond et la bordure restent bleus, sans accent rouge.
+- Ne pas modifier le rendu ni l'animation du thème clair, les dimensions, l'espacement, le losange décoratif, les règles responsive ou prefers-reduced-motion.
