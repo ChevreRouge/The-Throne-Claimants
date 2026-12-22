@@ -1592,3 +1592,35 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   -webkit-background-clip: border-box !important;
   text-shadow: none !important;
 }
+
+/* =========================================================
+   TTC — BOUTONS D'ACTION DES MESSAGES : SURVOL PLEINE HAUTEUR
+   La cellule entière reprend le survol de la navigation centrale.
+   Les couleurs sont pilotées par les variables du thème actif.
+========================================================= */
+.post_details ul.profile-icons {
+  align-items: stretch !important;
+}
+
+.post_details ul.profile-icons > li {
+  display: flex !important;
+  align-self: stretch !important;
+  align-items: stretch !important;
+  padding: 0 8px !important;
+  border-radius: 0 !important;
+  transition: background-color .25s, color .25s !important;
+}
+
+.post_details ul.profile-icons > li:hover,
+.post_details ul.profile-icons > li:focus-within {
+  background: var(--mutedDark) !important;
+  color: var(--textColor) !important;
+}
+
+.post_details ul.profile-icons > li > a,
+.post_details ul.profile-icons > li > span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+}
