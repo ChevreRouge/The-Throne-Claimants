@@ -42,6 +42,9 @@ $(function () {
     }
 
     var updateTimer = null;
+    /* SCEditor en mode source utilise un textarea visible dans son conteneur.
+       Les événements SCEditor seuls ne couvrent pas toujours ce champ : on
+       écoute donc aussi directement sa saisie pour actualiser le compteur. */
     editor.keyUp(updateCounter);
     editor.keyDown(function () {
       if (updateTimer) return;
@@ -51,6 +54,14 @@ $(function () {
       }, 250);
     });
     editor.blur(updateCounter);
+
+    container.find('textarea').on('input.ttcWordCounter keyup.ttcWordCounter change.ttcWordCounter', function () {
+      window.setTimeout(updateCounter, 0);
+    });
+    container.find('textarea').on('paste.ttcWordCounter cut.ttcWordCounter', function () {
+      window.setTimeout(updateCounter, 50);
+    });
+
     updateCounter();
     applyEditorTheme(editor);
   }
