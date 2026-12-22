@@ -301,8 +301,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas modifier le contenu du message, le profil/avatar, les boutons des barres d'actions de sujet au-dessus et en dessous des messages, ni les autres pages.
 
 
-27. RÉDUCTION DE L'ESPACE AU-DESSUS DES BOUTONS D'ACTION DES MESSAGES
+27. ÉQUILIBRAGE DES ESPACEMENTS AUTOUR DES BOUTONS D'ACTION DES MESSAGES
 - Dans les messages publiés, les boutons capsules sont contenus dans `.post_row > .post_message > .ttc-post-actions`, premier enfant de `.post_message`, sous le bandeau titre/date.
-- Réduire uniquement le padding inférieur de `.post_details` de 10px à 2px afin de rapprocher la ligne d'actions du bandeau sans déplacer le contenu du message ni modifier les marges propres de `.ttc-post-actions`.
+- Le bandeau `.post_details` conserve un padding inférieur de 2px afin de rapprocher la ligne d'actions.
+- Le conteneur `.ttc-post-actions` remonte de 12px dans le padding supérieur du message avec `margin-top: -12px`, réduisant le vide entre le bord supérieur du bloc et les boutons sans modifier le padding du contenu du message.
+- Le padding inférieur de `.ttc-post-actions` passe à 15px pour augmenter l'espace entre les capsules et la ligne de séparation basse. La marge sous cette séparation reste de 12px.
 - Conserver les couleurs, le style capsule, les dimensions des boutons, l'alignement, le bouton J'aime, les deux thèmes et les règles responsive.
-- Ne pas modifier le padding supérieur du bandeau, la marge sous la ligne d'actions, le contenu du message ou les autres composants.
+- Ne pas modifier le contenu du message, le profil/avatar, les barres d'actions des sujets ou les autres composants.
