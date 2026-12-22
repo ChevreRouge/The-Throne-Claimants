@@ -1921,7 +1921,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 
 .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::before,
 .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::after {
-  transform: translateY(-50%) scale(1.07);
+  transform: translate(-50%, -50%) scale(1.07);
 }
 
 /* Liké : cœur plein au repos, contour au survol pour signaler le retrait. */
@@ -1944,7 +1944,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 
 .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button.fa_liked:is(:hover, :focus-visible)::before,
 .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button.fa_liked:is(:hover, :focus-visible)::after {
-  transform: translateY(-50%) scale(.96);
+  transform: translate(-50%, -50%) scale(.96);
 }
 
 /* Surface discrète : aucun pavé coloré au repos, retour doux à l'interaction. */
