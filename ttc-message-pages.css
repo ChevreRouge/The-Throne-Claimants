@@ -1846,7 +1846,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 
 /* Deux images superposées : l'opacité permet une transition douce entre états. */
 .post_details > .like_button > .rep-button::before,
-.post_details > ..like_button > .rep-button::after {
+.post_details > .like_button > .rep-button::after {
   content: "";
   position: absolute;
   top: 50%;
