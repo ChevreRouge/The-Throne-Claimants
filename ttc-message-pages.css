@@ -1648,10 +1648,31 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   height: 100% !important;
 }
 
-/* Thème clair — survol plus soutenu des cellules d'action.
-   Teinte vert sauge assombrie, sans modifier le thème sombre. */
+/* Thème clair — survol mauve plus soutenu, issu de la palette claire.
+   Le thème sombre conserve son survol défini par var(--mutedDark). */
 :root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:hover,
 :root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:focus-within {
-  background: #AFC9A8 !important;
-  background-color: #AFC9A8 !important;
+  background: var(--muted) !important;
+  background-color: var(--muted) !important;
+}
+
+/* Largeurs uniformes des quatre cellules d'action, dans les deux thèmes.
+   Le groupe vise 360px sur desktop et peut se réduire si l'espace manque. */
+html[data-color-scheme="dark"] .post_details > ul.profile-icons,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons {
+  flex: 0 1 360px !important;
+  min-width: 0 !important;
+}
+
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+}
+
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li > a,
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li > span,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li > a,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li > span {
+  width: 100% !important;
 }
