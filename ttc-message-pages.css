@@ -618,3 +618,37 @@ html[data-color-scheme="dark"] #page-body .links_bar > a.specials_links:focus-vi
   background-color: var(--fond) !important;
   opacity: 1 !important;
 }
+
+/* Harmonisation des boutons de sujet — thème clair.
+   Reprend exactement le comportement du thème sombre, en utilisant les
+   variables de la palette claire (mauve pour les boutons, fond clair au survol). */
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .specials_links a,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.specials_links,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link a {
+  display: inline-flex !important;
+  float: none !important;
+  align-items: center;
+  margin: 0 !important;
+  padding: 2px 8px;
+  color: var(--textAccent2) !important;
+  background: var(--accent1) !important;
+  background-color: var(--accent1) !important;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color .25s ease, color .25s ease, opacity .25s ease;
+}
+
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons:hover,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons:focus-visible,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .specials_links a:hover,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .specials_links a:focus-visible,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.specials_links:hover,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.specials_links:focus-visible,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link a:hover,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link a:focus-visible {
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
+  color: var(--textColor) !important;
+  opacity: 1 !important;
+}
