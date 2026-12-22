@@ -366,3 +366,9 @@ html[data-color-scheme="dark"] #page-body > .clear {
   clear: both;
 }
 
+/* Décaler uniquement les petits boutons/icônes d'administration du sujet,
+   sans déplacer leur conteneur ni le panneau d'administration du pied de page. */
+html[data-color-scheme="dark"] #page-body form.right > span.right #moderation_forum_tools a {
+  position: relative;
+  top: 10px;
+}
