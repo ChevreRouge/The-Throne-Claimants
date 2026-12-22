@@ -1629,9 +1629,10 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   gap: 7px !important;
   width: 100% !important;
   min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 0 10px !important;
-  margin: 0 0 12px !important;
+  /* Remonte la rangée dans le padding supérieur du message. */
+  margin: -12px 0 12px !important;
+  /* Laisse davantage d'air entre les capsules et la séparation basse. */
+  padding: 0 0 15px !important;
   box-sizing: border-box !important;
   background: transparent !important;
   border: 0 !important;
