@@ -288,3 +288,13 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le survol conserve les couleurs propres aux thèmes : var(--mutedDark) en thème sombre et var(--muted) en thème clair ; les états :hover et :focus-within sont équivalents.
 - Sur petit écran, la liste peut revenir à la ligne si nécessaire sans déborder du bandeau.
 - Ne pas modifier le titre/date, les contenus des messages, le profil/avatar, les boutons des barres d'actions de sujet ni les autres pages.
+
+
+26. ACTIONS DES MESSAGES HORS DU BANDEAU TITRE/DATE — BOUTONS CAPSULES
+- Dans le template viewtopic_body, .post_details ne contient désormais que le titre du sujet et la date ; ils restent centrés dans leur bandeau.
+- La liste .profile-icons est déplacée hors de .post_details, dans un conteneur frère .ttc-post-actions placé immédiatement sous le bandeau et avant la colonne de profil. Les boutons ne doivent jamais être une deuxième ligne du bandeau titre/date.
+- Les actions « @ » (injectée par le script de mention pour les membres connectés), « Citer », « Editer », « Supprimer » et « IP » sont alignées à droite sur cette ligne indépendante, avec retour à la ligne sur petit écran si nécessaire.
+- Apparence des actions : capsules compactes aux extrémités très arrondies, contour discret, léger dégradé et relief par ombre interne/externe, petit losange décoratif à gauche du libellé. Reprendre uniquement le style de forme de la référence visuelle ; ne pas reprendre sa couleur.
+- Les couleurs, bordures et survols utilisent les variables du thème actif afin de conserver les palettes claire et sombre. Le survol doit rester lisible et ne pas modifier la destination ni le libellé des liens.
+- Le bouton « J'aime » est déplacé lui aussi dans .ttc-post-actions, à côté du groupe d'actions, sans recevoir le style capsule des liens d'édition.
+- Ne pas modifier le contenu du message, le profil/avatar, les boutons des barres d'actions de sujet au-dessus et en dessous des messages, ni les autres pages.
