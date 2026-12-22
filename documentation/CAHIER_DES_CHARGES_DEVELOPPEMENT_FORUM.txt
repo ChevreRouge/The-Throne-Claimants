@@ -391,9 +391,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas modifier le rendu ni l'animation du thème clair, les dimensions, l'espacement, le losange décoratif, les règles responsive ou prefers-reduced-motion.
 
 
-38. FLÈCHE VITRÉE DU DERNIER MESSAGE — CARTES DE FORUM
-- Dans les cartes de forum de la page d'accueil, remplacer uniquement la petite image de navigation vers le dernier message, injectée par la variable native Forumactif `USER_LAST_POST`, par l'asset `assets/ttc-lastpost-glass-arrow.svg` : une flèche gravée dans une surface de verre translucide, avec reflets et relief subtils.
+38. BOUTON VITRÉ DU DERNIER MESSAGE — CARTES DE FORUM
+- Dans les cartes de forum de la page d'accueil, remplacer uniquement la petite image de navigation vers le dernier message, injectée par la variable native Forumactif `USER_LAST_POST`, par l'asset `assets/ttc-lastpost-glass-arrow.svg` : une flèche gravée dans une surface de verre translucide, avec reflets et relief subtil.
+- Le bouton conserve la forme d'un rectangle horizontal allongé, d'une longueur proche de celle de la date du dernier message. Dimensions de référence : 100 × 26 px sur desktop et 88 × 24 px sur écran de 700 px ou moins.
 - Le remplacement se fait sur l'image native à l'intérieur de `.lastpost_info`, sans modifier le lien parent, sa destination, son texte alternatif, ni le comportement de navigation vers le dernier message.
-- La flèche vitrée doit rester lisible sur les fonds des thèmes clair et sombre. Son dimensionnement est de 22 × 22 px avec une ombre portée discrète.
+- Le bouton vitré doit rester lisible sur les fonds des thèmes clair et sombre et conserver une ombre portée discrète.
 - Le style est isolé dans `ttc-lastpost-glass-arrow.css`, chargé depuis `overall_header` après les feuilles de style des cartes et les feuilles de palette. L'asset SVG est hébergé dans `assets/` et référencé par une URL CDN épinglée sur le commit qui le contient.
 - Ne pas modifier le lien de titre du dernier sujet (`.lastpost_link`), l'auteur, la date, l'avatar, les statistiques, les onglets de sous-forums, ni les flèches des listes de sujets dans les pages de forum.
