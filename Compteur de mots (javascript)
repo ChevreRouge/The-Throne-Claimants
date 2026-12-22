@@ -1,29 +1,61 @@
-var wordcount_signaled= false;
- 
-$(function(){
-  if(!$('#text_editor_textarea').length || !$.fn["sceditor"]) return;
- 
-  $(function(){
- 
-    var e= $('#text_editor_textarea').sceditor('instance');
-    if(!e) return;
- 
-    var w= $('<div class="word-count"></div>').appendTo('.sceditor-container');
- 
-    var wc= function(){
-      var t= e.val().replace(/\[.*?\]/g,' ').replace(/<.*?>/g,' ').replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g,' ');
-      w.html('Caractères : '+(t.match(/\S/g)||[]).length+' Mots : '+(t.match(/\S{2,}/g)||[]).length);
-      wordcount_signaled= false
-    };
- 
-    e.keyDown(function(){
-      if(wordcount_signaled) return;
-      wordcount_signaled= true;
-      setTimeout(function(){ wc() }, 2000)
+var wordcount_signaled = false;
+
+$(function () {
+  if (!$('#text_editor_textarea').length || !$.fn["sceditor"]) return;
+
+  var editor = $('#text_editor_textarea').sceditor('instance');
+  if (!editor) return;
+
+  var container = $('.sceditor-container').first();
+  if (!container.length) return;
+
+  var counter = $('<div class="word-count"></div>').appendTo(container);
+
+  /* Le contenu SCEditor vit dans une iframe : les règles CSS de la page
+     ne peuvent pas colorer son texte directement. On applique la couleur
+     du thème à son document interne, puis on la réactualise au changement
+     de thème. */
+  function applyEditorTheme() {
+    var editorBody = editor.getBody && editor.getBody();
+    if (!editorBody) return;
+
+    var rootStyle = window.getComputedStyle(document.documentElement);
+    var textColor = rootStyle.getPropertyValue('--textColor').trim();
+    if (textColor) {
+      editorBody.style.setProperty('color', textColor, 'important');
+    }
+    editorBody.style.setProperty('font-family', 'Crimson Text, serif', 'important');
+  }
+
+  applyEditorTheme();
+
+  if (window.MutationObserver) {
+    var themeObserver = new MutationObserver(applyEditorTheme);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-color-scheme']
     });
- 
-    wc()
- 
-  })
- 
+  }
+
+  function updateCounter() {
+    var value = editor.val().replace(/\[.*?\]/g, ' ')
+      .replace(/<.*?>/g, ' ')
+      .replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g, ' ');
+
+    counter.text(
+      'Caractères : ' + (value.match(/\S/g) || []).length +
+      ' Mots : ' + (value.match(/\S{2,}/g) || []).length
+    );
+    wordcount_signaled = false;
+  }
+
+  editor.keyUp(updateCounter);
+  editor.keyDown(function () {
+    if (wordcount_signaled) return;
+    wordcount_signaled = true;
+    window.setTimeout(updateCounter, 250);
+  });
+
+  editor.blur(updateCounter);
+  updateCounter();
 });
