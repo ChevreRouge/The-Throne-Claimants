@@ -284,23 +284,59 @@ html[data-color-scheme="dark"] .links_bar > a:not(.buttons) {
   color: var(--textColor);
 }
 
+/* Les deux commandes de bas de sujet occupent une seule rangée,
+   comme sur le forum actif. Les formulaires restent côte à côte,
+   chacun conservant son alignement gauche/droite. */
 html[data-color-scheme="dark"] form.left,
 html[data-color-scheme="dark"] form.right,
 html[data-color-scheme="dark"] .jumpbox,
-html[data-color-scheme="dark"] .quickmod,
-html[data-color-scheme="dark"] .jumpbox label,
-html[data-color-scheme="dark"] .quickmod label {
+html[data-color-scheme="dark"] .quickmod {
+  display: inline-flex !important;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: auto;
+  max-width: 49%;
+  margin: 0;
+  padding: 0;
+  vertical-align: top;
+  border: 0;
+  background: transparent;
   color: var(--textColor) !important;
 }
 
-html[data-color-scheme="dark"] .jumpbox,
+html[data-color-scheme="dark"] form.left,
+html[data-color-scheme="dark"] .jumpbox {
+  float: left;
+}
+
+html[data-color-scheme="dark"] form.right,
 html[data-color-scheme="dark"] .quickmod {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: 0;
+  float: right;
+}
+
+html[data-color-scheme="dark"] .jumpbox label,
+html[data-color-scheme="dark"] .quickmod label {
+  display: inline-block;
+  flex: 0 0 auto;
+  margin: 0;
   padding: 0;
-  background: transparent;
+  color: var(--textColor) !important;
+  font-size: 15px !important;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+html[data-color-scheme="dark"] #page-body .jumpbox,
+html[data-color-scheme="dark"] #page-body .quickmod {
+  font-size: 15px;
+}
+
+html[data-color-scheme="dark"] #page-body .jumpbox select,
+html[data-color-scheme="dark"] #page-body .quickmod select {
+  flex: 0 1 auto;
+  min-width: 180px;
+  max-width: 100%;
 }
 
 html[data-color-scheme="dark"] .jumpbox select,
