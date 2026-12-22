@@ -1,31 +1,33 @@
-/* TTC — Bouton vitré médiéval du dernier message dans les cartes de forum.
-   Deux assets dédiés, sélectionnés selon le thème actif. Le lien natif reste intact. */
+/* TTC — Flèches PNG du dernier message dans les cartes de forum.
+   Le canevas complet 1292 × 303 est conservé : la transparence périphérique
+   porte l'ombre et ne doit pas être rognée. Le lien natif Forumactif reste intact. */
 html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .lastpost_info img {
-  content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a6b76845a3487a214128438d20b613a015b8aeef/assets/ttc-lastpost-light.svg") !important;
+  content: url("https://i.postimg.cc/ZKkm0TjM/flecheclair.png") !important;
   display: block !important;
-  width: 100px !important;
-  height: 28px !important;
-  margin-inline-start: 5px !important;
-  object-fit: fill !important;
+  width: 110px !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: -4px auto -5px !important;
+  object-fit: contain !important;
   vertical-align: middle !important;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .24)) !important;
+  filter: none !important;
 }
 
 html:root[data-color-scheme="dark"] body .category.ttc-forum-card .lastpost_info img {
-  content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a6b76845a3487a214128438d20b613a015b8aeef/assets/ttc-lastpost-dark.svg") !important;
+  content: url("https://i.postimg.cc/PrGHNtK0/flechesombre.png") !important;
   display: block !important;
-  width: 100px !important;
-  height: 28px !important;
-  margin-inline-start: 5px !important;
-  object-fit: fill !important;
+  width: 110px !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: -4px auto -5px !important;
+  object-fit: contain !important;
   vertical-align: middle !important;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .24)) !important;
+  filter: none !important;
 }
 
 @media (max-width: 700px) {
   html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .lastpost_info img,
   html:root[data-color-scheme="dark"] body .category.ttc-forum-card .lastpost_info img {
-    width: 88px !important;
-    height: 25px !important;
+    width: 98px !important;
   }
 }
