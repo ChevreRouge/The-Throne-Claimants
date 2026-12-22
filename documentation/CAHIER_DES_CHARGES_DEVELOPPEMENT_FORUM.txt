@@ -357,3 +357,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - L'ombre est appliquée aux pseudo-éléments qui affichent les SVG, sans modifier les fichiers images, leur couleur, leur taille, leur position, les animations ni les états natifs du bouton.
 - Valeur de référence : drop-shadow(0 1px 2px rgba(0, 0, 0, .38)).
 - Ne pas étendre cette ombre aux autres boutons, aux textes, ni aux autres icônes du forum.
+
+34. COULEUR DES BOUTONS DE GESTION DE LA PAGE D'ACCUEIL — THÈME CLAIR
+- Les liens natifs « Tout marquer comme lu » (href contenant `mark=forums`) et « Supprimer les cookies du forum » (href contenant `mode=delete_cookies`) sont affichés comme les boutons d'administration de référence : fond violet `#bb57e6`, texte conservé selon la palette.
+- Cette correction concerne uniquement l'état normal de ces deux boutons sur la page d'accueil et uniquement le thème clair.
+- Le survol et le focus clavier conservent leur fond clair `var(--fond)` et leur transition existante.
+- Le ciblage doit être suffisamment spécifique pour neutraliser la règle générique `.links_bar > a.specials_links` de `ttc-message-pages.css`, chargée après `ttc-forum-controls.css`, sans modifier les boutons des pages de sujet, les autres liens des barres de gestion, le pied de page ni le thème sombre.
+- Les deux boutons restent natifs : ne pas modifier leurs destinations, leurs libellés, leur structure HTML ou leur comportement.
