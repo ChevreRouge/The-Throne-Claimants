@@ -1334,3 +1334,68 @@ html[data-color-scheme="light"] form[name="post"] > .panel fieldset.fields1 dt >
   font-size: 12px !important;
   line-height: 1.35 !important;
 }
+
+/* =========================================================
+   TTC — PAGE DE RÉDACTION : finition des sections sous l'éditeur
+   Deux thèmes ; espacement resserré, ombres supprimées et jumpbox réduit.
+   Les règles restent limitées aux blocs de cette page.
+========================================================= */
+html[data-color-scheme="dark"] form[name="post"] > .panel,
+html[data-color-scheme="light"] form[name="post"] > .panel {
+  margin: 10px 0 !important;
+  padding: 10px 12px !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html[data-color-scheme="dark"] form[name="post"] > .panel > h3,
+html[data-color-scheme="light"] form[name="post"] > .panel > h3 {
+  margin: 0 0 8px !important;
+  padding: 0 0 5px !important;
+}
+
+html[data-color-scheme="dark"] form[name="post"] > .panel fieldset.fields1,
+html[data-color-scheme="light"] form[name="post"] > .panel fieldset.fields1 {
+  margin: 0 !important;
+  padding: 4px 0 0 !important;
+}
+
+html[data-color-scheme="dark"] form[name="post"] > .panel fieldset.fields1 > label,
+html[data-color-scheme="light"] form[name="post"] > .panel fieldset.fields1 > label {
+  display: inline-block;
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  line-height: 1.25 !important;
+}
+
+html[data-color-scheme="dark"] form[name="post"] > .panel fieldset.fields1 dl,
+html[data-color-scheme="light"] form[name="post"] > .panel fieldset.fields1 dl {
+  margin: 3px 0 !important;
+  padding: 0 !important;
+}
+
+html[data-color-scheme="dark"] form[name="post"] > .panel #list_dice,
+html[data-color-scheme="light"] form[name="post"] > .panel #list_dice {
+  margin: 0 !important;
+}
+
+html[data-color-scheme="dark"] form[name="jumpbox"] p.right,
+html[data-color-scheme="light"] form[name="jumpbox"] p.right {
+  margin: 8px 0 !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+}
+
+html[data-color-scheme="dark"] form[name="jumpbox"] select,
+html[data-color-scheme="light"] form[name="jumpbox"] select {
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+}
+
+html[data-color-scheme="dark"] #preview,
+html[data-color-scheme="light"] #preview,
+html[data-color-scheme="dark"] .wrapped > .panel,
+html[data-color-scheme="light"] .wrapped > .panel {
+  box-shadow: none !important;
+  filter: none !important;
+}
