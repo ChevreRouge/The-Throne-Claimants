@@ -472,6 +472,64 @@ html[data-color-scheme="dark"] #page-body form.right > span.right {
   transform: translateY(10px);
 }
 
+/* Boutons des messages : neutraliser les styles ModernBB du forum test
+   (55-ltr.css) et reproduire le rendu du forum actif (47-ltr.css).
+   La feuille native du test ajoute flottants, marges, bordures et padding
+   aux liens ; le forum actif utilise une simple liste flex sans boutons encadrés. */
+html[data-color-scheme="dark"] .post_details ul.profile-icons {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] .post_details ul.profile-icons > li {
+  display: block !important;
+  flex: 0 0 auto !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 2px 4px !important;
+  list-style: none !important;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] .post_details ul.profile-icons > li:hover {
+  background: var(--fond) !important;
+}
+
+html[data-color-scheme="dark"] .post_details ul.profile-icons > li > a,
+html[data-color-scheme="dark"] .post_details ul.profile-icons > li > span {
+  display: inline !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: inherit !important;
+  line-height: inherit;
+  vertical-align: baseline !important;
+  text-decoration: none;
+}
+
+html[data-color-scheme="dark"] .post_details ul.profile-icons > li > a:hover,
+html[data-color-scheme="dark"] .post_details ul.profile-icons > li > span:hover {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+}
+
 /* Profil des messages : les quatre onglets restent sur une seule ligne.
    La feuille deco.css autorise actuellement leur retour à la ligne et leur
    padding horizontal les fait basculer dans une colonne de 200px. */
