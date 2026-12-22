@@ -81,7 +81,8 @@ $(function () {
     if (!counter.length) counter = $('<div class="word-count"></div>').appendTo(container);
 
     function updateCounter() {
-      var value = editor.val().replace(/\[.*?\]/g, ' ')
+      var value = editor.val() || '';
+      value = value.replace(/\[.*?\]/g, ' ')
         .replace(/<.*?>/g, ' ')
         .replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g, ' ');
 
@@ -92,6 +93,8 @@ $(function () {
       wordcount_signaled = false;
     }
 
+    /* SCEditor expose ses propres événements, mais on écoute aussi les
+       événements du champ et de l'iframe pour couvrir les variantes FA. */
     editor.keyUp(updateCounter);
     editor.keyDown(function () {
       if (wordcount_signaled) return;
@@ -99,6 +102,30 @@ $(function () {
       window.setTimeout(updateCounter, 250);
     });
     editor.blur(updateCounter);
+
+    container.find('textarea').off('.ttcWordCount')
+      .on('input.ttcWordCount keyup.ttcWordCount change.ttcWordCount', updateCounter);
+
+    var frame = container.find('iframe').get(0);
+    if (frame) {
+      try {
+        var frameBody = frame.contentDocument && frame.contentDocument.body;
+        if (frameBody) {
+          frameBody.addEventListener('input', updateCounter);
+          frameBody.addEventListener('keyup', updateCounter);
+          frameBody.addEventListener('paste', function () {
+            window.setTimeout(updateCounter, 50);
+          });
+        }
+      } catch (e) {}
+    }
+
+    counter.css({
+      display: 'flex',
+      visibility: 'visible',
+      width: '100%',
+      boxSizing: 'border-box'
+    });
     updateCounter();
     counterInitialized = true;
   }
