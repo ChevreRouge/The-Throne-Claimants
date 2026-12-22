@@ -68,6 +68,16 @@
                 <!-- Date du message -->
                 <time>{postrow.displayed.POST_DATE_NEW}</time>
             </span>
+
+            <!-- Bouton J'aime natif Forumactif : compteur et état gérés par Forumactif -->
+            <!-- BEGIN switch_likes_active -->
+            <div class="like_button">
+                <button class="rep-button {postrow.displayed.switch_likes_active.C_VOTE_LIKE}" data-href="{postrow.displayed.switch_likes_active.U_VOTE_LIKE}" data-href-rm="{postrow.displayed.switch_likes_active.U_VOTE_RM_LIKE}">
+                    <span class="like_text">{postrow.displayed.switch_likes_active.L_LIKE}</span>
+                    {postrow.displayed.switch_likes_active.COUNT_VOTE_LIKE}
+                </button>
+            </div>
+            <!-- END switch_likes_active -->
         </div>
         <!-- Fin du bandeau titre/date -->
 <!-- Colonne de profil -->
@@ -166,15 +176,7 @@
                     <li class="btn-ip"><a href="{postrow.displayed.IP_URL}">IP</a></li>
                 </ul>
 
-                <!-- Conteneur du bouton like -->
-                <!-- BEGIN switch_likes_active -->
-                <div class="like_button">
-                    <button class="rep-button {postrow.displayed.switch_likes_active.C_VOTE_LIKE}" data-href="{postrow.displayed.switch_likes_active.U_VOTE_LIKE}" data-href-rm="{postrow.displayed.switch_likes_active.U_VOTE_RM_LIKE}">
-                        <span class="like_text">{postrow.displayed.switch_likes_active.L_LIKE}</span>
-                        {postrow.displayed.switch_likes_active.COUNT_VOTE_LIKE}
-                    </button>
-                </div>
-                <!-- END switch_likes_active -->
+
             </div>
             <div>{postrow.displayed.MESSAGE}</div>
 
