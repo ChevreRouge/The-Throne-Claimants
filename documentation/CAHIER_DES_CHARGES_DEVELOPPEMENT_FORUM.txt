@@ -400,12 +400,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas modifier le lien de titre du dernier sujet (`.lastpost_link`), l'auteur, la date, l'avatar, les statistiques, les onglets de sous-forums, ni les flèches des listes de sujets dans les pages de forum.
 
 
-39. FLÈCHES DU DERNIER MESSAGE — PNG FOURNIS, VARIANTES CLAIRE ET SOMBRE
-- Le bouton de dernier message dans les cartes de forum utilise les deux PNG fournis par l'utilisateur :
-  - Thème sombre : `https://i.postimg.cc/PrGHNtK0/flechesombre.png`.
-  - Thème clair : `https://i.postimg.cc/ZKkm0TjM/flecheclair.png`.
-- Les deux images ont un canevas annoncé de 1292 × 303 px. La feuille CSS conserve le canevas complet et son canal alpha : aucune découpe ne supprime la transparence périphérique ni l'ombre portée.
-- La feuille `ttc-lastpost-glass-arrow.css` sélectionne le PNG selon `data-color-scheme` sur `:root`, sans JavaScript ni modification du système de thème.
-- Dimensions CSS du canevas : 110 px de large sur desktop (hauteur automatique, ratio natif 1292:303), 98 px jusqu'à 700 px. Les marges verticales négatives de 4 px et 5 px resserrent le groupe autour de l'image afin de compenser l'espace transparent inclus dans son canevas.
-- Les règles restent strictement limitées à `.category.ttc-forum-card .lastpost_info img`. L'ancre native Forumactif, sa destination et son texte alternatif restent inchangés.
-- Les anciens SVG restent conservés dans le dépôt pour traçabilité, mais ne sont plus référencés par la feuille active.
+39. BOUTON VITRÉ DU DERNIER MESSAGE — VERSION CSS SANS IMAGE
+- Le bouton de dernier message dans les cartes de forum est dessiné intégralement en CSS dans `ttc-lastpost-glass-arrow.css` ; aucun PNG, SVG, fichier image ni URL d'image n'est utilisé.
+- Le lien natif généré par `{catrow.forumrow.USER_LAST_POST}` est conservé. Son icône native est rendue visuellement invisible et réduite à 1px, tout en restant dans le lien pour préserver son texte alternatif et son accessibilité.
+- Le pseudo-élément `::after` du lien dessine la flèche typographique gravée ; le fond, les reflets, le cadre métallique et le relief vitré sont produits par des dégradés et ombres CSS.
+- Thème sombre : verre bleu nuit et flèche argentée. Thème clair : verre mauve et flèche bronze.
+- Dimensions : 100 × 28 px sur desktop et 88 × 25 px jusqu'à 700 px. Le lien garde sa destination native et la règle ne vise que les liens contenant l'icône de `USER_LAST_POST` dans `.category.ttc-forum-card .lastpost_info`.
+- Le fichier CSS est chargé depuis `overall_header`, après les feuilles de palette et de mise en page. Aucun changement de `index_box`, des liens de sujet, de la date, de l'auteur, de l'avatar, des statistiques ou des flèches des listes de sujets.
+- Respect de `prefers-reduced-motion` : la transition du bouton est désactivée lorsque l'utilisateur demande une réduction des animations.
