@@ -1573,3 +1573,22 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   -webkit-background-clip: border-box !important;
   text-shadow: none !important;
 }
+
+/* =========================================================
+   TTC — FIL D'ARIANE DES SUJETS : liens bronze (thème clair)
+   NAV_CAT_DESC est rendu dans .navigation_chain par viewtopic_body.
+   Ciblage limité aux liens du fil d'Ariane de la page sujet.
+========================================================= */
+:root:not([data-color-scheme="dark"]) body #page-body .navigation_links .navigation_chain a,
+:root:not([data-color-scheme="dark"]) body #page-body .navigation_links .navigation_chain a:link,
+:root:not([data-color-scheme="dark"]) body #page-body .navigation_links .navigation_chain a:visited,
+:root:not([data-color-scheme="dark"]) body #page-body .navigation_links .navigation_chain a:hover,
+:root:not([data-color-scheme="dark"]) body #page-body .navigation_links .navigation_chain a:focus {
+  color: #A87945 !important;
+  -webkit-text-fill-color: #A87945 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
