@@ -359,17 +359,8 @@ html[data-color-scheme="dark"] #page-body form.right fieldset.quickmod input {
   margin: 0;
 }
 
-/* Les icônes/actions de modération passent sous les deux sélecteurs. */
-html[data-color-scheme="dark"] #page-body form.right > span.right {
-  display: flex !important;
-  clear: both;
-  float: none !important;
-  justify-content: flex-end;
-  align-items: center;
-  width: 100%;
-  margin: 8px 0 0;
-  padding: 0;
-}
+/* Ne pas cibler form.right > span.right : il contient les commandes
+   d'administration natives, dont la position doit rester inchangée. */
 
 html[data-color-scheme="dark"] #page-body > .clear {
   clear: both;
