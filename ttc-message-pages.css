@@ -1594,29 +1594,37 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
 }
 
 /* =========================================================
-   TTC — BOUTONS D'ACTION DES MESSAGES : BANDEAU CONTINU
-   Le padding vertical du bandeau est porté par le titre/date,
-   afin que la liste d'actions puisse réellement s'étirer de bord
-   à bord sans marge négative ni espace entre les cellules.
+   TTC — BANDEAU DES MESSAGES : TITRE CENTRÉ + ACTIONS SUR UNE 2e LIGNE
+   Le titre/date occupent la première ligne ; la liste d'actions
+   s'étend sur la seconde, avec des cellules de largeur identique.
 ========================================================= */
 .post_details {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   align-items: stretch !important;
+  flex-wrap: wrap !important;
 }
 
 .post_details > .post_date {
   display: block !important;
+  flex: 0 0 100% !important;
+  width: 100% !important;
   align-self: stretch !important;
   padding-top: 10px !important;
   padding-bottom: 10px !important;
+  text-align: center !important;
 }
 
 .post_details > .like_button {
+  float: none !important;
+  flex: 0 0 auto !important;
   align-self: center !important;
+  margin-left: 10px !important;
 }
 
 .post_details > ul.profile-icons {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
   align-self: stretch !important;
   align-items: stretch !important;
   column-gap: 0 !important;
@@ -1626,8 +1634,10 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
 
 .post_details > ul.profile-icons > li {
   display: flex !important;
+  flex: 1 1 0 !important;
   align-self: stretch !important;
   align-items: stretch !important;
+  min-width: 0 !important;
   margin: 0 !important;
   padding: 0 8px !important;
   border-radius: 0 !important;
@@ -1645,34 +1655,14 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  width: 100% !important;
   height: 100% !important;
 }
 
-/* Thème clair — survol mauve plus soutenu, issu de la palette claire.
+/* Thème clair — survol mauve plus soutenu.
    Le thème sombre conserve son survol défini par var(--mutedDark). */
 :root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:hover,
 :root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:focus-within {
   background: var(--muted) !important;
   background-color: var(--muted) !important;
-}
-
-/* Largeurs uniformes des quatre cellules d'action, dans les deux thèmes.
-   Le groupe vise 360px sur desktop et peut se réduire si l'espace manque. */
-html[data-color-scheme="dark"] .post_details > ul.profile-icons,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons {
-  flex: 0 1 360px !important;
-  min-width: 0 !important;
-}
-
-html[data-color-scheme="dark"] .post_details > ul.profile-icons > li,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li {
-  flex: 1 1 0 !important;
-  min-width: 0 !important;
-}
-
-html[data-color-scheme="dark"] .post_details > ul.profile-icons > li > a,
-html[data-color-scheme="dark"] .post_details > ul.profile-icons > li > span,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li > a,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li > span {
-  width: 100% !important;
 }
