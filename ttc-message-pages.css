@@ -373,6 +373,32 @@ html[data-color-scheme="dark"] #page-body .links_bar > a.specials_links {
   text-decoration: none;
 }
 
+/* Le lien d'ajout aux favoris reste à l'extrémité droite de la barre
+   contenant « Nouveau sujet » et « Répondre ». */
+html[data-color-scheme="dark"] #page-body .links_bar > .ttc-favourite-link {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-left: auto !important;
+  font-size: var(--normal-size, 14px);
+}
+
+html[data-color-scheme="dark"] #page-body .links_bar > .ttc-favourite-link a {
+  display: inline-flex !important;
+  align-items: center;
+  margin: 0 !important;
+  padding: 2px 8px;
+  color: var(--textAccent2);
+  background: var(--accent1);
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: inherit;
+}
+
+html[data-color-scheme="dark"] #page-body .links_bar > .ttc-favourite-link a:hover {
+  background: var(--fond);
+}
+
 html[data-color-scheme="dark"] #page-body .links_bar > .pagination {
   margin-left: auto !important;
   font-size: var(--normal-size, 14px);
