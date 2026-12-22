@@ -4,7 +4,7 @@ body .category.ttc-forum-card .lastpost_info img {
   content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@520ee6b48014a00616ee6bb1d81bc1ba893cdf3e/assets/ttc-lastpost-glass-arrow.svg") !important;
   display: block !important;
   width: 100px !important;
-  height: 26px !important;
+  height: 28px !important;
   margin-inline-start: 5px !important;
   object-fit: fill !important;
   vertical-align: middle !important;
@@ -14,6 +14,6 @@ body .category.ttc-forum-card .lastpost_info img {
 @media (max-width: 700px) {
   body .category.ttc-forum-card .lastpost_info img {
     width: 88px !important;
-    height: 24px !important;
+    height: 25px !important;
   }
 }
