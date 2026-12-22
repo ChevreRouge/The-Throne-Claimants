@@ -1486,3 +1486,54 @@ html[data-color-scheme="light"] form[name="jumpbox"] select {
   box-shadow: none !important;
 }
 
+/* =========================================================
+   TTC — REVUE DU SUJET SOUS L'ÉDITEUR
+   Centrage isolé du message simplifié « par ... le ... ».
+   Neutralise les flottants ModernBB du .postbody dans les deux thèmes.
+========================================================= */
+html[data-color-scheme="dark"] .ttc-topic-review,
+:root:not([data-color-scheme="dark"]) .ttc-topic-review {
+  display: block !important;
+  float: none !important;
+  width: 80% !important;
+  max-width: 100% !important;
+  margin: 10px auto !important;
+  clear: both !important;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] .ttc-topic-review > .panel,
+:root:not([data-color-scheme="dark"]) .ttc-topic-review > .panel {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] .ttc-topic-review > .panel > .postbody,
+:root:not([data-color-scheme="dark"]) .ttc-topic-review > .panel > .postbody {
+  display: block !important;
+  float: none !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
+:root:not([data-color-scheme="dark"]) .ttc-topic-review > .panel > .clear {
+  display: block;
+  clear: both !important;
+}
+
+@media (max-width: 700px) {
+  html[data-color-scheme="dark"] .ttc-topic-review,
+  :root:not([data-color-scheme="dark"]) .ttc-topic-review {
+    width: 94% !important;
+  }
+}
+
