@@ -450,3 +450,33 @@ html[data-color-scheme="dark"] #page-body > .clear {
 html[data-color-scheme="dark"] #page-body form.right > span.right {
   transform: translateY(10px);
 }
+
+/* Profil des messages : les quatre onglets restent sur une seule ligne.
+   La feuille deco.css autorise actuellement leur retour à la ligne et leur
+   padding horizontal les fait basculer dans une colonne de 200px. */
+html[data-color-scheme="dark"] .post_profile .post_tabs_buttons {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: stretch;
+  align-items: stretch;
+  gap: 2px !important;
+  width: 100%;
+  white-space: nowrap;
+}
+
+html[data-color-scheme="dark"] .post_profile .post_tabs_buttons label {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px 2px;
+  text-align: center;
+}
+
+/* Retirer le statut « En ligne » et les retours de ligne qui lui réservent
+   de la place : les onglets remontent immédiatement sous l'avatar. */
+html[data-color-scheme="dark"] .post_profile > center:has(> .presence),
+html[data-color-scheme="dark"] .post_profile > center:has(> .presence) + br {
+  display: none !important;
+}
+
