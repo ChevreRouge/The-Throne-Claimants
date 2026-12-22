@@ -247,3 +247,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Dans ce périmètre, neutraliser les flottants et largeurs hérités de ModernBB sur le panneau et son .postbody ; conserver le texte du message aligné naturellement à gauche.
 - Ne pas modifier les messages publiés dans viewtopic_body, le formulaire de rédaction, l'aperçu ni les autres blocs .wrapped.
 - Sur petit écran, le wrapper occupe 94% de la largeur disponible et reste centré.
+
+21. LIEN MP DU PROFIL DANS LES MESSAGES — THÈME CLAIR
+- Dans les messages publiés (template viewtopic_body), le lien « MP » situé dans .post_profile .post_contact doit être affiché en bronze uni, et non avec l'effet doré/métallique.
+- Couleur bronze de référence : #A87945, cohérente avec --accent3 de ttc-light-palette.css.
+- Neutraliser uniquement sur ce lien les dégradés de texte, transparences typographiques, images de fond et ombres éventuels ; conserver le comportement du lien et ses états interactifs.
+- Le changement est limité au thème clair et à .post_profile .post_contact ; ne pas modifier les autres liens du profil, les noms d'utilisateur, ni le thème sombre.
