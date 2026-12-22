@@ -15,21 +15,23 @@ $(function () {
     }
   }
 
-  /* Le contenu éditable appartient au document interne de l'iframe. */
-  function applyEditorBackground() {
+  /* Le document de saisie est interne à l'iframe SCEditor.
+     On conserve la typographie et la couleur du thème, et on applique
+     séparément le fond demandé à la zone de rédaction. */
+  function applyEditorAppearance() {
     var container = $('#postingbox .sceditor-container').first();
-    if (!container.length) container = $('.sceditor-container').first();
+    if (!container.length) return;
 
     container.css({
-      'background-color': '#1a0000',
-      'background': '#1a0000'
+      'background': '#1a0000',
+      'background-color': '#1a0000'
     });
 
     var frame = container.find('iframe').get(0);
     if (!frame) {
       container.find('textarea').css({
-        'background-color': '#1a0000',
-        'background': '#1a0000'
+        'background': '#1a0000',
+        'background-color': '#1a0000'
       });
       return;
     }
@@ -38,34 +40,41 @@ $(function () {
       var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
       if (!doc || !doc.documentElement) return;
 
+      var rootStyle = window.getComputedStyle(document.documentElement);
+      var textColor = rootStyle.getPropertyValue('--textColor').trim();
+
       doc.documentElement.style.setProperty('background', '#1a0000', 'important');
       doc.documentElement.style.setProperty('background-color', '#1a0000', 'important');
 
       if (doc.head) {
-        var injected = doc.getElementById('ttc-editor-background');
+        var injected = doc.getElementById('ttc-editor-appearance');
         if (!injected) {
           injected = doc.createElement('style');
-          injected.id = 'ttc-editor-background';
+          injected.id = 'ttc-editor-appearance';
           doc.head.appendChild(injected);
         }
         injected.textContent =
-          'html, body { background: #1a0000 !important; background-color: #1a0000 !important; }';
+          'html, body { background: #1a0000 !important; background-color: #1a0000 !important; }' +
+          (textColor ? ' body { color: ' + textColor + ' !important; }' : '') +
+          ' body { font-family: Crimson Text, serif !important; }';
       }
 
       if (doc.body) {
         doc.body.style.setProperty('background', '#1a0000', 'important');
         doc.body.style.setProperty('background-color', '#1a0000', 'important');
         doc.body.style.setProperty('background-image', 'none', 'important');
+        if (textColor) doc.body.style.setProperty('color', textColor, 'important');
+        doc.body.style.setProperty('font-family', 'Crimson Text, serif', 'important');
       }
     } catch (e) {
-      /* Ne pas bloquer le formulaire si l'accès au document est refusé. */
+      /* Le formulaire reste utilisable si l'accès à l'iframe échoue. */
     }
   }
 
   function initializeCounter(editor) {
     if (counterInitialized) return;
+
     var container = $('#postingbox .sceditor-container').first();
-    if (!container.length) container = $('.sceditor-container').first();
     if (!container.length) return;
 
     var counter = container.children('.word-count').first();
@@ -96,14 +105,15 @@ $(function () {
 
   var editorWait = window.setInterval(function () {
     attempts++;
-    applyEditorBackground();
 
     var container = $('#postingbox .sceditor-container').first();
-    if (!container.length) container = $('.sceditor-container').first();
     var frame = container.find('iframe').get(0);
-    if (frame && !frame.getAttribute('data-ttc-background-listener')) {
-      frame.setAttribute('data-ttc-background-listener', '1');
-      frame.addEventListener('load', applyEditorBackground);
+
+    applyEditorAppearance();
+
+    if (frame && !frame.getAttribute('data-ttc-appearance-listener')) {
+      frame.setAttribute('data-ttc-appearance-listener', '1');
+      frame.addEventListener('load', applyEditorAppearance);
     }
 
     var editor = getEditor();
@@ -115,8 +125,8 @@ $(function () {
   }, 100);
 
   if (window.MutationObserver) {
-    var observer = new MutationObserver(applyEditorBackground);
-    observer.observe(document.documentElement, {
+    var themeObserver = new MutationObserver(applyEditorAppearance);
+    themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-color-scheme']
     });
