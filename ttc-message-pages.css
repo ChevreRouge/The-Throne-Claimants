@@ -1606,7 +1606,7 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   align-items: center !important;
   justify-content: center !important;
   padding-top: 10px !important;
-  padding-bottom: 10px !important;
+  padding-bottom: 2px !important;
 }
 
 .post_details > .post_date {
