@@ -24,6 +24,15 @@ $(function () {
     if (textColor) {
       editorBody.style.setProperty('color', textColor, 'important');
     }
+    /* Le fond visible appartient au document interne de l’iframe.
+       Colorer aussi <html> évite que son fond opaque masque celui du body. */
+    var editorDocument = editorBody.ownerDocument;
+    var editorRoot = editorDocument && editorDocument.documentElement;
+    if (editorRoot) {
+      editorRoot.style.setProperty('background', '#1a0000', 'important');
+      editorRoot.style.setProperty('background-color', '#1a0000', 'important');
+    }
+    editorBody.style.setProperty('background', '#1a0000', 'important');
     editorBody.style.setProperty('background-color', '#1a0000', 'important');
     editorBody.style.setProperty('font-family', 'Crimson Text, serif', 'important');
   }

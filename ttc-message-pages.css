@@ -464,9 +464,9 @@ html[data-color-scheme="dark"] #page-body form.right > span.right {
 html[data-color-scheme="dark"] .post_profile .post_tabs_buttons {
   display: flex !important;
   flex-wrap: nowrap !important;
-  justify-content: space-evenly !important;
-  align-items: center;
-  gap: 0 !important;
+  justify-content: center !important;
+  align-items: stretch;
+  gap: 2px !important;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -474,12 +474,14 @@ html[data-color-scheme="dark"] .post_profile .post_tabs_buttons {
 }
 
 html[data-color-scheme="dark"] .post_profile .post_tabs_buttons label {
-  display: inline-block;
-  flex: 0 1 auto;
+  display: flex !important;
+  flex: 1 1 0 !important;
   min-width: 0;
-  max-width: 100%;
+  max-width: none;
   box-sizing: border-box;
-  padding: 6px 6px;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 0;
   text-align: center;
 }
 
