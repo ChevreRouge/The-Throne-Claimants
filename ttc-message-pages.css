@@ -35,24 +35,63 @@ html[data-color-scheme="dark"] #postingbox textarea::placeholder {
   opacity: 1;
 }
 
-/* Formulaire complet : smileys à gauche, éditeur extensible à droite. */
+/* Reproduction des dimensions natives du formulaire actif.
+   Le CSS ModernBB du forum test conserve des flottants et des marges hérités ;
+   on les neutralise dans le seul formulaire de composition. */
+html[data-color-scheme="dark"] #postingbox,
+html[data-color-scheme="dark"] #postingbox * {
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] #postingbox .fields1 dl {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: 15px;
+  align-items: start;
+}
+
+html[data-color-scheme="dark"] #postingbox .fields1 dt {
+  width: auto;
+  min-width: 0;
+}
+
+html[data-color-scheme="dark"] #postingbox .fields1 dd {
+  min-width: 0;
+  margin: 0;
+}
+
 html[data-color-scheme="dark"] #postingbox .message-edition {
   display: flex;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: stretch;
   gap: 15px;
   width: 100%;
   min-width: 0;
 }
 
 html[data-color-scheme="dark"] #postingbox #smiley-box {
+  float: none;
   flex: 0 0 220px;
   width: 220px;
   min-width: 220px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--textColor);
 }
 
 html[data-color-scheme="dark"] #postingbox #smileyContainer {
   color: var(--textColor);
+}
+
+html[data-color-scheme="dark"] #postingbox #smileyContainer iframe {
+  display: block;
+  width: 220px !important;
+  max-width: 100%;
+  height: 350px !important;
+  border: 0;
 }
 
 html[data-color-scheme="dark"] #postingbox #message-box {
@@ -62,17 +101,24 @@ html[data-color-scheme="dark"] #postingbox #message-box {
 }
 
 html[data-color-scheme="dark"] #postingbox #textarea_content,
+html[data-color-scheme="dark"] #postingbox #message-box,
 html[data-color-scheme="dark"] #postingbox .sceditor-container {
   width: 100% !important;
   max-width: 100%;
   min-width: 0;
-  box-sizing: border-box;
+  margin: 0;
 }
 
 html[data-color-scheme="dark"] #postingbox .sceditor-container {
+  width: 100% !important;
+  max-width: none;
   border: var(--border) !important;
-  border-radius: 4px;
-  overflow: hidden;
+  border-radius: 8px;
+  overflow: visible;
+}
+
+html[data-color-scheme="dark"] #postingbox .sceditor-toolbar {
+  padding: 3px 5px 2px;
 }
 
 html[data-color-scheme="dark"] #postingbox .sceditor-toolbar {
@@ -80,10 +126,16 @@ html[data-color-scheme="dark"] #postingbox .sceditor-toolbar {
 }
 
 html[data-color-scheme="dark"] #postingbox .word-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
   color: var(--textColor) !important;
   background: transparent;
-  padding: 0;
   font-weight: 400;
+  line-height: normal;
 }
 
 /* Boutons du formulaire : alignement régulier sans toucher à leur palette. */
