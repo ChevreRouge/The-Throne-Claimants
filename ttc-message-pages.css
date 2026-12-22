@@ -284,29 +284,53 @@ html[data-color-scheme="dark"] .links_bar > a:not(.buttons) {
   color: var(--textColor);
 }
 
-/* Sauter vers et outils de modération : une seule rangée.
-   Les actions de gestion du sujet restent sur leur propre ligne. */
-html[data-color-scheme="dark"] #page-body .jumpbox,
-html[data-color-scheme="dark"] #page-body .quickmod {
-  display: inline-flex !important;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 8px;
-  width: auto;
+/* Bas de sujet : les deux formulaires sont sur la première ligne.
+   Les actions S_TOPIC_ADMIN restent dans une seconde ligne à droite. */
+html[data-color-scheme="dark"] #page-body form.left,
+html[data-color-scheme="dark"] #page-body form.right {
+  display: block !important;
+  float: none !important;
+  width: 49%;
   max-width: 49%;
   margin: 0;
   padding: 0;
-  vertical-align: top;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] #page-body form.left {
+  float: left !important;
+  clear: none !important;
+}
+
+html[data-color-scheme="dark"] #page-body form.right {
+  float: right !important;
+  clear: none !important;
+}
+
+html[data-color-scheme="dark"] #page-body form.left fieldset.jumpbox,
+html[data-color-scheme="dark"] #page-body form.right fieldset.quickmod {
+  display: flex !important;
+  float: none !important;
+  align-items: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--textColor) !important;
+  box-sizing: border-box;
 }
 
-html[data-color-scheme="dark"] #page-body .jumpbox { float: left; }
-html[data-color-scheme="dark"] #page-body .quickmod { float: right; }
+html[data-color-scheme="dark"] #page-body form.right fieldset.quickmod {
+  justify-content: flex-end;
+}
 
-html[data-color-scheme="dark"] #page-body .jumpbox label,
-html[data-color-scheme="dark"] #page-body .quickmod label {
+html[data-color-scheme="dark"] #page-body form.left .jumpbox label,
+html[data-color-scheme="dark"] #page-body form.right .quickmod label {
   display: inline-block;
   flex: 0 0 auto;
   margin: 0;
@@ -317,13 +341,10 @@ html[data-color-scheme="dark"] #page-body .quickmod label {
   white-space: nowrap;
 }
 
-html[data-color-scheme="dark"] #page-body .jumpbox,
-html[data-color-scheme="dark"] #page-body .quickmod { font-size: 15px; }
-
-html[data-color-scheme="dark"] #page-body .jumpbox select,
-html[data-color-scheme="dark"] #page-body .quickmod select {
-  flex: 0 1 auto;
-  min-width: 180px;
+html[data-color-scheme="dark"] #page-body form.left select,
+html[data-color-scheme="dark"] #page-body form.right select {
+  flex: 1 1 auto;
+  min-width: 0;
   max-width: 100%;
   color: var(--textColor) !important;
   background: var(--fond) !important;
@@ -332,8 +353,25 @@ html[data-color-scheme="dark"] #page-body .quickmod select {
   padding: 7px 9px;
 }
 
-html[data-color-scheme="dark"] #page-body .jumpbox input,
-html[data-color-scheme="dark"] #page-body .quickmod input { margin: 0; }
+html[data-color-scheme="dark"] #page-body form.left input,
+html[data-color-scheme="dark"] #page-body form.right fieldset.quickmod input {
+  flex: 0 0 auto;
+  margin: 0;
+}
 
-html[data-color-scheme="dark"] #page-body .topic-actions { clear: both; }
+/* Les icônes/actions de modération passent sous les deux sélecteurs. */
+html[data-color-scheme="dark"] #page-body form.right > span.right {
+  display: flex !important;
+  clear: both;
+  float: none !important;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+html[data-color-scheme="dark"] #page-body > .clear {
+  clear: both;
+}
 
