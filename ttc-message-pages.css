@@ -1605,8 +1605,9 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: center !important;
-  padding-top: 10px !important;
-  padding-bottom: 2px !important;
+  /* Même espace en haut et en bas : titre/date centrés dans toute la hauteur du bandeau. */
+  padding: 10px !important;
+  box-sizing: border-box !important;
 }
 
 .post_details > .post_date {
@@ -1614,8 +1615,10 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   position: static !important;
   flex: 1 1 100% !important;
   width: 100% !important;
+  max-width: 100% !important;
   margin: 0 !important;
   text-align: center !important;
+  box-sizing: border-box !important;
 }
 
 /* Ligne indépendante sous le bandeau, ancrée dans la colonne du contenu. */
