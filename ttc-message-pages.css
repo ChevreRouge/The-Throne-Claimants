@@ -189,6 +189,8 @@ html[data-color-scheme="dark"] #preview {
 /* Messages publiés et réponse rapide dans un sujet. */
 html[data-color-scheme="dark"] .post_message {
   color: var(--textColor);
+  background: #1a0000 !important;
+  background-color: #1a0000 !important;
 }
 
 html[data-color-scheme="dark"] .quickreply,
@@ -301,8 +303,6 @@ html[data-color-scheme="dark"] .post_row {
   display: grid;
   grid-template-rows: max-content auto;
   grid-template-columns: min-content minmax(0, 1fr);
-  background: #1a0000 !important;
-  background-color: #1a0000 !important;
 }
 
 html[data-color-scheme="dark"] .post_row .postbody {
