@@ -1,80 +1,959 @@
-(async () => {
-  const selectors = [
-    '.post_row',
-    '.post_details',
-    '.post_profile',
-    '.post_message',
-    '.postbody',
-    '.links_bar',
-    '.links_bar .buttons',
-    '.links_bar .ttc-favourite-link',
-    '.specials_links',
-    '.specials_links a',
-    '.post_tabs_buttons',
-    '.post_tabs_buttons label'
-  ];
-
-  const elements = selectors.flatMap(selector =>
-    [...document.querySelectorAll(selector)].map((el, index) => {
-      const s = getComputedStyle(el);
-      const r = el.getBoundingClientRect();
-
-      return {
-        selector,
-        index,
-        tag: el.tagName,
-        id: el.id,
-        class: el.className,
-        rect: {
-          x: Math.round(r.x),
-          y: Math.round(r.y),
-          width: Math.round(r.width),
-          height: Math.round(r.height)
-        },
-        computed: {
-          display: s.display,
-          position: s.position,
-          width: s.width,
-          height: s.height,
-          margin: s.margin,
-          padding: s.padding,
-          background: s.backgroundColor,
-          color: s.color,
-          border: s.border,
-          opacity: s.opacity,
-          flex: s.flex,
-          gap: s.gap,
-          float: s.float,
-          fontSize: s.fontSize
-        },
-        html: el.outerHTML.slice(0, 1200)
-      };
-    })
-  );
-
-  const result = {
-    capturedAt: new Date().toISOString(),
-    url: location.href,
-    theme: document.documentElement.getAttribute('data-color-scheme'),
-    htmlAttributes: [...document.documentElement.attributes].map(a => [a.name, a.value]),
-    stylesheets: [...document.styleSheets].map(s => ({
-      href: s.href,
-      disabled: s.disabled
-    })),
-    elements,
-    cssVariables: Object.fromEntries(
-      ['--fond', '--accent1', '--accent2', '--accent3', '--textColor', '--textAccent2']
-        .map(v => [v, getComputedStyle(document.documentElement).getPropertyValue(v).trim()])
-    )
-  };
-
-  const blob = new Blob([JSON.stringify(result, null, 2)], {
-    type: 'application/json'
-  });
-
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'diagnostic-page-sujet-clair.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-})();
+{
+  "capturedAt": "2026-12-22T02:55:24.220Z",
+  "url": "https://a-world-of-mist.forumactif.com/t95-hhereyyeyeryey#194",
+  "theme": "light",
+  "htmlAttributes": [
+    [
+      "xmlns",
+      "http://www.w3.org/1999/xhtml"
+    ],
+    [
+      "dir",
+      "ltr"
+    ],
+    [
+      "id",
+      "min-width"
+    ],
+    [
+      "lang",
+      "fr"
+    ],
+    [
+      "xml:lang",
+      "fr"
+    ],
+    [
+      "xmlns:og",
+      "http://opengraphprotocol.org/schema/"
+    ],
+    [
+      "data-color-scheme",
+      "light"
+    ]
+  ],
+  "stylesheets": [
+    {
+      "href": "https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=UnifrakturMaguntia&display=swap",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a7ded31e743db5766922471ca54a4a62f3da8918/deco.css",
+      "disabled": false
+    },
+    {
+      "href": "https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.0/font/bootstrap-icons.css",
+      "disabled": false
+    },
+    {
+      "href": "https://fonts.googleapis.com/icon?family=Material+Icons",
+      "disabled": false
+    },
+    {
+      "href": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200",
+      "disabled": false
+    },
+    {
+      "href": "https://a-world-of-mist.forumactif.com/55-ltr.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b4a20f892b7119d62b39404d8face26c59754b0a/ttc-action-alignment.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6e8f05d10516f9425ae407c8abad9b40b610ff66/ttc-navigation.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c6b4ca1b8fa5794185937b59bfda4876032037c3/ttc-username-gold.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@188a8232dd8e567efbf85a3868a830ee94adaeaf/ttc-title-metallic.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ec1264c1203732add4f60cdd680ce0dff767ab61/ttc-banner-frame.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ff87b9310c1a5fbe11029083918ff7cfb87c3d52/ttc-category-accents.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e7bb7c82756c4b74a9b18c47d9205e3f1de10408/ttc-category-scrollbar.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@fe5d3fe9d58e70d6bdfacd55c6a136e9792f4233/ttc-dragon-scales.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6b4bec78474407dc29c4cdcd7150453abaf05451/ttc-light-palette.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4491b536b07dda6662134d9b8f05a8e0a2a5b9e3/ttc-forum-controls.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@669da3bf1f2e860120ccb329c95ad8b292888c2f/ttc-group-usernames.css",
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": true
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": "https://illipro.net/rs3/18/frm/mentions/tooltipster.css",
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d1aa12c71d285f86732233603edfd36c6e6a2732/ttc-theme-toggle.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e69994f2ee2e6df8f54be2b9a3e58711025506f5/ttc-wombat-profile.css",
+      "disabled": false
+    },
+    {
+      "href": "https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5b381029c3cc12d8d73e68f369db335d1a7ddacd/ttc-message-pages.css",
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    },
+    {
+      "href": "https://illipro.net/rs3/18/frm/SCEditor/src/themes/fa.default.min.css",
+      "disabled": false
+    },
+    {
+      "href": null,
+      "disabled": false
+    }
+  ],
+  "elements": [
+    {
+      "selector": ".post_row",
+      "index": 0,
+      "tag": "DIV",
+      "id": "194",
+      "class": "post post_row post--194",
+      "rect": {
+        "x": 246,
+        "y": 297,
+        "width": 880,
+        "height": 877
+      },
+      "computed": {
+        "display": "grid",
+        "position": "static",
+        "width": "880px",
+        "height": "877.188px",
+        "margin": "0px 0px 24px",
+        "padding": "0px",
+        "background": "rgb(210, 184, 220)",
+        "color": "rgb(49, 43, 54)",
+        "border": "",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<div class=\"post post_row post--194\" id=\"194\"><!--\n Conteneur informations du message--><div class=\"post_details\"><span class=\"post_date\"><!--\n Lien d'ancre vers le message --><a href=\"/t95-hhereyyeyeryey#194\">hhereyyeyeryey</a>&nbsp;<!--\n Date du message --><time>Aujourd'hui à 1:21</time></span><!--\n Boutons d'édition de message --><ul class=\"profile-icons\"><li><a class=\"fa-mention\" title=\"Mentionner Three-Eyed Raven\">@</a></li><li class=\"btn-quote\"><a href=\"/post?p=194&amp;mode=quote\">Citer</a></li><li class=\"btn-edit\"><a href=\"/post?p=194&amp;mode=editpost\">Editer</a></li><li class=\"btn-delete\"><a href=\"/post?p=194&amp;tid=fe36598759806aa35829d8ac0c35650b&amp;mode=delete\">Supprimer</a></li><li class=\"btn-ip\"><a href=\"/modcp?mode=ip&amp;p=194&amp;t=95&amp;tid=fe36598759806aa35829d8ac0c35650b\">IP</a></li></ul><!--\n Conteneur du bouton like --><!--\n Fin du bouton like --></div><!--\n Fin détails --><!--\n Colonne de profil --><div class=\"post_profile\" id=\"profile194\"><center><!--\n Pseudo --><span class=\"post_pseudo\"><a href=\"/u1\"><span class=\"group-2 usr_grp_clr\" style=\"color:#FF8000\"><strong>Three-Eyed Raven</strong></span></a></span><br><!--\n Rang --><span class=\"post_rank\" style=\""
+    },
+    {
+      "selector": ".post_details",
+      "index": 0,
+      "tag": "DIV",
+      "id": "",
+      "class": "post_details",
+      "rect": {
+        "x": 247,
+        "y": 298,
+        "width": 878,
+        "height": 45
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "878px",
+        "height": "45px",
+        "margin": "0px",
+        "padding": "10px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<div class=\"post_details\"><span class=\"post_date\"><!--\n Lien d'ancre vers le message --><a href=\"/t95-hhereyyeyeryey#194\">hhereyyeyeryey</a>&nbsp;<!--\n Date du message --><time>Aujourd'hui à 1:21</time></span><!--\n Boutons d'édition de message --><ul class=\"profile-icons\"><li><a class=\"fa-mention\" title=\"Mentionner Three-Eyed Raven\">@</a></li><li class=\"btn-quote\"><a href=\"/post?p=194&amp;mode=quote\">Citer</a></li><li class=\"btn-edit\"><a href=\"/post?p=194&amp;mode=editpost\">Editer</a></li><li class=\"btn-delete\"><a href=\"/post?p=194&amp;tid=fe36598759806aa35829d8ac0c35650b&amp;mode=delete\">Supprimer</a></li><li class=\"btn-ip\"><a href=\"/modcp?mode=ip&amp;p=194&amp;t=95&amp;tid=fe36598759806aa35829d8ac0c35650b\">IP</a></li></ul><!--\n Conteneur du bouton like --><!--\n Fin du bouton like --></div>"
+    },
+    {
+      "selector": ".post_profile",
+      "index": 0,
+      "tag": "DIV",
+      "id": "profile194",
+      "class": "post_profile",
+      "rect": {
+        "x": 247,
+        "y": 343,
+        "width": 271,
+        "height": 831
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "271px",
+        "height": "831.188px",
+        "margin": "0px",
+        "padding": "10px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<div class=\"post_profile\" id=\"profile194\"><center><!--\n Pseudo --><span class=\"post_pseudo\"><a href=\"/u1\"><span class=\"group-2 usr_grp_clr\" style=\"color:#FF8000\"><strong>Three-Eyed Raven</strong></span></a></span><br><!--\n Rang --><span class=\"post_rank\" style=\"background-color: rgb(245, 138, 60); color: rgb(255, 255, 255);\">PNJ<br><!--\n Textuel --><!--\n Image --></span><br></center><!--\n Avatar --><div class=\"post_avatar\"><a href=\"/u1\"><img loading=\"lazy\" src=\"https://i.servimg.com/u/f14/20/64/81/82/avatar12.png\" alt=\"Three-Eyed Raven\" style=\"max-width: 250px; max-height: 350px\"></a></div><br><!--\n En ligne --><center><div class=\"presence  online\">En ligne</div></center><br><!--\n Champs de profil (cachés, redistribués par JS dans les onglets) --><div class=\"post_userinfo\" id=\"fields-194\"></div><!--\n Onglets --><div class=\"post_tabs\"><input type=\"radio\" name=\"tabs194\" id=\"tab1-194\" checked=\"\"><input type=\"radio\" name=\"tabs194\" id=\"tab2-194\"><input type=\"radio\" name=\"tabs194\" id=\"tab3-194\"><input type=\"radio\" name=\"tabs194\" id=\"tab4-194\"><div class=\"post_tabs_buttons\"><label for=\"tab1-194\" class=\"active\">IG</label><label for=\"tab2-194\">IRL</label><label for=\"tab3-194\">RPG</label><la"
+    },
+    {
+      "selector": ".post_message",
+      "index": 0,
+      "tag": "DIV",
+      "id": "",
+      "class": "post_message postbody content",
+      "rect": {
+        "x": 729,
+        "y": 343,
+        "width": 396,
+        "height": 831
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "396px",
+        "height": "831.188px",
+        "margin": "0px 0px 0px 211px",
+        "padding": "25px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<div class=\"post_message postbody content\"><div>eheh</div><!--\n Signature --></div>"
+    },
+    {
+      "selector": ".postbody",
+      "index": 0,
+      "tag": "DIV",
+      "id": "",
+      "class": "post_message postbody content",
+      "rect": {
+        "x": 729,
+        "y": 343,
+        "width": 396,
+        "height": 831
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "396px",
+        "height": "831.188px",
+        "margin": "0px 0px 0px 211px",
+        "padding": "25px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "border": "0px none rgb(0, 0, 0)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<div class=\"post_message postbody content\"><div>eheh</div><!--\n Signature --></div>"
+    },
+    {
+      "selector": ".links_bar",
+      "index": 0,
+      "tag": "DIV",
+      "id": "",
+      "class": "links_bar",
+      "rect": {
+        "x": 236,
+        "y": 140,
+        "width": 900,
+        "height": 46
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "900px",
+        "height": "45.8281px",
+        "margin": "25px 0px",
+        "padding": "10px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "1px solid rgb(137, 69, 173)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "12px",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<div class=\"links_bar\"><!--\n Boutons : nouveau --><a class=\"buttons\" href=\"/post?f=1&amp;mode=newtopic\" rel=\"nofollow\" title=\"Poster un nouveau sujet\">Poster un nouveau sujet</a>&nbsp;<!--\n Bouton : répondre --><a class=\"buttons\" href=\"/post?t=95&amp;mode=reply\" title=\"Répondre au sujet\">Répondre au sujet</a><!--\n Pagination --><span class=\"pagination\"></span><span class=\"ttc-favourite-link\"><a href=\"/search?add_favourite=95&amp;search_id=favouritesearch\">Ajouter le sujet à ses favoris</a></span></div>"
+    },
+    {
+      "selector": ".links_bar",
+      "index": 1,
+      "tag": "DIV",
+      "id": "",
+      "class": "links_bar",
+      "rect": {
+        "x": 236,
+        "y": 1233,
+        "width": 900,
+        "height": 46
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "900px",
+        "height": "45.8281px",
+        "margin": "25px 0px",
+        "padding": "10px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "1px solid rgb(137, 69, 173)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "12px",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<div class=\"links_bar\"><!--\n Lien \"surveiller le sujet\" --><span class=\"specials_links\"><a href=\"/t95-hhereyyeyeryey?unwatch=topic\">Arrêter de surveiller ce sujet</a></span><!--\n Lien \"sujets surveillés\" -->&nbsp;<a class=\"specials_links\" href=\"/search?search_id=watchsearch&amp;search_where=f1\">Sujets surveillés</a><!--\n Pagination --></div>"
+    },
+    {
+      "selector": ".links_bar",
+      "index": 2,
+      "tag": "DIV",
+      "id": "",
+      "class": "links_bar",
+      "rect": {
+        "x": 236,
+        "y": 1731,
+        "width": 900,
+        "height": 46
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "900px",
+        "height": "45.8281px",
+        "margin": "25px 0px",
+        "padding": "10px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "1px solid rgb(137, 69, 173)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "12px",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<div class=\"links_bar\"><!--\n Boutons : nouveau --><a class=\"buttons\" href=\"/post?f=1&amp;mode=newtopic\" rel=\"nofollow\" title=\"Poster un nouveau sujet\">Poster un nouveau sujet</a>&nbsp;<!--\n Bouton : répondre --><a class=\"buttons\" href=\"/post?t=95&amp;mode=reply\" title=\"Répondre au sujet\">Répondre au sujet</a><span class=\"ttc-favourite-link\"><a href=\"/search?add_favourite=95&amp;search_id=favouritesearch\">Ajouter le sujet à ses favoris</a></span></div>"
+    },
+    {
+      "selector": ".links_bar",
+      "index": 3,
+      "tag": "DIV",
+      "id": "bottom",
+      "class": "links_bar",
+      "rect": {
+        "x": 236,
+        "y": 2070,
+        "width": 900,
+        "height": 46
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "900px",
+        "height": "46.4062px",
+        "margin": "25px 0px",
+        "padding": "10px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "1px solid rgb(137, 69, 173)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "16px"
+      },
+      "html": "<div id=\"bottom\" class=\"links_bar\"><!--\n Liens : Panneau d'admin et modifier forum/profil --><a href=\"/\" class=\"specials_links\">Accueil</a><!--\n Liens de copyright de FA --><span class=\"right\"><strong><a href=\"https://www.forumactif.com/forum-gratuit\" target=\"_blank\">Forum gratuit</a></strong>&nbsp;|&nbsp;<span class=\"gensmall\">©</span><a href=\"https://www.forumactif.com/phpbb\" target=\"_blank\">phpBB</a>&nbsp;|&nbsp;<a name=\"bottom\" href=\"https://forum.forumactif.com/\" target=\"_blank\">Forum gratuit d'entraide</a>&nbsp;|&nbsp;<a name=\"bottom\" href=\"/statistics\" rel=\"nofollow\">Statistiques</a>&nbsp;|&nbsp;<a href=\"/abuse\" rel=\"nofollow\">Signaler un abus</a>&nbsp;|&nbsp;<a href=\"javascript:window.Sddan.cmp.displayUI();\">Cookies</a></span></div>"
+    },
+    {
+      "selector": ".links_bar .buttons",
+      "index": 0,
+      "tag": "A",
+      "id": "",
+      "class": "buttons",
+      "rect": {
+        "x": 247,
+        "y": 151,
+        "width": 143,
+        "height": 24
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "143.031px",
+        "height": "23.8281px",
+        "margin": "0px",
+        "padding": "2px 8px",
+        "background": "rgb(137, 87, 161)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 0 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<a class=\"buttons\" href=\"/post?f=1&amp;mode=newtopic\" rel=\"nofollow\" title=\"Poster un nouveau sujet\">Poster un nouveau sujet</a>"
+    },
+    {
+      "selector": ".links_bar .buttons",
+      "index": 1,
+      "tag": "A",
+      "id": "",
+      "class": "buttons",
+      "rect": {
+        "x": 621,
+        "y": 151,
+        "width": 111,
+        "height": 24
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "111.297px",
+        "height": "23.8281px",
+        "margin": "0px",
+        "padding": "2px 8px",
+        "background": "rgb(137, 87, 161)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 0 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<a class=\"buttons\" href=\"/post?t=95&amp;mode=reply\" title=\"Répondre au sujet\">Répondre au sujet</a>"
+    },
+    {
+      "selector": ".links_bar .buttons",
+      "index": 2,
+      "tag": "A",
+      "id": "",
+      "class": "buttons",
+      "rect": {
+        "x": 247,
+        "y": 1742,
+        "width": 143,
+        "height": 24
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "143.031px",
+        "height": "23.8281px",
+        "margin": "0px",
+        "padding": "2px 8px",
+        "background": "rgb(137, 87, 161)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 0 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<a class=\"buttons\" href=\"/post?f=1&amp;mode=newtopic\" rel=\"nofollow\" title=\"Poster un nouveau sujet\">Poster un nouveau sujet</a>"
+    },
+    {
+      "selector": ".links_bar .buttons",
+      "index": 3,
+      "tag": "A",
+      "id": "",
+      "class": "buttons",
+      "rect": {
+        "x": 698,
+        "y": 1742,
+        "width": 111,
+        "height": 24
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "111.297px",
+        "height": "23.8281px",
+        "margin": "0px",
+        "padding": "2px 8px",
+        "background": "rgb(137, 87, 161)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 0 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<a class=\"buttons\" href=\"/post?t=95&amp;mode=reply\" title=\"Répondre au sujet\">Répondre au sujet</a>"
+    },
+    {
+      "selector": ".links_bar .ttc-favourite-link",
+      "index": 0,
+      "tag": "SPAN",
+      "id": "",
+      "class": "ttc-favourite-link",
+      "rect": {
+        "x": 961,
+        "y": 151,
+        "width": 163,
+        "height": 24
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "163.141px",
+        "height": "23.8281px",
+        "margin": "0px",
+        "padding": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 0 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<span class=\"ttc-favourite-link\"><a href=\"/search?add_favourite=95&amp;search_id=favouritesearch\">Ajouter le sujet à ses favoris</a></span>"
+    },
+    {
+      "selector": ".links_bar .ttc-favourite-link",
+      "index": 1,
+      "tag": "SPAN",
+      "id": "",
+      "class": "ttc-favourite-link",
+      "rect": {
+        "x": 961,
+        "y": 1742,
+        "width": 163,
+        "height": 24
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "163.141px",
+        "height": "23.8281px",
+        "margin": "0px",
+        "padding": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 0 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<span class=\"ttc-favourite-link\"><a href=\"/search?add_favourite=95&amp;search_id=favouritesearch\">Ajouter le sujet à ses favoris</a></span>"
+    },
+    {
+      "selector": ".specials_links",
+      "index": 0,
+      "tag": "SPAN",
+      "id": "",
+      "class": "specials_links",
+      "rect": {
+        "x": 247,
+        "y": 1244,
+        "width": 168,
+        "height": 24
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "168px",
+        "height": "23.8281px",
+        "margin": "0px",
+        "padding": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 0 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<span class=\"specials_links\"><a href=\"/t95-hhereyyeyeryey?unwatch=topic\">Arrêter de surveiller ce sujet</a></span>"
+    },
+    {
+      "selector": ".specials_links",
+      "index": 1,
+      "tag": "A",
+      "id": "",
+      "class": "specials_links",
+      "rect": {
+        "x": 1023,
+        "y": 1244,
+        "width": 101,
+        "height": 24
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "101.188px",
+        "height": "23.8281px",
+        "margin": "0px",
+        "padding": "2px 8px",
+        "background": "rgb(137, 87, 161)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 0 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<a class=\"specials_links\" href=\"/search?search_id=watchsearch&amp;search_where=f1\">Sujets surveillés</a>"
+    },
+    {
+      "selector": ".specials_links",
+      "index": 2,
+      "tag": "DIV",
+      "id": "",
+      "class": "specials_links adminlink admin-actions-bar",
+      "rect": {
+        "x": 236,
+        "y": 2021,
+        "width": 900,
+        "height": 24
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "900px",
+        "height": "24.4062px",
+        "margin": "0px",
+        "padding": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "16px"
+      },
+      "html": "<div class=\"specials_links adminlink admin-actions-bar\"><center><a href=\"/admin/?part=admin&amp;tid=fe36598759806aa35829d8ac0c35650b&amp;_tc=1797907775\">Panneau d'administration</a><br><br></center></div>"
+    },
+    {
+      "selector": ".specials_links",
+      "index": 3,
+      "tag": "A",
+      "id": "",
+      "class": "specials_links",
+      "rect": {
+        "x": 247,
+        "y": 2080,
+        "width": 62,
+        "height": 25
+      },
+      "computed": {
+        "display": "inline",
+        "position": "static",
+        "width": "auto",
+        "height": "auto",
+        "margin": "0px",
+        "padding": "2px 6px",
+        "background": "rgb(187, 87, 230)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "16px"
+      },
+      "html": "<a href=\"/\" class=\"specials_links\">Accueil</a>"
+    },
+    {
+      "selector": ".specials_links a",
+      "index": 0,
+      "tag": "A",
+      "id": "",
+      "class": "",
+      "rect": {
+        "x": 247,
+        "y": 1244,
+        "width": 168,
+        "height": 24
+      },
+      "computed": {
+        "display": "inline-flex",
+        "position": "static",
+        "width": "168px",
+        "height": "23.8281px",
+        "margin": "0px",
+        "padding": "2px 8px",
+        "background": "rgb(137, 87, 161)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<a href=\"/t95-hhereyyeyeryey?unwatch=topic\">Arrêter de surveiller ce sujet</a>"
+    },
+    {
+      "selector": ".specials_links a",
+      "index": 1,
+      "tag": "A",
+      "id": "",
+      "class": "",
+      "rect": {
+        "x": 595,
+        "y": 2020,
+        "width": 181,
+        "height": 25
+      },
+      "computed": {
+        "display": "inline",
+        "position": "static",
+        "width": "auto",
+        "height": "auto",
+        "margin": "0px",
+        "padding": "2px 6px",
+        "background": "rgb(187, 87, 230)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "16px"
+      },
+      "html": "<a href=\"/admin/?part=admin&amp;tid=fe36598759806aa35829d8ac0c35650b&amp;_tc=1797907775\">Panneau d'administration</a>"
+    },
+    {
+      "selector": ".post_tabs_buttons",
+      "index": 0,
+      "tag": "DIV",
+      "id": "",
+      "class": "post_tabs_buttons",
+      "rect": {
+        "x": 262,
+        "y": 846,
+        "width": 190,
+        "height": 66
+      },
+      "computed": {
+        "display": "flex",
+        "position": "static",
+        "width": "190px",
+        "height": "65.5625px",
+        "margin": "0px",
+        "padding": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "8px",
+        "float": "none",
+        "fontSize": "13px"
+      },
+      "html": "<div class=\"post_tabs_buttons\"><label for=\"tab1-194\" class=\"active\">IG</label><label for=\"tab2-194\">IRL</label><label for=\"tab3-194\">RPG</label><label for=\"tab4-194\">★</label></div>"
+    },
+    {
+      "selector": ".post_tabs_buttons label",
+      "index": 0,
+      "tag": "LABEL",
+      "id": "",
+      "class": "active",
+      "rect": {
+        "x": 294,
+        "y": 846,
+        "width": 37,
+        "height": 29
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "37.2969px",
+        "height": "28.7812px",
+        "margin": "0px 18px 0px 0px",
+        "padding": "6px 12px",
+        "background": "rgb(168, 121, 69)",
+        "color": "rgb(255, 255, 255)",
+        "border": "0px none rgb(255, 255, 255)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "11px"
+      },
+      "html": "<label for=\"tab1-194\" class=\"active\">IG</label>"
+    },
+    {
+      "selector": ".post_tabs_buttons label",
+      "index": 1,
+      "tag": "LABEL",
+      "id": "",
+      "class": "",
+      "rect": {
+        "x": 357,
+        "y": 846,
+        "width": 44,
+        "height": 29
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "44.4688px",
+        "height": "28.7812px",
+        "margin": "0px 18px 0px 0px",
+        "padding": "6px 12px",
+        "background": "rgb(137, 87, 161)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "11px"
+      },
+      "html": "<label for=\"tab2-194\">IRL</label>"
+    },
+    {
+      "selector": ".post_tabs_buttons label",
+      "index": 2,
+      "tag": "LABEL",
+      "id": "",
+      "class": "",
+      "rect": {
+        "x": 293,
+        "y": 883,
+        "width": 48,
+        "height": 29
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "48.0469px",
+        "height": "28.7812px",
+        "margin": "0px 18px 0px 0px",
+        "padding": "6px 12px",
+        "background": "rgb(137, 87, 161)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "11px"
+      },
+      "html": "<label for=\"tab3-194\">RPG</label>"
+    },
+    {
+      "selector": ".post_tabs_buttons label",
+      "index": 3,
+      "tag": "LABEL",
+      "id": "",
+      "class": "",
+      "rect": {
+        "x": 367,
+        "y": 883,
+        "width": 34,
+        "height": 29
+      },
+      "computed": {
+        "display": "block",
+        "position": "static",
+        "width": "34.1719px",
+        "height": "28.7812px",
+        "margin": "0px 18px 0px 0px",
+        "padding": "6px 12px",
+        "background": "rgb(137, 87, 161)",
+        "color": "rgb(49, 43, 54)",
+        "border": "0px none rgb(49, 43, 54)",
+        "opacity": "1",
+        "flex": "0 1 auto",
+        "gap": "normal",
+        "float": "none",
+        "fontSize": "11px"
+      },
+      "html": "<label for=\"tab4-194\">★</label>"
+    }
+  ],
+  "cssVariables": {
+    "--fond": "#C8B2D2",
+    "--accent1": "#8957A1",
+    "--accent2": "#98C189",
+    "--accent3": "#A87945",
+    "--textColor": "#312B36",
+    "--textAccent2": "#312B36"
+  }
+}
