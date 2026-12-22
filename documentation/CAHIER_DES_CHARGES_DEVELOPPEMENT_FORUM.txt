@@ -259,3 +259,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ce lien doit être affiché en bronze uni #A87945 en thème clair, cohérent avec le lien MP du profil.
 - Neutraliser uniquement sur ce lien les dégradés de texte, transparences typographiques, images de fond et ombres éventuels ; conserver le comportement du lien et ses états interactifs.
 - Ne pas recolorer la date du message, les autres liens de la barre d'actions, les liens du profil ni le thème sombre.
+
+23. FIL D'ARIANE DES SUJETS — LIENS BRONZE EN THÈME CLAIR
+- Dans les pages de sujet (template viewtopic_body), les liens de navigation « Catégorie » et « Forum » générés par {NAV_CAT_DESC} sont contenus dans .navigation_links .navigation_chain.
+- Tous les liens de cette chaîne doivent être affichés en bronze uni #A87945 en thème clair.
+- Neutraliser uniquement sur ces liens les dégradés de texte, images de fond, transparences typographiques et ombres ; préserver leurs destinations et états interactifs.
+- Ne pas modifier le titre du sujet, les autres liens de navigation, la barre d'actions ni le thème sombre.
