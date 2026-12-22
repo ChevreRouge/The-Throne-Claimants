@@ -183,3 +183,93 @@ html[data-color-scheme="dark"] .post_profile .post_avatar img {
   object-position: center top;
   border-radius: inherit;
 }
+
+
+/* Géométrie des messages : les deux colonnes sont explicitement assignées.
+   Cela évite que la piste min-content du grid redimensionne le profil et que
+   les zones de survol/cliquables des commandes se retrouvent visuellement décalées. */
+html[data-color-scheme="dark"] .post_row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: max-content minmax(0, auto);
+  grid-template-areas:
+    "details details"
+    "profile message";
+  align-items: stretch;
+  position: relative;
+  isolation: isolate;
+}
+
+html[data-color-scheme="dark"] .post_row > .post_details {
+  grid-area: details;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+html[data-color-scheme="dark"] .post_row > .post_profile {
+  grid-area: profile;
+  position: relative;
+  z-index: 2;
+  width: 220px;
+  min-width: 0;
+  min-height: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+html[data-color-scheme="dark"] .post_row > .post_message {
+  grid-area: message;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] .post_row .post_profile a,
+html[data-color-scheme="dark"] .post_row .post_profile button,
+html[data-color-scheme="dark"] .post_row .post_profile label,
+html[data-color-scheme="dark"] .post_row .profile-icons a,
+html[data-color-scheme="dark"] .post_row .profile-icons button {
+  position: relative;
+  z-index: 4;
+  pointer-events: auto;
+}
+
+html[data-color-scheme="dark"] .post_row .post_date {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+html[data-color-scheme="dark"] .post_row ul.profile-icons {
+  flex: 0 0 auto;
+  min-width: max-content;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  z-index: 4;
+}
+
+html[data-color-scheme="dark"] .post_row .like_button {
+  float: none;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 4;
+}
+
+@media (max-width: 700px) {
+  html[data-color-scheme="dark"] .post_row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content auto auto;
+    grid-template-areas:
+      "details"
+      "profile"
+      "message";
+  }
+
+  html[data-color-scheme="dark"] .post_row > .post_profile {
+    width: 100%;
+  }
+}
