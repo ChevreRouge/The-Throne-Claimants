@@ -139,17 +139,19 @@ html[data-color-scheme="dark"] #postingbox .sceditor-toolbar {
 }
 
 html[data-color-scheme="dark"] #postingbox .word-count,
-html[data-color-scheme="dark"] .quickreply .word-count {
-  display: flex;
+html[data-color-scheme="dark"] #quickreply_content #quick_reply .sceditor-container .word-count {
+  display: flex !important;
   align-items: center;
   justify-content: center;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
+  min-height: 24px;
+  margin: 0 !important;
+  padding: 5px 8px !important;
   color: var(--textColor) !important;
-  background: transparent;
-  font-weight: 400;
-  line-height: normal;
+  background: transparent !important;
+  font-weight: 600;
+  line-height: 1.2;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 /* Boutons du formulaire : alignement régulier sans toucher à leur palette. */
@@ -299,6 +301,8 @@ html[data-color-scheme="dark"] .post_row {
   display: grid;
   grid-template-rows: max-content auto;
   grid-template-columns: min-content minmax(0, 1fr);
+  background: #1a0000 !important;
+  background-color: #1a0000 !important;
 }
 
 html[data-color-scheme="dark"] .post_row .postbody {
