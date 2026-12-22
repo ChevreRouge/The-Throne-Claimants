@@ -1060,3 +1060,257 @@ html[data-color-scheme="dark"] #page-body .links_bar > a.specials_links:focus-vi
   opacity: 1 !important;
 }
 
+
+/* =========================================================
+   TTC — PAGE DE RÉDACTION : THÈME CLAIR
+   Reprise du rendu validé en thème sombre.
+   Les couleurs restent pilotées par les variables de la palette claire.
+   Portée : formulaire Poster une réponse, aperçu et historique uniquement.
+========================================================= */
+
+html[data-color-scheme="light"] #postingbox {
+  position: static;
+  overflow: visible;
+}
+
+html[data-color-scheme="light"] #postingbox,
+html[data-color-scheme="light"] #postingbox .fields1,
+html[data-color-scheme="light"] #postingbox dl,
+html[data-color-scheme="light"] #postingbox dt,
+html[data-color-scheme="light"] #postingbox dd,
+html[data-color-scheme="light"] #postingbox label,
+html[data-color-scheme="light"] #postingbox h3,
+html[data-color-scheme="light"] .posting-buttons,
+html[data-color-scheme="light"] .posting-buttons .info {
+  color: var(--textColor) !important;
+}
+
+html[data-color-scheme="light"] #postingbox .inputbox,
+html[data-color-scheme="light"] #postingbox input[type="text"],
+html[data-color-scheme="light"] #postingbox select,
+html[data-color-scheme="light"] #postingbox textarea,
+html[data-color-scheme="light"] #postingbox option {
+  color: var(--textColor) !important;
+  background-color: var(--fond) !important;
+  border: var(--border);
+}
+
+html[data-color-scheme="light"] #postingbox .inputbox::placeholder,
+html[data-color-scheme="light"] #postingbox textarea::placeholder {
+  color: var(--mutedDarker, var(--accent2));
+  opacity: 1;
+}
+
+/* Reproduction de la géométrie validée en thème sombre :
+   neutralisation des flottants ModernBB et maintien des deux colonnes. */
+html[data-color-scheme="light"] #postingbox,
+html[data-color-scheme="light"] #postingbox * {
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="light"] #postingbox .fields1 dl {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  column-gap: 15px;
+  align-items: start;
+}
+
+html[data-color-scheme="light"] #postingbox .fields1 dt {
+  width: auto;
+  min-width: 0;
+}
+
+html[data-color-scheme="light"] #postingbox .fields1 dd {
+  min-width: 0;
+  margin: 0;
+}
+
+html[data-color-scheme="light"] #postingbox .message-edition {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 15px;
+  width: 100%;
+  min-width: 0;
+}
+
+html[data-color-scheme="light"] #postingbox #smiley-box {
+  float: none;
+  flex: 0 0 220px;
+  width: 220px;
+  min-width: 220px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--textColor);
+}
+
+html[data-color-scheme="light"] #postingbox #smileyContainer {
+  color: var(--textColor);
+}
+
+html[data-color-scheme="light"] #postingbox #smileyContainer iframe {
+  display: block;
+  width: 220px !important;
+  max-width: 100%;
+  height: 350px !important;
+  border: 0;
+}
+
+html[data-color-scheme="light"] #postingbox #message-box {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+html[data-color-scheme="light"] #postingbox #textarea_content,
+html[data-color-scheme="light"] #postingbox #message-box,
+html[data-color-scheme="light"] #postingbox .sceditor-container {
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+html[data-color-scheme="light"] #postingbox .sceditor-container {
+  width: 100% !important;
+  max-width: none;
+  border: var(--border) !important;
+  border-radius: 8px;
+  overflow: visible;
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
+}
+
+html[data-color-scheme="light"] #postingbox .sceditor-container iframe,
+html[data-color-scheme="light"] #postingbox .sceditor-container textarea {
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
+  color: var(--textColor) !important;
+}
+
+html[data-color-scheme="light"] #postingbox .sceditor-toolbar {
+  padding: 3px 5px 2px;
+  background: var(--accent1) !important;
+}
+
+/* Compteur : conserve sa présence, son centrage et sa hauteur de 24px. */
+html[data-color-scheme="light"] #postingbox .word-count {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  margin: 0 !important;
+  padding: 5px 8px !important;
+  color: var(--textColor) !important;
+  background: transparent !important;
+  font-weight: 600;
+  line-height: 1.2;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Centrage identique des icônes de l'éditeur et neutralisation
+   des marges/paddings ModernBB appliqués aux groupes et boutons. */
+html[data-color-scheme="light"] #postingbox .sceditor-toolbar {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 3px 5px 2px !important;
+  text-align: center !important;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="light"] #postingbox .sceditor-group {
+  display: inline-block !important;
+  vertical-align: middle;
+  margin: 0 7px 0 0 !important;
+  padding: 0 !important;
+}
+
+html[data-color-scheme="light"] #postingbox a.sceditor-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle;
+  box-sizing: border-box !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html[data-color-scheme="light"] #postingbox a.sceditor-button > div {
+  flex: 0 0 16px;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Boutons Prévisualiser / Brouillon / Publier / Envoyer. */
+html[data-color-scheme="light"] .posting-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 8px;
+}
+
+html[data-color-scheme="light"] .posting-buttons input {
+  margin: 0 !important;
+}
+
+/* Aperçu et historique : mêmes fonds et couleurs que le thème sombre,
+   adaptés à la palette claire. Correction de la marge fantôme de 211px
+   héritée du CSS ModernBB du forum test. */
+html[data-color-scheme="light"] #preview,
+html[data-color-scheme="light"] #preview .inner,
+html[data-color-scheme="light"] #preview .postbody,
+html[data-color-scheme="light"] #preview .h3,
+html[data-color-scheme="light"] #preview .content,
+html[data-color-scheme="light"] .wrapped .panel,
+html[data-color-scheme="light"] .wrapped .postbody,
+html[data-color-scheme="light"] .wrapped .content {
+  color: var(--textColor);
+}
+
+html[data-color-scheme="light"] #preview .postbody,
+html[data-color-scheme="light"] .wrapped .postbody {
+  width: auto !important;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 0 !important;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="light"] #preview {
+  background: var(--bg);
+  border: var(--border);
+  border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+  html[data-color-scheme="light"] #postingbox .message-edition {
+    flex-direction: column;
+  }
+
+  html[data-color-scheme="light"] #postingbox #smiley-box {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    max-height: 150px;
+  }
+
+  html[data-color-scheme="light"] #postingbox #smileyContainer {
+    max-height: 130px;
+    overflow: auto;
+  }
+
+  html[data-color-scheme="light"] #postingbox #smileyContainer iframe {
+    max-width: 100%;
+  }
+}
+
