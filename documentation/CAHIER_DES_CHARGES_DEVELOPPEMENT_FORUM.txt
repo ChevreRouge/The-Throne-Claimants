@@ -266,9 +266,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Neutraliser uniquement sur ces liens les dégradés de texte, images de fond, transparences typographiques et ombres ; préserver leurs destinations et états interactifs.
 - Ne pas modifier le titre du sujet, les autres liens de navigation, la barre d'actions ni le thème sombre.
 
-24. SURVOL PLEINE HAUTEUR DES BOUTONS D'ACTION DES MESSAGES
-- Dans les messages publiés (template viewtopic_body), les cellules des actions « Citer », « Editer », « Supprimer » et « IP » dans .post_details ul.profile-icons doivent réagir au survol sur toute la hauteur disponible de leur case, et non uniquement autour du texte.
+24. SURVOL PLEINE HAUTEUR ET BANDEAU CONTINU DES BOUTONS D'ACTION DES MESSAGES
+- Dans les messages publiés (template viewtopic_body), les cellules des actions « Citer », « Editer », « Supprimer » et « IP » dans .post_details ul.profile-icons doivent réagir au survol sur toute la hauteur du bandeau .post_details, du bord supérieur au bord inférieur, et non uniquement autour du texte.
 - Reprendre le principe de la navigation centrale : fond de survol sur toute la cellule, transition douce, angles droits et état équivalent au clavier via :focus-within.
+- La liste .post_details ul.profile-icons et ses cellules doivent s'étirer sur toute la hauteur du bandeau, y compris le padding vertical de 10px du conteneur .post_details.
+- Les cellules des boutons doivent être directement accolées : aucun gap, aucune marge entre les li ; conserver uniquement le padding horizontal interne nécessaire à la lisibilité.
 - Utiliser les variables du thème actif : fond var(--mutedDark) et texte var(--textColor), afin que le thème clair conserve ses couleurs vertes/mauves et le thème sombre ses couleurs bleu-gris/rouges selon sa palette.
-- Étendre la zone interactive à l'intérieur de chaque cellule sans modifier l'ordre, les destinations, les libellés, les icônes, l'espacement général de la barre ni les boutons « J'aime ».
-- Ne pas modifier les barres d'actions de sujet situées au-dessus et en dessous des messages, les menus de navigation, ni les autres pages.
+- Ne pas modifier l'ordre, les destinations, les libellés, les icônes, le bouton « J'aime », les autres éléments du bandeau, les barres d'actions de sujet situées au-dessus et en dessous des messages, les menus de navigation ni les autres pages.
