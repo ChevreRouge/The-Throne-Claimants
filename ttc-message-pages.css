@@ -597,3 +597,24 @@ html[data-color-scheme="dark"] .post_profile > center:has(> .presence) + br {
   display: none !important;
 }
 
+
+
+/* Harmonisation du survol des boutons rouges des barres d'actions de sujet.
+   Même comportement que le bouton « Ajouter le sujet à ses favoris » :
+   fond var(--fond), sans l'atténuation d'opacité du CSS principal. */
+html[data-color-scheme="dark"] #page-body .links_bar > a.buttons,
+html[data-color-scheme="dark"] #page-body .links_bar > .specials_links a,
+html[data-color-scheme="dark"] #page-body .links_bar > a.specials_links {
+  transition: background-color .25s ease, color .25s ease, opacity .25s ease;
+}
+
+html[data-color-scheme="dark"] #page-body .links_bar > a.buttons:hover,
+html[data-color-scheme="dark"] #page-body .links_bar > a.buttons:focus-visible,
+html[data-color-scheme="dark"] #page-body .links_bar > .specials_links a:hover,
+html[data-color-scheme="dark"] #page-body .links_bar > .specials_links a:focus-visible,
+html[data-color-scheme="dark"] #page-body .links_bar > a.specials_links:hover,
+html[data-color-scheme="dark"] #page-body .links_bar > a.specials_links:focus-visible {
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
+  opacity: 1 !important;
+}
