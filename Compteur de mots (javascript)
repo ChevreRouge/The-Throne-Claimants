@@ -2,74 +2,74 @@ var wordcount_signaled = false;
 
 $(function () {
   var attempts = 0;
-  var maxAttempts = 100;
+  var maxAttempts = 300;
+  var counterInitialized = false;
 
-  /* Forumactif initialise parfois SCEditor après le DOM ready.
-     Ne pas abandonner le script avant que l'instance et son iframe existent. */
-  var editorWait = window.setInterval(function () {
-    attempts++;
-
+  function getEditor() {
     var textarea = $('#text_editor_textarea');
-    var sceditorAvailable = $.fn && $.fn.sceditor;
-    var editor = textarea.length && sceditorAvailable
-      ? textarea.sceditor('instance')
-      : null;
+    if (!textarea.length || !$.fn || !$.fn.sceditor) return null;
+    try {
+      return textarea.sceditor('instance') || null;
+    } catch (e) {
+      return null;
+    }
+  }
 
-    if (!editor) {
-      if (attempts >= maxAttempts) window.clearInterval(editorWait);
+  /* Le contenu éditable appartient au document interne de l'iframe. */
+  function applyEditorBackground() {
+    var container = $('#postingbox .sceditor-container').first();
+    if (!container.length) container = $('.sceditor-container').first();
+
+    container.css({
+      'background-color': '#1a0000',
+      'background': '#1a0000'
+    });
+
+    var frame = container.find('iframe').get(0);
+    if (!frame) {
+      container.find('textarea').css({
+        'background-color': '#1a0000',
+        'background': '#1a0000'
+      });
       return;
     }
 
-    window.clearInterval(editorWait);
+    try {
+      var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (!doc || !doc.documentElement) return;
 
+      doc.documentElement.style.setProperty('background', '#1a0000', 'important');
+      doc.documentElement.style.setProperty('background-color', '#1a0000', 'important');
+
+      if (doc.head) {
+        var injected = doc.getElementById('ttc-editor-background');
+        if (!injected) {
+          injected = doc.createElement('style');
+          injected.id = 'ttc-editor-background';
+          doc.head.appendChild(injected);
+        }
+        injected.textContent =
+          'html, body { background: #1a0000 !important; background-color: #1a0000 !important; }';
+      }
+
+      if (doc.body) {
+        doc.body.style.setProperty('background', '#1a0000', 'important');
+        doc.body.style.setProperty('background-color', '#1a0000', 'important');
+        doc.body.style.setProperty('background-image', 'none', 'important');
+      }
+    } catch (e) {
+      /* Ne pas bloquer le formulaire si l'accès au document est refusé. */
+    }
+  }
+
+  function initializeCounter(editor) {
+    if (counterInitialized) return;
     var container = $('#postingbox .sceditor-container').first();
     if (!container.length) container = $('.sceditor-container').first();
     if (!container.length) return;
 
     var counter = container.children('.word-count').first();
     if (!counter.length) counter = $('<div class="word-count"></div>').appendTo(container);
-
-    function applyEditorTheme() {
-      var editorBody = editor.getBody && editor.getBody();
-      var editorDocument = editorBody && editorBody.ownerDocument;
-      var editorRoot = editorDocument && editorDocument.documentElement;
-      var iframe = container.find('iframe').get(0);
-
-      /* Couleur de secours sur l'élément iframe lui-même. */
-      if (iframe) iframe.style.setProperty('background-color', '#1a0000', 'important');
-
-      /* SCEditor affiche le document interne de l'iframe : son html et son
-         body doivent tous deux recevoir le fond demandé. */
-      if (editorRoot) {
-        editorRoot.style.setProperty('background', '#1a0000', 'important');
-        editorRoot.style.setProperty('background-color', '#1a0000', 'important');
-      }
-      if (editorBody) {
-        var rootStyle = window.getComputedStyle(document.documentElement);
-        var textColor = rootStyle.getPropertyValue('--textColor').trim();
-        if (textColor) editorBody.style.setProperty('color', textColor, 'important');
-        editorBody.style.setProperty('background', '#1a0000', 'important');
-        editorBody.style.setProperty('background-color', '#1a0000', 'important');
-        editorBody.style.setProperty('font-family', 'Crimson Text, serif', 'important');
-      }
-    }
-
-    applyEditorTheme();
-
-    /* Réappliquer après le chargement du document iframe et après son
-       initialisation complète, qui peut survenir juste après l'instance. */
-    var iframe = container.find('iframe').get(0);
-    if (iframe) iframe.addEventListener('load', applyEditorTheme);
-    window.setTimeout(applyEditorTheme, 100);
-    window.setTimeout(applyEditorTheme, 500);
-
-    if (window.MutationObserver) {
-      var themeObserver = new MutationObserver(applyEditorTheme);
-      themeObserver.observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ['data-color-scheme']
-      });
-    }
 
     function updateCounter() {
       var value = editor.val().replace(/\[.*?\]/g, ' ')
@@ -91,5 +91,34 @@ $(function () {
     });
     editor.blur(updateCounter);
     updateCounter();
+    counterInitialized = true;
+  }
+
+  var editorWait = window.setInterval(function () {
+    attempts++;
+    applyEditorBackground();
+
+    var container = $('#postingbox .sceditor-container').first();
+    if (!container.length) container = $('.sceditor-container').first();
+    var frame = container.find('iframe').get(0);
+    if (frame && !frame.getAttribute('data-ttc-background-listener')) {
+      frame.setAttribute('data-ttc-background-listener', '1');
+      frame.addEventListener('load', applyEditorBackground);
+    }
+
+    var editor = getEditor();
+    if (editor) initializeCounter(editor);
+
+    if (attempts >= maxAttempts || (editor && counterInitialized)) {
+      window.clearInterval(editorWait);
+    }
   }, 100);
+
+  if (window.MutationObserver) {
+    var observer = new MutationObserver(applyEditorBackground);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-color-scheme']
+    });
+  }
 });
