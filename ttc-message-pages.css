@@ -263,7 +263,7 @@ html[data-color-scheme="dark"] #page-body .links_bar {
   align-items: center;
   justify-content: flex-start;
   flex-wrap: nowrap;
-  gap: 10px;
+  gap: 5px;
   width: 100%;
   min-height: 39px;
   padding: 10px !important;
