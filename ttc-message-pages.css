@@ -1812,7 +1812,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   border: 0 !important;
   border-left: 1px solid transparent !important;
   border-radius: 0 !important;
-  background: color-mix(in srgb, #000000 15%, transparent) !important;
+  background: var(--ttc-like-surface, color-mix(in srgb, #000000 15%, transparent)) !important;
   color: var(--textColor) !important;
   box-shadow: none !important;
   cursor: pointer !important;
@@ -1947,14 +1947,14 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   transform: translate(-50%, -50%) scale(.96);
 }
 
-/* La case est légèrement assombrie au repos dans les deux palettes.
-   Le survol ajoute seulement une nuance d'accent, sans changer la structure. */
-html[data-color-scheme="light"] .post_details > .like_button > .rep-button {
-  background-color: color-mix(in srgb, #312B36 7%, transparent) !important;
+/* La surface de repos est définie par thème sur html, ce qui laisse
+   les règles de survol/focus du bouton reprendre la priorité. */
+html[data-color-scheme="light"] {
+  --ttc-like-surface: color-mix(in srgb, #312B36 7%, transparent);
 }
 
-html[data-color-scheme="dark"] .post_details > .like_button > .rep-button {
-  background-color: color-mix(in srgb, #000000 15%, transparent) !important;
+html[data-color-scheme="dark"] {
+  --ttc-like-surface: color-mix(in srgb, #000000 15%, transparent);
 }
 
 /* Surface discrète au survol et au focus. */
