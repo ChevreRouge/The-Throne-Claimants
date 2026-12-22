@@ -99,3 +99,14 @@
   -webkit-text-fill-color: #477A4A !important;
   text-shadow: none !important;
 }
+
+/* TTC — Index : conserver le violet des boutons d'administration.
+   ttc-message-pages.css charge après cette feuille et applique aux .specials_links
+   une règle générique de sujet (var(--accent1)). Ces sélecteurs plus spécifiques
+   rétablissent le fond commun des boutons de gestion, sans neutraliser leur survol. */
+:root:not([data-color-scheme="dark"]) #page-body #main-content .links_bar > a.specials_links[href*="mark=forums"]:not(:hover):not(:focus-visible),
+:root:not([data-color-scheme="dark"]) #page-body #main-content .links_bar > a.specials_links[href*="mode=delete_cookies"]:not(:hover):not(:focus-visible) {
+  background: #bb57e6 !important;
+  background-color: #bb57e6 !important;
+  background-image: none !important;
+}
