@@ -1763,7 +1763,6 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 /* =========================================================
    TTC — BOUTON J'AIME NATIF : CŒURS IMAGE + CONTRÔLE ÉPURÉ
    Le vote, le compteur et l'état restent entièrement gérés par Forumactif.
-   Les deux SVG sont des ressources graphiques séparées, pas des glyphes/emoji.
 ========================================================= */
 .post_details {
   position: relative !important;
@@ -1795,16 +1794,16 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 }
 
 .post_details > .like_button > .rep-button {
+  position: relative !important;
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  justify-content: center !important;
-  gap: 7px !important;
+  justify-content: flex-start !important;
   width: 100% !important;
   height: 100% !important;
   min-height: 100% !important;
   margin: 0 !important;
-  padding: 0 10px !important;
+  padding: 0 42px 0 10px !important;
   border: 0 !important;
   border-left: 1px solid color-mix(in srgb, var(--accent1) 22%, transparent) !important;
   border-radius: 0 !important;
@@ -1845,36 +1844,60 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   opacity: .78;
 }
 
-/* Image d'état : contour au repos, plein au survol si non liké. */
-.post_details > .like_button > .rep-button::after {
+/* Deux images superposées : l'opacité permet une transition douce entre états. */
+.post_details > .like_button > .rep-button::before,
+.post_details > ..like_button > .rep-button::after {
   content: "";
+  position: absolute;
+  top: 50%;
+  right: 9px;
   display: block;
-  flex: 0 0 25px;
   width: 25px;
   height: 25px;
-  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@__COMMIT__/assets/ttc-like-outline.svg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  transform: scale(1);
+  transform: translateY(-50%) scale(1);
   transform-origin: center;
-  transition: transform .18s ease, background-image .18s ease;
+  transition: opacity .18s ease, transform .18s ease;
 }
 
-/* Non liké : le cœur rempli apparaît au survol ou au focus clavier. */
+.post_details > .like_button > .rep-button::before {
+  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5a47da4148ca03fd88ae3bd5a9294fbbb10ea79f/assets/ttc-like-filled.svg");
+  opacity: 0;
+}
+
+.post_details > .like_button > .rep-button::after {
+  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5a47da4148ca03fd88ae3bd5a9294fbbb10ea79f/assets/ttc-like-outline.svg");
+  opacity: 1;
+}
+
+/* Non liké : le cœur plein apparaît au survol ou au focus clavier. */
+.post_details > .like_button > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::before {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.07);
+}
+
 .post_details > .like_button > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::after {
-  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@__COMMIT__/assets/ttc-like-filled.svg");
-  transform: scale(1.07);
+  opacity: 0;
 }
 
 /* Liké : cœur plein au repos, contour au survol pour signaler le retrait. */
+.post_details > .like_button > .rep-button.fa_liked::before {
+  opacity: 1;
+}
+
 .post_details > .like_button > .rep-button.fa_liked::after {
-  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@__COMMIT__/assets/ttc-like-filled.svg");
+  opacity: 0;
+}
+
+.post_details > .like_button > .rep-button.fa_liked:is(:hover, :focus-visible)::before {
+  opacity: 0;
+  transform: translateY(-50%) scale(.96);
 }
 
 .post_details > .like_button > .rep-button.fa_liked:is(:hover, :focus-visible)::after {
-  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@__COMMIT__/assets/ttc-like-outline.svg");
-  transform: scale(.96);
+  opacity: 1;
 }
 
 /* Surface discrète : aucun pavé coloré au repos, juste un retour doux à l'interaction. */
@@ -1900,12 +1923,12 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   }
 
   .post_details > .like_button > .rep-button {
-    gap: 5px !important;
-    padding: 0 7px !important;
+    padding: 0 35px 0 7px !important;
   }
 
+  .post_details > .like_button > .rep-button::before,
   .post_details > .like_button > .rep-button::after {
-    flex-basis: 22px;
+    right: 7px;
     width: 22px;
     height: 22px;
   }
@@ -1913,6 +1936,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 
 @media (prefers-reduced-motion: reduce) {
   .post_details > .like_button > .rep-button,
+  .post_details > .like_button > .rep-button::before,
   .post_details > .like_button > .rep-button::after {
     transition: none !important;
   }
