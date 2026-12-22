@@ -256,7 +256,10 @@ html[data-color-scheme="dark"] .post_row .postbody {
 /* Navigation et commandes situées autour du formulaire.
    Le thème natif du forum test écrase ici les styles communs du forum actif. */
 html[data-color-scheme="dark"] .links_bar {
-  display: flow-root;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
   width: 100%;
   min-height: 39px;
   padding: 8px 10px;
@@ -270,12 +273,17 @@ html[data-color-scheme="dark"] .links_bar {
 
 html[data-color-scheme="dark"] .links_bar > .buttons {
   display: inline-block;
+  flex: 0 0 auto;
   color: var(--textAccent2);
   background: var(--accent1);
   padding: 2px 8px;
-  margin-right: 5px;
+  margin: 0;
   border-radius: 5px;
   text-decoration: none;
+}
+
+html[data-color-scheme="dark"] .links_bar > .pagination {
+  margin-left: auto;
 }
 
 html[data-color-scheme="dark"] .links_bar > .right,
