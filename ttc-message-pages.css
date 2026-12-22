@@ -1796,7 +1796,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 }
 
 /* Dès que Forumactif fournit un compteur non vide, la case s'élargit. */
-.post_details > .like_button:has(.rep-nb:not(:empty)) {
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) {
   width: 76px !important;
   min-width: 76px !important;
 }
@@ -1812,7 +1812,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   border: 0 !important;
   border-left: 1px solid transparent !important;
   border-radius: 0 !important;
-  background: transparent !important;
+  background: color-mix(in srgb, #000000 15%, transparent) !important;
   color: var(--textColor) !important;
   box-shadow: none !important;
   cursor: pointer !important;
@@ -1821,7 +1821,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 }
 
 /* Le séparateur n'apparaît qu'avec le compteur. */
-.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button {
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button {
   border-left-color: color-mix(in srgb, var(--accent1) 22%, transparent) !important;
 }
 
@@ -1862,7 +1862,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   transition: opacity .18s ease, transform .24s cubic-bezier(.2,.7,.25,1) !important;
 }
 
-.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button .rep-nb {
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button .rep-nb {
   opacity: .78 !important;
   transform: translate(0, -50%) !important;
 }
@@ -1902,8 +1902,8 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 }
 
 /* À partir du premier like : le cœur glisse vers la droite et libère la place du nombre. */
-.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::before,
-.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::after {
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button::before,
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button::after {
   left: calc(100% - 20px);
   right: auto;
   transform: translate(-50%, -50%) scale(1);
@@ -1919,8 +1919,8 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   opacity: 0;
 }
 
-.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::before,
-.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::after {
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::before,
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::after {
   transform: translate(-50%, -50%) scale(1.07);
 }
 
@@ -1942,17 +1942,27 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   opacity: 1;
 }
 
-.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button.fa_liked:is(:hover, :focus-visible)::before,
-.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button.fa_liked:is(:hover, :focus-visible)::after {
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button.fa_liked:is(:hover, :focus-visible)::before,
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button.fa_liked:is(:hover, :focus-visible)::after {
   transform: translate(-50%, -50%) scale(.96);
 }
 
-/* Surface discrète : aucun pavé coloré au repos, retour doux à l'interaction. */
+/* La case est légèrement assombrie au repos dans les deux palettes.
+   Le survol ajoute seulement une nuance d'accent, sans changer la structure. */
+html[data-color-scheme="light"] .post_details > .like_button > .rep-button {
+  background-color: color-mix(in srgb, #312B36 7%, transparent) !important;
+}
+
+html[data-color-scheme="dark"] .post_details > .like_button > .rep-button {
+  background-color: color-mix(in srgb, #000000 15%, transparent) !important;
+}
+
+/* Surface discrète au survol et au focus. */
 .post_details > .like_button > .rep-button:is(:hover, :focus-visible) {
   background-color: color-mix(in srgb, #E05263 7%, transparent) !important;
 }
 
-.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button:is(:hover, :focus-visible) {
+.post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button:is(:hover, :focus-visible) {
   border-left-color: color-mix(in srgb, #E05263 32%, transparent) !important;
 }
 
@@ -1972,7 +1982,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
     min-width: 42px !important;
   }
 
-  .post_details > .like_button:has(.rep-nb:not(:empty)) {
+  .post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) {
     width: 66px !important;
     min-width: 66px !important;
   }
@@ -1983,8 +1993,8 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
     height: 22px;
   }
 
-  .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::before,
-  .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::after {
+  .post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button::before,
+  .post_details > .like_button:not(.ttc-like-empty-count):has(.rep-nb:not(:empty)) > .rep-button::after {
     left: calc(100% - 18px);
     right: auto;
   }
