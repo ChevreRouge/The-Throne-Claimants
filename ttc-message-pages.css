@@ -182,6 +182,44 @@ html[data-color-scheme="dark"] .quickreply .h3 {
   color: var(--textColor);
 }
 
+/* Réponse rapide : rétablir le centrage natif des icônes de la toolbar.
+   Le CSS du thème test ajoute 6px de padding aux boutons et décale les groupes.
+   On reprend les dimensions visibles sur le forum actif, sans toucher à #postingbox. */
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-toolbar {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 3px 5px 2px !important;
+  text-align: center !important;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-group {
+  display: inline-block !important;
+  vertical-align: middle;
+  margin: 0 7px 0 0 !important;
+  padding: 0 !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply a.sceditor-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle;
+  box-sizing: border-box !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply a.sceditor-button > div {
+  flex: 0 0 16px;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 html[data-color-scheme="dark"] .quickreply #textarea_content,
 html[data-color-scheme="dark"] .quickreply .sceditor-container {
   width: 100% !important;
