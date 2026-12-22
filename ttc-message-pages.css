@@ -533,10 +533,10 @@ html[data-color-scheme="dark"] .post_details ul.profile-icons > li:hover {
 
 html[data-color-scheme="dark"] .post_details ul.profile-icons > li > a,
 html[data-color-scheme="dark"] .post_details ul.profile-icons > li > span {
-  display: inline !important;
+  display: flex !important;
   float: none !important;
   width: auto !important;
-  height: auto !important;
+  height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -780,10 +780,10 @@ html[data-color-scheme="dark"] #page-body .links_bar > a.specials_links:focus-vi
 
 :root:not([data-color-scheme="dark"]) .post_details ul.profile-icons > li > a,
 :root:not([data-color-scheme="dark"]) .post_details ul.profile-icons > li > span {
-  display: inline !important;
+  display: flex !important;
   float: none !important;
   width: auto !important;
-  height: auto !important;
+  height: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
