@@ -1623,8 +1623,6 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
 }
 
 .post_details > ul.profile-icons {
-  flex: 1 1 0 !important;
-  min-width: 0 !important;
   align-self: stretch !important;
   align-items: stretch !important;
   column-gap: 0 !important;
@@ -1632,7 +1630,14 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   margin: 0 !important;
 }
 
-.post_details > ul.profile-icons > li {
+html[data-color-scheme="dark"] .post_details > ul.profile-icons,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+}
+
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li {
   display: flex !important;
   flex: 1 1 0 !important;
   align-self: stretch !important;
@@ -1644,14 +1649,18 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   transition: background-color .25s, color .25s !important;
 }
 
-.post_details > ul.profile-icons > li:hover,
-.post_details > ul.profile-icons > li:focus-within {
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li:hover,
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li:focus-within,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:hover,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:focus-within {
   background: var(--mutedDark) !important;
   color: var(--textColor) !important;
 }
 
-.post_details > ul.profile-icons > li > a,
-.post_details > ul.profile-icons > li > span {
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li > a,
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li > span,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li > a,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li > span {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
