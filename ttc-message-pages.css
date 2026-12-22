@@ -1314,3 +1314,23 @@ html[data-color-scheme="light"] #preview {
   }
 }
 
+/* =========================================================
+   TTC — PAGE DE RÉDACTION : typographie des sections après l’éditeur
+   Même réduction sur les deux thèmes ; l’éditeur lui-même est exclu.
+   Titres de sections : 14px ; options et libellés : 12px.
+========================================================= */
+html[data-color-scheme="dark"] form[name="post"] > .panel > h3,
+html[data-color-scheme="light"] form[name="post"] > .panel > h3,
+html[data-color-scheme="dark"] .wrapped > .h3,
+html[data-color-scheme="light"] .wrapped > .h3 {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+}
+
+html[data-color-scheme="dark"] form[name="post"] > .panel fieldset.fields1 > label,
+html[data-color-scheme="light"] form[name="post"] > .panel fieldset.fields1 > label,
+html[data-color-scheme="dark"] form[name="post"] > .panel fieldset.fields1 dt > label,
+html[data-color-scheme="light"] form[name="post"] > .panel fieldset.fields1 dt > label {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
