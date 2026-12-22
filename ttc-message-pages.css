@@ -284,13 +284,10 @@ html[data-color-scheme="dark"] .links_bar > a:not(.buttons) {
   color: var(--textColor);
 }
 
-/* Les deux commandes de bas de sujet occupent une seule rangée,
-   comme sur le forum actif. Les formulaires restent côte à côte,
-   chacun conservant son alignement gauche/droite. */
-html[data-color-scheme="dark"] form.left,
-html[data-color-scheme="dark"] form.right,
-html[data-color-scheme="dark"] .jumpbox,
-html[data-color-scheme="dark"] .quickmod {
+/* Sauter vers et outils de modération : une seule rangée.
+   Les actions de gestion du sujet restent sur leur propre ligne. */
+html[data-color-scheme="dark"] #page-body .jumpbox,
+html[data-color-scheme="dark"] #page-body .quickmod {
   display: inline-flex !important;
   align-items: center;
   flex-wrap: nowrap;
@@ -305,43 +302,29 @@ html[data-color-scheme="dark"] .quickmod {
   color: var(--textColor) !important;
 }
 
-html[data-color-scheme="dark"] form.left,
-html[data-color-scheme="dark"] .jumpbox {
-  float: left;
-}
+html[data-color-scheme="dark"] #page-body .jumpbox { float: left; }
+html[data-color-scheme="dark"] #page-body .quickmod { float: right; }
 
-html[data-color-scheme="dark"] form.right,
-html[data-color-scheme="dark"] .quickmod {
-  float: right;
-}
-
-html[data-color-scheme="dark"] .jumpbox label,
-html[data-color-scheme="dark"] .quickmod label {
+html[data-color-scheme="dark"] #page-body .jumpbox label,
+html[data-color-scheme="dark"] #page-body .quickmod label {
   display: inline-block;
   flex: 0 0 auto;
   margin: 0;
   padding: 0;
   color: var(--textColor) !important;
-  font-size: 15px !important;
+  font-size: 10px !important;
   line-height: 1.2;
   white-space: nowrap;
 }
 
 html[data-color-scheme="dark"] #page-body .jumpbox,
-html[data-color-scheme="dark"] #page-body .quickmod {
-  font-size: 15px;
-}
+html[data-color-scheme="dark"] #page-body .quickmod { font-size: 15px; }
 
 html[data-color-scheme="dark"] #page-body .jumpbox select,
 html[data-color-scheme="dark"] #page-body .quickmod select {
   flex: 0 1 auto;
   min-width: 180px;
   max-width: 100%;
-}
-
-html[data-color-scheme="dark"] .jumpbox select,
-html[data-color-scheme="dark"] .quickmod select {
-  min-width: 180px;
   color: var(--textColor) !important;
   background: var(--fond) !important;
   border: var(--border) !important;
@@ -349,8 +332,8 @@ html[data-color-scheme="dark"] .quickmod select {
   padding: 7px 9px;
 }
 
-html[data-color-scheme="dark"] .jumpbox input,
-html[data-color-scheme="dark"] .quickmod input {
-  margin: 0;
-}
+html[data-color-scheme="dark"] #page-body .jumpbox input,
+html[data-color-scheme="dark"] #page-body .quickmod input { margin: 0; }
+
+html[data-color-scheme="dark"] #page-body .topic-actions { clear: both; }
 
