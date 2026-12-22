@@ -267,9 +267,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas modifier le titre du sujet, les autres liens de navigation, la barre d'actions ni le thème sombre.
 
 24. SURVOL PLEINE HAUTEUR ET BANDEAU CONTINU DES BOUTONS D'ACTION DES MESSAGES
-- Dans les messages publiés (template viewtopic_body), les cellules des actions « Citer », « Editer », « Supprimer » et « IP » dans .post_details ul.profile-icons doivent réagir au survol sur toute la hauteur du bandeau .post_details, du bord supérieur au bord inférieur, et non uniquement autour du texte.
+- Dans les messages publiés (template viewtopic_body), les cellules des actions « Citer », « Editer », « Supprimer » et « IP » dans .post_details ul.profile-icons doivent réagir au survol sur toute la hauteur du bandeau .post_details, du bord supérieur au bord inférieur.
 - Reprendre le principe de la navigation centrale : fond de survol sur toute la cellule, transition douce, angles droits et état équivalent au clavier via :focus-within.
-- La liste .post_details ul.profile-icons et ses cellules doivent s'étirer sur toute la hauteur du bandeau, y compris le padding vertical de 10px du conteneur .post_details.
-- Les cellules des boutons doivent être directement accolées : aucun gap, aucune marge entre les li ; conserver uniquement le padding horizontal interne nécessaire à la lisibilité.
+- La hauteur du bandeau est conservée en transférant le padding vertical de 10px de .post_details vers .post_details > .post_date ; .post_details utilise align-items:stretch afin que la liste d'actions et ses cellules remplissent réellement toute la hauteur disponible.
+- Les cellules des boutons doivent être directement accolées : aucun gap et aucune marge entre les li ; conserver uniquement le padding horizontal interne nécessaire à la lisibilité. Ne pas utiliser de marges négatives pour simuler la hauteur.
 - Utiliser les variables du thème actif : fond var(--mutedDark) et texte var(--textColor), afin que le thème clair conserve ses couleurs vertes/mauves et le thème sombre ses couleurs bleu-gris/rouges selon sa palette.
 - Ne pas modifier l'ordre, les destinations, les libellés, les icônes, le bouton « J'aime », les autres éléments du bandeau, les barres d'actions de sujet situées au-dessus et en dessous des messages, les menus de navigation ni les autres pages.
