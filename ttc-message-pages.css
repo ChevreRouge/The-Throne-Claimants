@@ -1594,19 +1594,23 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
 }
 
 /* =========================================================
-   TTC — BANDEAU DES MESSAGES : TITRE CENTRÉ + ACTIONS SUR UNE 2e LIGNE
-   Le titre/date occupent la première ligne ; la liste d'actions
-   s'étend sur la seconde, avec des cellules de largeur identique.
+   TTC — BANDEAU DES MESSAGES : TITRE CENTRÉ + ACTIONS EN BAS À DROITE
+   Le titre/date occupent la première ligne ; les actions sont
+   regroupées à droite sur la seconde, dans la zone du contenu.
 ========================================================= */
 .post_details {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
-  align-items: stretch !important;
-  flex-wrap: wrap !important;
 }
 
 .post_details > .post_date {
   display: block !important;
+  position: static !important;
+  order: 1 !important;
   flex: 0 0 100% !important;
   width: 100% !important;
   align-self: stretch !important;
@@ -1615,63 +1619,89 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   text-align: center !important;
 }
 
-.post_details > .like_button {
-  float: none !important;
-  flex: 0 0 auto !important;
-  align-self: center !important;
-  margin-left: 10px !important;
-}
-
 .post_details > ul.profile-icons {
+  display: flex !important;
+  position: static !important;
+  float: none !important;
+  order: 2 !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 100% !important;
   align-self: stretch !important;
   align-items: stretch !important;
+  justify-content: flex-end !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
   column-gap: 0 !important;
   row-gap: 0 !important;
-  margin: 0 !important;
+  list-style: none !important;
+  box-sizing: border-box !important;
 }
 
-html[data-color-scheme="dark"] .post_details > ul.profile-icons,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons {
-  flex: 1 1 0 !important;
-  min-width: 0 !important;
-}
-
-html[data-color-scheme="dark"] .post_details > ul.profile-icons > li,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li {
+.post_details > ul.profile-icons > li {
   display: flex !important;
-  flex: 1 1 0 !important;
+  position: static !important;
+  float: none !important;
+  flex: 0 0 auto !important;
   align-self: stretch !important;
   align-items: stretch !important;
   min-width: 0 !important;
   margin: 0 !important;
   padding: 0 8px !important;
   border-radius: 0 !important;
-  transition: background-color .25s, color .25s !important;
+  box-sizing: border-box !important;
+  transition: background-color .25s ease, color .25s ease !important;
 }
 
-html[data-color-scheme="dark"] .post_details > ul.profile-icons > li:hover,
-html[data-color-scheme="dark"] .post_details > ul.profile-icons > li:focus-within,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:hover,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:focus-within {
-  background: var(--mutedDark) !important;
-  color: var(--textColor) !important;
-}
-
-html[data-color-scheme="dark"] .post_details > ul.profile-icons > li > a,
-html[data-color-scheme="dark"] .post_details > ul.profile-icons > li > span,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li > a,
-:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li > span {
+.post_details > ul.profile-icons > li > a,
+.post_details > ul.profile-icons > li > span {
   display: flex !important;
+  position: static !important;
+  float: none !important;
   align-items: center !important;
   justify-content: center !important;
   width: 100% !important;
   height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: inherit !important;
+  text-decoration: none !important;
 }
 
-/* Thème clair — survol mauve plus soutenu.
-   Le thème sombre conserve son survol défini par var(--mutedDark). */
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li:hover,
+html[data-color-scheme="dark"] .post_details > ul.profile-icons > li:focus-within {
+  background: var(--mutedDark) !important;
+  color: var(--textColor) !important;
+}
+
 :root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:hover,
 :root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:focus-within {
   background: var(--muted) !important;
   background-color: var(--muted) !important;
+  color: var(--textColor) !important;
+}
+
+.post_details > .like_button {
+  position: static !important;
+  float: none !important;
+  order: 3 !important;
+  flex: 0 0 auto !important;
+  align-self: center !important;
+  margin: 0 10px 0 10px !important;
+}
+
+@media (max-width: 700px) {
+  .post_details > ul.profile-icons {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+  }
+
+  .post_details > ul.profile-icons > li {
+    padding-right: 5px !important;
+    padding-left: 5px !important;
+  }
 }
