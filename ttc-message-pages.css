@@ -1619,6 +1619,17 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   text-align: center !important;
 }
 
+/* Les feuilles spécifiques de chaque thème ont une spécificité supérieure :
+   réaffirmer ici le placement dans le flux et l'alignement à droite. */
+html[data-color-scheme="dark"] .post_details ul.profile-icons,
+:root:not([data-color-scheme="dark"]) .post_details ul.profile-icons {
+  position: static !important;
+  float: none !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin-left: auto !important;
+}
+
 .post_details > ul.profile-icons {
   display: flex !important;
   position: static !important;
