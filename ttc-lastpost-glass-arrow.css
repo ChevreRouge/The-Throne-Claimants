@@ -1,7 +1,18 @@
-/* TTC — Bouton vitré d'accès au dernier message dans les cartes de forum.
-   L'image native est remplacée sans toucher à l'ancre ni à sa destination. */
-body .category.ttc-forum-card .lastpost_info img {
-  content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@520ee6b48014a00616ee6bb1d81bc1ba893cdf3e/assets/ttc-lastpost-glass-arrow.svg") !important;
+/* TTC — Bouton vitré médiéval du dernier message dans les cartes de forum.
+   Deux assets dédiés, sélectionnés selon le thème actif. Le lien natif reste intact. */
+html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .lastpost_info img {
+  content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@COMMIT/assets/ttc-lastpost-light.svg") !important;
+  display: block !important;
+  width: 100px !important;
+  height: 28px !important;
+  margin-inline-start: 5px !important;
+  object-fit: fill !important;
+  vertical-align: middle !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .24)) !important;
+}
+
+html:root[data-color-scheme="dark"] body .category.ttc-forum-card .lastpost_info img {
+  content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@COMMIT/assets/ttc-lastpost-dark.svg") !important;
   display: block !important;
   width: 100px !important;
   height: 28px !important;
@@ -12,7 +23,8 @@ body .category.ttc-forum-card .lastpost_info img {
 }
 
 @media (max-width: 700px) {
-  body .category.ttc-forum-card .lastpost_info img {
+  html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .lastpost_info img,
+  html:root[data-color-scheme="dark"] body .category.ttc-forum-card .lastpost_info img {
     width: 88px !important;
     height: 25px !important;
   }

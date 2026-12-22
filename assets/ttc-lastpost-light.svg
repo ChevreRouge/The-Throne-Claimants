@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 32" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="7" y1="3" x2="105" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF" stop-opacity=".72"/><stop offset=".2" stop-color="#D9C9E0" stop-opacity=".82"/><stop offset=".72" stop-color="#B69ABC" stop-opacity=".88"/><stop offset="1" stop-color="#F8EFF8" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="bronze" x1="4" y1="2" x2="108" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#F4D6A9"/><stop offset=".45" stop-color="#A87945"/><stop offset="1" stop-color="#E9C18B"/></linearGradient>
+    <linearGradient id="blade" x1="48" y1="8" x2="70" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF1D8"/><stop offset=".5" stop-color="#C08C50"/><stop offset="1" stop-color="#80552F"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="1.1"/></filter>
+  </defs>
+  <rect x="3" y="4" width="106" height="25" rx="6" fill="#4B344B" opacity=".28" filter="url(#shadow)"/>
+  <rect x="2.5" y="2.5" width="107" height="27" rx="6" fill="url(#glass)" stroke="url(#bronze)" stroke-width="1"/>
+  <rect x="4.3" y="4.2" width="103.4" height="23.5" rx="4.5" stroke="#FFF9F0" stroke-opacity=".68" stroke-width=".55"/>
+  <path d="M7 8.2Q8.5 5.3 12 5.3H100" stroke="#FFF" stroke-opacity=".86" stroke-width=".65" stroke-linecap="round"/>
+  <path d="M7 23.8Q24 27 56 26.4T105 23.7" stroke="#8E684A" stroke-opacity=".32" stroke-width=".55"/>
+  <path d="M8 16H43.5L47 13.8L50.2 16L54 11.1L58 16L66 16" stroke="#A87945" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+  <path d="M66 16L58.8 8.7L60.6 15.1L54.5 16L60.6 16.9L58.8 23.3L66 16Z" fill="url(#blade)" stroke="#F8E2C2" stroke-width=".65" stroke-linejoin="round"/>
+  <path d="M66 16H104M69.5 16L73 13.8L76.5 16L73 18.2Z" stroke="#A87945" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 16L48 13.2L51 16L48 18.8Z" stroke="#A87945" stroke-width=".7"/>
+  <path d="M8 7.3H17M95 24.7H104" stroke="#6F946B" stroke-opacity=".7" stroke-width=".5" stroke-linecap="round"/>
+  <path d="M6 5.8L8 4.7L10 5.8M102 26.2L104 27.3L106 26.2" stroke="#B88955" stroke-width=".55"/>
+</svg>
