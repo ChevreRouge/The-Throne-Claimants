@@ -378,7 +378,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 
 36. AJUSTEMENT DES ONGlets DES SOUS-FORUMS — BLEU SOMBRE, ESPACEMENT ET RELIEF
-- En thème sombre, le survol et le focus des onglets des sous-forums doivent impérativement rester bleu-gris, à partir de var(--mutedDark), avec bordure var(--mutedDarker). Ne pas utiliser l'accent rouge du thème sombre pour ces onglets.
+- En thème sombre, les capsules des onglets des sous-forums doivent être bleues dès leur état normal et le rester au survol/focus : fond basé sur var(--accent2) (bleu marine), bordure var(--mutedDarker) et texte clair. Ne jamais utiliser l'accent rouge du thème sombre pour ces onglets.
 - Réduire les marges entre les capsules à 2px horizontalement et verticalement au maximum.
 - Ajouter un léger ombrage intérieur sur le bord supérieur de chaque capsule afin de suggérer qu'elle est glissée sous la carte de forum ; supprimer le relief extérieur inférieur qui donnerait l'impression que le bouton est posé au-dessus.
 - Préserver les couleurs et les interactions du thème clair, le losange décoratif, le responsive, le focus clavier et prefers-reduced-motion.
