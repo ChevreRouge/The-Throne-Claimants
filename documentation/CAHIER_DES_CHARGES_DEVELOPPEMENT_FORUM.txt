@@ -314,3 +314,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Dans les messages publiés (template viewtopic_body), le titre du sujet et la date contenus dans `.post_details > .post_date` doivent être centrés horizontalement et verticalement dans le bandeau `.post_details`, en thème clair comme en thème sombre.
 - Le bandeau conserve un espacement vertical symétrique de 10px en haut et en bas ; son contenu occupe la largeur disponible et son texte est centré.
 - Le centrage ne doit pas déplacer ni réintégrer la ligne indépendante `.ttc-post-actions`, ni modifier les couleurs du titre/date, les capsules, le profil/avatar, le contenu des messages ou les autres composants.
+
+29. BOUTON « J'AIME » INTÉGRÉ AU BANDEAU TITRE/DATE
+- Dans chaque message publié, conserver le mécanisme natif Forumactif `switch_likes_active`, le bouton `.rep-button`, ses attributs `data-href` / `data-href-rm`, sa classe dynamique `C_VOTE_LIKE` et le compteur natif `COUNT_VOTE_LIKE`. Ne jamais fabriquer un compteur indépendant ni remplacer la logique AJAX de Forumactif.
+- Déplacer le conteneur natif `.like_button` dans le bandeau `.post_details`, à droite, collé au bord droit et sur toute la hauteur du bandeau. Il ne doit plus apparaître dans la rangée indépendante `.ttc-post-actions`.
+- Le titre et la date doivent rester centrés horizontalement par rapport à toute la largeur du bandeau et verticalement dans celui-ci. Le bouton ne doit pas décentrer le texte ni provoquer de chevauchement ; prévoir une zone de respiration symétrique dans le texte et une adaptation responsive.
+- Présenter le compteur natif à gauche du cœur. Masquer uniquement le libellé textuel natif « J'aime » ; conserver le bouton accessible et son compteur.
+- Cœur non liké : contour vide au repos, cœur rouge plein au survol. Cœur liké : rouge plein au repos, contour vide au survol pour indiquer l'action de retrait (« unlike »). Utiliser l'état natif Forumactif de la classe du bouton, sans état JS parallèle.
+- Prévoir une transition visuelle douce du cœur, une zone cliquable confortable, un focus clavier visible et une présentation cohérente en thème clair et sombre. Ne pas modifier les couleurs ni le style des autres boutons capsules, la ligne d'actions, le contenu du message, le profil/avatar ou les autres pages.
