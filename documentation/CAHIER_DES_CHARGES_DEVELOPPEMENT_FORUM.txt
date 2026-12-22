@@ -322,3 +322,13 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Présenter le compteur natif à gauche du cœur. Masquer uniquement le libellé textuel natif « J'aime » ; conserver le bouton accessible et son compteur.
 - Cœur non liké : contour vide au repos, cœur rouge plein au survol. Cœur liké : rouge plein au repos, contour vide au survol pour indiquer l'action de retrait (« unlike »). Utiliser l'état natif Forumactif de la classe du bouton, sans état JS parallèle.
 - Prévoir une transition visuelle douce du cœur, une zone cliquable confortable, un focus clavier visible et une présentation cohérente en thème clair et sombre. Ne pas modifier les couleurs ni le style des autres boutons capsules, la ligne d'actions, le contenu du message, le profil/avatar ou les autres pages.
+
+
+30. REFONTE VISUELLE DU BOUTON « J'AIME » — DEUX THÈMES
+- Le bouton natif Forumactif reste placé à l'extrémité droite du bandeau .post_details, sur toute sa hauteur ; le titre/date restent centrés et le compteur natif reste placé avant le cœur.
+- Remplacer les caractères Unicode/emoji par deux ressources SVG distinctes : assets/ttc-like-outline.svg (cœur contour au repos) et assets/ttc-like-filled.svg (cœur rouge plein lorsque liké).
+- État non liké : cœur contour au repos, cœur plein au survol et au focus clavier. État liké (classe native .fa_liked) : cœur plein au repos, cœur contour au survol et au focus pour signaler le retrait du like.
+- Présentation de la case plus épurée : fond transparent au repos, séparateur vertical discret, compteur sobre, retour de survol/focus léger et focus clavier visible. Préserver une zone cliquable pleine hauteur et les dimensions responsive.
+- Les mêmes deux images et les mêmes règles visuelles s'appliquent aux thèmes clair et sombre ; les couleurs de surface et de texte restent pilotées par les variables du thème actif.
+- Conserver exclusivement le mécanisme natif Forumactif : switch_likes_active, .rep-button, data-href, data-href-rm, C_VOTE_LIKE, COUNT_VOTE_LIKE et .fa_liked. Aucun compteur ni état JavaScript parallèle.
+- Les ressources SVG sont hébergées dans le dépôt et référencées par URL CDN épinglée sur le commit qui contient les fichiers ; la feuille ttc-message-pages.css reste chargée depuis overall_header.

@@ -1761,9 +1761,9 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 }
 
 /* =========================================================
-   TTC — BOUTON J'AIME DANS LE BANDEAU TITRE/DATE
-   Le vote et le compteur restent entièrement natifs Forumactif.
-   .fa_liked est la classe d'état appliquée par Forumactif après le vote.
+   TTC — BOUTON J'AIME NATIF : CŒURS IMAGE + CONTRÔLE ÉPURÉ
+   Le vote, le compteur et l'état restent entièrement gérés par Forumactif.
+   Les deux SVG sont des ressources graphiques séparées, pas des glyphes/emoji.
 ========================================================= */
 .post_details {
   position: relative !important;
@@ -1806,14 +1806,14 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   margin: 0 !important;
   padding: 0 10px !important;
   border: 0 !important;
-  border-left: 1px solid color-mix(in srgb, var(--accent1) 42%, transparent) !important;
+  border-left: 1px solid color-mix(in srgb, var(--accent1) 22%, transparent) !important;
   border-radius: 0 !important;
-  background: color-mix(in srgb, var(--accent1) 9%, transparent) !important;
+  background: transparent !important;
   color: var(--textColor) !important;
   box-shadow: none !important;
   cursor: pointer !important;
   box-sizing: border-box !important;
-  transition: background .2s ease, border-color .2s ease !important;
+  transition: background-color .18s ease, border-color .18s ease !important;
 }
 
 .post_details > .like_button > .rep-button .like_text {
@@ -1832,53 +1832,55 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  min-width: 12px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
   color: inherit !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
   line-height: 1 !important;
+  opacity: .78;
 }
 
+/* Image d'état : contour au repos, plein au survol si non liké. */
 .post_details > .like_button > .rep-button::after {
-  content: "♡";
-  display: inline-block;
-  flex: 0 0 auto;
-  color: var(--textColor);
-  font-family: Arial, sans-serif;
-  font-size: 25px;
-  font-weight: 400;
-  line-height: 1;
+  content: "";
+  display: block;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@__COMMIT__/assets/ttc-like-outline.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
   transform: scale(1);
   transform-origin: center;
-  transition: color .2s ease, transform .2s ease;
+  transition: transform .18s ease, background-image .18s ease;
 }
 
-/* Pas encore liké : le cœur se remplit en rouge au survol/focus. */
+/* Non liké : le cœur rempli apparaît au survol ou au focus clavier. */
 .post_details > .like_button > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::after {
-  content: "♥";
-  color: #E05263;
-  transform: scale(1.12);
+  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@__COMMIT__/assets/ttc-like-filled.svg");
+  transform: scale(1.07);
 }
 
-/* Déjà liké : cœur rouge au repos, contour vide au survol pour retirer le like. */
+/* Liké : cœur plein au repos, contour au survol pour signaler le retrait. */
 .post_details > .like_button > .rep-button.fa_liked::after {
-  content: "♥";
-  color: #E05263;
+  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@__COMMIT__/assets/ttc-like-filled.svg");
 }
 
 .post_details > .like_button > .rep-button.fa_liked:is(:hover, :focus-visible)::after {
-  content: "♡";
-  color: var(--textColor);
+  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@__COMMIT__/assets/ttc-like-outline.svg");
   transform: scale(.96);
 }
 
+/* Surface discrète : aucun pavé coloré au repos, juste un retour doux à l'interaction. */
 .post_details > .like_button > .rep-button:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, #E05263 12%, var(--fond)) !important;
-  border-left-color: #E05263 !important;
+  background-color: color-mix(in srgb, #E05263 7%, transparent) !important;
+  border-left-color: color-mix(in srgb, #E05263 32%, transparent) !important;
 }
 
 .post_details > .like_button > .rep-button:focus-visible {
@@ -1903,7 +1905,15 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   }
 
   .post_details > .like_button > .rep-button::after {
-    font-size: 22px;
+    flex-basis: 22px;
+    width: 22px;
+    height: 22px;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .post_details > .like_button > .rep-button,
+  .post_details > .like_button > .rep-button::after {
+    transition: none !important;
+  }
+}
