@@ -1647,3 +1647,11 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   justify-content: center !important;
   height: 100% !important;
 }
+
+/* Thème clair — survol plus soutenu des cellules d'action.
+   Teinte vert sauge assombrie, sans modifier le thème sombre. */
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:hover,
+:root:not([data-color-scheme="dark"]) .post_details > ul.profile-icons > li:focus-within {
+  background: #AFC9A8 !important;
+  background-color: #AFC9A8 !important;
+}
