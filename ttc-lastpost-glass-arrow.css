@@ -1,7 +1,7 @@
 /* TTC — Bouton vitré médiéval du dernier message dans les cartes de forum.
    Deux assets dédiés, sélectionnés selon le thème actif. Le lien natif reste intact. */
 html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .lastpost_info img {
-  content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@COMMIT/assets/ttc-lastpost-light.svg") !important;
+  content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a6b76845a3487a214128438d20b613a015b8aeef/assets/ttc-lastpost-light.svg") !important;
   display: block !important;
   width: 100px !important;
   height: 28px !important;
@@ -12,7 +12,7 @@ html:root:not([data-color-scheme="dark"]) body .category.ttc-forum-card .lastpos
 }
 
 html:root[data-color-scheme="dark"] body .category.ttc-forum-card .lastpost_info img {
-  content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@COMMIT/assets/ttc-lastpost-dark.svg") !important;
+  content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a6b76845a3487a214128438d20b613a015b8aeef/assets/ttc-lastpost-dark.svg") !important;
   display: block !important;
   width: 100px !important;
   height: 28px !important;
