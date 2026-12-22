@@ -70,31 +70,7 @@
             </span>
         </div>
         <!-- Fin du bandeau titre/date -->
-
-        <!-- Ligne indépendante des actions du message -->
-        <div class="ttc-post-actions">
-            <!-- Boutons d'édition de message -->
-            <ul class="profile-icons">
-                <li class="btn-quote"><a href="{postrow.displayed.QUOTE_URL}">Citer</a></li>
-                <li class="btn-edit"><a href="{postrow.displayed.EDIT_URL}">Editer</a></li>
-                <li class="btn-delete"><a href="{postrow.displayed.DELETE_URL}">Supprimer</a></li>
-                <li class="btn-ip"><a href="{postrow.displayed.IP_URL}">IP</a></li>
-            </ul>
-
-            <!-- Conteneur du bouton like -->
-            <!-- BEGIN switch_likes_active -->
-            <div class="like_button">
-                <button class="rep-button {postrow.displayed.switch_likes_active.C_VOTE_LIKE}" data-href="{postrow.displayed.switch_likes_active.U_VOTE_LIKE}" data-href-rm="{postrow.displayed.switch_likes_active.U_VOTE_RM_LIKE}">
-                    <span class="like_text">{postrow.displayed.switch_likes_active.L_LIKE}</span>
-                    {postrow.displayed.switch_likes_active.COUNT_VOTE_LIKE}
-                </button>
-            </div>
-            <!-- END switch_likes_active -->
-        </div>
-        <!-- Fin de la ligne des actions -->
-
-
-        <!-- Colonne de profil -->
+<!-- Colonne de profil -->
         <div class="post_profile" id="profile{postrow.displayed.U_POST_ID}">
 
             <center>
@@ -181,6 +157,25 @@
 
         <!-- Contenu du message -->
         <div class="post_message postbody content">
+            <!-- Actions du message : ligne autonome dans la colonne de contenu -->
+            <div class="ttc-post-actions">
+                <ul class="profile-icons">
+                    <li class="btn-quote"><a href="{postrow.displayed.QUOTE_URL}">Citer</a></li>
+                    <li class="btn-edit"><a href="{postrow.displayed.EDIT_URL}">Editer</a></li>
+                    <li class="btn-delete"><a href="{postrow.displayed.DELETE_URL}">Supprimer</a></li>
+                    <li class="btn-ip"><a href="{postrow.displayed.IP_URL}">IP</a></li>
+                </ul>
+
+                <!-- Conteneur du bouton like -->
+                <!-- BEGIN switch_likes_active -->
+                <div class="like_button">
+                    <button class="rep-button {postrow.displayed.switch_likes_active.C_VOTE_LIKE}" data-href="{postrow.displayed.switch_likes_active.U_VOTE_LIKE}" data-href-rm="{postrow.displayed.switch_likes_active.U_VOTE_RM_LIKE}">
+                        <span class="like_text">{postrow.displayed.switch_likes_active.L_LIKE}</span>
+                        {postrow.displayed.switch_likes_active.COUNT_VOTE_LIKE}
+                    </button>
+                </div>
+                <!-- END switch_likes_active -->
+            </div>
             <div>{postrow.displayed.MESSAGE}</div>
 
             <!-- Signature -->
