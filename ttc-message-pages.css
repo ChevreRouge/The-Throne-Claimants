@@ -1761,7 +1761,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 }
 
 /* =========================================================
-   TTC — BOUTON J'AIME NATIF : CŒURS IMAGE + CONTRÔLE ÉPURÉ
+   TTC — BOUTON J'AIME NATIF : CŒUR COMPACT, COMPTEUR À LA DEMANDE
    Le vote, le compteur et l'état restent entièrement gérés par Forumactif.
 ========================================================= */
 .post_details {
@@ -1775,6 +1775,7 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   overflow-wrap: anywhere;
 }
 
+/* Sans like : petite zone carrée, cœur centré exactement. */
 .post_details > .like_button {
   position: absolute !important;
   top: 0 !important;
@@ -1783,29 +1784,33 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   display: flex !important;
   align-items: stretch !important;
   justify-content: stretch !important;
-  width: 76px !important;
-  min-width: 76px !important;
+  width: 44px !important;
+  min-width: 44px !important;
   margin: 0 !important;
   padding: 0 !important;
   float: none !important;
   flex: none !important;
   z-index: 2 !important;
   box-sizing: border-box !important;
+  transition: width .24s cubic-bezier(.2,.7,.25,1), min-width .24s cubic-bezier(.2,.7,.25,1) !important;
+}
+
+/* Dès que Forumactif fournit un compteur non vide, la case s'élargit. */
+.post_details > .like_button:has(.rep-nb:not(:empty)) {
+  width: 76px !important;
+  min-width: 76px !important;
 }
 
 .post_details > .like_button > .rep-button {
   position: relative !important;
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
+  display: block !important;
   width: 100% !important;
   height: 100% !important;
   min-height: 100% !important;
   margin: 0 !important;
-  padding: 0 42px 0 10px !important;
+  padding: 0 !important;
   border: 0 !important;
-  border-left: 1px solid color-mix(in srgb, var(--accent1) 22%, transparent) !important;
+  border-left: 1px solid transparent !important;
   border-radius: 0 !important;
   background: transparent !important;
   color: var(--textColor) !important;
@@ -1815,6 +1820,12 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   transition: background-color .18s ease, border-color .18s ease !important;
 }
 
+/* Le séparateur n'apparaît qu'avec le compteur. */
+.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button {
+  border-left-color: color-mix(in srgb, var(--accent1) 22%, transparent) !important;
+}
+
+/* Le libellé reste accessible aux lecteurs d'écran, sans prendre de place. */
 .post_details > .like_button > .rep-button .like_text {
   position: absolute !important;
   width: 1px !important;
@@ -1827,7 +1838,11 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   border: 0 !important;
 }
 
+/* Le compteur est invisible et hors flux tant qu'il est vide. */
 .post_details > .like_button > .rep-button .rep-nb {
+  position: absolute !important;
+  top: 50% !important;
+  left: 10px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1841,25 +1856,39 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   font-size: 12px !important;
   font-weight: 600 !important;
   line-height: 1 !important;
-  opacity: .78;
+  opacity: 0 !important;
+  transform: translate(-3px, -50%) !important;
+  pointer-events: none !important;
+  transition: opacity .18s ease, transform .24s cubic-bezier(.2,.7,.25,1) !important;
 }
 
-/* Deux images superposées : l'opacité permet une transition douce entre états. */
+.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button .rep-nb {
+  opacity: .78 !important;
+  transform: translate(0, -50%) !important;
+}
+
+/* Deux images superposées : l'opacité permet une transition douce entre états.
+   Par défaut, le cœur est au centre du petit bouton. */
 .post_details > .like_button > .rep-button::before,
 .post_details > .like_button > .rep-button::after {
   content: "";
   position: absolute;
   top: 50%;
-  right: 9px;
+  left: 50%;
+  right: auto;
   display: block;
-  width: 25px;
-  height: 25px;
+  width: 24px;
+  height: 24px;
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  transform: translateY(-50%) scale(1);
+  transform: translate(-50%, -50%) scale(1);
   transform-origin: center;
-  transition: opacity .18s ease, transform .18s ease;
+  transition:
+    opacity .18s ease,
+    left .24s cubic-bezier(.2,.7,.25,1),
+    right .24s cubic-bezier(.2,.7,.25,1),
+    transform .18s ease;
 }
 
 .post_details > .like_button > .rep-button::before {
@@ -1872,14 +1901,27 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   opacity: 1;
 }
 
+/* À partir du premier like : le cœur glisse vers la droite et libère la place du nombre. */
+.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::before,
+.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::after {
+  left: auto;
+  right: 8px;
+  transform: translateY(-50%) scale(1);
+}
+
 /* Non liké : le cœur plein apparaît au survol ou au focus clavier. */
 .post_details > .like_button > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::before {
   opacity: 1;
-  transform: translateY(-50%) scale(1.07);
+  transform: translate(-50%, -50%) scale(1.07);
 }
 
 .post_details > .like_button > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::after {
   opacity: 0;
+}
+
+.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::before,
+.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::after {
+  transform: translateY(-50%) scale(1.07);
 }
 
 /* Liké : cœur plein au repos, contour au survol pour signaler le retrait. */
@@ -1893,14 +1935,19 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 
 .post_details > .like_button > .rep-button.fa_liked:is(:hover, :focus-visible)::before {
   opacity: 0;
-  transform: translateY(-50%) scale(.96);
+  transform: translate(-50%, -50%) scale(.96);
 }
 
 .post_details > .like_button > .rep-button.fa_liked:is(:hover, :focus-visible)::after {
   opacity: 1;
 }
 
-/* Surface discrète : aucun pavé coloré au repos, juste un retour doux à l'interaction. */
+.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button.fa_liked:is(:hover, :focus-visible)::before,
+.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button.fa_liked:is(:hover, :focus-visible)::after {
+  transform: translateY(-50%) scale(.96);
+}
+
+/* Surface discrète : aucun pavé coloré au repos, retour doux à l'interaction. */
 .post_details > .like_button > .rep-button:is(:hover, :focus-visible) {
   background-color: color-mix(in srgb, #E05263 7%, transparent) !important;
   border-left-color: color-mix(in srgb, #E05263 32%, transparent) !important;
@@ -1918,26 +1965,37 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   }
 
   .post_details > .like_button {
-    width: 62px !important;
-    min-width: 62px !important;
+    width: 42px !important;
+    min-width: 42px !important;
   }
 
-  .post_details > .like_button > .rep-button {
-    padding: 0 35px 0 7px !important;
+  .post_details > .like_button:has(.rep-nb:not(:empty)) {
+    width: 66px !important;
+    min-width: 66px !important;
   }
 
   .post_details > .like_button > .rep-button::before,
   .post_details > .like_button > .rep-button::after {
-    right: 7px;
     width: 22px;
     height: 22px;
+  }
+
+  .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::before,
+  .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::after {
+    right: 7px;
+  }
+
+  .post_details > .like_button > .rep-button .rep-nb {
+    left: 8px !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .post_details > .like_button,
   .post_details > .like_button > .rep-button,
   .post_details > .like_button > .rep-button::before,
-  .post_details > .like_button > .rep-button::after {
+  .post_details > .like_button > .rep-button::after,
+  .post_details > .like_button > .rep-button .rep-nb {
     transition: none !important;
   }
 }

@@ -332,3 +332,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les mêmes deux images et les mêmes règles visuelles s'appliquent aux thèmes clair et sombre ; les couleurs de surface et de texte restent pilotées par les variables du thème actif.
 - Conserver exclusivement le mécanisme natif Forumactif : switch_likes_active, .rep-button, data-href, data-href-rm, C_VOTE_LIKE, COUNT_VOTE_LIKE et .fa_liked. Aucun compteur ni état JavaScript parallèle.
 - Les ressources SVG sont hébergées dans le dépôt et référencées par URL CDN épinglée sur le commit qui contient les fichiers ; la feuille ttc-message-pages.css reste chargée depuis overall_header.
+
+
+31. COMPACTAGE DU BOUTON « J'AIME » ET APPARITION ANIMÉE DU COMPTEUR
+- En l'absence de compteur natif non vide, la case du bouton J'aime doit être compacte : cœur seul, centré horizontalement et verticalement, sans séparateur ni espace réservé à un nombre.
+- Dès que Forumactif fournit le premier compteur non vide dans .rep-nb, la case s'élargit légèrement avec une transition douce ; le cœur glisse vers la droite et le nombre apparaît à sa gauche.
+- Tant que le compteur natif reste non vide, la case conserve sa largeur élargie, même lorsque le nombre augmente ou diminue. Si le compteur redevient vide après le retrait du dernier like, elle revient à son état compact.
+- Desktop : largeur compacte 44px, largeur avec compteur 76px. Mobile : 42px et 66px. Le titre/date conservent leurs marges de centrage symétriques et ne sont pas décentrés par cette animation.
+- Le comportement repose sur la présence du compteur natif .rep-nb non vide via :has(), sans créer de compteur, d'état mémorisé ou de JavaScript parallèle.
+- Conserver les deux images SVG, les états natifs .fa_liked, le survol/focus, les couleurs des deux thèmes, l'accessibilité et le fonctionnement natif Forumactif.
