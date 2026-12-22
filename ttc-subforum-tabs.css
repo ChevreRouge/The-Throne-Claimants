@@ -1,0 +1,77 @@
+/* TTC — Onglets des sous-forums : capsules assorties aux actions des messages.
+   Les couleurs de texte et le losange décoratif restent ceux de chaque thème. */
+body .ttc-forum-subforums #subforum a,
+body .ttc-forum-subforums #subforum a:link,
+body .ttc-forum-subforums #subforum a:visited {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 29px !important;
+  margin: 0 7px 5px 0 !important;
+  padding: 4px 12px !important;
+  border: 1px solid color-mix(in srgb, currentColor 48%, transparent) !important;
+  border-radius: 999px !important;
+  background: color-mix(in srgb, currentColor 10%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    0 2px 4px rgba(0,0,0,.18) !important;
+  font: inherit !important;
+  font-size: var(--little-size) !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+
+/* Le losange/étoile existant garde sa forme et sa couleur dédiée. */
+body .ttc-forum-subforums #subforum a::before {
+  flex: 0 0 auto !important;
+}
+
+html[data-color-scheme="dark"] body .ttc-forum-subforums #subforum a:hover,
+html[data-color-scheme="dark"] body .ttc-forum-subforums #subforum a:focus-visible {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent1) 92%, white),
+    var(--accent1)
+  ) !important;
+  border-color: var(--accent1) !important;
+  color: var(--textAccent2, var(--textColor)) !important;
+  -webkit-text-fill-color: var(--textAccent2, var(--textColor)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 3px 6px rgba(0,0,0,.28) !important;
+  transform: translateY(-1px) !important;
+}
+
+:root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a:hover,
+:root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a:focus-visible {
+  background: linear-gradient(180deg, var(--muted), var(--fond)) !important;
+  border-color: var(--accent1) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 3px 6px rgba(0,0,0,.2) !important;
+  transform: translateY(-1px) !important;
+}
+
+@media (max-width: 700px) {
+  body .ttc-forum-subforums #subforum a,
+  body .ttc-forum-subforums #subforum a:link,
+  body .ttc-forum-subforums #subforum a:visited {
+    min-height: 27px !important;
+    padding: 4px 9px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .ttc-forum-subforums #subforum a {
+    transition: none !important;
+  }
+
+  html[data-color-scheme="dark"] body .ttc-forum-subforums #subforum a:hover,
+  html[data-color-scheme="dark"] body .ttc-forum-subforums #subforum a:focus-visible,
+  :root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a:hover,
+  :root:not([data-color-scheme="dark"]) body .ttc-forum-subforums #subforum a:focus-visible {
+    transform: none !important;
+  }
+}
