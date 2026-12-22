@@ -50,6 +50,22 @@
   background-image: none !important;
 }
 
+/* Même survol doux que « Ajouter le sujet à ses favoris ».
+   Limité aux deux boutons mauves vifs du contenu : le panneau d'administration
+   et le bouton « Accueil » du bas de page restent volontairement exclus. */
+:root:not([data-color-scheme="dark"]) #main-content a[href*="mark=forums"],
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=delete_cookies"] {
+  transition: background-color .25s ease, color .25s ease;
+}
+
+:root:not([data-color-scheme="dark"]) #main-content a[href*="mark=forums"]:hover,
+:root:not([data-color-scheme="dark"]) #main-content a[href*="mark=forums"]:focus-visible,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=delete_cookies"]:hover,
+:root:not([data-color-scheme="dark"]) #main-content .links_bar a[href*="mode=delete_cookies"]:focus-visible {
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
+}
+
 
 /* Survol des liens utilitaires dans les deux barres à contour mauve.
    La teinte verte ne s'applique qu'au thème clair ; les couleurs normales
