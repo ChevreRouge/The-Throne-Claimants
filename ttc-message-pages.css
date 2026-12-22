@@ -1537,3 +1537,21 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   }
 }
 
+/* =========================================================
+   TTC — PROFIL DES MESSAGES : lien MP en bronze (thème clair)
+   Isolé au lien de contact des profils dans les messages publiés.
+========================================================= */
+:root:not([data-color-scheme="dark"]) body #page-body .post_profile .post_contact a,
+:root:not([data-color-scheme="dark"]) body #page-body .post_profile .post_contact a:link,
+:root:not([data-color-scheme="dark"]) body #page-body .post_profile .post_contact a:visited,
+:root:not([data-color-scheme="dark"]) body #page-body .post_profile .post_contact a:hover,
+:root:not([data-color-scheme="dark"]) body #page-body .post_profile .post_contact a:focus {
+  color: #A87945 !important;
+  -webkit-text-fill-color: #A87945 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
+
