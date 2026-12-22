@@ -1757,3 +1757,31 @@ html[data-color-scheme="dark"] .post_row > .ttc-post-actions > ul.profile-icons 
     font-size: 12px !important;
   }
 }
+
+/* Les messages utilisent une grille profil/contenu sur deux colonnes.
+   Le bandeau et sa ligne d'actions occupent chacun une rangée complète ;
+   profil et contenu restent côte à côte sur la rangée suivante. */
+html[data-color-scheme="dark"] .post_row,
+:root:not([data-color-scheme="dark"]) .post_row {
+  grid-template-rows: max-content max-content auto !important;
+}
+
+.post_row > .post_details {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+}
+
+.post_row > .ttc-post-actions {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+}
+
+.post_row > .post_profile {
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+}
+
+.post_row > .postbody {
+  grid-column: 2 !important;
+  grid-row: 3 !important;
+}
