@@ -253,3 +253,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Couleur bronze de référence : #A87945, cohérente avec --accent3 de ttc-light-palette.css.
 - Neutraliser uniquement sur ce lien les dégradés de texte, transparences typographiques, images de fond et ombres éventuels ; conserver le comportement du lien et ses états interactifs.
 - Le changement est limité au thème clair et à .post_profile .post_contact ; ne pas modifier les autres liens du profil, les noms d'utilisateur, ni le thème sombre.
+
+22. TITRE DU MESSAGE AU-DESSUS DU PROFIL — THÈME CLAIR
+- Dans les messages publiés (template viewtopic_body), le titre du sujet affiché au-dessus du profil/avatar est le lien d'ancre situé dans .post_details .post_date > a.
+- Ce lien doit être affiché en bronze uni #A87945 en thème clair, cohérent avec le lien MP du profil.
+- Neutraliser uniquement sur ce lien les dégradés de texte, transparences typographiques, images de fond et ombres éventuels ; conserver le comportement du lien et ses états interactifs.
+- Ne pas recolorer la date du message, les autres liens de la barre d'actions, les liens du profil ni le thème sombre.
