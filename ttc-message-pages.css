@@ -2,6 +2,11 @@
    Portée volontairement limitée au thème sombre et aux pages de message.
    Les couleurs viennent des variables du thème : aucun changement de palette. */
 
+html[data-color-scheme="dark"] #postingbox {
+  position: static;
+  overflow: visible;
+}
+
 html[data-color-scheme="dark"] #postingbox,
 html[data-color-scheme="dark"] #postingbox .fields1,
 html[data-color-scheme="dark"] #postingbox dl,
@@ -34,25 +39,19 @@ html[data-color-scheme="dark"] #postingbox textarea::placeholder {
 html[data-color-scheme="dark"] #postingbox .message-edition {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 15px;
   width: 100%;
   min-width: 0;
 }
 
 html[data-color-scheme="dark"] #postingbox #smiley-box {
-  flex: 0 0 90px;
-  width: 90px;
-  min-width: 0;
+  flex: 0 0 220px;
+  width: 220px;
+  min-width: 220px;
   color: var(--textColor);
-  background: var(--fond);
-  border: var(--border);
-  border-radius: 4px;
-  padding: 5px;
 }
 
 html[data-color-scheme="dark"] #postingbox #smileyContainer {
-  max-height: 270px;
-  overflow: auto;
   color: var(--textColor);
 }
 
@@ -82,9 +81,9 @@ html[data-color-scheme="dark"] #postingbox .sceditor-toolbar {
 
 html[data-color-scheme="dark"] #postingbox .word-count {
   color: var(--textColor) !important;
-  background: var(--fond);
-  padding: 5px 8px;
-  font-weight: 600;
+  background: transparent;
+  padding: 0;
+  font-weight: 400;
 }
 
 /* Boutons du formulaire : alignement régulier sans toucher à leur palette. */
