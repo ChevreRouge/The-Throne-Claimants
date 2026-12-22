@@ -350,3 +350,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le script chargé par overall_header observe les mutations du DOM et lit uniquement le texte de .rep-nb fourni par Forumactif. Il applique .ttc-like-empty-count à .like_button lorsque le compteur est vide ou numériquement inférieur ou égal à zéro, et retire cette classe dès qu'une valeur positive apparaît.
 - Cette classe ne représente que l'état d'affichage du compteur : elle ne remplace jamais .fa_liked et ne participe jamais au vote. Le zéro est masqué visuellement ; la largeur revient à 44px sur desktop ou 42px sur mobile, et le cœur revient au centre. Pour une valeur positive, les dimensions restent 76px et 66px.
 - Toute la transition reste CSS, avec respect de prefers-reduced-motion. Le mécanisme natif Forumactif et son compteur restent la seule source de vérité.
+
+
+33. OMBRE PORTÉE DES CŒURS DU BOUTON « J'AIME »
+- Les deux icônes SVG du bouton natif J'aime (cœur contour et cœur plein) reçoivent une ombre portée très légère, afin de mieux se détacher du fond de la case dans les deux thèmes.
+- L'ombre est appliquée aux pseudo-éléments qui affichent les SVG, sans modifier les fichiers images, leur couleur, leur taille, leur position, les animations ni les états natifs du bouton.
+- Valeur de référence : drop-shadow(0 1px 2px rgba(0, 0, 0, .38)).
+- Ne pas étendre cette ombre aux autres boutons, aux textes, ni aux autres icônes du forum.
