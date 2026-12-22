@@ -457,19 +457,20 @@ html[data-color-scheme="dark"] #page-body form.right > span.right {
 html[data-color-scheme="dark"] .post_profile .post_tabs_buttons {
   display: flex !important;
   flex-wrap: nowrap !important;
-  justify-content: stretch;
-  align-items: stretch;
-  gap: 2px !important;
+  justify-content: center !important;
+  align-items: center;
+  gap: 8px !important;
   width: 100%;
+  box-sizing: border-box;
   white-space: nowrap;
 }
 
 html[data-color-scheme="dark"] .post_profile .post_tabs_buttons label {
-  display: block;
-  flex: 1 1 0;
+  display: inline-block;
+  flex: 0 0 auto;
   min-width: 0;
   box-sizing: border-box;
-  padding: 6px 2px;
+  padding: 6px 12px;
   text-align: center;
 }
 
