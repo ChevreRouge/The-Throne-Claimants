@@ -1740,15 +1740,6 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
   transform: translateY(-1px) !important;
 }
 
-.post_row > .post_message > .ttc-post-actions > .like_button {
-  position: static !important;
-  display: flex !important;
-  flex: 0 0 auto !important;
-  align-items: center !important;
-  float: none !important;
-  margin: 0 0 0 6px !important;
-}
-
 @media (max-width: 700px) {
   .post_row > .post_message > .ttc-post-actions {
     justify-content: center !important;
@@ -1768,3 +1759,151 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
     font-size: 12px !important;
   }
 }
+
+/* =========================================================
+   TTC — BOUTON J'AIME DANS LE BANDEAU TITRE/DATE
+   Le vote et le compteur restent entièrement natifs Forumactif.
+   .fa_liked est la classe d'état appliquée par Forumactif après le vote.
+========================================================= */
+.post_details {
+  position: relative !important;
+}
+
+.post_details > .post_date {
+  min-width: 0 !important;
+  padding-right: 76px !important;
+  padding-left: 76px !important;
+  overflow-wrap: anywhere;
+}
+
+.post_details > .like_button {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  width: 76px !important;
+  min-width: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  flex: none !important;
+  z-index: 2 !important;
+  box-sizing: border-box !important;
+}
+
+.post_details > .like_button > .rep-button {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-left: 1px solid color-mix(in srgb, var(--accent1) 42%, transparent) !important;
+  border-radius: 0 !important;
+  background: color-mix(in srgb, var(--accent1) 9%, transparent) !important;
+  color: var(--textColor) !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  transition: background .2s ease, border-color .2s ease !important;
+}
+
+.post_details > .like_button > .rep-button .like_text {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.post_details > .like_button > .rep-button .rep-nb {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+.post_details > .like_button > .rep-button::after {
+  content: "♡";
+  display: inline-block;
+  flex: 0 0 auto;
+  color: var(--textColor);
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+  transform: scale(1);
+  transform-origin: center;
+  transition: color .2s ease, transform .2s ease;
+}
+
+/* Pas encore liké : le cœur se remplit en rouge au survol/focus. */
+.post_details > .like_button > .rep-button:not(.fa_liked):is(:hover, :focus-visible)::after {
+  content: "♥";
+  color: #E05263;
+  transform: scale(1.12);
+}
+
+/* Déjà liké : cœur rouge au repos, contour vide au survol pour retirer le like. */
+.post_details > .like_button > .rep-button.fa_liked::after {
+  content: "♥";
+  color: #E05263;
+}
+
+.post_details > .like_button > .rep-button.fa_liked:is(:hover, :focus-visible)::after {
+  content: "♡";
+  color: var(--textColor);
+  transform: scale(.96);
+}
+
+.post_details > .like_button > .rep-button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, #E05263 12%, var(--fond)) !important;
+  border-left-color: #E05263 !important;
+}
+
+.post_details > .like_button > .rep-button:focus-visible {
+  outline: 2px solid var(--accent1) !important;
+  outline-offset: -3px !important;
+}
+
+@media (max-width: 700px) {
+  .post_details > .post_date {
+    padding-right: 62px !important;
+    padding-left: 62px !important;
+  }
+
+  .post_details > .like_button {
+    width: 62px !important;
+    min-width: 62px !important;
+  }
+
+  .post_details > .like_button > .rep-button {
+    gap: 5px !important;
+    padding: 0 7px !important;
+  }
+
+  .post_details > .like_button > .rep-button::after {
+    font-size: 22px;
+  }
+}
+
