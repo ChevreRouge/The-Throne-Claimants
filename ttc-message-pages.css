@@ -1555,3 +1555,21 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   text-shadow: none !important;
 }
 
+/* =========================================================
+   TTC — TITRE DU MESSAGE AU-DESSUS DU PROFIL : bronze (thème clair)
+   Le lien d'ancre du sujet est situé dans .post_details .post_date.
+   Neutralisation limitée à ce titre, sans toucher à la date ni aux autres liens.
+========================================================= */
+:root:not([data-color-scheme="dark"]) body #page-body .post_details .post_date > a,
+:root:not([data-color-scheme="dark"]) body #page-body .post_details .post_date > a:link,
+:root:not([data-color-scheme="dark"]) body #page-body .post_details .post_date > a:visited,
+:root:not([data-color-scheme="dark"]) body #page-body .post_details .post_date > a:hover,
+:root:not([data-color-scheme="dark"]) body #page-body .post_details .post_date > a:focus {
+  color: #A87945 !important;
+  -webkit-text-fill-color: #A87945 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
