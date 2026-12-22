@@ -1448,3 +1448,41 @@ html[data-color-scheme="light"] form[name="post"] select[name^="post_dice_"] opt
   background: #ecc9ff !important;
   background-color: #ecc9ff !important;
 }
+
+/* =========================================================
+   TTC — PAGE DE RÉDACTION : finitions des contrôles
+   Champ titre synchronisé avec les champs Dés ; ajustements clair.
+========================================================= */
+
+/* Le champ « Modifier le titre du sujet » reprend exactement
+   le fond des contrôles du dé et du nombre de lancers. */
+html[data-color-scheme="dark"] form[name="post"] #modif_topic_title {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: #330000 !important;
+  background-color: #330000 !important;
+  background-image: none !important;
+}
+
+html[data-color-scheme="light"] form[name="post"] #modif_topic_title {
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+  background: #ecc9ff !important;
+  background-color: #ecc9ff !important;
+  background-image: none !important;
+}
+
+/* Thème clair — le signe + d'ajout de dé reste noir. */
+html[data-color-scheme="light"] form[name="post"] #dice_to_del a {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* Thème clair — cadre fin du sélecteur « Sauter vers / Sélectionner un forum ».
+   La couleur reprend l'accent mauve des boutons Prévisualiser et Envoyer. */
+html[data-color-scheme="light"] form[name="jumpbox"] select {
+  border: 1px solid var(--accent1) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
