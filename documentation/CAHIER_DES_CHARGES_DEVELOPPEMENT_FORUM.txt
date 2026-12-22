@@ -328,16 +328,25 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le bouton natif Forumactif reste placé à l'extrémité droite du bandeau .post_details, sur toute sa hauteur ; le titre/date restent centrés et le compteur natif reste placé avant le cœur.
 - Remplacer les caractères Unicode/emoji par deux ressources SVG distinctes : assets/ttc-like-outline.svg (cœur contour au repos) et assets/ttc-like-filled.svg (cœur rouge plein lorsque liké).
 - État non liké : cœur contour au repos, cœur plein au survol et au focus clavier. État liké (classe native .fa_liked) : cœur plein au repos, cœur contour au survol et au focus pour signaler le retrait du like.
-- Présentation de la case plus épurée : fond transparent au repos, séparateur vertical discret, compteur sobre, retour de survol/focus léger et focus clavier visible. Préserver une zone cliquable pleine hauteur et les dimensions responsive.
+- Présentation de la case plus épurée : fond légèrement plus sombre que le bandeau au repos dans les deux thèmes, séparateur vertical discret lorsque le compteur est positif, compteur sobre, retour de survol/focus léger et focus clavier visible. Préserver une zone cliquable pleine hauteur et les dimensions responsive.
 - Les mêmes deux images et les mêmes règles visuelles s'appliquent aux thèmes clair et sombre ; les couleurs de surface et de texte restent pilotées par les variables du thème actif.
 - Conserver exclusivement le mécanisme natif Forumactif : switch_likes_active, .rep-button, data-href, data-href-rm, C_VOTE_LIKE, COUNT_VOTE_LIKE et .fa_liked. Aucun compteur ni état JavaScript parallèle.
 - Les ressources SVG sont hébergées dans le dépôt et référencées par URL CDN épinglée sur le commit qui contient les fichiers ; la feuille ttc-message-pages.css reste chargée depuis overall_header.
 
 
 31. COMPACTAGE DU BOUTON « J'AIME » ET APPARITION ANIMÉE DU COMPTEUR
-- En l'absence de compteur natif non vide, la case du bouton J'aime doit être compacte : cœur seul, centré horizontalement et verticalement, sans séparateur ni espace réservé à un nombre.
-- Dès que Forumactif fournit le premier compteur non vide dans .rep-nb, la case s'élargit légèrement avec une transition douce ; le cœur glisse vers la droite et le nombre apparaît à sa gauche.
-- Tant que le compteur natif reste non vide, la case conserve sa largeur élargie, même lorsque le nombre augmente ou diminue. Si le compteur redevient vide après le retrait du dernier like, elle revient à son état compact.
+- Lorsque le compteur natif est vide ou vaut numériquement zéro, la case du bouton J'aime doit être compacte : cœur seul, centré horizontalement et verticalement, sans zéro visible, sans séparateur ni espace réservé à un nombre.
+- Dès que le compteur natif .rep-nb devient strictement positif, la case s'élargit légèrement avec une transition douce ; le cœur glisse vers la droite et le nombre apparaît à sa gauche.
+- Tant que le compteur natif reste strictement positif, la case conserve sa largeur élargie, même lorsque le nombre augmente ou diminue. Si le dernier like est retiré et que le compteur retombe à zéro ou devient vide, le zéro disparaît et l'animation s'inverse jusqu'à l'état compact.
 - Desktop : largeur compacte 44px, largeur avec compteur 76px. Mobile : 42px et 66px. Le titre/date conservent leurs marges de centrage symétriques et ne sont pas décentrés par cette animation.
-- Le comportement repose sur la présence du compteur natif .rep-nb non vide via :has(), sans créer de compteur, d'état mémorisé ou de JavaScript parallèle.
+- La valeur affichée reste exclusivement celle du compteur natif Forumactif. Un MutationObserver peut lire ce texte et poser uniquement une classe d'état visuel sur .like_button pour distinguer zéro/vide d'une valeur positive ; il ne crée ni compteur, ni vote, ni état de like parallèle.
+- Les sélecteurs CSS d'élargissement, de déplacement du cœur, de séparateur et d'affichage du nombre doivent tous dépendre de cet état visuel positif, afin que le retour à zéro inverse toute l'animation.
 - Conserver les deux images SVG, les états natifs .fa_liked, le survol/focus, les couleurs des deux thèmes, l'accessibilité et le fonctionnement natif Forumactif.
+
+
+32. CONTRASTE DE LA CASE DU BOUTON « J'AIME » ET RETOUR À ZÉRO
+- Dans les deux thèmes, la surface de la case J'aime doit être légèrement plus sombre que le bandeau .post_details afin que le cœur contour reste mieux visible, particulièrement en thème clair. Cette différence doit rester discrète et ne pas recolorer le bandeau entier.
+- Le thème clair utilise un assombrissement léger basé sur #312B36 ; le thème sombre utilise un voile noir discret. Les états de survol/focus conservent leur accent existant.
+- Le script chargé par overall_header observe les mutations du DOM et lit uniquement le texte de .rep-nb fourni par Forumactif. Il applique .ttc-like-empty-count à .like_button lorsque le compteur est vide ou numériquement inférieur ou égal à zéro, et retire cette classe dès qu'une valeur positive apparaît.
+- Cette classe ne représente que l'état d'affichage du compteur : elle ne remplace jamais .fa_liked et ne participe jamais au vote. Le zéro est masqué visuellement ; la largeur revient à 44px sur desktop ou 42px sur mobile, et le cœur revient au centre. Pour une valeur positive, les dimensions restent 76px et 66px.
+- Toute la transition reste CSS, avec respect de prefers-reduced-motion. Le mécanisme natif Forumactif et son compteur restent la seule source de vérité.
