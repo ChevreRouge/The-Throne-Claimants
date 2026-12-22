@@ -277,3 +277,14 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Utiliser les variables du thème actif : fond var(--mutedDark) et texte var(--textColor), afin que le thème clair conserve ses couleurs vertes/mauves et le thème sombre ses couleurs bleu-gris/rouges selon sa palette.
 - En thème clair uniquement, le fond de survol et de focus des cellules d'action utilise le mauve de la palette `var(--muted)` (#B195BE), plus sombre et plus visible ; le thème sombre conserve sa teinte de survol `var(--mutedDark)`.
 - Ne pas modifier l'ordre, les destinations, les libellés, les icônes, le bouton « J'aime », les autres éléments du bandeau, les barres d'actions de sujet situées au-dessus et en dessous des messages, les menus de navigation ni les autres pages.
+
+
+25. POSITIONNEMENT DES BOUTONS D'ACTION SOUS LE TITRE DU MESSAGE
+- Dans les messages publiés (template viewtopic_body), le titre du sujet et la date restent centrés sur une première ligne pleine largeur.
+- Les actions « @ » (lorsqu'il est injecté), « Citer », « Editer », « Supprimer » et « IP » sont regroupées sur la seconde ligne, alignées à droite, dans la partie droite du bandeau au-dessus du contenu du message. Elles ne doivent plus apparaître à côté du titre/date ni s'étendre sur toute la largeur.
+- Le conteneur .post_details doit explicitement utiliser display:flex et flex-wrap:wrap. Les actions .profile-icons sont replacées dans le flux normal (position:static, float:none) pour neutraliser tout positionnement/flottement hérité du thème ModernBB.
+- La liste d'actions conserve des cellules accolées, leur largeur dépend du contenu et elles sont regroupées à droite avec margin-left:auto. Les libellés restent centrés dans leurs cellules.
+- Le bouton « J'aime », lorsqu'il est présent, reste un élément séparé sur la seconde ligne après la liste d'actions.
+- Le survol conserve les couleurs propres aux thèmes : var(--mutedDark) en thème sombre et var(--muted) en thème clair ; les états :hover et :focus-within sont équivalents.
+- Sur petit écran, la liste peut revenir à la ligne si nécessaire sans déborder du bandeau.
+- Ne pas modifier le titre/date, les contenus des messages, le profil/avatar, les boutons des barres d'actions de sujet ni les autres pages.
