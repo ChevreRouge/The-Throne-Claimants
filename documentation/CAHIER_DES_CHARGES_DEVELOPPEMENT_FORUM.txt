@@ -392,9 +392,19 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 
 38. BOUTON VITRÉ DU DERNIER MESSAGE — CARTES DE FORUM
-- Dans les cartes de forum de la page d'accueil, remplacer uniquement la petite image de navigation vers le dernier message, injectée par la variable native Forumactif `USER_LAST_POST`, par l'asset `assets/ttc-lastpost-glass-arrow.svg` : une flèche gravée dans une surface de verre translucide, avec reflets et relief subtil.
+- Dans les cartes de forum de la page d'accueil, remplacer uniquement la petite image de navigation vers le dernier message, injectée par la variable native Forumactif `USER_LAST_POST`, par deux assets SVG médiévaux dédiés : `assets/ttc-lastpost-dark.svg` en thème sombre et `assets/ttc-lastpost-light.svg` en thème clair. Chaque asset représente une flèche forgée et gravée dans une surface de verre translucide, avec encadrement métallique, reflets et relief subtil.
 - Le bouton conserve la forme d'un rectangle horizontal allongé, d'une longueur proche de celle de la date du dernier message. Dimensions de référence : 100 × 28 px sur desktop et 88 × 25 px sur écran de 700 px ou moins.
 - Le remplacement se fait sur l'image native à l'intérieur de `.lastpost_info`, sans modifier le lien parent, sa destination, son texte alternatif, ni le comportement de navigation vers le dernier message.
-- Le bouton vitré doit rester lisible sur les fonds des thèmes clair et sombre et conserver une ombre portée discrète.
-- Le style est isolé dans `ttc-lastpost-glass-arrow.css`, chargé depuis `overall_header` après les feuilles de style des cartes et les feuilles de palette. L'asset SVG est hébergé dans `assets/` et référencé par une URL CDN épinglée sur le commit qui le contient.
+- Le bouton vitré utilise la palette de son thème : verre bleu nuit et métal argenté en thème sombre ; verre mauve et métal bronze en thème clair, avec une discrète touche verte dans les détails clairs. Chaque thème charge son image dédiée via `html:root[data-color-scheme]` ; les deux variantes conservent une ombre portée discrète.
+- Le style est isolé dans `ttc-lastpost-glass-arrow.css`, chargé depuis `overall_header` après les feuilles de style des cartes et les feuilles de palette. Les deux assets SVG sont hébergés dans `assets/` et référencés par des URL CDN épinglées sur le commit qui les contient.
 - Ne pas modifier le lien de titre du dernier sujet (`.lastpost_link`), l'auteur, la date, l'avatar, les statistiques, les onglets de sous-forums, ni les flèches des listes de sujets dans les pages de forum.
+
+
+39. FLÈCHES MÉDIÉVALES DU DERNIER MESSAGE — VARIANTES CLAIRE ET SOMBRE
+- Le bouton de dernier message dans les cartes de forum utilise deux illustrations SVG distinctes issues de la direction artistique validée : flèche médiévale stylisée, lame centrale forgée, détails de garde et surface de verre biseauté.
+- Thème sombre : asset `assets/ttc-lastpost-dark.svg`, surface bleu nuit et métal argenté.
+- Thème clair : asset `assets/ttc-lastpost-light.svg`, surface mauve et métal bronze, avec un discret rappel vert dans les détails.
+- La feuille `ttc-lastpost-glass-arrow.css` sélectionne l'asset par le mode `data-color-scheme` sur `:root`, sans JavaScript ni modification du système de thème.
+- Dimensions conservées : 100 × 28 px sur desktop et 88 × 25 px jusqu'à 700 px ; l'ombre portée reste discrète.
+- La règle reste strictement limitée à `.category.ttc-forum-card .lastpost_info img`. L'ancre native Forumactif, sa destination et son texte alternatif restent inchangés.
+- L'ancien fichier `assets/ttc-lastpost-glass-arrow.svg` est conservé dans le dépôt pour traçabilité, mais n'est plus référencé par la feuille active.
