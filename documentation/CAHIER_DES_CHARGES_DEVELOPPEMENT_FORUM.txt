@@ -400,11 +400,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas modifier le lien de titre du dernier sujet (`.lastpost_link`), l'auteur, la date, l'avatar, les statistiques, les onglets de sous-forums, ni les flèches des listes de sujets dans les pages de forum.
 
 
-39. FLÈCHES MÉDIÉVALES DU DERNIER MESSAGE — VARIANTES CLAIRE ET SOMBRE
-- Le bouton de dernier message dans les cartes de forum utilise deux illustrations SVG distinctes issues de la direction artistique validée : flèche médiévale stylisée, lame centrale forgée, détails de garde et surface de verre biseauté.
-- Thème sombre : asset `assets/ttc-lastpost-dark.svg`, surface bleu nuit et métal argenté.
-- Thème clair : asset `assets/ttc-lastpost-light.svg`, surface mauve et métal bronze, avec un discret rappel vert dans les détails.
-- La feuille `ttc-lastpost-glass-arrow.css` sélectionne l'asset par le mode `data-color-scheme` sur `:root`, sans JavaScript ni modification du système de thème.
-- Dimensions conservées : 100 × 28 px sur desktop et 88 × 25 px jusqu'à 700 px ; l'ombre portée reste discrète.
-- La règle reste strictement limitée à `.category.ttc-forum-card .lastpost_info img`. L'ancre native Forumactif, sa destination et son texte alternatif restent inchangés.
-- L'ancien fichier `assets/ttc-lastpost-glass-arrow.svg` est conservé dans le dépôt pour traçabilité, mais n'est plus référencé par la feuille active.
+39. FLÈCHES DU DERNIER MESSAGE — PNG FOURNIS, VARIANTES CLAIRE ET SOMBRE
+- Le bouton de dernier message dans les cartes de forum utilise les deux PNG fournis par l'utilisateur :
+  - Thème sombre : `https://i.postimg.cc/PrGHNtK0/flechesombre.png`.
+  - Thème clair : `https://i.postimg.cc/ZKkm0TjM/flecheclair.png`.
+- Les deux images ont un canevas annoncé de 1292 × 303 px. La feuille CSS conserve le canevas complet et son canal alpha : aucune découpe ne supprime la transparence périphérique ni l'ombre portée.
+- La feuille `ttc-lastpost-glass-arrow.css` sélectionne le PNG selon `data-color-scheme` sur `:root`, sans JavaScript ni modification du système de thème.
+- Dimensions CSS du canevas : 110 px de large sur desktop (hauteur automatique, ratio natif 1292:303), 98 px jusqu'à 700 px. Les marges verticales négatives de 4 px et 5 px resserrent le groupe autour de l'image afin de compenser l'espace transparent inclus dans son canevas.
+- Les règles restent strictement limitées à `.category.ttc-forum-card .lastpost_info img`. L'ancre native Forumactif, sa destination et son texte alternatif restent inchangés.
+- Les anciens SVG restent conservés dans le dépôt pour traçabilité, mais ne sont plus référencés par la feuille active.
