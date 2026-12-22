@@ -1594,18 +1594,25 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
 }
 
 /* =========================================================
-   TTC — BOUTONS D'ACTION DES MESSAGES : SURVOL PLEINE HAUTEUR
-   La cellule entière reprend le survol de la navigation centrale.
-   Les couleurs sont pilotées par les variables du thème actif.
+   TTC — BOUTONS D'ACTION DES MESSAGES : BANDEAU CONTINU
+   Les cellules remplissent toute la hauteur du bandeau .post_details,
+   y compris son padding vertical, et se touchent sans aucun espace.
+   Les couleurs restent pilotées par les variables du thème actif.
 ========================================================= */
 .post_details ul.profile-icons {
+  align-self: stretch !important;
   align-items: stretch !important;
+  column-gap: 0 !important;
+  row-gap: 0 !important;
+  margin-top: -10px !important;
+  margin-bottom: -10px !important;
 }
 
 .post_details ul.profile-icons > li {
   display: flex !important;
   align-self: stretch !important;
   align-items: stretch !important;
+  margin: 0 !important;
   padding: 0 8px !important;
   border-radius: 0 !important;
   transition: background-color .25s, color .25s !important;
