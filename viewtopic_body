@@ -68,50 +68,31 @@
                 <!-- Date du message -->
                 <time>{postrow.displayed.POST_DATE_NEW}</time>
             </span>
-              
-                <!-- Boutons d'édition de message -->
-                <ul class="profile-icons">
-                    <li class="btn-quote">
-                        <a href="{postrow.displayed.QUOTE_URL}">
-                            Citer
-                        </a>
-                    </li>
-                    <li class="btn-edit">
-                        <a href="{postrow.displayed.EDIT_URL}">
-                            Editer
-                        </a>
-                    </li>
-                    <li class="btn-delete">
-                        <a href="{postrow.displayed.DELETE_URL}">
-                            Supprimer
-                        </a>
-                    </li>
-                    <li class="btn-ip">
-                        <a href="{postrow.displayed.IP_URL}">
-                            IP
-                        </a>
-                    </li>
-                </ul>
-          
-                <!-- Conteneur du bouton like -->
-                <!-- BEGIN switch_likes_active -->
-                <div class="like_button">
-
-                    <!-- Bouton "j'aime" -->
-                    <button class="rep-button {postrow.displayed.switch_likes_active.C_VOTE_LIKE}" data-href="{postrow.displayed.switch_likes_active.U_VOTE_LIKE}" data-href-rm="{postrow.displayed.switch_likes_active.U_VOTE_RM_LIKE}">
-
-                        <!-- Texte "j'aime" -->
-                        <span class="like_text">{postrow.displayed.switch_likes_active.L_LIKE}</span>
-                        <!-- Compte des "j'aime" -->
-                        {postrow.displayed.switch_likes_active.COUNT_VOTE_LIKE}
-
-                    </button>
-                </div>
-                <!-- END switch_likes_active -->
-                <!-- Fin du bouton like -->
-
-
         </div>
+        <!-- Fin du bandeau titre/date -->
+
+        <!-- Ligne indépendante des actions du message -->
+        <div class="ttc-post-actions">
+            <!-- Boutons d'édition de message -->
+            <ul class="profile-icons">
+                <li class="btn-quote"><a href="{postrow.displayed.QUOTE_URL}">Citer</a></li>
+                <li class="btn-edit"><a href="{postrow.displayed.EDIT_URL}">Editer</a></li>
+                <li class="btn-delete"><a href="{postrow.displayed.DELETE_URL}">Supprimer</a></li>
+                <li class="btn-ip"><a href="{postrow.displayed.IP_URL}">IP</a></li>
+            </ul>
+
+            <!-- Conteneur du bouton like -->
+            <!-- BEGIN switch_likes_active -->
+            <div class="like_button">
+                <button class="rep-button {postrow.displayed.switch_likes_active.C_VOTE_LIKE}" data-href="{postrow.displayed.switch_likes_active.U_VOTE_LIKE}" data-href-rm="{postrow.displayed.switch_likes_active.U_VOTE_RM_LIKE}">
+                    <span class="like_text">{postrow.displayed.switch_likes_active.L_LIKE}</span>
+                    {postrow.displayed.switch_likes_active.COUNT_VOTE_LIKE}
+                </button>
+            </div>
+            <!-- END switch_likes_active -->
+        </div>
+        <!-- Fin de la ligne des actions -->
+</div>
         <!-- Fin détails -->
 
 
