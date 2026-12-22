@@ -1904,9 +1904,9 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 /* À partir du premier like : le cœur glisse vers la droite et libère la place du nombre. */
 .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::before,
 .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::after {
-  left: auto;
-  right: 8px;
-  transform: translateY(-50%) scale(1);
+  left: calc(100% - 20px);
+  right: auto;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 /* Non liké : le cœur plein apparaît au survol ou au focus clavier. */
@@ -1950,6 +1950,9 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 /* Surface discrète : aucun pavé coloré au repos, retour doux à l'interaction. */
 .post_details > .like_button > .rep-button:is(:hover, :focus-visible) {
   background-color: color-mix(in srgb, #E05263 7%, transparent) !important;
+}
+
+.post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button:is(:hover, :focus-visible) {
   border-left-color: color-mix(in srgb, #E05263 32%, transparent) !important;
 }
 
@@ -1982,7 +1985,8 @@ html[data-color-scheme="dark"] .post_row > .post_message > .ttc-post-actions > u
 
   .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::before,
   .post_details > .like_button:has(.rep-nb:not(:empty)) > .rep-button::after {
-    right: 7px;
+    left: calc(100% - 18px);
+    right: auto;
   }
 
   .post_details > .like_button > .rep-button .rep-nb {
