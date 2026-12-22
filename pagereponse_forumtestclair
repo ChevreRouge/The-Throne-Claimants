@@ -1,0 +1,80 @@
+(async () => {
+  const selectors = [
+    '.post_row',
+    '.post_details',
+    '.post_profile',
+    '.post_message',
+    '.postbody',
+    '.links_bar',
+    '.links_bar .buttons',
+    '.links_bar .ttc-favourite-link',
+    '.specials_links',
+    '.specials_links a',
+    '.post_tabs_buttons',
+    '.post_tabs_buttons label'
+  ];
+
+  const elements = selectors.flatMap(selector =>
+    [...document.querySelectorAll(selector)].map((el, index) => {
+      const s = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+
+      return {
+        selector,
+        index,
+        tag: el.tagName,
+        id: el.id,
+        class: el.className,
+        rect: {
+          x: Math.round(r.x),
+          y: Math.round(r.y),
+          width: Math.round(r.width),
+          height: Math.round(r.height)
+        },
+        computed: {
+          display: s.display,
+          position: s.position,
+          width: s.width,
+          height: s.height,
+          margin: s.margin,
+          padding: s.padding,
+          background: s.backgroundColor,
+          color: s.color,
+          border: s.border,
+          opacity: s.opacity,
+          flex: s.flex,
+          gap: s.gap,
+          float: s.float,
+          fontSize: s.fontSize
+        },
+        html: el.outerHTML.slice(0, 1200)
+      };
+    })
+  );
+
+  const result = {
+    capturedAt: new Date().toISOString(),
+    url: location.href,
+    theme: document.documentElement.getAttribute('data-color-scheme'),
+    htmlAttributes: [...document.documentElement.attributes].map(a => [a.name, a.value]),
+    stylesheets: [...document.styleSheets].map(s => ({
+      href: s.href,
+      disabled: s.disabled
+    })),
+    elements,
+    cssVariables: Object.fromEntries(
+      ['--fond', '--accent1', '--accent2', '--accent3', '--textColor', '--textAccent2']
+        .map(v => [v, getComputedStyle(document.documentElement).getPropertyValue(v).trim()])
+    )
+  };
+
+  const blob = new Blob([JSON.stringify(result, null, 2)], {
+    type: 'application/json'
+  });
+
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'diagnostic-page-sujet-clair.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+})();
