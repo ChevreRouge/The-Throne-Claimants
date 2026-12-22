@@ -117,7 +117,13 @@ html[data-color-scheme="dark"] #postingbox .sceditor-container {
   overflow: visible;
 }
 
-/* Fond demandé pour la zone de saisie, sans modifier la barre d’outils. */
+/* Fond demandé : conteneur visible + surface de saisie.
+   La toolbar conserve sa propre couleur définie plus bas. */
+html[data-color-scheme="dark"] #postingbox .sceditor-container {
+  background: #1a0000 !important;
+  background-color: #1a0000 !important;
+}
+
 html[data-color-scheme="dark"] #postingbox .sceditor-container iframe,
 html[data-color-scheme="dark"] #postingbox .sceditor-container textarea {
   background: #1a0000 !important;
