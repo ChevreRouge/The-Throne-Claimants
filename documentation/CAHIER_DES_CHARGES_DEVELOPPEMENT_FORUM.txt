@@ -400,11 +400,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas modifier le lien de titre du dernier sujet (`.lastpost_link`), l'auteur, la date, l'avatar, les statistiques, les onglets de sous-forums, ni les flèches des listes de sujets dans les pages de forum.
 
 
-39. BOUTON VITRÉ DU DERNIER MESSAGE — VERSION CSS SANS IMAGE
-- Le bouton de dernier message dans les cartes de forum est dessiné intégralement en CSS dans `ttc-lastpost-glass-arrow.css` ; aucun PNG, SVG, fichier image ni URL d'image n'est utilisé.
-- Le lien natif généré par `{catrow.forumrow.USER_LAST_POST}` est conservé. Son icône native est rendue visuellement invisible et réduite à 1px, tout en restant dans le lien pour préserver son texte alternatif et son accessibilité.
-- Le pseudo-élément `::after` du lien dessine la flèche typographique gravée ; le fond, les reflets, le cadre métallique et le relief vitré sont produits par des dégradés et ombres CSS.
-- Thème sombre : verre bleu nuit et flèche argentée. Thème clair : verre mauve et flèche bronze.
-- Dimensions : 100 × 28 px sur desktop et 88 × 25 px jusqu'à 700 px. Le lien garde sa destination native et la règle ne vise que les liens contenant l'icône de `USER_LAST_POST` dans `.category.ttc-forum-card .lastpost_info`.
-- Le fichier CSS est chargé depuis `overall_header`, après les feuilles de palette et de mise en page. Aucun changement de `index_box`, des liens de sujet, de la date, de l'auteur, de l'avatar, des statistiques ou des flèches des listes de sujets.
-- Respect de `prefers-reduced-motion` : la transition du bouton est désactivée lorsque l'utilisateur demande une réduction des animations.
+39. RESTAURATION DU PREMIER BOUTON VITRÉ ALLONGÉ — FLÈCHE GRAVÉE
+- Restaurer le premier rendu validé du bouton vitré allongé, celui demandé lorsque la petite flèche initiale avait été jugée trop courte : une surface de verre translucide horizontale avec une flèche gravée au centre.
+- L'illustration est le SVG unique `assets/ttc-lastpost-glass-arrow.svg`, dont le viewBox allongé est `112 × 32`. Il conserve le verre translucide, le cadre/reflet et la flèche gravée ; aucun PNG fourni ultérieurement ni flèche CSS typographique n'est utilisé.
+- La feuille `ttc-lastpost-glass-arrow.css` affiche ce SVG dans les deux thèmes, sans variantes médiévales supplémentaires : largeur 100px et hauteur 28px sur desktop, largeur 88px et hauteur 25px jusqu'à 700px. Le bouton est horizontal et allongé, proche de la longueur du titre/date du dernier message.
+- Une ombre portée discrète est conservée. L'image native Forumactif est remplacée visuellement via `content`, sans modifier le lien parent, sa destination ni son texte alternatif.
+- La feuille CSS est chargée une seule fois depuis `overall_header`, après les feuilles de style des cartes et les palettes. Son URL CDN est épinglée sur le commit qui contient la feuille.
+- Ne pas modifier le sujet, la date, l'auteur, l'avatar, les statistiques, les onglets de sous-forums, ni les flèches des listes de sujets. `index_box` reste inchangé.
