@@ -225,3 +225,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Images à appliquer aux catégories qui n'en possèdent pas encore : « Espace détente » → https://i52.servimg.com/u/f52/20/60/71/02/jeux10.png ; « les consacrés » → https://i52.servimg.com/u/f52/20/60/71/02/les_pr10.png ; « Les royaumes » → https://i52.servimg.com/u/f52/20/60/71/02/wes10.png ; « autres contrées » → https://i52.servimg.com/u/f52/20/60/71/02/essos10.png.
 - Le ciblage se fait sur l'attribut data-category du bandeau .cate_title. Chaque image reste limitée à sa catégorie ; ne pas modifier les fonds des autres catégories ni les cartes de forum.
 - Conserver le bandeau « La Brochure » et son image actuels sans modification, ainsi que la hauteur, le centrage, les bordures, les ombres, la typographie et les comportements des thèmes clair/sombre et responsive.
+
+18. COULEURS DES OPTIONS DE LA PAGE DE RÉDACTION
+- Dans la page de rédaction (template posting_body), les sections « Lancer de dés » et « Options » sont des éléments .panel frères de #postingbox, directement enfants du formulaire form[name="post"] après le conteneur principal. Elles ne sont pas descendantes de #postingbox.
+- En thème sombre, le texte de ces deux sections, y compris « Modifier le titre du sujet », les libellés des cases HTML/BBCode/smileys/notification et les autres libellés de ces sections, doit être blanc (#FFFFFF).
+- En thème sombre, le fond des contrôles de sélection du dé (select name="post_dice_*") et du nombre de lancers (input name="nb_rolls_*") doit être #330000.
+- En thème clair, le fond de ces mêmes contrôles doit être #ecc9ff ; le texte conserve la couleur de texte de la palette claire.
+- Les sélecteurs doivent cibler les panneaux frères réels dans form[name="post"], et non #postingbox .panel. Ne pas modifier le contenu de l'éditeur, la page du sujet publié, les boutons d'envoi ni les autres formulaires.
+- Toute correction de ces styles doit être limitée à la page de rédaction et préserver les autres règles validées des deux thèmes.
