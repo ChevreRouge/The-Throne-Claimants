@@ -296,7 +296,11 @@
         <a class="buttons" href="{U_POST_REPLY_TOPIC}" title="{T_POST_REPLY_TOPIC}">{L_POST_REPLY_TOPIC}</a>
         <!-- END switch_user_authreply -->
 
-
+        <!-- BEGIN switch_plus_menu -->
+        <span class="ttc-favourite-link">
+            <a href="{U_FAVOURITE_JS_PLUS_MENU}">Ajouter le sujet à ses favoris</a>
+        </span>
+        <!-- END switch_plus_menu -->
 
 </div>
 
