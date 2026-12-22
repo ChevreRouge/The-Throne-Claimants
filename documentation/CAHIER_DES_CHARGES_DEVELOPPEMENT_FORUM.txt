@@ -303,8 +303,14 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 27. ÉQUILIBRAGE DES ESPACEMENTS AUTOUR DES BOUTONS D'ACTION DES MESSAGES
 - Dans les messages publiés, les boutons capsules sont contenus dans `.post_row > .post_message > .ttc-post-actions`, premier enfant de `.post_message`, sous le bandeau titre/date.
-- Le bandeau `.post_details` conserve un padding inférieur de 2px afin de rapprocher la ligne d'actions.
+- Le bandeau `.post_details` conserve un padding vertical équilibré de 10px ; le titre/date restent centrés dans toute sa hauteur.
 - Le conteneur `.ttc-post-actions` remonte de 12px dans le padding supérieur du message avec `margin-top: -12px`, réduisant le vide entre le bord supérieur du bloc et les boutons sans modifier le padding du contenu du message.
 - Le padding inférieur de `.ttc-post-actions` passe à 15px pour augmenter l'espace entre les capsules et la ligne de séparation basse. La marge sous cette séparation reste de 12px.
 - Conserver les couleurs, le style capsule, les dimensions des boutons, l'alignement, le bouton J'aime, les deux thèmes et les règles responsive.
 - Ne pas modifier le contenu du message, le profil/avatar, les barres d'actions des sujets ou les autres composants.
+
+
+28. CENTRAGE HORIZONTAL ET VERTICAL DU TITRE/DATE DANS LE BANDEAU DES MESSAGES
+- Dans les messages publiés (template viewtopic_body), le titre du sujet et la date contenus dans `.post_details > .post_date` doivent être centrés horizontalement et verticalement dans le bandeau `.post_details`, en thème clair comme en thème sombre.
+- Le bandeau conserve un espacement vertical symétrique de 10px en haut et en bas ; son contenu occupe la largeur disponible et son texte est centré.
+- Le centrage ne doit pas déplacer ni réintégrer la ligne indépendante `.ttc-post-actions`, ni modifier les couleurs du titre/date, les capsules, le profil/avatar, le contenu des messages ou les autres composants.
