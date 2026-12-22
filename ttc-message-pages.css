@@ -1402,44 +1402,49 @@ html[data-color-scheme="light"] .wrapped > .panel {
 
 /* =========================================================
    TTC — PAGE DE RÉDACTION : couleurs des blocs Dés et Options
-   Texte blanc en thème sombre ; menus dés/nombre avec fonds dédiés.
+   Ces panneaux sont frères de #postingbox, enfants directs du formulaire.
+   Ciblage aligné sur la structure réelle de posting_body.
 ========================================================= */
-html[data-color-scheme="dark"] #postingbox .panel:has(#list_dice),
-html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_html"]),
-html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_bbcode"]),
-html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_smilies"]),
-html[data-color-scheme="dark"] #postingbox .panel:has(input[name="notify"]) {
-  color: #fff !important;
+html[data-color-scheme="dark"] form[name="post"] > .panel:has(#list_dice),
+html[data-color-scheme="dark"] form[name="post"] > .panel:has(input[name="modif_topic_title"]),
+html[data-color-scheme="dark"] form[name="post"] > .panel:has(input[name="disable_html"]) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 
-html[data-color-scheme="dark"] #postingbox .panel:has(#list_dice) *,
-html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_html"]) *,
-html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_bbcode"]) *,
-html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_smilies"]) *,
-html[data-color-scheme="dark"] #postingbox .panel:has(input[name="notify"]) * {
-  color: #fff !important;
+html[data-color-scheme="dark"] form[name="post"] > .panel:has(#list_dice) *,
+html[data-color-scheme="dark"] form[name="post"] > .panel:has(input[name="modif_topic_title"]) *,
+html[data-color-scheme="dark"] form[name="post"] > .panel:has(input[name="disable_html"]) * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 
-html[data-color-scheme="dark"] #postingbox select[name^="post_dice_"],
-html[data-color-scheme="dark"] #postingbox input[name^="nb_rolls_"] {
-  color: #fff !important;
+html[data-color-scheme="dark"] form[name="post"] select[name^="post_dice_"],
+html[data-color-scheme="dark"] form[name="post"] input[name^="nb_rolls_"] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: #330000 !important;
   background-color: #330000 !important;
-  border-color: var(--accent3) !important;
+  background-image: none !important;
 }
 
-html[data-color-scheme="dark"] #postingbox select[name^="post_dice_"] option {
-  color: #fff !important;
+html[data-color-scheme="dark"] form[name="post"] select[name^="post_dice_"] option {
+  color: #FFFFFF !important;
+  background: #330000 !important;
   background-color: #330000 !important;
 }
 
-html[data-color-scheme="light"] #postingbox select[name^="post_dice_"],
-html[data-color-scheme="light"] #postingbox input[name^="nb_rolls_"] {
+html[data-color-scheme="light"] form[name="post"] select[name^="post_dice_"],
+html[data-color-scheme="light"] form[name="post"] input[name^="nb_rolls_"] {
   color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+  background: #ecc9ff !important;
   background-color: #ecc9ff !important;
-  border-color: var(--accent3) !important;
+  background-image: none !important;
 }
 
-html[data-color-scheme="light"] #postingbox select[name^="post_dice_"] option {
+html[data-color-scheme="light"] form[name="post"] select[name^="post_dice_"] option {
   color: var(--textColor) !important;
+  background: #ecc9ff !important;
   background-color: #ecc9ff !important;
 }
