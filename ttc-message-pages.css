@@ -1399,3 +1399,47 @@ html[data-color-scheme="light"] .wrapped > .panel {
   box-shadow: none !important;
   filter: none !important;
 }
+
+/* =========================================================
+   TTC — PAGE DE RÉDACTION : couleurs des blocs Dés et Options
+   Texte blanc en thème sombre ; menus dés/nombre avec fonds dédiés.
+========================================================= */
+html[data-color-scheme="dark"] #postingbox .panel:has(#list_dice),
+html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_html"]),
+html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_bbcode"]),
+html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_smilies"]),
+html[data-color-scheme="dark"] #postingbox .panel:has(input[name="notify"]) {
+  color: #fff !important;
+}
+
+html[data-color-scheme="dark"] #postingbox .panel:has(#list_dice) *,
+html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_html"]) *,
+html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_bbcode"]) *,
+html[data-color-scheme="dark"] #postingbox .panel:has(input[name="disable_smilies"]) *,
+html[data-color-scheme="dark"] #postingbox .panel:has(input[name="notify"]) * {
+  color: #fff !important;
+}
+
+html[data-color-scheme="dark"] #postingbox select[name^="post_dice_"],
+html[data-color-scheme="dark"] #postingbox input[name^="nb_rolls_"] {
+  color: #fff !important;
+  background-color: #330000 !important;
+  border-color: var(--accent3) !important;
+}
+
+html[data-color-scheme="dark"] #postingbox select[name^="post_dice_"] option {
+  color: #fff !important;
+  background-color: #330000 !important;
+}
+
+html[data-color-scheme="light"] #postingbox select[name^="post_dice_"],
+html[data-color-scheme="light"] #postingbox input[name^="nb_rolls_"] {
+  color: var(--textColor) !important;
+  background-color: #ecc9ff !important;
+  border-color: var(--accent3) !important;
+}
+
+html[data-color-scheme="light"] #postingbox select[name^="post_dice_"] option {
+  color: var(--textColor) !important;
+  background-color: #ecc9ff !important;
+}
