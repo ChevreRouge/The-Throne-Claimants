@@ -461,27 +461,34 @@ html[data-color-scheme="dark"] #page-body form.right > span.right {
 /* Profil des messages : les quatre onglets restent sur une seule ligne.
    La feuille deco.css autorise actuellement leur retour à la ligne et leur
    padding horizontal les fait basculer dans une colonne de 200px. */
-html[data-color-scheme="dark"] .post_profile .post_tabs_buttons {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  justify-content: center !important;
-  align-items: stretch;
-  gap: 2px !important;
-  width: 100%;
+html[data-color-scheme="dark"] .post_profile .post_tabs {
+  width: 200px;
   max-width: 100%;
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] .post_profile .post_tabs_buttons {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  width: 100% !important;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
   box-sizing: border-box;
   white-space: nowrap;
 }
 
 html[data-color-scheme="dark"] .post_profile .post_tabs_buttons label {
   display: flex !important;
-  flex: 1 1 0 !important;
-  min-width: 0;
+  width: 100% !important;
+  min-width: 0 !important;
   max-width: none;
+  margin: 0 !important;
+  padding: 6px 0 !important;
   box-sizing: border-box;
   justify-content: center;
   align-items: center;
-  padding: 6px 0;
   text-align: center;
 }
 

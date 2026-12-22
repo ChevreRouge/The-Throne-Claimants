@@ -1,71 +1,95 @@
 var wordcount_signaled = false;
 
 $(function () {
-  if (!$('#text_editor_textarea').length || !$.fn["sceditor"]) return;
+  var attempts = 0;
+  var maxAttempts = 100;
 
-  var editor = $('#text_editor_textarea').sceditor('instance');
-  if (!editor) return;
+  /* Forumactif initialise parfois SCEditor après le DOM ready.
+     Ne pas abandonner le script avant que l'instance et son iframe existent. */
+  var editorWait = window.setInterval(function () {
+    attempts++;
 
-  var container = $('.sceditor-container').first();
-  if (!container.length) return;
+    var textarea = $('#text_editor_textarea');
+    var sceditorAvailable = $.fn && $.fn.sceditor;
+    var editor = textarea.length && sceditorAvailable
+      ? textarea.sceditor('instance')
+      : null;
 
-  var counter = $('<div class="word-count"></div>').appendTo(container);
-
-  /* Le contenu SCEditor vit dans une iframe : les règles CSS de la page
-     ne peuvent pas colorer son texte directement. On applique la couleur
-     du thème à son document interne, puis on la réactualise au changement
-     de thème. */
-  function applyEditorTheme() {
-    var editorBody = editor.getBody && editor.getBody();
-    if (!editorBody) return;
-
-    var rootStyle = window.getComputedStyle(document.documentElement);
-    var textColor = rootStyle.getPropertyValue('--textColor').trim();
-    if (textColor) {
-      editorBody.style.setProperty('color', textColor, 'important');
+    if (!editor) {
+      if (attempts >= maxAttempts) window.clearInterval(editorWait);
+      return;
     }
-    /* Le fond visible appartient au document interne de l’iframe.
-       Colorer aussi <html> évite que son fond opaque masque celui du body. */
-    var editorDocument = editorBody.ownerDocument;
-    var editorRoot = editorDocument && editorDocument.documentElement;
-    if (editorRoot) {
-      editorRoot.style.setProperty('background', '#1a0000', 'important');
-      editorRoot.style.setProperty('background-color', '#1a0000', 'important');
+
+    window.clearInterval(editorWait);
+
+    var container = $('#postingbox .sceditor-container').first();
+    if (!container.length) container = $('.sceditor-container').first();
+    if (!container.length) return;
+
+    var counter = container.children('.word-count').first();
+    if (!counter.length) counter = $('<div class="word-count"></div>').appendTo(container);
+
+    function applyEditorTheme() {
+      var editorBody = editor.getBody && editor.getBody();
+      var editorDocument = editorBody && editorBody.ownerDocument;
+      var editorRoot = editorDocument && editorDocument.documentElement;
+      var iframe = container.find('iframe').get(0);
+
+      /* Couleur de secours sur l'élément iframe lui-même. */
+      if (iframe) iframe.style.setProperty('background-color', '#1a0000', 'important');
+
+      /* SCEditor affiche le document interne de l'iframe : son html et son
+         body doivent tous deux recevoir le fond demandé. */
+      if (editorRoot) {
+        editorRoot.style.setProperty('background', '#1a0000', 'important');
+        editorRoot.style.setProperty('background-color', '#1a0000', 'important');
+      }
+      if (editorBody) {
+        var rootStyle = window.getComputedStyle(document.documentElement);
+        var textColor = rootStyle.getPropertyValue('--textColor').trim();
+        if (textColor) editorBody.style.setProperty('color', textColor, 'important');
+        editorBody.style.setProperty('background', '#1a0000', 'important');
+        editorBody.style.setProperty('background-color', '#1a0000', 'important');
+        editorBody.style.setProperty('font-family', 'Crimson Text, serif', 'important');
+      }
     }
-    editorBody.style.setProperty('background', '#1a0000', 'important');
-    editorBody.style.setProperty('background-color', '#1a0000', 'important');
-    editorBody.style.setProperty('font-family', 'Crimson Text, serif', 'important');
-  }
 
-  applyEditorTheme();
+    applyEditorTheme();
 
-  if (window.MutationObserver) {
-    var themeObserver = new MutationObserver(applyEditorTheme);
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-color-scheme']
+    /* Réappliquer après le chargement du document iframe et après son
+       initialisation complète, qui peut survenir juste après l'instance. */
+    var iframe = container.find('iframe').get(0);
+    if (iframe) iframe.addEventListener('load', applyEditorTheme);
+    window.setTimeout(applyEditorTheme, 100);
+    window.setTimeout(applyEditorTheme, 500);
+
+    if (window.MutationObserver) {
+      var themeObserver = new MutationObserver(applyEditorTheme);
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-color-scheme']
+      });
+    }
+
+    function updateCounter() {
+      var value = editor.val().replace(/\[.*?\]/g, ' ')
+        .replace(/<.*?>/g, ' ')
+        .replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g, ' ');
+
+      counter.text(
+        'Caractères : ' + (value.match(/\S/g) || []).length +
+        ' Mots : ' + (value.match(/\S{2,}/g) || []).length
+      );
+      wordcount_signaled = false;
+    }
+
+    editor.keyUp(updateCounter);
+    editor.keyDown(function () {
+      if (wordcount_signaled) return;
+      wordcount_signaled = true;
+      window.setTimeout(updateCounter, 250);
     });
-  }
-
-  function updateCounter() {
-    var value = editor.val().replace(/\[.*?\]/g, ' ')
-      .replace(/<.*?>/g, ' ')
-      .replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g, ' ');
-
-    counter.text(
-      'Caractères : ' + (value.match(/\S/g) || []).length +
-      ' Mots : ' + (value.match(/\S{2,}/g) || []).length
-    );
-    wordcount_signaled = false;
-  }
-
-  editor.keyUp(updateCounter);
-  editor.keyDown(function () {
-    if (wordcount_signaled) return;
-    wordcount_signaled = true;
-    window.setTimeout(updateCounter, 250);
-  });
-
-  editor.blur(updateCounter);
-  updateCounter();
+    editor.blur(updateCounter);
+    updateCounter();
+  }, 100);
 });
