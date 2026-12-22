@@ -251,3 +251,70 @@ html[data-color-scheme="dark"] .post_row .postbody {
   min-width: 0;
   box-sizing: border-box;
 }
+
+
+/* Navigation et commandes situées autour du formulaire.
+   Le thème natif du forum test écrase ici les styles communs du forum actif. */
+html[data-color-scheme="dark"] .links_bar {
+  display: flow-root;
+  width: 100%;
+  min-height: 39px;
+  padding: 8px 10px;
+  margin: 25px 0;
+  border: var(--border) !important;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--textColor);
+  box-sizing: border-box;
+}
+
+html[data-color-scheme="dark"] .links_bar > .buttons {
+  display: inline-block;
+  color: var(--textAccent2);
+  background: var(--accent1);
+  padding: 2px 8px;
+  margin-right: 5px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+html[data-color-scheme="dark"] .links_bar > .right,
+html[data-color-scheme="dark"] .links_bar > span.right,
+html[data-color-scheme="dark"] .links_bar > a:not(.buttons) {
+  color: var(--textColor);
+}
+
+html[data-color-scheme="dark"] form.left,
+html[data-color-scheme="dark"] form.right,
+html[data-color-scheme="dark"] .jumpbox,
+html[data-color-scheme="dark"] .quickmod,
+html[data-color-scheme="dark"] .jumpbox label,
+html[data-color-scheme="dark"] .quickmod label {
+  color: var(--textColor) !important;
+}
+
+html[data-color-scheme="dark"] .jumpbox,
+html[data-color-scheme="dark"] .quickmod {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+html[data-color-scheme="dark"] .jumpbox select,
+html[data-color-scheme="dark"] .quickmod select {
+  min-width: 180px;
+  color: var(--textColor) !important;
+  background: var(--fond) !important;
+  border: var(--border) !important;
+  border-radius: 5px;
+  padding: 7px 9px;
+}
+
+html[data-color-scheme="dark"] .jumpbox input,
+html[data-color-scheme="dark"] .quickmod input {
+  margin: 0;
+}
+
