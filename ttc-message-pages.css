@@ -1595,20 +1595,33 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
 
 /* =========================================================
    TTC — BOUTONS D'ACTION DES MESSAGES : BANDEAU CONTINU
-   Les cellules remplissent toute la hauteur du bandeau .post_details,
-   y compris son padding vertical, et se touchent sans aucun espace.
-   Les couleurs restent pilotées par les variables du thème actif.
+   Le padding vertical du bandeau est porté par le titre/date,
+   afin que la liste d'actions puisse réellement s'étirer de bord
+   à bord sans marge négative ni espace entre les cellules.
 ========================================================= */
-.post_details ul.profile-icons {
+.post_details {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  align-items: stretch !important;
+}
+
+.post_details > .post_date {
+  display: flex !important;
+  align-items: center !important;
+  align-self: stretch !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+.post_details > ul.profile-icons {
   align-self: stretch !important;
   align-items: stretch !important;
   column-gap: 0 !important;
   row-gap: 0 !important;
-  margin-top: -10px !important;
-  margin-bottom: -10px !important;
+  margin: 0 !important;
 }
 
-.post_details ul.profile-icons > li {
+.post_details > ul.profile-icons > li {
   display: flex !important;
   align-self: stretch !important;
   align-items: stretch !important;
@@ -1618,14 +1631,14 @@ html[data-color-scheme="dark"] .ttc-topic-review > .panel > .clear,
   transition: background-color .25s, color .25s !important;
 }
 
-.post_details ul.profile-icons > li:hover,
-.post_details ul.profile-icons > li:focus-within {
+.post_details > ul.profile-icons > li:hover,
+.post_details > ul.profile-icons > li:focus-within {
   background: var(--mutedDark) !important;
   color: var(--textColor) !important;
 }
 
-.post_details ul.profile-icons > li > a,
-.post_details ul.profile-icons > li > span {
+.post_details > ul.profile-icons > li > a,
+.post_details > ul.profile-icons > li > span {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
