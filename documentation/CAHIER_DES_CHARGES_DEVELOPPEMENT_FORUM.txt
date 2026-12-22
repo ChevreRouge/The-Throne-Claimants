@@ -233,3 +233,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - En thème clair, le fond de ces mêmes contrôles doit être #ecc9ff ; le texte conserve la couleur de texte de la palette claire.
 - Les sélecteurs doivent cibler les panneaux frères réels dans form[name="post"], et non #postingbox .panel. Ne pas modifier le contenu de l'éditeur, la page du sujet publié, les boutons d'envoi ni les autres formulaires.
 - Toute correction de ces styles doit être limitée à la page de rédaction et préserver les autres règles validées des deux thèmes.
+
+19. FINITIONS DES CHAMPS DE LA PAGE DE RÉDACTION
+- Le champ « Modifier le titre du sujet » (#modif_topic_title) reprend le même fond que les contrôles du dé et du nombre de lancers : #330000 en thème sombre et #ecc9ff en thème clair.
+- Le texte du champ reste blanc en thème sombre et utilise var(--textColor) en thème clair.
+- En thème clair uniquement, le signe « + » qui ajoute un dé (#dice_to_del a) est noir.
+- En thème clair uniquement, le select du formulaire name="jumpbox" reçoit un cadre fin de 1px reprenant var(--accent1), couleur de fond des boutons « Prévisualiser » et « Envoyer ».
+- Ces ajustements sont limités à la page de rédaction et ne doivent pas affecter les autres formulaires ou les contrôles de la page des sujets publiés.
