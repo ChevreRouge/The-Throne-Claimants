@@ -283,7 +283,7 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d1aa12c71d285f86732233603edfd36c6e6a2732/ttc-theme-toggle.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e69994f2ee2e6df8f54be2b9a3e58711025506f5/ttc-wombat-profile.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e67708e5639f6201969467d4ccee57458f8c0d04/ttc-message-pages.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@bcd473cb69beb2221955b17fade3e91af023c991/ttc-message-pages.css">
 <script>
 /* TTC — Dupliquer les illustrations : fusion Luminosité en base,
    couche couleur révélée en fondu au survol. */
@@ -323,6 +323,39 @@
   }
 })();
 </script>
+
+<script>
+/* TTC — Le compteur natif à zéro ne doit pas élargir la case J'aime.
+   On observe uniquement le texte fourni par Forumactif ; aucun compteur parallèle. */
+(function () {
+  function syncLikeCounters() {
+    document.querySelectorAll(".post_details > .like_button").forEach(function (wrapper) {
+      var counter = wrapper.querySelector(".rep-nb");
+      var value = counter ? counter.textContent.trim() : "";
+      var numericValue = value !== "" ? Number(value) : NaN;
+      var isZeroOrEmpty = value === "" || (Number.isFinite(numericValue) && numericValue <= 0);
+      wrapper.classList.toggle("ttc-like-empty-count", isZeroOrEmpty);
+    });
+  }
+
+  function observeLikeCounters() {
+    syncLikeCounters();
+    var observer = new MutationObserver(syncLikeCounters);
+    observer.observe(document.body, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", observeLikeCounters, { once: true });
+  } else {
+    observeLikeCounters();
+  }
+})();
+</script>
+
 </head>
 
 <body id="blanktheme">
