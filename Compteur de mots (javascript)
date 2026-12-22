@@ -1,21 +1,9 @@
-var wordcount_signaled = false;
-
 $(function () {
-  if (!$('#text_editor_textarea').length || !$.fn["sceditor"]) return;
+  if (!$.fn["sceditor"]) return;
 
-  var editor = $('#text_editor_textarea').sceditor('instance');
-  if (!editor) return;
+  var initializedEditors = [];
 
-  var container = $('.sceditor-container').first();
-  if (!container.length) return;
-
-  var counter = $('<div class="word-count"></div>').appendTo(container);
-
-  /* Le contenu SCEditor vit dans une iframe : les règles CSS de la page
-     ne peuvent pas colorer son texte directement. On applique la couleur
-     du thème à son document interne, puis on la réactualise au changement
-     de thème. */
-  function applyEditorTheme() {
+  function applyEditorTheme(editor) {
     var editorBody = editor.getBody && editor.getBody();
     if (!editorBody) return;
 
@@ -27,35 +15,80 @@ $(function () {
     editorBody.style.setProperty('font-family', 'Crimson Text, serif', 'important');
   }
 
-  applyEditorTheme();
+  function initializeWordCounter(textarea) {
+    var editor = textarea.sceditor('instance');
+    if (!editor) return;
+
+    var container = textarea.next('.sceditor-container');
+    if (!container.length) {
+      container = textarea.closest('.sceditor-container');
+    }
+    if (!container.length || container.data('ttcWordCounter')) return;
+
+    container.data('ttcWordCounter', true);
+    initializedEditors.push(editor);
+
+    var counter = $('<div class="word-count"></div>').appendTo(container);
+
+    function updateCounter() {
+      var value = editor.val().replace(/\[.*?\]/g, ' ')
+        .replace(/<.*?>/g, ' ')
+        .replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g, ' ');
+
+      counter.text(
+        'Caractères : ' + (value.match(/\S/g) || []).length +
+        ' Mots : ' + (value.match(/\S{2,}/g) || []).length
+      );
+    }
+
+    var updateTimer = null;
+    editor.keyUp(updateCounter);
+    editor.keyDown(function () {
+      if (updateTimer) return;
+      updateTimer = window.setTimeout(function () {
+        updateTimer = null;
+        updateCounter();
+      }, 250);
+    });
+    editor.blur(updateCounter);
+    updateCounter();
+    applyEditorTheme(editor);
+  }
+
+  function scanEditors() {
+    $('textarea').each(function () {
+      var textarea = $(this);
+      if (textarea.data('ttcWordCounterChecked')) return;
+      if (!textarea.sceditor('instance')) return;
+      textarea.data('ttcWordCounterChecked', true);
+      initializeWordCounter(textarea);
+    });
+  }
+
+  scanEditors();
+
+  /* La réponse rapide peut initialiser SCEditor après le chargement initial.
+     On rescane à chaque insertion/modification du DOM sans recréer les compteurs. */
+  if (window.MutationObserver && document.body) {
+    var editorObserver = new MutationObserver(function () {
+      scanEditors();
+    });
+    editorObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
 
   if (window.MutationObserver) {
-    var themeObserver = new MutationObserver(applyEditorTheme);
+    var themeObserver = new MutationObserver(function () {
+      initializedEditors.forEach(applyEditorTheme);
+    });
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-color-scheme']
     });
   }
 
-  function updateCounter() {
-    var value = editor.val().replace(/\[.*?\]/g, ' ')
-      .replace(/<.*?>/g, ' ')
-      .replace(/[\x00-\x40\x5b-\x60\x7b-\x7e]/g, ' ');
-
-    counter.text(
-      'Caractères : ' + (value.match(/\S/g) || []).length +
-      ' Mots : ' + (value.match(/\S{2,}/g) || []).length
-    );
-    wordcount_signaled = false;
-  }
-
-  editor.keyUp(updateCounter);
-  editor.keyDown(function () {
-    if (wordcount_signaled) return;
-    wordcount_signaled = true;
-    window.setTimeout(updateCounter, 250);
-  });
-
-  editor.blur(updateCounter);
-  updateCounter();
+  window.setTimeout(scanEditors, 300);
+  window.setTimeout(scanEditors, 1000);
 });
