@@ -24,6 +24,20 @@ body .ttc-forum-subforums #subforum a:visited {
   transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
 }
 
+/* Au repos comme au survol, les capsules sombres restent dans la gamme bleue. */
+html[data-color-scheme="dark"] body .ttc-forum-subforums #subforum a,
+html[data-color-scheme="dark"] body .ttc-forum-subforums #subforum a:link,
+html[data-color-scheme="dark"] body .ttc-forum-subforums #subforum a:visited {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent2) 76%, white),
+    var(--accent2)
+  ) !important;
+  border-color: var(--mutedDarker) !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+}
+
 /* Le losange/étoile existant garde sa forme et sa couleur dédiée. */
 body .ttc-forum-subforums #subforum a::before {
   flex: 0 0 auto !important;
@@ -34,8 +48,8 @@ html[data-color-scheme="dark"] body .ttc-forum-subforums #subforum a:focus-visib
   /* Les onglets conservent le bleu du thème sombre, jamais l'accent rouge. */
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--mutedDark) 78%, white),
-    var(--mutedDark)
+    color-mix(in srgb, var(--accent2) 62%, white),
+    var(--accent2)
   ) !important;
   border-color: var(--mutedDarker) !important;
   color: var(--textColor) !important;
