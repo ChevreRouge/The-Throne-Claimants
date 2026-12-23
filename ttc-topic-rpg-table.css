@@ -297,3 +297,29 @@
     inset 0 1px 0 rgba(255, 255, 255, .38),
     inset 0 -2px 0 rgba(0, 0, 0, .22) !important;
 }
+
+
+/* TTC — Palette du module RPG en thème clair : vert métallique et bronze. */
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .ttc-rpg-title {
+  border-bottom-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats {
+  border-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats th,
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats td {
+  border-right-color: rgba(168,121,69,.72) !important;
+  border-bottom-color: rgba(168,121,69,.72) !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats .ttc-rpg-xp-track {
+  border-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .ttc-rpg-inventory {
+  border-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .ttc-rpg-inventory-title {
+  border-bottom-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .ttc-rpg-inventory-content {
+  scrollbar-color: #A87945 var(--bg1);
+}
