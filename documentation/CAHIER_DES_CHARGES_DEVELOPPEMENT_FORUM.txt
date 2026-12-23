@@ -555,8 +555,8 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 53. BLOC D'ÉMOJIS DE LA PAGE DE RÉDACTION
 - Sur les pages de création d'un nouveau sujet et de réponse à un message, le bloc gauche des émojis (#smiley-box) doit atteindre exactement la hauteur du bloc de l'éditeur (#message-box) sur ordinateur : leurs bords inférieurs sont alignés.
 - Conserver les deux colonnes et leur espacement existants ; le bloc d'émojis s'étire sur la hauteur réelle de l'éditeur, sans imposer une hauteur fixe à l'éditeur.
-- Le fond du bloc d'émojis est #ff3d3d dans les deux thèmes.
-- La scrollbar de la liste d'émojis utilise un bleu nuit #152332, avec une poignée arrondie et une épaisseur fine. Appliquer le style au conteneur défilant et au document de la liste chargé dans l'iframe Forumactif lorsque ses sélecteurs dédiés sont présents.
+- Le fond #ff3d3d doit remplacer le fond blanc à l'intérieur de la fenêtre intégrée qui affiche les émojis (document de l'iframe #smileyContainer), dans les deux thèmes. Ne pas appliquer ce rouge au conteneur extérieur ni à la piste de scrollbar.
+- La scrollbar de la liste d'émojis utilise un bleu nuit #152332, avec une poignée arrondie et une piste transparente. Le style est injecté dans le document de l'iframe lorsque celui-ci est accessible depuis la page du forum.
 - Sur mobile (largeur maximale de 700px), préserver la disposition en colonne et les limites de hauteur/défilement déjà définies ; ne pas forcer le bloc d'émojis à prendre la hauteur de l'éditeur empilé.
 - Limiter les règles à #postingbox et à son bloc .message-edition. Ne pas modifier l'éditeur SCEditor, sa barre d'outils, le contenu des messages, la réponse rapide ni les autres zones d'émojis.
-- Isoler les règles dans ttc-message-pages.css, déjà dédié aux pages de rédaction et de messages, et épingler son URL CDN sur le commit livré dans overall_header.
+- Isoler les règles CSS dans ttc-message-pages.css et l'injection ciblée dans overall_header ; épingler l'URL CDN CSS sur le commit livré.
