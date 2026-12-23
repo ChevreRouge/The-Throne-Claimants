@@ -81,7 +81,7 @@
 :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__title-row {
   position: absolute;
   z-index: 2;
-  top: calc(20.5% - 10px);
+  top: calc(20.5% - 20px);
   left: 0;
   display: flex;
   width: 100%;
@@ -159,7 +159,7 @@
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__ornament-bottom {
   position: absolute;
-  top: calc(65.5% - 13px);
+  top: calc(65.5% - 15px);
   z-index: 2;
   left: 50%;
   display: block;
@@ -434,7 +434,7 @@
 
 @media (max-width: 560px) {
   :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__ornament-bottom {
-    top: calc(61% - 12px);
+    top: calc(61% - 14px);
   }
 
   :root[data-color-scheme="dark"] #main-content .ttc-topic-participants-trigger {
@@ -500,7 +500,7 @@
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__title-row {
-  top: 16%;
+  top: calc(16% - 10px);
   height: 62%;
   align-items: center;
 }
@@ -523,7 +523,7 @@
    leurs marges restent constantes même si la hauteur du bandeau évolue. */
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
   top: auto;
-  bottom: calc(23% - 2px);
+  bottom: calc(23%);
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
@@ -536,7 +536,7 @@
 @media (max-width: 560px) {
   :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
     top: auto;
-    bottom: calc(22% - 2px);
+    bottom: calc(22%);
   }
 
   :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
