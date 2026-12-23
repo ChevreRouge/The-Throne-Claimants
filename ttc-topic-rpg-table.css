@@ -14,13 +14,13 @@
   padding: 0 2px 7px;
   border-bottom: 1px solid var(--accent1);
   color: var(--accent3);
-  font-family: var(--titlefont);
+  font-family: inherit;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.3;
-  letter-spacing: .045em;
+  letter-spacing: normal;
   text-align: center;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats {
