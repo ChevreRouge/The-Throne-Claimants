@@ -446,10 +446,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 
 43. DÉPLACEMENT DU CHAMP « MOI » SOUS LES ONGLETS DU PROFIL — THÈME SOMBRE
-- Sur chaque message d'une page sujet, identifier le champ de profil « Moi » par son libellé Forumactif (.field_label ou .label) ou par la classe normalisée .field-moi lorsqu'elle existe.
-- Le déplacement ne doit pas dépendre de la présence du champ dans .post_userinfo : rechercher le champ dans toute la colonne .post_profile, car les scripts Forumactif peuvent déjà avoir redistribué les champs.
-- Déplacer le champ contenant l'image/GIF hors du cadre .post_tabs qui entoure les onglets IG, IRL, RPG et ★. Le placer dans un bloc frère direct de .post_profile, après .post_tabs et immédiatement avant le <br> natif qui précède .post_contact. Le champ ne doit en aucun cas rester enfant de .post_tabs ni être réinséré dans .post_userinfo.
-- Le déplacement doit être exécuté après le chargement du DOM et pouvoir se reprendre si Forumactif ou un autre script injecte/redistribue les champs plus tard. Une fois le champ déplacé, éviter toute boucle de mutations.
+- Le template viewtopic_body fournit un conteneur dédié .post_moi comme frère direct de .post_tabs dans chaque .post_profile. Ce conteneur est placé immédiatement après le cadre des onglets et avant le <br> natif puis la rangée .post_contact.
+- Le script « Champs de profil.js » est l'unique mécanisme de déplacement : il identifie le champ par son libellé (« Moi »), lui attribue la classe .field-moi et le déplace directement vers .post_moi dans le même message. Il prend en charge les libellés Forumactif .label et .field_label.
+- Ne pas utiliser un second script de déplacement, un MutationObserver global ou une recherche tardive dans toute la colonne : l'emplacement existe dès le rendu du template et le déplacement est effectué lors de l'initialisation des champs.
+- Le champ contenant l'image/GIF ne doit jamais rester dans .post_userinfo ou .post_tabs après l'exécution du script. Il doit être un descendant de .post_profile > .post_moi, et rester avant .post_contact dans l'ordre du DOM.
 - Ne pas modifier le contenu de l'image/GIF ni sa source. Masquer uniquement le libellé « Moi » et le séparateur, afin de ne laisser visible que le média.
 - Le bloc média est centré, fait 200px de large au maximum (et ne dépasse jamais la largeur du cadre des onglets), avec une hauteur fixe de 125px. L'image/GIF conserve ses proportions, est contenue dans cette zone avec object-fit: contain et ne déborde jamais.
 - Conserver 10px entre le cadre des onglets et le bloc média, puis 10px entre le bloc média et les boutons de contact. Conserver les 7px entre les boutons et les 10px de padding inférieur du profil.
