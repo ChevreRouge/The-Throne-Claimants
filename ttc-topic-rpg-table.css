@@ -265,3 +265,15 @@
 #main-content .ttc-topic-page .post_profile table#rpg-les-niveaux tbody td {
   background: var(--bg2) !important;
 }
+/* La cellule « Niveaux/Vies » est un en-tête au même titre que « Stats ».
+   Forumactif la conserve en <td> : on lui impose donc explicitement
+   le même fond bleu, sans modifier les cellules de données. */
+#main-content .ttc-topic-page .post_profile table#rpg-les-niveaux.ttc-rpg-stats td.ttc-rpg-head-cell {
+  background: var(--accent2) !important;
+  color: var(--textAccent2) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: .025em !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+}
