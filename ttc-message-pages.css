@@ -2337,19 +2337,21 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
 
 
 /* =========================================================
-   TTC — PAGE DE RÉDACTION : fonds au repos
-   Couleur des surfaces des boutons, sans remplacer les états hover.
+   TTC — PAGE DE RÉDACTION : fonds individuels au repos
+   Le conteneur .sceditor-toolbar garde son fond existant.
+   Seules les surfaces des boutons reçoivent le bordeaux.
 ========================================================= */
 
-/* Fond individuel des boutons SCEditor (gras, italique, alignement, etc.).
-   On ne touche pas à :hover, :focus ni .active. */
-html[data-color-scheme="dark"] #postingbox .sceditor-toolbar .sceditor-button:not(:hover):not(:focus):not(.active),
-html[data-color-scheme="light"] #postingbox .sceditor-toolbar .sceditor-button:not(:hover):not(:focus):not(.active) {
-  background-color: #3a0000 !important;
+/* Boutons individuels SCEditor : gras, italique, alignement, etc.
+   Les états hover/focus/actif restent entièrement gérés par le thème. */
+html[data-color-scheme="dark"] #postingbox .sceditor-toolbar a.sceditor-button:not(:hover):not(:focus):not(.active),
+html[data-color-scheme="light"] #postingbox .sceditor-toolbar a.sceditor-button:not(:hover):not(:focus):not(.active) {
+  background: #3a0000 !important;
 }
 
-/* Fond au repos des boutons Prévisualiser, Brouillon et Envoyer. */
+/* Boutons d'action du formulaire : Prévisualiser, Brouillon, Envoyer.
+   Le fond ne change qu'au repos ; le survol et l'activation sont préservés. */
 html[data-color-scheme="dark"] .posting-buttons input:not(:hover):not(:focus):not(:active),
 html[data-color-scheme="light"] .posting-buttons input:not(:hover):not(:focus):not(:active) {
-  background-color: #3a0000 !important;
+  background: #3a0000 !important;
 }
