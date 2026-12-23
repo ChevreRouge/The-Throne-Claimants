@@ -2417,32 +2417,32 @@ html[data-color-scheme="light"] .posting-buttons input:not(:hover):not(:focus):n
 
 
 /* =========================================================
-   TTC — BANDEAU TITRE DU RP : métal sombre brossé
-   Surface limitée au panneau contenant le titre et le Like.
-   Aucun changement de dimensions ni de positionnement.
+   TTC — BANDEAU TITRE DU RP : métal bordeaux sombre
+   Palette raccord avec le fond rouge-noir du thème sombre.
+   Surface limitée au panneau titre + Like.
 ========================================================= */
 html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_details {
   background:
     linear-gradient(
-      115deg,
+      112deg,
       transparent 0%,
-      rgba(255,255,255,.025) 18%,
-      rgba(255,255,255,.085) 34%,
-      rgba(255,255,255,.018) 49%,
-      transparent 66%
+      rgba(255, 105, 105, .025) 17%,
+      rgba(255, 125, 125, .105) 33%,
+      rgba(255, 90, 90, .025) 49%,
+      transparent 67%
     ),
     linear-gradient(
       180deg,
-      #343238 0%,
-      #242328 24%,
-      #1b1a1f 54%,
-      #29272d 78%,
-      #17161a 100%
+      #4a1012 0%,
+      #350709 23%,
+      #260305 54%,
+      #310608 78%,
+      #1a0000 100%
     ) !important;
-  background-color: #242328 !important;
-  border: 1px solid rgba(190, 177, 157, .32) !important;
+  background-color: #260305 !important;
+  border: 1px solid rgba(133, 38, 42, .72) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.13),
-    inset 0 -1px 0 rgba(0,0,0,.62),
-    0 2px 7px rgba(0,0,0,.24) !important;
+    inset 0 1px 0 rgba(255, 190, 190, .13),
+    inset 0 -1px 0 rgba(0, 0, 0, .72),
+    0 2px 7px rgba(0, 0, 0, .28) !important;
 }
