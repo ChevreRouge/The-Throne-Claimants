@@ -2228,15 +2228,13 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
 }
 
 .post_details > .post_date > a {
-  /* La zone interactive épouse le texte, pas toute la largeur du bandeau. */
-  display: inline-block !important;
-  width: auto !important;
+  display: block !important;
+  width: 100% !important;
   max-width: 100% !important;
   overflow: hidden !important;
   text-align: right !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
-  vertical-align: middle !important;
 }
 
 /* Le Like s'élargit au premier vote : le titre récupère ou cède
@@ -2383,13 +2381,13 @@ html[data-color-scheme="light"] .posting-buttons input:not(:hover):not(:focus):n
 
 /* TTC — Écailles de dragon en surimpression au-dessus du contenu des messages.
    Couche décorative absolue, étendue sur toute la hauteur du message. */
-#main-content .ttc-topic-page .post_row {
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_row {
   position: relative !important;
   isolation: isolate !important;
   overflow: visible !important;
 }
 
-#main-content .ttc-topic-page .post_row > .ttc-post-dragon-scales {
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_row > .ttc-post-dragon-scales {
   position: absolute !important;
   z-index: 2147483647 !important;
   inset: 0 !important;
