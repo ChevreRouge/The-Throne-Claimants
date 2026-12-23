@@ -556,10 +556,12 @@
   transform: translate(-50%, 2px);
 }
 
-/* TTC — Recentrage horizontal commun des trois éléments décoratifs.
-   Le décalage s'applique aux titres sur une ou deux lignes. */
+/* TTC — Recentrage horizontal des trois éléments, pour les titres courts et longs. */
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner__crown,
-:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner__ornament-bottom,
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-participants-trigger {
   translate: -2px 0;
+}
+
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner__ornament-bottom {
+  translate: -3px 0;
 }
