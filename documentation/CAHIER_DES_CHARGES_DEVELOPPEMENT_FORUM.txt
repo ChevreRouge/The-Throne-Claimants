@@ -579,3 +579,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Remonter l'ornement centré sous le titre de 2px en mode une ligne, deux lignes et sur petit écran. Ne pas déplacer le contrôle des participants ni son aperçu d'avatars.
 - Ne modifier ni les dimensions du fond (900 × 170px), ni le cadrage ou les proportions des assets, ni la typographie, ni les espacements horizontaux, ni le thème clair.
 - Limiter les règles à ttc-topic-banner.css et conserver son chargement depuis overall_header avec une URL CDN épinglée sur le commit exact.
+
+55. HARMONISATION DE L'ÉDITEUR DE RÉPONSE RAPIDE
+- L'éditeur SCEditor de la réponse rapide doit reprendre les mêmes caractéristiques visuelles que l'éditeur normal, en thème clair et en thème sombre : fond du conteneur et de la zone de saisie, bordure, barre d'outils, fonds des groupes et boutons individuels, dimensions et centrage des icônes, états de survol/focus/actif et boutons d'action.
+- Les couleurs doivent rester identiques à celles validées pour l'éditeur normal : surface de saisie #1a0000 en thème sombre et var(--fond) en thème clair ; barre d'outils, groupes et boutons au repos #3a0000 dans les deux thèmes ; états interactifs utilisant var(--accent2) et var(--accent1) selon les règles de l'éditeur normal.
+- Les menus déroulants de l'éditeur rapide, notamment la palette des smileys, doivent utiliser un fond et un texte cohérents avec l'éditeur normal. Leurs scrollbars internes doivent avoir une poignée bleu nuit #152332, une piste transparente et une largeur fine dans les deux thèmes ; ne pas laisser apparaître la teinte mauve héritée de la scrollbar générale du thème sombre.
+- Les boutons d'action natifs de la réponse rapide doivent reprendre le fond au repos #3a0000 et les états de survol/focus de l'éditeur normal, sans modifier leurs libellés, leur fonction ni leur disposition.
+- Limiter les règles au SCEditor contenu dans .quickreply #quick_reply. Ne pas modifier l'éditeur normal, les autres formulaires, les messages publiés, la structure ni la largeur de la réponse rapide.
+- Isoler les règles dans ttc-quickreply-editor.css, chargé depuis overall_header avec une URL CDN épinglée sur le commit exact. Cette règle précise et remplace, pour la réponse rapide uniquement, l'exclusion antérieure de la section 53.
