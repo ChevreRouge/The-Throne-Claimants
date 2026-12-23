@@ -283,7 +283,7 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d1aa12c71d285f86732233603edfd36c6e6a2732/ttc-theme-toggle.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e69994f2ee2e6df8f54be2b9a3e58711025506f5/ttc-wombat-profile.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b26f8f31eeeb140d8196bf0234b45566444663a6/ttc-message-pages.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@cd2dd8bc602880eecf065089dcdc334da9cddccf/ttc-message-pages.css">
 <script type="text/javascript">
 //<![CDATA[
 (function () {
@@ -301,9 +301,10 @@
           style = doc.createElement("style");
           style.id = styleId;
           style.type = "text/css";
-          style.textContent =
+        }
+        style.textContent =
             "html, body {" +
-              "background-color: #ff3d3d !important;" +
+              "background-color: #1a0000 !important;" +
               "background-image: none !important;" +
               "scrollbar-color: #152332 transparent !important;" +
               "scrollbar-width: thin !important;" +
@@ -313,7 +314,10 @@
             "html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {" +
               "background: #152332 !important; border-radius: 20px;" +
             "}";
-          (doc.head || doc.documentElement).appendChild(style);
+        (doc.head || doc.documentElement).appendChild(style);
+        doc.documentElement.style.setProperty("background-color", "#1a0000", "important");
+        if (doc.body) {
+          doc.body.style.setProperty("background-color", "#1a0000", "important");
         }
       } catch (error) {
         /* Le navigateur bloque l'accès si l'iframe est d'une autre origine. */
