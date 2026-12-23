@@ -440,3 +440,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver un gap unique de 7px entre tous les boutons sur desktop et de 5px sur mobile.
 - Corriger l'icône du bouton central (champ de contact avec image) en préservant entièrement son ratio et son intégralité : dimensions intrinsèques automatiques, limites maximales de 18x18px, object-fit: contain, aucun étirement ni découpage, débordement visible et absence de réduction flex.
 - Ne pas modifier les liens, images sources, libellés, scripts de personnalisation, destinations, autres boutons du profil ou la présentation du thème clair.
+
+42. BOUTONS MP, FICHE ET JOURNAL DANS LES PROFILS DES SUJETS
+- Dans la rangée .post_contact de chaque profil de message, conserver les liens natifs Forumactif et leurs destinations.
+- Afficher trois boutons textuels dans cet ordre : « MP », « Fiche », « Journal ». Le lien MP est identifié par son URL native /privmsg?mode=post&u=. Les deux liens personnalisés suivants sont renommés par leur ordre d'apparition, sans modifier leurs href.
+- Retirer les logos/images à l'intérieur des deux liens personnalisés et afficher les libellés Fiche et Journal à leur place. Le bouton MP reste textuel.
+- Uniformiser l'écart horizontal entre tous les boutons à 7px, sur ordinateur comme sur mobile. Aucun espacement résiduel lié aux nœuds texte ou aux images masquées ne doit créer un écart différent.
+- Les trois boutons conservent la DA rouge sombre et dorée de la version précédente, leur centrage, leur dimensionnement souple selon le libellé et leurs états hover/focus.
+- Ne pas modifier les liens ou champs de contact sur les pages de profil hors sujet, ni les boutons IG/IRL/RPG/★.
