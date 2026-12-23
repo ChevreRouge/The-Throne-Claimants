@@ -44,7 +44,8 @@
   background-image: var(--award-image) !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
-  background-size: cover !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
   outline: 0 !important;
   box-shadow: none !important;
   filter: none !important;
