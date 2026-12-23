@@ -7,37 +7,46 @@
 
   function normalizedLabel(field) {
     var label = field.querySelector(".field_label, .label");
-    return label ? label.textContent.replace(/\s*:\s*$/, "").trim().toLocaleLowerCase("fr") : "";
+    return label ? label.textContent.replace(/\\s*:\\s*$/, "").trim().toLocaleLowerCase("fr") : "";
   }
 
   function imageSource(field) {
-    var content = field.querySelector(".field_content");
-    if (!content) return "";
-
+    var content = field.querySelector(".field_content, .field_uneditable, .field_value") || field;
     var image = content.querySelector("img");
-    if (image && image.getAttribute("src")) return image.getAttribute("src").trim();
-
-    var linkedImage = content.querySelector("a[href]");
-    if (linkedImage && /\.(?:png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(linkedImage.href)) {
-      return linkedImage.href;
+    if (image) {
+      var imageUrl = image.currentSrc || image.getAttribute("src") || image.getAttribute("data-src");
+      if (imageUrl) return imageUrl.trim();
     }
 
+    var linkedImage = content.querySelector("a[href]");
+    if (linkedImage && (linkedImage.querySelector("img") || /\\.(?:png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(linkedImage.href))) {
+      return linkedImage.href.trim();
+    }
+
+    /* Certains rendus Forumactif exposent l'URL comme texte brut. */
     var value = (content.textContent || "").trim();
-    var match = value.match(/https?:\/\/[^\s"'<>]+/i);
-    return match ? match[0] : "";
+    var match = value.match(/https?:\\/\\/[^\\s"'<>]+/i);
+    return match ? match[0].replace(/[),.;]+$/, "") : "";
   }
 
   function processProfile(profile) {
     var badge = profile.querySelector(".post-house-image");
     if (!badge) return;
 
-    var field = Array.from(profile.querySelectorAll(".user_field"))
-      .find(function (item) { return normalizedLabel(item) === FIELD_NAME; });
-
+    var fields = Array.from(profile.querySelectorAll(".user_field"));
+    var field = fields.find(function (item) {
+      return normalizedLabel(item) === FIELD_NAME;
+    });
     if (!field) return;
 
     var src = imageSource(field);
-    if (src && !badge.dataset.houseImageSrc) {
+
+    /* Ne surtout pas supprimer le champ tant qu'une source exploitable
+       n'a pas été trouvée : cela permet aux mutations ultérieures de
+       compléter le rendu sans perdre la donnée dans les onglets. */
+    if (!src) return;
+
+    if (badge.dataset.houseImageSrc !== src) {
       var image = document.createElement("img");
       image.src = src;
       image.alt = "Image de Maison";
@@ -48,8 +57,8 @@
       badge.dataset.houseImageSrc = src;
     }
 
-    /* Le champ est réservé au médaillon : il ne doit pas rester en doublon
-       dans l'un des onglets du profil. */
+    /* Une fois l'image récupérée, le champ est réservé au médaillon
+       et ne doit pas apparaître en doublon dans les onglets. */
     field.remove();
   }
 
@@ -59,7 +68,7 @@
       if (profile.dataset.ttcHouseImageObserver === "1") return;
       profile.dataset.ttcHouseImageObserver = "1";
       new MutationObserver(function () { processProfile(profile); })
-        .observe(profile, { childList: true, subtree: true });
+        .observe(profile, { childList: true, subtree: true, attributes: true });
     });
   }
 
