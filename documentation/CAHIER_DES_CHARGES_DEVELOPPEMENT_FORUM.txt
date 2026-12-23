@@ -456,3 +456,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Si le champ « Moi » ne contient aucune image, masquer entièrement `.post_moi` : supprimer ainsi ses 125px de hauteur et sa marge supérieure de 10px. La rangée `.post_contact` conserve sa marge supérieure de 10px et remonte donc juste sous le cadre des onglets. Dès qu'une image est présente, le bloc média reprend son affichage normal de 200 × 125px.
 - Conserver 10px entre le cadre des onglets et le bloc média, puis 10px entre le bloc média et les boutons de contact. Conserver les 7px entre les boutons et les 10px de padding inférieur du profil.
 - Le déplacement et les règles visuelles sont limités aux profils des messages des sujets en thème sombre. Ne pas modifier les champs des pages de profil, le contenu des onglets, les boutons IG/IRL/RPG/★ ou les destinations MP/Fiche/Journal.
+
+44. TITRE DU MEMBRE SUR UNE LIGNE ET CADRE DORÉ DE L’AVATAR — PROFILS DES MESSAGES
+- Dans chaque profil latéral des messages de la page sujet (.ttc-topic-page .post_profile), le rang/titre affiché dans .post_rank doit rester sur une seule ligne, quelle que soit sa longueur.
+- Le titre ne doit jamais provoquer de retour à la ligne ni dépasser la largeur disponible du panneau de profil. Si son contenu est trop long, le texte est tronqué proprement par une ellipse, sans modifier son fond de groupe ni sa couleur de texte existante selon le thème.
+- Préserver le balisage, les informations du rang, les éventuelles images de rang, les couleurs injectées par Forumactif et les styles de groupe. Ne pas imposer de nouvelle couleur de fond ou de texte.
+- L’avatar contenu dans .post_avatar reçoit un contour doré fin de 1px (#D8B563), cohérent avec les autres cadres dorés du profil.
+- Le contour doit être inclus dans les dimensions existantes de l’avatar (box-sizing: border-box) : conserver exactement la fenêtre de 200 × 320px, le cadrage cover, la position de l’image, les coins arrondis et le comportement responsive.
+- Ces finitions sont limitées aux profils des messages de la page sujet dans les thèmes clair et sombre. Ne pas modifier les avatars des profils personnels, des notifications, des listes de sujets ou des cartes de forum.
+- Isoler ces nouveaux styles dans une feuille CSS externe dédiée, chargée après ttc-message-pages.css depuis overall_header, avec une URL CDN épinglée sur le commit qui contient la feuille.
