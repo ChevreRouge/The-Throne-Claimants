@@ -3,7 +3,7 @@
 
 #main-content .ttc-topic-page .post_profile .post_tabs:has(> input[type="radio"]:nth-of-type(4):checked) > .post_tabs_content {
   overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow: visible !important;
 }
 
 #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards {
@@ -51,7 +51,6 @@ body > .ttc-award-tooltip-portal {
   z-index: 100000 !important;
   width: 180px !important;
   max-width: calc(100vw - 24px) !important;
-  max-height: calc(100vh - 24px) !important;
   box-sizing: border-box !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
