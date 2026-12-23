@@ -63,10 +63,9 @@
     tooltip.style.setProperty("transform", "none", "important");
     tooltip.style.setProperty("width", "180px", "important");
     tooltip.style.setProperty("max-width", "calc(100vw - 24px)", "important");
-    tooltip.style.setProperty("max-height", "calc(100vh - 24px)", "important");
     tooltip.style.setProperty("box-sizing", "border-box", "important");
     tooltip.style.setProperty("overflow-x", "hidden", "important");
-    tooltip.style.setProperty("overflow-y", "auto", "important");
+    tooltip.style.setProperty("overflow", "visible", "important");
     tooltip.style.setProperty("z-index", "100000", "important");
     place();
   }
