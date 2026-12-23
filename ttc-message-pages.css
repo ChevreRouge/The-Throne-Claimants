@@ -2134,3 +2134,51 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
   margin-top: 10px !important;
   margin-bottom: 0 !important;
 }
+
+/* TTC — Champ « Moi » sous le cadre des onglets du profil (thème sombre). */
+/* L'illustration est sortie de .post_tabs et placée dans son propre bloc.
+   Sa fenêtre reprend la largeur des onglets et conserve le ratio de l'image. */
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 200px !important;
+  max-width: 100% !important;
+  height: 125px !important;
+  margin: 10px auto 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi .user_field,
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi .field_content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi .field_label,
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi .label,
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi .field_separator {
+  display: none !important;
+}
+
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi img {
+  display: block !important;
+  flex: 0 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 125px !important;
+  max-height: 125px !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
