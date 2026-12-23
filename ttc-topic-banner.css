@@ -1139,13 +1139,14 @@
 
 /* TTC — Activation explicite du bandeau en thème clair.
    Ces règles passent après le repli natif clair défini plus haut. */
-:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner,
-:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-trigger,
-:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-dialog {
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner {
   display: block !important;
 }
 :root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-trigger {
   display: inline-flex !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-trigger[hidden] {
+  display: none !important;
 }
 :root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner {
   background-color: #E1BBF2 !important;
