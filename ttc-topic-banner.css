@@ -251,11 +251,11 @@
   margin: auto;
   padding: 0;
   overflow: hidden;
-  border: 1px solid rgba(210, 139, 150, .58);
+  border: 1px solid rgba(216, 181, 99, .62);
   border-radius: 12px;
-  background: #19070C;
-  color: #F4E7E8;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 224, 225, .12);
+  background: #150E20;
+  color: #F4F1FA;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(226, 192, 107, .10);
   opacity: 0;
   transform: translateY(12px) scale(.985);
   transition: opacity .22s ease, transform .22s ease;
@@ -267,7 +267,7 @@
 }
 
 :root[data-color-scheme="dark"] dialog.ttc-topic-dialog::backdrop {
-  background: rgba(5, 0, 3, .76);
+  background: rgba(5, 8, 18, .78);
   backdrop-filter: blur(3px);
   opacity: 0;
   transition: opacity .22s ease;
@@ -293,13 +293,13 @@
   gap: 16px;
   margin: 0 0 16px;
   padding: 0 0 12px;
-  border-bottom: 1px solid rgba(210, 139, 150, .28);
+  border-bottom: 1px solid rgba(216, 181, 99, .30);
 }
 
 :root[data-color-scheme="dark"] .ttc-topic-dialog__title {
   margin: 0;
-  color: #E8B2B3 !important;
-  -webkit-text-fill-color: #E8B2B3 !important;
+  color: #ADC8F0 !important;
+  -webkit-text-fill-color: #ADC8F0 !important;
   background: none !important;
   background-image: none !important;
   background-clip: border-box !important;
@@ -318,10 +318,10 @@
   height: 34px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(210, 139, 150, .38);
+  border: 1px solid rgba(216, 181, 99, .42);
   border-radius: 50%;
-  background: rgba(116, 44, 58, .24);
-  color: #F4DCDD;
+  background: rgba(21, 35, 50, .78);
+  color: #ADC8F0;
   font: inherit;
   font-size: 22px;
   line-height: 1;
@@ -331,13 +331,13 @@
 
 :root[data-color-scheme="dark"] .ttc-topic-dialog__close:hover,
 :root[data-color-scheme="dark"] .ttc-topic-dialog__close:focus-visible {
-  border-color: #D28B96;
-  background: rgba(160, 63, 81, .34);
+  border-color: #E2C06B;
+  background: rgba(63, 122, 79, .24);
   transform: rotate(4deg);
 }
 
 :root[data-color-scheme="dark"] .ttc-topic-dialog__close:focus-visible {
-  outline: 2px solid #E8B2B3;
+  outline: 2px solid #ADC8F0;
   outline-offset: 2px;
 }
 
@@ -356,10 +356,10 @@
   align-items: center;
   gap: 13px;
   padding: 8px 10px;
-  border: 1px solid rgba(210, 139, 150, .17);
+  border: 1px solid rgba(216, 181, 99, .20);
   border-radius: 9px;
-  background: linear-gradient(110deg, rgba(91, 28, 41, .32), rgba(31, 9, 15, .55));
-  box-shadow: inset 0 1px 0 rgba(255, 228, 230, .035);
+  background: linear-gradient(110deg, rgba(63, 122, 79, .16), rgba(21, 35, 50, .92));
+  box-shadow: inset 0 1px 0 rgba(173, 200, 240, .07);
 }
 
 :root[data-color-scheme="dark"] .ttc-topic-participant-avatar {
@@ -372,8 +372,8 @@
   overflow: hidden;
   border: 2px solid #ADC8F0;
   border-radius: 50%;
-  background: #2B0D14;
-  color: #F2D8DA;
+  background: #152332;
+  color: #F4F1FA;
   font-family: var(--titlefont, serif);
   font-size: 20px;
   box-shadow: 0 2px 7px rgba(0, 0, 0, .46);
@@ -400,7 +400,7 @@
 }
 
 :root[data-color-scheme="dark"] .ttc-topic-participant-name a {
-  color: #F4E7E8;
+  color: #F4F1FA;
   text-decoration: none;
   transition: filter .18s ease;
 }
@@ -424,7 +424,7 @@
 
 :root[data-color-scheme="dark"] .ttc-topic-participant-link:hover,
 :root[data-color-scheme="dark"] .ttc-topic-participant-link:focus-visible {
-  color: #F0BFC4;
+  color: #ADC8F0;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
