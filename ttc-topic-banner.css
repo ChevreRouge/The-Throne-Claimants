@@ -546,11 +546,11 @@
   }
 }
 
-/* TTC — Micro-ajustement vertical des éléments sous le titre du sujet. */
-:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner__ornament-bottom {
+/* TTC — Micro-ajustement réservé aux bandeaux dont le titre passe sur deux lignes. */
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
   transform: translate(-50%, 3px);
 }
 
-:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-participants-trigger {
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
   transform: translate(-50%, 2px);
 }
