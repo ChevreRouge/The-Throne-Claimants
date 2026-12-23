@@ -310,7 +310,17 @@
               "scrollbar-width: thin !important;" +
             "}" +
             ".smiley-element {" +
-              "text-align: center !important;" +
+              "display: flex !important;" +
+              "flex-wrap: wrap !important;" +
+              "justify-content: center !important;" +
+              "align-items: center !important;" +
+              "column-gap: 15px !important;" +
+              "row-gap: 10px !important;" +
+              "padding: 0 5px !important;" +
+              "box-sizing: border-box !important;" +
+            "}" +
+            ".smiley-element img {" +
+              "margin: 0 !important;" +
             "}" +
             "#smilies_categ select {" +
               "color: #fff !important;" +
