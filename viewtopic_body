@@ -45,17 +45,17 @@
 
     <!-- Bandeau graphique du sujet : éléments du thème sombre. -->
     <header class="ttc-topic-banner" aria-labelledby="ttc-topic-title">
-        <img class="ttc-topic-banner__crown" src="https://i.postimg.cc/YqtS0g6B/couronne.png" alt="" aria-hidden="true">
+        <img class="ttc-topic-banner__crown" src="https://i.postimg.cc/YqtS0g6B/couronne.png" data-dark-src="https://i.postimg.cc/YqtS0g6B/couronne.png" data-light-src="https://i.postimg.cc/FRkhcB2t/couronne.png" alt="" aria-hidden="true">
 
         <div class="ttc-topic-banner__title-row">
-            <img class="ttc-topic-banner__diamond" src="https://i.postimg.cc/wT9BMJXH/losangesombre.png" alt="" aria-hidden="true">
-            <img class="ttc-topic-banner__ornament" src="https://i.postimg.cc/jdRj2NHs/ornementtitre.png" alt="" aria-hidden="true">
+            <img class="ttc-topic-banner__diamond" src="https://i.postimg.cc/wT9BMJXH/losangesombre.png" data-dark-src="https://i.postimg.cc/wT9BMJXH/losangesombre.png" data-light-src="https://i.postimg.cc/Hx8T5hf1/losangeclair.png" alt="" aria-hidden="true">
+            <img class="ttc-topic-banner__ornament" src="https://i.postimg.cc/jdRj2NHs/ornementtitre.png" data-dark-src="https://i.postimg.cc/jdRj2NHs/ornementtitre.png" data-light-src="https://i.postimg.cc/wvR9JGSd/ornementtitre.png" alt="" aria-hidden="true">
             <h1 class="page-title ttc-topic-banner__title" id="ttc-topic-title">{TOPIC_TITLE}</h1>
-            <img class="ttc-topic-banner__ornament ttc-topic-banner__ornament--right" src="https://i.postimg.cc/jdRj2NHs/ornementtitre.png" alt="" aria-hidden="true">
-            <img class="ttc-topic-banner__diamond" src="https://i.postimg.cc/wT9BMJXH/losangesombre.png" alt="" aria-hidden="true">
+            <img class="ttc-topic-banner__ornament ttc-topic-banner__ornament--right" src="https://i.postimg.cc/jdRj2NHs/ornementtitre.png" data-dark-src="https://i.postimg.cc/jdRj2NHs/ornementtitre.png" data-light-src="https://i.postimg.cc/wvR9JGSd/ornementtitre.png" alt="" aria-hidden="true">
+            <img class="ttc-topic-banner__diamond" src="https://i.postimg.cc/wT9BMJXH/losangesombre.png" data-dark-src="https://i.postimg.cc/wT9BMJXH/losangesombre.png" data-light-src="https://i.postimg.cc/Hx8T5hf1/losangeclair.png" alt="" aria-hidden="true">
         </div>
 
-        <img class="ttc-topic-banner__ornament-bottom" src="https://i.postimg.cc/yY7Nx9mK/ornement-sous-titresombre.png" alt="" aria-hidden="true">
+        <img class="ttc-topic-banner__ornament-bottom" src="https://i.postimg.cc/yY7Nx9mK/ornement-sous-titresombre.png" data-dark-src="https://i.postimg.cc/yY7Nx9mK/ornement-sous-titresombre.png" data-light-src="https://i.postimg.cc/Y9LtgsJH/ornement-sous-titreclair.png" alt="" aria-hidden="true">
 
         <button class="ttc-topic-participants-trigger" type="button" aria-controls="ttc-topic-participants-dialog" aria-expanded="false" hidden>
             <span class="ttc-topic-participants-preview" aria-hidden="true"></span>
@@ -109,7 +109,7 @@
         <!-- Fin du bandeau titre/date -->
 <!-- Colonne de profil -->
         <div class="post_profile" id="profile{postrow.displayed.U_POST_ID}" style="position:relative !important;">
-            <img class="ttc-post-dragon-scales" src="https://i.postimg.cc/FR2M0s4v/bandeauecaillesombre.png" alt="" aria-hidden="true" style="position:absolute !important; z-index:20 !important; top:-45px !important; left:0 !important; display:block !important; width:170% !important; height:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; border:0 !important; opacity:1 !important; visibility:visible !important; pointer-events:none !important; user-select:none !important;">
+            <img class="ttc-post-dragon-scales" src="https://i.postimg.cc/FR2M0s4v/bandeauecaillesombre.png" data-dark-src="https://i.postimg.cc/FR2M0s4v/bandeauecaillesombre.png" data-light-src="https://i.postimg.cc/DzM2STpP/bandeauecailleclair.png" alt="" aria-hidden="true" style="position:absolute !important; z-index:20 !important; top:-45px !important; left:0 !important; display:block !important; width:170% !important; height:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; border:0 !important; opacity:1 !important; visibility:visible !important; pointer-events:none !important; user-select:none !important;">
 
             <div class="post-identity">
                 <div class="post-identity__name">
@@ -410,4 +410,4 @@
     //]]>
 
 </script>
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@eaead3c9c478a120951101669e081991624fdac5/ttc-topic-banner.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@08baa82f9e45dced666cc51896da499ee015c49b/ttc-topic-banner.js" defer></script>
