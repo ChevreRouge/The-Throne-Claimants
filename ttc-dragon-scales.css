@@ -30,7 +30,7 @@ html:root[data-color-scheme="dark"] {
 }
 
 
-/* TTC — Écailles décoratives au niveau du pseudo dans chaque profil de message. */
+/* TTC — Écailles décoratives au niveau du pseudo dans chaque profil de message.
    L'image est positionnée hors du flux, juste au-dessus du pseudo.
    Sa hauteur suit le ratio natif 640 × 141 : elle ne modifie aucune dimension. */
 .ttc-topic-page .post_profile {
