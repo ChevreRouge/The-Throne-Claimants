@@ -143,8 +143,10 @@ html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown::-we
 
 html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar-thumb,
 html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar-thumb,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown *::-webkit-scrollbar-thumb,
 html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar-thumb,
-html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar-thumb {
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar-thumb,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown *::-webkit-scrollbar-thumb {
   background: #152332 !important;
   border-radius: 20px;
 }
