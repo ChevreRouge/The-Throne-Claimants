@@ -518,12 +518,12 @@
    leurs marges restent constantes même si la hauteur du bandeau évolue. */
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
   top: auto;
-  bottom: 23%;
+  bottom: calc(23% - 2px);
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
   top: auto;
-  bottom: 7%;
+  bottom: calc(7% - 1px);
   max-height: 30px;
 }
 
@@ -531,12 +531,12 @@
 @media (max-width: 560px) {
   :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
     top: auto;
-    bottom: 22%;
+    bottom: calc(22% - 2px);
   }
 
   :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
     top: auto;
-    bottom: 7%;
+    bottom: calc(7% - 1px);
     max-height: 24px;
   }
 }
