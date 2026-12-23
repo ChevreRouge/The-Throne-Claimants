@@ -1135,3 +1135,93 @@
 }
 
 
+
+
+/* TTC — Activation explicite du bandeau en thème clair.
+   Ces règles passent après le repli natif clair défini plus haut. */
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner,
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-trigger,
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-dialog {
+  display: block !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-trigger {
+  display: inline-flex !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner {
+  background-color: #E1BBF2 !important;
+  background-image: url("https://i.postimg.cc/W3qsrHQT/fondblocclair.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: 100% 100% !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner::after {
+  border-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page > .ttc-topic-title-fallback {
+  display: none !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-source {
+  display: contents;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page.ttc-topic-banner-ready .ttc-topic-participants-source {
+  display: none !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner__title {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  text-shadow: 0 1px 0 rgba(68,42,24,.38), 0 -1px 0 rgba(255,244,225,.55), 0 0 8px rgba(168,121,69,.24) !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-trigger {
+  color: #312B36 !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-trigger:hover,
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-trigger:focus-visible {
+  color: #66875C !important;
+  text-shadow: 0 0 8px rgba(102,135,92,.28) !important;
+}
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-preview-avatar {
+  border-color: #98C189 !important;
+  background: #F3E5FA !important;
+  box-shadow: 0 1px 4px rgba(49,43,54,.18) !important;
+}
+:root[data-color-scheme="light"] dialog.ttc-topic-dialog {
+  border: 1px solid #A87945 !important;
+  background: #F3E5FA !important;
+  color: #312B36 !important;
+  box-shadow: 0 24px 70px rgba(49,43,54,.24), inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+:root[data-color-scheme="light"] dialog.ttc-topic-dialog::backdrop {
+  background: rgba(49,43,54,.42) !important;
+}
+:root[data-color-scheme="light"] .ttc-topic-dialog__title {
+  background-image: var(--ttc-title-gold-gradient) !important;
+}
+:root[data-color-scheme="light"] .ttc-topic-dialog__close {
+  border-color: #A87945 !important;
+  background: #E1BBF2 !important;
+  color: #66875C !important;
+}
+:root[data-color-scheme="light"] .ttc-topic-dialog__close:hover,
+:root[data-color-scheme="light"] .ttc-topic-dialog__close:focus-visible {
+  border-color: #66875C !important;
+  background: #98C189 !important;
+  color: #312B36 !important;
+}
+:root[data-color-scheme="light"] .ttc-topic-participant-row {
+  border-color: #A87945 !important;
+  background: rgba(255,255,255,.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72) !important;
+}
+:root[data-color-scheme="light"] .ttc-topic-participant-avatar {
+  border-color: #A87945 !important;
+  background: #E1BBF2 !important;
+  color: #312B36 !important;
+  box-shadow: 0 2px 7px rgba(49,43,54,.16) !important;
+}
+:root[data-color-scheme="light"] .ttc-topic-participant-name a,
+:root[data-color-scheme="light"] .ttc-topic-participant-link {
+  color: #312B36 !important;
+}
+:root[data-color-scheme="light"] .ttc-topic-participant-link:hover,
+:root[data-color-scheme="light"] .ttc-topic-participant-link:focus-visible {
+  color: #66875C !important;
+}
