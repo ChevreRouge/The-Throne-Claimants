@@ -279,15 +279,16 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas modifier l'ordre, les destinations, les libellés, les icônes, le bouton « J'aime », les autres éléments du bandeau, les barres d'actions de sujet situées au-dessus et en dessous des messages, les menus de navigation ni les autres pages.
 
 
-25. POSITIONNEMENT DES BOUTONS D'ACTION SOUS LE TITRE DU MESSAGE
-- Dans les messages publiés (template viewtopic_body), le titre du sujet et la date restent centrés sur une première ligne pleine largeur.
-- Les actions « @ » (lorsqu'il est injecté), « Citer », « Editer », « Supprimer » et « IP » sont regroupées sur la seconde ligne, alignées à droite, dans la partie droite du bandeau au-dessus du contenu du message. Elles ne doivent plus apparaître à côté du titre/date ni s'étendre sur toute la largeur.
-- Le conteneur .post_details doit explicitement utiliser display:flex et flex-wrap:wrap. Les actions .profile-icons sont replacées dans le flux normal (position:static, float:none) pour neutraliser tout positionnement/flottement hérité du thème ModernBB.
-- La liste d'actions conserve des cellules accolées, leur largeur dépend du contenu et elles sont regroupées à droite avec margin-left:auto. Les libellés restent centrés dans leurs cellules.
-- Le bouton « J'aime », lorsqu'il est présent, reste un élément séparé sur la seconde ligne après la liste d'actions.
-- Le survol conserve les couleurs propres aux thèmes : var(--mutedDark) en thème sombre et var(--muted) en thème clair ; les états :hover et :focus-within sont équivalents.
-- Sur petit écran, la liste peut revenir à la ligne si nécessaire sans déborder du bandeau.
-- Ne pas modifier le titre/date, les contenus des messages, le profil/avatar, les boutons des barres d'actions de sujet ni les autres pages.
+25. POSITIONNEMENT DU TITRE, DU LIKE ET DES ACTIONS DES MESSAGES
+- Dans chaque message publié, `.post_details` forme la première ligne : le titre du sujet reste à gauche et le bouton natif « J'aime » reste à droite, sur toute la hauteur du bandeau.
+- Le titre ne passe jamais sur une deuxième ligne. Il utilise toute la largeur disponible jusqu'au Like, puis se termine par une ellipse « … » si nécessaire ; il ne doit ni chevaucher ni passer sous le bouton.
+- La ligne `.ttc-post-actions` est indépendante et placée sous le bandeau, dans la colonne du contenu du message. Elle contient la date à gauche et les actions « @ » (si injecté), « Citer », « Editer », « Supprimer » et « IP » à droite.
+- Le conteneur `.post_details` utilise `display:flex` et `flex-wrap:nowrap`. Les actions `.profile-icons` restent dans le flux normal de `.ttc-post-actions` (`position:static`, `float:none`) pour neutraliser les flottants hérités de ModernBB.
+- La liste d'actions conserve ses cellules et sa disposition actuelles, regroupées à droite. Les libellés restent centrés dans leurs cellules.
+- Le bouton « J'aime » conserve sa place dans `.post_details` et ne rejoint jamais la ligne des capsules.
+- Le survol conserve les couleurs propres aux thèmes : `var(--mutedDark)` en thème sombre et `var(--muted)` en thème clair ; les états `:hover` et `:focus-within` sont équivalents.
+- Sur petit écran, la date peut occuper sa propre ligne à gauche ; les capsules conservent leur centrage et peuvent revenir à la ligne si nécessaire.
+- Ne pas modifier le contenu des messages, le profil/avatar, les boutons des barres d'actions de sujet ni les autres pages.
 
 
 26. ACTIONS DES MESSAGES HORS DU BANDEAU TITRE/DATE — BOUTONS CAPSULES
@@ -302,7 +303,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 
 27. ÉQUILIBRAGE DES ESPACEMENTS AUTOUR DES BOUTONS D'ACTION DES MESSAGES
-- Dans les messages publiés, les boutons capsules sont contenus dans `.post_row > .post_message > .ttc-post-actions`, premier enfant de `.post_message`, sous le bandeau titre/date.
+- Dans les messages publiés, la date et les boutons capsules sont contenus dans `.post_row > .post_message > .ttc-post-actions`, premier enfant de `.post_message`, sous le bandeau titre/Like.
 - Le bandeau `.post_details` conserve un padding vertical équilibré de 10px ; le titre reste centré verticalement dans toute sa hauteur et utilise la largeur disponible jusqu'au bouton J'aime.
 - Le conteneur `.ttc-post-actions` remonte de 12px dans le padding supérieur du message avec `margin-top: -12px`, réduisant le vide entre le bord supérieur du bloc et les boutons sans modifier le padding du contenu du message.
 - Le padding inférieur de `.ttc-post-actions` passe à 15px pour augmenter l'espace entre les capsules et la ligne de séparation basse. La marge sous cette séparation reste de 12px.
@@ -340,7 +341,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Lorsque le compteur natif est vide ou vaut numériquement zéro, la case du bouton J'aime doit être compacte : cœur seul, centré horizontalement et verticalement, sans zéro visible, sans séparateur ni espace réservé à un nombre.
 - Dès que le compteur natif .rep-nb devient strictement positif, la case s'élargit légèrement avec une transition douce ; le cœur glisse vers la droite et le nombre apparaît à sa gauche.
 - Tant que le compteur natif reste strictement positif, la case conserve sa largeur élargie, même lorsque le nombre augmente ou diminue. Si le dernier like est retiré et que le compteur retombe à zéro ou devient vide, le zéro disparaît et l'animation s'inverse jusqu'à l'état compact.
-- Desktop : largeur compacte 44px, largeur avec compteur 76px. Mobile : 42px et 66px. Le titre/date conservent leurs marges de centrage symétriques et ne sont pas décentrés par cette animation.
+- Desktop : largeur compacte 44px, largeur avec compteur 76px. Mobile : 42px et 66px. Le titre réserve exactement la largeur du bouton Like, avec l'espacement déjà ménagé par le padding du bandeau ; l'ellipse se repositionne lorsque le bouton s'élargit ou se compacte.
 - La valeur affichée reste exclusivement celle du compteur natif Forumactif. Un MutationObserver peut lire ce texte et poser uniquement une classe d'état visuel sur .like_button pour distinguer zéro/vide d'une valeur positive ; il ne crée ni compteur, ni vote, ni état de like parallèle.
 - Les sélecteurs CSS d'élargissement, de déplacement du cœur, de séparateur et d'affichage du nombre doivent tous dépendre de cet état visuel positif, afin que le retour à zéro inverse toute l'animation.
 - Conserver les deux images SVG, les états natifs .fa_liked, le survol/focus, les couleurs des deux thèmes, l'accessibilité et le fonctionnement natif Forumactif.
