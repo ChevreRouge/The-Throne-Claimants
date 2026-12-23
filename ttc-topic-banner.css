@@ -172,7 +172,7 @@
 :root[data-color-scheme="dark"] #main-content .ttc-topic-participants-trigger {
   position: absolute;
   z-index: 4;
-  top: calc(80% - 6px);
+  top: calc(80% - 12px);
   left: 50%;
   display: inline-flex;
   max-width: 92%;
