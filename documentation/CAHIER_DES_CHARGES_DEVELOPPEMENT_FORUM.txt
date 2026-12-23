@@ -597,3 +597,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Limiter le changement aux profils latéraux des messages dans les pages sujet. Ne pas modifier les profils complets, les listes de membres, les autres pages, les rangs, les pseudos ailleurs ni le contenu des messages.
 - Modifier viewtopic_body pour ajouter uniquement le conteneur du médaillon à côté du pseudo ; isoler le style dans ttc-house-image.css chargé par overall_header et le traitement du champ dans ttc-house-image.js chargé par overall_footer_end. Épingler les deux URL CDN sur leurs commits exacts.
 - Après installation des templates, créer manuellement le champ Forumactif « Image de Maison » dans le panneau d'administration et le configurer pour qu'il soit affiché dans les messages ; renseigner une image pour les membres concernés.
+
+
+57. FIABILISATION DE LA RÉCUPÉRATION DU CHAMP « IMAGE DE MAISON »
+- Dans les profils latéraux des messages, le script doit rechercher le champ exact « Image de Maison » même après sa redistribution initiale dans les onglets du profil.
+- Accepter l'image HTML, une image différée (attribut data-src), un lien image ou une URL présentée en texte dans le contenu du champ.
+- Ne jamais supprimer le champ de sa zone d'origine tant qu'une URL d'image exploitable n'a pas été récupérée ; en cas de rendu incomplet, le champ reste disponible et le script peut réessayer après mutation du profil.
+- Une fois l'image récupérée et affichée dans le médaillon, retirer le champ des onglets pour éviter le doublon.
+- Conserver le périmètre, la taille, le cadrage et la disposition définis dans la section 56. Le chargement de ttc-house-image.js depuis overall_footer_end doit rester épinglé sur le commit livré.
