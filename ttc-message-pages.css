@@ -2073,18 +2073,10 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post
     color .2s ease !important;
 }
 
+/* Les anciens logos ne sont plus affichés : les liens portent désormais
+   les libellés texte MP, Fiche et Journal injectés par le script Forumactif. */
 html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post_contact a img {
-  display: block !important;
-  flex: 0 0 auto !important;
-  width: auto !important;
-  height: auto !important;
-  max-width: 18px !important;
-  max-height: 18px !important;
-  object-fit: contain !important;
-  object-position: center !important;
-  overflow: visible !important;
-  margin: 0 !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .42));
+  display: none !important;
 }
 
 html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post_contact a:hover,
@@ -2106,7 +2098,7 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post
 
 @media (max-width: 700px) {
   html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post_contact {
-    gap: 5px !important;
+    gap: 7px !important;
   }
 
   html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post_contact a,
