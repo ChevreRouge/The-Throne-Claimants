@@ -1,0 +1,78 @@
+/* TTC — Onglet ★ des profils de message : grille de récompenses et infobulles.
+   Limité aux récompenses de l'onglet 4 des profils dans les pages sujet. */
+
+/* Le cadre ne défile que verticalement lorsque l'onglet ★ est sélectionné.
+   Les infobulles sont sorties du flux de défilement par le script dédié. */
+#main-content .ttc-topic-page .post_profile .post_tabs:has(> input[type="radio"]:nth-of-type(4):checked) > .post_tabs_content {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+/* Le quatrième panneau occupe la largeur réellement disponible dans le cadre. */
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Trois colonnes fixes de répartition : aucune récompense ne peut pousser
+   le panneau au-delà de sa largeur intérieure. */
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  justify-items: center;
+  align-items: start;
+  gap: 5px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Dimensions des médaillons conservées ; neutralisation des artefacts
+   de fond, de contour ou d'ombre qui peuvent apparaître au survol. */
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:hover,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus-visible {
+  display: block;
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 100%;
+  margin: 0 !important;
+  box-sizing: border-box;
+  background-color: transparent !important;
+  background-image: var(--award-image) !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* L'infobulle reste visuellement identique, mais sort du scrollport.
+   Le script calcule sa position par rapport au médaillon survolé. */
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award .award_tooltiptext {
+  position: fixed !important;
+  z-index: 99999 !important;
+  width: max-content;
+  max-width: min(180px, calc(100vw - 16px));
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus-within .award_tooltiptext {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award {
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
