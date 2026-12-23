@@ -185,7 +185,7 @@
 
             <!-- Lien de contact -->
             <div class="post_contact">
-                {postrow.displayed.PM_IMG} &nbsp; <!-- MP -->
+                {postrow.displayed.PM_IMG} <!-- MP -->
                 <!-- Autre contact-->
                 <!-- BEGIN contact_field -->
                 {postrow.displayed.contact_field.CONTENT} <!-- Autre champs de contact -->
