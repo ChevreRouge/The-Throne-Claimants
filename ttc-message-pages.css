@@ -2414,3 +2414,35 @@ html[data-color-scheme="light"] .posting-buttons input:not(:hover):not(:focus):n
   visibility: visible !important;
   pointer-events: none !important;
 }
+
+
+/* =========================================================
+   TTC — BANDEAU TITRE DU RP : métal sombre brossé
+   Surface limitée au panneau contenant le titre et le Like.
+   Aucun changement de dimensions ni de positionnement.
+========================================================= */
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_details {
+  background:
+    linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(255,255,255,.025) 18%,
+      rgba(255,255,255,.085) 34%,
+      rgba(255,255,255,.018) 49%,
+      transparent 66%
+    ),
+    linear-gradient(
+      180deg,
+      #343238 0%,
+      #242328 24%,
+      #1b1a1f 54%,
+      #29272d 78%,
+      #17161a 100%
+    ) !important;
+  background-color: #242328 !important;
+  border: 1px solid rgba(190, 177, 157, .32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 0 -1px 0 rgba(0,0,0,.62),
+    0 2px 7px rgba(0,0,0,.24) !important;
+}
