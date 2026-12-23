@@ -40,7 +40,7 @@
         if (field.parentElement !== target) target.appendChild(field);
       }
 
-      label.textContent = name + ": ";
+      if (label.textContent !== name + ": ") label.textContent = name + ": ";
       label.style.fontWeight = "bold";
       label.style.fontSize = "13px";
       field.querySelectorAll(".field_content").forEach(content => {
