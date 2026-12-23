@@ -23,22 +23,33 @@
 
       const name = label.textContent.replace(/\s*:\s*$/, "").trim();
       const slug = slugify(name);
-      field.classList.add("field-" + slug);
+      const isMoi = slug === "moi" || (
+        name === "" && !!field.querySelector(".field_content img")
+      );
 
-      /* La contrainte de taille est appliquée même avant le déplacement :
-         un échec temporaire du ciblage ne doit jamais réagrandir l'image. */
-      if (slug === "moi") {
-        field.querySelectorAll("img").forEach(img => {
+      if (isMoi) {
+        field.classList.add("field-moi");
+
+        /* Forumactif renvoie parfois le champ « Moi » sans libellé :
+           son <span> ne contient alors que « : ». Dans ce cas, l'image
+           présente dans .field_content permet de l'identifier sans
+           confondre les autres champs textuels non libellés. */
+        field.querySelectorAll(".field_content img").forEach(img => {
+          img.style.setProperty("display", "block", "important");
           img.style.setProperty("width", "200px", "important");
           img.style.setProperty("max-width", "100%", "important");
           img.style.setProperty("height", "125px", "important");
           img.style.setProperty("max-height", "125px", "important");
+          img.style.setProperty("margin", "0 auto", "important");
           img.style.setProperty("object-fit", "contain", "important");
           img.style.setProperty("object-position", "center", "important");
         });
 
         if (field.parentElement !== target) target.appendChild(field);
+        return;
       }
+
+      if (slug) field.classList.add("field-" + slug);
 
       if (label.textContent !== name + ": ") label.textContent = name + ": ";
       label.style.fontWeight = "bold";
