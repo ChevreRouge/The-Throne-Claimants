@@ -516,3 +516,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver le défilement vertical existant de l'onglet, le tableau natif, les valeurs Niveaux/Vies, le lien natif déjà retiré, le titre « Feuille de personnage », et la typographie standard documentée à la section 48.
 - Les jauges et le bloc inventaire doivent reprendre les variables de la palette active et rester lisibles dans les thèmes clair et sombre, sans débordement horizontal sur petit écran. Respecter les dimensions du cadre de profil et ne pas modifier les autres onglets, les pages de profil complètes ni les champs RPG hors de l'affichage ciblé.
 - Le script et les styles restent isolés dans ttc-topic-rpg-table.js et ttc-topic-rpg-table.css ; leurs URL CDN sont épinglées respectivement dans overall_footer_end et overall_header sur les commits exacts livrés.
+
+
+50. MASQUER LE CHAMP INVENTAIRE NATIF AU-DESSUS DU TITRE RPG
+- Dans l'onglet RPG des profils de message de la page sujet uniquement, masquer le champ natif « Inventaire » qui apparaît au-dessus du titre « Feuille de personnage ».
+- Supprimer du DOM de cet onglet le conteneur natif identifié par le champ #rpg-inventaire et son wrapper immédiat (DL, fieldset ou champ de profil), ainsi que les retours à la ligne directement associés si présents.
+- Conserver impérativement le bloc Inventaire personnalisé placé après la dernière jauge XP, avec son contenu récupéré depuis la feuille publique du membre, sa largeur maximale de 200px, sa hauteur de 125px et sa scrollbar interne.
+- Cette suppression est uniquement visuelle dans l'onglet RPG des messages. Ne pas supprimer le champ RPG ID 7, ne pas modifier la feuille complète /u…rpgsheet, ni le formulaire natif de modification des membres ou leurs données.
+- Le traitement reste limité au script ttc-topic-rpg-table.js, dans .ttc-topic-page .post_profile .post_tab_content, et doit également retirer le champ natif s'il est injecté après l'initialisation du script.
