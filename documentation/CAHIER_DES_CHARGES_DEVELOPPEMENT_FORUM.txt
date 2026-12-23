@@ -520,7 +520,16 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 50. MASQUER LE CHAMP INVENTAIRE NATIF AU-DESSUS DU TITRE RPG
 - Dans l'onglet RPG des profils de message de la page sujet uniquement, masquer le champ natif « Inventaire » qui apparaît au-dessus du titre « Feuille de personnage ».
-- Supprimer du DOM de cet onglet le conteneur natif identifié par le champ #rpg-inventaire et son wrapper immédiat (DL, fieldset ou champ de profil), ainsi que les retours à la ligne directement associés si présents.
+- Le rendu de l'onglet des messages peut présenter ce champ sous forme de .user_field avec un libellé, sans reprendre l'identifiant #rpg-inventaire utilisé sur la fiche RPG complète. Le ciblage doit donc reconnaître le libellé normalisé « Inventaire » dans le wrapper du champ, tout en conservant #rpg-inventaire comme repli lorsque cet identifiant est présent.
+- Supprimer du DOM de cet onglet le wrapper du champ natif et ses retours à la ligne directement associés si présents.
 - Conserver impérativement le bloc Inventaire personnalisé placé après la dernière jauge XP, avec son contenu récupéré depuis la feuille publique du membre, sa largeur maximale de 200px, sa hauteur de 125px et sa scrollbar interne.
 - Cette suppression est uniquement visuelle dans l'onglet RPG des messages. Ne pas supprimer le champ RPG ID 7, ne pas modifier la feuille complète /u…rpgsheet, ni le formulaire natif de modification des membres ou leurs données.
 - Le traitement reste limité au script ttc-topic-rpg-table.js, dans .ttc-topic-page .post_profile .post_tab_content, et doit également retirer le champ natif s'il est injecté après l'initialisation du script.
+
+51. RETIRER LES ANCIENS CHAMPS XP NATIFS DE L'ONGLET RPG
+- Dans l'onglet RPG des profils de message de la page sujet uniquement, retirer les cinq champs XP natifs affichés séparément sous le tableau lorsqu'ils font doublon avec les nouvelles jauges intégrées au tableau.
+- Identifier les champs par leurs libellés normalisés : « XP de Siège », « XP Le combat à pied », « XP Le combat monté », « XP Le combat aérien » et « XP L'infiltration ». Retirer uniquement leur wrapper .user_field et les retours à la ligne directement associés.
+- Conserver les nouvelles jauges XP ajoutées immédiatement après chaque statistique correspondante dans #rpg-les-niveaux. Leurs valeurs restent lues dans la feuille publique propre à chaque membre ; le calcul, l'affichage du ratio et la borne de 0 à 100 % ne changent pas.
+- Conserver le bloc Inventaire personnalisé après la dernière jauge et ne modifier aucun champ, aucune donnée enregistrée, aucun formulaire de modification ni la feuille RPG complète /u…rpgsheet.
+- Le nettoyage des champs natifs doit être exécuté à l'initialisation et lors des injections tardives dans l'onglet.
+- Limiter strictement ce comportement à .ttc-topic-page .post_profile .post_tab_content.
