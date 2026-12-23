@@ -388,6 +388,26 @@
 }
 
 @media (max-width: 560px) {
+  :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__ornament-bottom {
+    top: 61%;
+  }
+
+  :root[data-color-scheme="dark"] #main-content .ttc-topic-participants-trigger {
+    top: 76%;
+    gap: 5px;
+  }
+
+  :root[data-color-scheme="dark"] #main-content .ttc-topic-preview-avatar {
+    width: clamp(12px, 3.15vw, 22px);
+    height: clamp(12px, 3.15vw, 22px);
+    margin-left: -5px;
+    border-width: 1px;
+  }
+
+  :root[data-color-scheme="dark"] #main-content .ttc-topic-participants-trigger {
+    font-size: clamp(9px, 1.65vw, 12px);
+  }
+
   :root[data-color-scheme="dark"] .ttc-topic-dialog__panel {
     padding: 16px 14px 14px;
   }
