@@ -2207,3 +2207,81 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
 html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi:not(:has(img)) {
   display: none !important;
 }
+
+
+/* =========================================================
+   TTC — TITRE TRONQUÉ AVANT LE BOUTON J'AIME + DATE SUR LA LIGNE D'ACTIONS
+   Le titre occupe toute la largeur disponible à gauche du Like.
+   La date rejoint la rangée des actions, à gauche des capsules.
+========================================================= */
+.post_details > .post_date {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  padding-right: 54px !important;
+  padding-left: 0 !important;
+  overflow: hidden !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+.post_details > .post_date > a {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Le Like s'élargit au premier vote : le titre récupère ou cède
+   exactement la largeur correspondante, avec un espace de 10px. */
+.post_details:has(> .like_button:not(.ttc-like-empty-count)) > .post_date {
+  padding-right: 86px !important;
+}
+
+/* Si le Like n'est pas disponible pour ce message, le titre récupère
+   toute la largeur du bandeau. */
+.post_details:not(:has(> .like_button)) > .post_date {
+  padding-right: 0 !important;
+}
+
+.post_row > .post_message > .ttc-post-actions > .ttc-post-date {
+  display: block !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 auto 0 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  color: inherit !important;
+  font: inherit !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Sur mobile, la date reste à gauche sur sa propre ligne ;
+   les capsules conservent leur centrage et leur disposition actuelle. */
+@media (max-width: 700px) {
+  .post_details > .post_date {
+    padding-right: 52px !important;
+    padding-left: 0 !important;
+  }
+
+  .post_details:has(> .like_button:not(.ttc-like-empty-count)) > .post_date {
+    padding-right: 76px !important;
+  }
+
+  .post_details:not(:has(> .like_button)) > .post_date {
+    padding-right: 0 !important;
+  }
+
+  .post_row > .post_message > .ttc-post-actions > .ttc-post-date {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    margin: 0 0 2px !important;
+  }
+}
