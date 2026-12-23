@@ -334,6 +334,29 @@
         if (doc.body) {
           doc.body.style.setProperty("background-color", "#1a0000", "important");
         }
+
+        /* Limite chaque rangée à 7 smileys, sans redimensionner les images. */
+        var smileyBlocks = doc.querySelectorAll(".smiley-element");
+        smileyBlocks.forEach(function (block) {
+          block.querySelectorAll("br.ttc-smiley-row-break").forEach(function (br) {
+            br.remove();
+          });
+
+          Array.prototype.forEach.call(block.childNodes, function (node) {
+            if (node.nodeType === 3 && /^[\\s\\u00a0]*$/.test(node.nodeValue)) {
+              node.remove();
+            }
+          });
+
+          var smileys = block.querySelectorAll("img");
+          Array.prototype.forEach.call(smileys, function (smiley, index) {
+            if ((index + 1) % 7 === 0 && index < smileys.length - 1) {
+              var lineBreak = doc.createElement("br");
+              lineBreak.className = "ttc-smiley-row-break";
+              smiley.parentNode.insertBefore(lineBreak, smiley.nextSibling);
+            }
+          });
+        }) ;
       } catch (error) {
         /* Le navigateur bloque l'accès si l'iframe est d'une autre origine. */
       }
