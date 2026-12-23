@@ -160,7 +160,7 @@ new Wombat({
   
 </script>
 
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@af9f62535edc1db8d37f192e8bb87b411b91f587/ttc-profile-awards.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@cc05c41b795ed0650b59bfcf507f03ee15673d19/ttc-profile-awards.js"></script>
 
 <!-- EDISON plugin : https://blankthemerpg.forumactif.com/t77-edison -->
 <script>
