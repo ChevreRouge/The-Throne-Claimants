@@ -422,7 +422,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - La fenêtre doit permettre le défilement lorsque la liste dépasse sa hauteur disponible. Les liens de profil doivent rester des liens directs vers les profils des membres.
 - Limiter le nouveau style au bandeau de sujet et à sa fenêtre de participants. Préserver le fil d'Ariane, les barres d'actions, les sondages, les boutons natifs, les profils et les autres composants.
 - Première phase réservée au thème sombre. Tant que les éléments graphiques du thème clair ne sont pas fournis et validés, conserver le titre et la liste natifs existants en thème clair ; ne pas inventer ni recolorer les assets du thème clair.
-- Prévoir une adaptation responsive du bandeau et du titre long : réduire progressivement la taille du titre et les espacements, sans chevauchement des ornements ni débordement horizontal. Les assets ne doivent pas être déformés.
+- Prévoir une adaptation responsive du bandeau et du titre long : autoriser le titre à revenir naturellement à la ligne et conserver deux lignes à sa taille typographique normale. Réduire progressivement la taille uniquement si le texte dépasse encore deux lignes. En mode deux lignes, centrer verticalement les ornements latéraux et les losanges sur la hauteur cumulée des deux lignes, agrandir le bandeau si nécessaire, et descendre l'ornement inférieur sous la deuxième ligne. Ne pas chevaucher les ornements ni provoquer de débordement horizontal ; les assets ne doivent pas être déformés.
 
 41. FINITIONS DU BANDEAU ET DES PROFILS DES MESSAGES — THÈME SOMBRE EN PREMIÈRE VALIDATION
 - Ajouter un contour doré fin de 1px (#D8B563) sur le périmètre complet de chaque bloc .post_row de la page sujet, selon le même traitement que le cadre de l'image du bandeau de sujet. Le contour encadre chaque message individuellement ; il ne doit pas entourer le wrapper .ttc-topic-page ni modifier le contenu interne, les colonnes, la largeur du profil ou la largeur du message.
@@ -515,6 +515,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Retirer le champ « La Course au Cadeau » de l'affichage de l'onglet RPG des messages. Cette suppression est uniquement visuelle dans cet onglet : ne pas supprimer le champ du module ni ses données enregistrées ailleurs.
 - Conserver le défilement vertical existant de l'onglet, le tableau natif, les valeurs Niveaux/Vies, le lien natif déjà retiré, le titre « Feuille de personnage », et la typographie standard documentée à la section 48.
 - Les jauges et le bloc inventaire doivent reprendre les variables de la palette active et rester lisibles dans les thèmes clair et sombre, sans débordement horizontal sur petit écran. Respecter les dimensions du cadre de profil et ne pas modifier les autres onglets, les pages de profil complètes ni les champs RPG hors de l'affichage ciblé.
+- En thème sombre uniquement, le dégradé des jauges XP conserve son bleu actuel au départ et utilise #f04f4f pour son extrémité rouge. Ne pas modifier les couleurs des autres composants ni celles du thème clair.
 - Le script et les styles restent isolés dans ttc-topic-rpg-table.js et ttc-topic-rpg-table.css ; leurs URL CDN sont épinglées respectivement dans overall_footer_end et overall_header sur les commits exacts livrés.
 
 
@@ -534,3 +535,14 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver le bloc Inventaire personnalisé après la dernière jauge et ne modifier aucun champ, aucune donnée enregistrée, aucun formulaire de modification ni la feuille RPG complète /u…rpgsheet.
 - Le nettoyage des séquences natives doit être exécuté à l'initialisation et lors des injections tardives dans l'onglet.
 - Limiter strictement ce comportement à .ttc-topic-page .post_profile .post_tab_content.
+
+52. TITRE LONG DU BANDEAU DES PAGES SUJET — RETOUR À LA LIGNE ET ORNEMENTS
+- Le titre du bandeau graphique sombre (.ttc-topic-banner__title) ne doit plus être tronqué sur une seule ligne.
+- Le texte revient naturellement à la ligne et peut occuper deux lignes complètes à sa taille typographique normale. Ne pas réduire la police simplement parce que le titre passe sur une deuxième ligne.
+- Si le titre dépasse encore deux lignes, réduire progressivement sa taille jusqu'à ce qu'il tienne sur deux lignes au maximum. La réduction ne doit donc intervenir qu'au-delà de deux lignes ; rétablir automatiquement la taille normale lorsque le titre tient de nouveau sur une ou deux lignes.
+- Lorsque le titre tient sur une ligne, conserver la géométrie actuelle du bandeau. Lorsqu'il occupe deux lignes, agrandir le bandeau verticalement sans déformer l'image de fond ni les assets.
+- Dans le mode deux lignes, les deux ornements latéraux et les deux losanges doivent être centrés verticalement sur la hauteur cumulée des deux lignes, et non alignés sur la première ou la deuxième ligne seule. Les ornements conservent leur orientation et leurs dimensions.
+- Descendre l'ornement inférieur pour qu'il se trouve sous la deuxième ligne, avec un espacement visuel équilibré. Le contrôle des participants reste centré et entièrement dans le cadre.
+- Le comportement doit être responsive, recalculé lorsque la largeur disponible change, sans chevauchement, coupure, ellipse ni débordement horizontal.
+- Limiter le changement au bandeau sombre des pages sujet. Ne pas modifier les titres des autres pages, les titres des messages, les rangs de profil ou les titres des catégories.
+- Isoler les règles dans ttc-topic-banner.css et le calcul du nombre de lignes / ajustement typographique dans ttc-topic-banner.js. Épingler les versions exactes dans overall_header et viewtopic_body respectivement.
