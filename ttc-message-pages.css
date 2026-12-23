@@ -2349,6 +2349,16 @@ html[data-color-scheme="light"] #postingbox .sceditor-toolbar a.sceditor-button:
   background: #3a0000 !important;
 }
 
+/* Fond des groupes SCEditor : le CSS principal leur réappliquait
+   var(--accent1), d'où les plaques rouge vif visibles entre les boutons.
+   On harmonise ces surfaces avec le fond demandé, sans toucher aux états hover. */
+html[data-color-scheme="dark"] #postingbox .sceditor-toolbar .sceditor-group,
+html[data-color-scheme="light"] #postingbox .sceditor-toolbar .sceditor-group {
+  background: #3a0000 !important;
+  background-color: #3a0000 !important;
+  background-image: none !important;
+}
+
 /* Boutons d'action du formulaire : Prévisualiser, Brouillon, Envoyer.
    Le fond ne change qu'au repos ; le survol et l'activation sont préservés. */
 html[data-color-scheme="dark"] .posting-buttons input:not(:hover):not(:focus):not(:active),
