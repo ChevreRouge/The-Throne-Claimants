@@ -489,8 +489,10 @@
 /* Titre sur deux lignes : le bandeau grandit, les ornements latéraux
    se centrent sur la hauteur complète du titre et le filet inférieur descend. */
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner.ttc-topic-banner--multiline {
-  aspect-ratio: auto;
-  min-height: 210px;
+  /* La géométrie du fond reste strictement celle du bandeau court : 900 × 170.
+     Seuls le titre et les ornements s'adaptent au retour à la ligne. */
+  aspect-ratio: 900 / 170;
+  min-height: 0;
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__crown {
