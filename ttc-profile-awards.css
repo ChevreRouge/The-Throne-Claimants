@@ -1,5 +1,5 @@
 /* TTC — Onglet ★ des profils de message.
-   Récompenses 48px et infobulles natives repositionnées hors du conteneur scrollable. */
+   Récompenses 48px ; infobulle native conservée dans son médaillon et positionnée par le script. */
 
 #main-content .ttc-topic-page .post_profile .post_tabs:has(> input[type="radio"]:nth-of-type(4):checked) > .post_tabs_content {
   overflow-x: hidden !important;
@@ -40,7 +40,7 @@
   box-sizing: border-box;
   border: 0 !important;
   border-radius: 50% !important;
-  background-color: transparent !important;
+  background: transparent !important;
   background-image: var(--award-image) !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
@@ -51,6 +51,7 @@
   transform: none !important;
   -webkit-appearance: none !important;
   appearance: none !important;
+  -webkit-tap-highlight-color: transparent !important;
 }
 
 #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award::before,
@@ -61,22 +62,11 @@
   display: none !important;
 }
 
-/* Infobulle native temporairement déplacée dans body par le script.
-   Son apparence (fond, bordure, contenu et typographie) reste celle du CSS natif. */
-body > .ttc-award-tooltip-portal {
-  display: block !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: auto;
-  bottom: auto;
-  transform: none !important;
-  z-index: 100000 !important;
-  width: 180px !important;
+/* L'infobulle reste enfant du médaillon : le script la positionne en fixed
+   sans casser le sélecteur natif .award:hover .award_tooltiptext. */
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award .award_tooltiptext {
+  pointer-events: none !important;
   max-width: calc(100vw - 24px) !important;
-  box-sizing: border-box !important;
-  overflow: visible !important;
   white-space: normal !important;
   overflow-wrap: anywhere;
-  pointer-events: none !important;
 }
