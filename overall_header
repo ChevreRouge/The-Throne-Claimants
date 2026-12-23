@@ -310,16 +310,14 @@
               "scrollbar-width: thin !important;" +
             "}" +
             ".smiley-element {" +
-              "display: flex !important;" +
-              "flex-wrap: wrap !important;" +
-              "justify-content: center !important;" +
-              "align-items: center !important;" +
-              "column-gap: 15px !important;" +
-              "row-gap: 10px !important;" +
+              "display: block !important;" +
+              "text-align: center !important;" +
               "padding: 0 5px !important;" +
               "box-sizing: border-box !important;" +
             "}" +
             ".smiley-element img {" +
+              "display: inline-block !important;" +
+              "vertical-align: middle !important;" +
               "margin: 0 !important;" +
             "}" +
             "#smilies_categ select {" +
