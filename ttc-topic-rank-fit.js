@@ -71,14 +71,17 @@
   function fitRank(rank) {
     wrapRankText(rank);
 
-    const spans = Array.from(rank.querySelectorAll("." + textClass));
-    if (!spans.length) return;
-
     const parent = rank.parentElement;
     if (!parent) return;
 
     const referenceWidth = getReferenceWidth(rank, parent);
     if (!referenceWidth) return;
+
+    /* Le cadre du rang lui-même ne peut pas dépasser les blocs de référence. */
+    rank.style.maxWidth = referenceWidth + "px";
+
+    const spans = Array.from(rank.querySelectorAll("." + textClass));
+    if (!spans.length) return;
 
     const rankStyle = getComputedStyle(rank);
     const horizontalSpace =
