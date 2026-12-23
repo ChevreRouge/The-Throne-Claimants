@@ -1,13 +1,11 @@
 /* TTC — Onglet ★ des profils de message.
-   Récompenses agrandies, trois par rangée, infobulle native contenue. */
+   Récompenses 48px et infobulles repositionnées hors du conteneur scrollable. */
 
-/* Défilement vertical uniquement dans le panneau des onglets. */
 #main-content .ttc-topic-page .post_profile .post_tabs:has(> input[type="radio"]:nth-of-type(4):checked) > .post_tabs_content {
   overflow-x: hidden !important;
   overflow-y: auto !important;
 }
 
-/* Trois colonnes de 48px : l'image de fond reste celle fournie par Forumactif. */
 #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards {
   display: grid !important;
   grid-template-columns: repeat(3, 48px) !important;
@@ -24,7 +22,6 @@
   box-sizing: border-box;
 }
 
-/* Taille effective des médaillons : 48 × 48px, sans compression. */
 #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award {
   display: block !important;
   position: relative;
@@ -41,33 +38,25 @@
   box-shadow: none !important;
 }
 
-/* Une seule infobulle native, de largeur maîtrisée.
-   Elle se superpose au médaillon au lieu d'agrandir la zone scrollable. */
+/* La fenêtre conserve son style natif ; le script lui donne ses coordonnées fixes. */
 #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award .award_tooltiptext {
   display: none;
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: auto !important;
-  z-index: 10000 !important;
-  width: 160px !important;
-  min-width: 0 !important;
-  max-width: min(160px, calc(100vw - 24px)) !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  z-index: 100000 !important;
+  width: 180px !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100vh - 24px);
   box-sizing: border-box;
   white-space: normal !important;
   overflow-wrap: anywhere;
 }
 
-/* Aligner chaque infobulle sur la première colonne pour qu'elle reste dans le cadre. */
-#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:nth-child(3n + 2) .award_tooltiptext {
-  left: -50px !important;
-}
-#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:nth-child(3n) .award_tooltiptext {
-  left: auto !important;
-  right: -12px !important;
-}
-
-/* Déclencheur natif conservé : aucune seconde fenêtre ni script dédié. */
-#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:hover .award_tooltiptext {
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:hover .award_tooltiptext,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus .award_tooltiptext,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus-within .award_tooltiptext {
   display: block !important;
 }
