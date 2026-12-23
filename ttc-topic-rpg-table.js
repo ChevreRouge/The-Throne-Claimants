@@ -58,39 +58,80 @@
   }
 
   function removeNativeRpgFields(pane) {
-    const duplicateLabels = [
-      "inventaire",
-      "xp de siege",
-      "xp le combat a pied",
-      "xp le combat monte",
-      "xp le combat aerien",
-      "xp l infiltration"
-    ];
-
-    pane.querySelectorAll(".user_field").forEach(function (field) {
-      const label = field.querySelector(".field_label, .field-label, .label, dt, .gen");
-      const labelText = normalize(label ? label.textContent : "");
-      const matchesLabel = duplicateLabels.some(function (expected) {
-        return labelText === expected || labelText.startsWith(expected + " ");
-      });
-      const isNativeInventory = field.querySelector("#rpg-inventaire") !== null;
-
-      if (!matchesLabel && !isNativeInventory) return;
-
-      removeAdjacentBreaks(field);
-      field.remove();
+    /* Dans le rendu réel de POSTER_RPG, l'inventaire natif est injecté
+       directement dans l'onglet : libellé .gen, texte « : », textarea,
+       puis <br>. Il ne possède pas de wrapper .user_field. */
+    const inventoryLabel = Array.from(pane.querySelectorAll("span.gen")).find(function (label) {
+      return normalize(label.textContent.replace(/\s*:\s*$/, "")) === "inventaire";
     });
+    const inventoryInput = pane.querySelector("#rpg-inventaire");
 
-    /* Repli pour le rendu RPG natif lorsqu'il conserve son identifiant
-       mais n'est pas enveloppé dans .user_field. */
-    const inventoryField = pane.querySelector("#rpg-inventaire");
-    if (inventoryField) {
-      const wrapper = inventoryField.closest("dl, fieldset") || inventoryField.parentElement;
-      if (wrapper && wrapper !== pane) {
-        removeAdjacentBreaks(wrapper);
-        wrapper.remove();
+    if (inventoryLabel && inventoryInput) {
+      let cursor = inventoryLabel;
+      let inputIsAfterLabel = false;
+
+      while (cursor && cursor.parentNode === pane) {
+        if (cursor === inventoryInput) {
+          inputIsAfterLabel = true;
+          break;
+        }
+        cursor = cursor.nextSibling;
+      }
+
+      if (inputIsAfterLabel) {
+        removeAdjacentBreaks(inventoryLabel);
+        cursor = inventoryLabel;
+        while (cursor) {
+          const next = cursor.nextSibling;
+          const reachedInput = cursor === inventoryInput;
+          cursor.remove();
+          if (reachedInput) {
+            if (next && next.nodeType === Node.ELEMENT_NODE && next.tagName === "BR") {
+              next.remove();
+            }
+            break;
+          }
+          cursor = next;
+        }
       }
     }
+
+    /* Les anciennes jauges Forumactif sont également des nœuds natifs
+       frères directs : span.gen, images de barre, compteur rpg-xp-… .
+       On retire chaque séquence complète sans toucher aux nouvelles
+       jauges créées dans le tableau ni au bloc inventaire personnalisé. */
+    const xpLabels = new Set(xpFields.map(function (field) {
+      return normalize(field.label);
+    }));
+
+    Array.from(pane.querySelectorAll("span.gen")).forEach(function (label) {
+      if (!xpLabels.has(normalize(label.textContent.replace(/\s*:\s*$/, "")))) return;
+
+      let counter = label.nextSibling;
+      while (counter && counter.parentNode === pane) {
+        if (
+          counter.nodeType === Node.ELEMENT_NODE &&
+          counter.matches('span[id^="rpg-xp-"]')
+        ) break;
+        counter = counter.nextSibling;
+      }
+      if (!counter || counter.parentNode !== pane) return;
+
+      removeAdjacentBreaks(label);
+      let cursor = label;
+      while (cursor) {
+        const next = cursor.nextSibling;
+        const reachedCounter = cursor === counter;
+        cursor.remove();
+        if (reachedCounter) {
+          if (next && next.nodeType === Node.ELEMENT_NODE && next.tagName === "BR") {
+            next.remove();
+          }
+          break;
+        }
+        cursor = next;
+      }
+    });
   }
 
   function promoteHeaderCell(cell, label) {
