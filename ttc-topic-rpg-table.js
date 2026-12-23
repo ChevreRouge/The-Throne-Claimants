@@ -160,18 +160,14 @@
 
     /* Dernier repli : la feuille publique affiche aussi les valeurs sous la forme (actuel/total). */
     const bodyText = doc.body ? (doc.body.innerText || doc.body.textContent || "") : "";
-    const escapedLabel = field.label.replace(/[.*+?^$\{\}()|[\]\\\\]/g, "\\\\    for (const label of labels) {
-      const container = label.closest("fieldset, dl");
-      const ratio = parseRatio(container);
-      if (ratio) return ratio;
+    const labelPosition = bodyText.toLocaleLowerCase("fr").indexOf(field.label.toLocaleLowerCase("fr"));
+    if (labelPosition !== -1) {
+      const afterLabel = bodyText.slice(labelPosition + field.label.length, labelPosition + field.label.length + 140);
+      const bodyMatch = afterLabel.match(/\(?\s*(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)\s*\)?/);
+      if (bodyMatch) return { current: bodyMatch[1], total: bodyMatch[2] };
     }
 
-    return null;");
-    const bodyMatch = bodyText.match(new RegExp(
-      escapedLabel + "[\\\\s\\\\S]{0,120}?\\\\(?\\\\s*(\\\\d+(?:[.,]\\\\d+)?)\\\\s*\\\\/\\\\s*(\\\\d+(?:[.,]\\\\d+)?)",
-      "i"
-    ));
-    return bodyMatch ? { current: bodyMatch[1], total: bodyMatch[2] } : null;
+    return null;
   }
 
   function readMemberSheet(memberPath) {
