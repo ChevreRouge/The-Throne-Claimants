@@ -88,9 +88,6 @@
     <!-- BEGIN postrow -->
     <!-- BEGIN displayed -->
     <div class="post post_row post--{postrow.displayed.U_POST_ID}" id="{postrow.displayed.U_POST_ID}">
-        <img class="ttc-post-dragon-scales"
-             src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0e066193f9d6e27c2d51c873d6635c4e81482da8/ttc-post-dragon-scales.webp"
-             alt="" aria-hidden="true" loading="eager" decoding="async">
         <!-- Conteneur informations du message-->
         <div class="post_details">
 
@@ -112,6 +109,10 @@
         <!-- Fin du bandeau titre/date -->
 <!-- Colonne de profil -->
         <div class="post_profile" id="profile{postrow.displayed.U_POST_ID}">
+            <img class="ttc-post-dragon-scales"
+                 src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0e066193f9d6e27c2d51c873d6635c4e81482da8/ttc-post-dragon-scales.webp"
+                 alt="" aria-hidden="true" loading="eager" decoding="async">
+
 
             <div class="post-identity">
                 <div class="post-identity__name">
