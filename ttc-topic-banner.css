@@ -512,6 +512,7 @@
   overflow: visible;
   overflow-wrap: anywhere;
   line-height: 1.04 !important;
+  font-size: calc(clamp(17px, 5.1vw, 48px) - 2px) !important;
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__diamond {
