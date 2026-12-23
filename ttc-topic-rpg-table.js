@@ -57,15 +57,40 @@
     });
   }
 
-  function removeNativeInventory(pane) {
+  function removeNativeRpgFields(pane) {
+    const duplicateLabels = [
+      "inventaire",
+      "xp de siege",
+      "xp le combat a pied",
+      "xp le combat monte",
+      "xp le combat aerien",
+      "xp l infiltration"
+    ];
+
+    pane.querySelectorAll(".user_field").forEach(function (field) {
+      const label = field.querySelector(".field_label, .field-label, .label, dt, .gen");
+      const labelText = normalize(label ? label.textContent : "");
+      const matchesLabel = duplicateLabels.some(function (expected) {
+        return labelText === expected || labelText.startsWith(expected + " ");
+      });
+      const isNativeInventory = field.querySelector("#rpg-inventaire") !== null;
+
+      if (!matchesLabel && !isNativeInventory) return;
+
+      removeAdjacentBreaks(field);
+      field.remove();
+    });
+
+    /* Repli pour le rendu RPG natif lorsqu'il conserve son identifiant
+       mais n'est pas enveloppé dans .user_field. */
     const inventoryField = pane.querySelector("#rpg-inventaire");
-    if (!inventoryField) return;
-
-    const wrapper = inventoryField.closest("dl, fieldset, .user_field") || inventoryField.parentElement;
-    if (!wrapper || wrapper === pane) return;
-
-    removeAdjacentBreaks(wrapper);
-    wrapper.remove();
+    if (inventoryField) {
+      const wrapper = inventoryField.closest("dl, fieldset") || inventoryField.parentElement;
+      if (wrapper && wrapper !== pane) {
+        removeAdjacentBreaks(wrapper);
+        wrapper.remove();
+      }
+    }
   }
 
   function promoteHeaderCell(cell, label) {
@@ -324,7 +349,7 @@
 
     pane.classList.add("ttc-rpg-pane");
     removeNativeSheetLink(pane);
-    removeNativeInventory(pane);
+    removeNativeRpgFields(pane);
     removeCourseField(pane);
 
     const nativeTitle = Array.from(pane.querySelectorAll("span.gen")).find(function (span) {
@@ -346,7 +371,7 @@
 
     if (!pane.dataset.ttcCourseObserver) {
       const observer = new MutationObserver(function () {
-        removeNativeInventory(pane);
+        removeNativeRpgFields(pane);
         removeCourseField(pane);
       });
       observer.observe(pane, { childList: true, subtree: true });
