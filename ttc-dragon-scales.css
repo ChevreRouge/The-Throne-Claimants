@@ -28,3 +28,30 @@ html:root[data-color-scheme="dark"] {
     radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(0, 0, 0,.42) 64%, rgba(104, 35, 42,.34) 68%, transparent 75%),
     radial-gradient(ellipse 15px 11px at 50% 0%, transparent 59%, rgba(0, 0, 0,.42) 64%, rgba(104, 35, 42,.34) 68%, transparent 75%) !important;
 }
+
+
+/* TTC — Écailles décoratives au niveau du pseudo dans chaque profil de message. */
+   L'image est positionnée hors du flux, juste au-dessus du pseudo.
+   Sa hauteur suit le ratio natif 640 × 141 : elle ne modifie aucune dimension. */
+.ttc-topic-page .post_profile {
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+.ttc-topic-page .post_profile > .ttc-post-dragon-scales {
+  position: absolute !important;
+  z-index: 20 !important;
+  top: 0 !important;
+  left: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
