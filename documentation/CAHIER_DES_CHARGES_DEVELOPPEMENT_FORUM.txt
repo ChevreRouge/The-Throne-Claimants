@@ -443,3 +443,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Égaliser l'espace vertical autour de la rangée de boutons : conserver en dessous l'espace existant correspondant au padding inférieur de 10px de `.post_profile`, et appliquer exactement 10px au-dessus. Masquer le `<br>` isolé immédiatement avant `.post_contact` afin qu'il ne crée pas une marge supérieure supplémentaire.
 - Les trois boutons conservent la DA rouge sombre et dorée de la version précédente, leur centrage, leur dimensionnement souple selon le libellé et leurs états hover/focus.
 - Ne pas modifier les liens ou champs de contact sur les pages de profil hors sujet, ni les boutons IG/IRL/RPG/★.
+
+
+43. DÉPLACEMENT DU CHAMP « MOI » SOUS LES ONGLETS DU PROFIL — THÈME SOMBRE
+- Sur chaque message d'une page sujet, identifier le champ de profil « Moi » par son libellé Forumactif, indépendamment de la classe exacte du libellé (.field_label ou .label).
+- Déplacer le champ contenant l'image/GIF hors du cadre .post_tabs qui entoure les onglets IG, IRL, RPG et ★. Le placer immédiatement après ce cadre et avant la rangée .post_contact contenant les boutons MP, Fiche et Journal.
+- Ne pas modifier le contenu de l'image/GIF ni sa source. Masquer uniquement le libellé « Moi » et le séparateur, afin de ne laisser visible que le média.
+- Le bloc média est centré, fait 200px de large au maximum (et ne dépasse jamais la largeur du cadre des onglets), avec une hauteur fixe de 125px. L'image/GIF conserve ses proportions, est contenue dans cette zone avec object-fit: contain et ne déborde jamais.
+- Conserver 10px entre le cadre des onglets et le bloc média, puis 10px entre le bloc média et les boutons de contact. Conserver les 7px entre les boutons et les 10px de padding inférieur du profil.
+- Le déplacement et les règles visuelles sont limités aux profils des messages des sujets en thème sombre. Ne pas modifier les champs des pages de profil, le contenu des onglets, les boutons IG/IRL/RPG/★ ou les destinations MP/Fiche/Journal.
