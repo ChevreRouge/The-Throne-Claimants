@@ -499,3 +499,8 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - La hauteur du contenu RPG reste libre dans le conteneur défilant existant : ne pas réduire ou supprimer le scroll vertical prévu pour afficher l'ensemble des statistiques et autres champs RPG. Conserver notamment les autres champs comme « La Course au Cadeau ».
 - Limiter toute transformation aux tables `#rpg-les-niveaux` dans les onglets RPG des profils de message de la page sujet. Ne pas modifier la fiche RPG complète accessible par d'autres pages, les autres onglets, les champs textuels, les images ou les données enregistrées.
 - Isoler le traitement JavaScript et les styles dans des fichiers externes dédiés, chargés respectivement depuis `overall_footer_end` et `overall_header`, avec les URL CDN épinglées sur les commits exacts qui contiennent les fichiers.
+
+48. TYPOGRAPHIE DU TITRE « FEUILLE DE PERSONNAGE » DANS L'ONGLET RPG
+- Le titre « Feuille de personnage » au-dessus du tableau RPG doit utiliser une typographie standard héritée du profil, et non la police décorative réservée aux titres du forum.
+- Retirer également les capitales forcées et l'espacement artificiel des lettres ; conserver la hiérarchie visuelle par la graisse, la taille, l'alignement et le filet décoratif déjà en place.
+- Ne pas modifier la typographie des en-têtes du tableau ni celle des autres titres du forum.
