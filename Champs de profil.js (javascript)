@@ -1,65 +1,75 @@
-/** * Script pour ForumActif
- * Attribue un identifiant unique aux champs de profil dans les messages
- * et déplace certains champs vers leur conteneur dédié.
+/**
+ * Champs de profil des messages — Forumactif
+ * Identifie les champs et déplace « Moi » sous les onglets du profil.
  */
 (function () {
-  const SETTINGS_PROFILE = {
-    semicolon: true,
-    selectorField: ".user_field",
-    selectorPost: ".post",
-    moveFromTo: [{ target: ".post_moi", fields: ["moi"] }]
-  };
+  "use strict";
 
-  function slugify(str) {
-    const from = "àáäâãåăæçèéëêǵḧìíïîḿńǹñòóöôœøṕŕßșțùúüûǘẃẍÿź·/_,:;",
-      to = "aaaaaaaaceeeeghiiiimnnnooooooprssstuuuuuwxyz------",
-      reg = new RegExp(from.split("").join("|"), "g");
-    return str.trim().toLowerCase()
-      .replace(/\s+/g, "-")
-      .replace(reg, c => to.charAt(from.indexOf(c)))
-      .replace(/&/g, "-and-")
-      .replace(/[^\w\-]+/g, "")
-      .replace(/\-\-+/g, "-")
-      .replace(/^-+/, "")
-      .replace(/-+$/, "");
+  function slugify(value) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().trim().replace(/\s+/g, "-")
+      .replace(/[^a-z0-9_-]/g, "").replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
   }
 
-  function main() {
-    document.querySelectorAll(SETTINGS_PROFILE.selectorField).forEach(champ => {
-      if (champ.dataset.ttcProfileFieldProcessed === "1") return;
-      const label = champ.querySelector(".label, .field_label");
+  function processProfile(profile) {
+    const target = profile.querySelector(":scope > .post_moi");
+    if (!target) return;
+
+    /* Le champ peut avoir été initialement rendu dans .post_userinfo,
+       ou déplacé par un autre script de profil avant notre passage. */
+    profile.querySelectorAll(".user_field").forEach(field => {
+      const label = field.querySelector(".field_label, .label");
       if (!label) return;
 
       const name = label.textContent.replace(/\s*:\s*$/, "").trim();
       const slug = slugify(name);
-      champ.classList.add("field-" + slug);
+      field.classList.add("field-" + slug);
 
-      const move = SETTINGS_PROFILE.moveFromTo.find(item => item.fields.includes(slug));
-      if (move) {
-        const post = champ.closest(SETTINGS_PROFILE.selectorPost);
-        const target = post && post.querySelector(move.target);
-        if (target) target.appendChild(champ);
+      if (slug === "moi" && field.parentElement !== target) {
+        target.appendChild(field);
       }
 
-      label.textContent = SETTINGS_PROFILE.semicolon ? name + ": " : name;
-      label.textContent = label.textContent.toUpperCase();
+      label.textContent = name + ": ";
       label.style.fontWeight = "bold";
       label.style.fontSize = "13px";
 
-      champ.querySelectorAll(".field_content").forEach(content => {
+      field.querySelectorAll(".field_content").forEach(content => {
         content.style.fontSize = "13px";
       });
-      champ.querySelectorAll("img").forEach(img => {
-        img.style.width = "200px";
-        img.style.height = "auto";
-      });
-      champ.dataset.ttcProfileFieldProcessed = "1";
     });
+
+    /* Ne marquer comme traité qu'une fois le champ effectivement déplacé. */
+    const moi = target.querySelector(".user_field.field-moi");
+    if (moi) {
+      moi.querySelectorAll("img").forEach(img => {
+        img.style.width = "100%";
+        img.style.maxWidth = "100%";
+        img.style.height = "125px";
+        img.style.maxHeight = "125px";
+        img.style.objectFit = "contain";
+      });
+    }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", main, { once: true });
+  function run() {
+    document.querySelectorAll(".post_profile").forEach(processProfile);
+  }
+
+  /* Attendre le chargement complet afin que les scripts Forumactif et les
+     personnalisations des champs aient terminé leur initialisation.
+     Les passages différés sont bornés et ciblés : aucun observateur global. */
+  function schedulePasses() {
+    run();
+    [100, 400, 1000].forEach(delay => window.setTimeout(run, delay));
+  }
+
+  if (document.readyState === "complete") {
+    schedulePasses();
   } else {
-    main();
+    window.addEventListener("load", schedulePasses, { once: true });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", run, { once: true });
+    }
   }
 })();
