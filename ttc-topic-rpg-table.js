@@ -1,9 +1,28 @@
-/* TTC — Refonte du tableau RPG dans les profils des messages.
-   Préserve les données Forumactif ; ne touche qu'au rendu de #rpg-les-niveaux. */
+/* TTC — Tableau RPG des profils de message.
+   Les valeurs de statistiques restent natives ; XP et inventaire sont lus
+   dans la feuille publique /u…rpgsheet du membre concerné. */
 (function () {
   "use strict";
 
   const paneSelector = ".ttc-topic-page .post_profile .post_tab_content";
+  const memberRequests = new Map();
+
+  const xpFields = [
+    { key: "siege", label: "XP de Siège" },
+    { key: "pied", label: "XP Le combat à pied" },
+    { key: "monte", label: "XP Le combat monté" },
+    { key: "aerien", label: "XP Le combat aérien" },
+    { key: "infiltration", label: "XP L'infiltration" }
+  ];
+
+  function normalize(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("fr")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
 
   function removeAdjacentBreaks(node) {
     const previous = node.previousSibling;
@@ -22,6 +41,19 @@
       if (!/\/u\d+rpgsheet(?:[/?#]|$)/i.test(link.getAttribute("href") || "")) return;
       removeAdjacentBreaks(link);
       link.remove();
+    });
+  }
+
+  function removeCourseField(pane) {
+    pane.querySelectorAll(".user_field").forEach(function (field) {
+      const label = field.querySelector(".field_label, .field-label, .label");
+      const labelText = normalize(label ? label.textContent : "");
+      if (
+        field.classList.contains("field-la-course-au-cadeau") ||
+        labelText.startsWith("la course au cadeau")
+      ) {
+        field.remove();
+      }
     });
   }
 
@@ -47,8 +79,6 @@
     });
     if (firstCells.length < 2) return;
 
-    /* Les GIF vides de Forumactif ne portent aucune donnée : les libellés
-       textuels qui les accompagnent sont conservés. */
     table.querySelectorAll('img[src*="empty.gif"]').forEach(function (image) {
       image.remove();
     });
@@ -73,15 +103,211 @@
     });
   }
 
+  function getMemberPath(profile) {
+    const link = Array.from(profile.querySelectorAll("a[href]")).find(function (anchor) {
+      try {
+        const url = new URL(anchor.getAttribute("href"), window.location.href);
+        return url.origin === window.location.origin && /^\/u\d+\/?$/i.test(url.pathname);
+      } catch (error) {
+        return false;
+      }
+    });
+
+    if (!link) return "";
+    return new URL(link.getAttribute("href"), window.location.href).pathname.replace(/\/$/, "");
+  }
+
+  function parseRatio(container) {
+    if (!container) return null;
+
+    const images = Array.from(container.querySelectorAll('img[alt]'));
+    for (const image of images) {
+      const match = image.alt.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);
+      if (match) return { current: match[1], total: match[2] };
+    }
+
+    const text = container.textContent || "";
+    const match = text.match(/\(?\s*(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)\s*\)?/);
+    return match ? { current: match[1], total: match[2] } : null;
+  }
+
+  function extractXp(doc, field) {
+    const expected = normalize(field.label);
+    const candidates = Array.from(doc.querySelectorAll("fieldset, dl"))
+      .filter(function (element) {
+        return normalize(element.textContent).includes(expected);
+      })
+      .sort(function (a, b) {
+        return a.textContent.length - b.textContent.length;
+      });
+
+    for (const candidate of candidates) {
+      const ratio = parseRatio(candidate);
+      if (ratio) return ratio;
+    }
+
+    /* Repli sur le bloc de formulaire qui contient le libellé exact. */
+    const labels = Array.from(doc.querySelectorAll("span.gen, label, dt"))
+      .filter(function (element) {
+        return normalize(element.textContent).includes(expected);
+      });
+
+    for (const label of labels) {
+      const container = label.closest("fieldset, dl");
+      const ratio = parseRatio(container);
+      if (ratio) return ratio;
+    }
+
+    return null;
+  }
+
+  function readMemberSheet(memberPath) {
+    if (!memberPath) return Promise.resolve(null);
+    if (memberRequests.has(memberPath)) return memberRequests.get(memberPath);
+
+    const request = fetch(memberPath + "rpgsheet", { credentials: "same-origin" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Feuille RPG inaccessible (" + response.status + ")");
+        return response.text();
+      })
+      .then(function (html) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const inventoryField = doc.querySelector("#rpg-inventaire");
+        const inventory = inventoryField
+          ? String(inventoryField.value || inventoryField.textContent || "").trim()
+          : "";
+
+        const xp = {};
+        xpFields.forEach(function (field) {
+          xp[field.key] = extractXp(doc, field);
+        });
+
+        return { inventory: inventory, xp: xp };
+      })
+      .catch(function (error) {
+        console.warn("[TTC RPG] Impossible de lire la feuille de personnage :", memberPath, error);
+        return null;
+      });
+
+    memberRequests.set(memberPath, request);
+    return request;
+  }
+
+  function createGaugeRow(statRow, field, value) {
+    const row = document.createElement("tr");
+    row.className = "ttc-rpg-xp-row";
+
+    const cell = document.createElement("td");
+    cell.colSpan = 2;
+
+    const gauge = document.createElement("div");
+    gauge.className = "ttc-rpg-xp-gauge";
+
+    const meta = document.createElement("div");
+    meta.className = "ttc-rpg-xp-meta";
+
+    const label = document.createElement("span");
+    label.className = "ttc-rpg-xp-label";
+    label.textContent = "Expérience";
+
+    const amount = document.createElement("strong");
+    const available = Boolean(value);
+    const currentText = available ? value.current : "—";
+    const totalText = available ? value.total : "—";
+    amount.textContent = available ? currentText + " / " + totalText + " XP" : "XP indisponible";
+
+    const current = available ? Number(String(value.current).replace(",", ".")) : 0;
+    const total = available ? Number(String(value.total).replace(",", ".")) : 0;
+    const percent = total > 0 ? Math.max(0, Math.min(100, (current / total) * 100)) : 0;
+
+    const percentLabel = document.createElement("span");
+    percentLabel.className = "ttc-rpg-xp-percent";
+    percentLabel.textContent = Math.round(percent) + " %";
+
+    meta.append(label, amount, percentLabel);
+
+    const track = document.createElement("div");
+    track.className = "ttc-rpg-xp-track";
+    track.setAttribute("role", "progressbar");
+    track.setAttribute("aria-label", "Progression XP — " + statRow.cells[0].textContent.trim());
+    track.setAttribute("aria-valuemin", "0");
+    track.setAttribute("aria-valuemax", "100");
+    track.setAttribute("aria-valuenow", String(Math.round(percent)));
+
+    const fill = document.createElement("span");
+    fill.className = "ttc-rpg-xp-fill";
+    fill.style.width = percent + "%";
+    track.appendChild(fill);
+
+    gauge.append(meta, track);
+    cell.appendChild(gauge);
+    row.appendChild(cell);
+    return row;
+  }
+
+  function statKey(row) {
+    const label = normalize(row.cells[0] ? row.cells[0].textContent : "");
+    if (label.includes("siege")) return "siege";
+    if (label.includes("combat a pied")) return "pied";
+    if (label.includes("combat monte")) return "monte";
+    if (label.includes("combat aerien")) return "aerien";
+    if (label.includes("infiltration")) return "infiltration";
+    return "";
+  }
+
+  function addInventory(pane, text) {
+    if (pane.querySelector(".ttc-rpg-inventory")) return;
+
+    const block = document.createElement("section");
+    block.className = "ttc-rpg-inventory";
+    block.setAttribute("aria-label", "Inventaire du personnage");
+
+    const title = document.createElement("h3");
+    title.className = "ttc-rpg-inventory-title";
+    title.textContent = "Inventaire";
+
+    const content = document.createElement("div");
+    content.className = "ttc-rpg-inventory-content";
+    content.textContent = text || "Inventaire vide.";
+
+    block.append(title, content);
+    const table = pane.querySelector("table#rpg-les-niveaux");
+    if (table) table.insertAdjacentElement("afterend", block);
+  }
+
+  function enhanceRpgPane(pane, profile) {
+    const table = pane.querySelector("table#rpg-les-niveaux");
+    if (!table || table.dataset.ttcRpgEnhanced === "true") return;
+
+    const memberPath = getMemberPath(profile);
+    readMemberSheet(memberPath).then(function (data) {
+      if (!pane.isConnected || table.dataset.ttcRpgEnhanced === "true") return;
+
+      const rows = Array.from(table.rows).slice(1);
+      rows.forEach(function (row) {
+        const key = statKey(row);
+        const field = xpFields.find(function (item) { return item.key === key; });
+        if (!field) return;
+
+        const gaugeRow = createGaugeRow(row, field, data ? data.xp[key] : null);
+        row.insertAdjacentElement("afterend", gaugeRow);
+      });
+
+      addInventory(pane, data ? data.inventory : "");
+      table.dataset.ttcRpgEnhanced = "true";
+    });
+  }
+
   function transformPane(pane) {
     const table = pane.querySelector("table#rpg-les-niveaux");
     if (!table) return;
 
     pane.classList.add("ttc-rpg-pane");
     removeNativeSheetLink(pane);
+    removeCourseField(pane);
 
     const nativeTitle = Array.from(pane.querySelectorAll("span.gen")).find(function (span) {
-      return span.textContent.trim().replace(/\s*:\s*$/, "").toLocaleLowerCase() === "les niveaux";
+      return normalize(span.textContent.replace(/\s*:\s*$/, "")) === "les niveaux";
     });
 
     if (nativeTitle) {
@@ -95,6 +321,15 @@
     }
 
     transformTable(table);
+    enhanceRpgPane(pane, pane.closest(".post_profile"));
+
+    if (!pane.dataset.ttcCourseObserver) {
+      const observer = new MutationObserver(function () {
+        removeCourseField(pane);
+      });
+      observer.observe(pane, { childList: true, subtree: true });
+      pane.dataset.ttcCourseObserver = "true";
+    }
   }
 
   function initialise() {
