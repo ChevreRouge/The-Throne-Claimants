@@ -1,0 +1,20 @@
+/* TTC — Finitions du rang et de l’avatar dans les profils des messages.
+   Limité aux colonnes de profil des pages sujet, dans les deux thèmes. */
+
+/* Le rang conserve son fond/couleur Forumactif, mais tient sur une seule ligne.
+   Les titres trop longs sont tronqués sans élargir la colonne du profil. */
+#main-content .ttc-topic-page .post_profile .post_rank {
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  vertical-align: middle;
+}
+
+/* Filet doré intégré à la fenêtre existante : dimensions et cadrage inchangés. */
+#main-content .ttc-topic-page .post_profile .post_avatar {
+  box-sizing: border-box !important;
+  border: 1px solid #D8B563 !important;
+}
