@@ -117,8 +117,7 @@ Ne pas fournir uniquement des liens vers des CSS externes si l'utilisateur doit 
 
 10. MISE À JOUR DU CAHIER DES CHARGES
 Toute règle nouvelle ou précision durable demandée par l'utilisateur doit être intégrée à ce document avant ou en même temps que la prochaine intervention de code.
-Après toute mise à jour, relire le document complet pour vérifier sa cohérence.
-Ce cahier des charges est un garde-fou de processus ; il réduit les risques mais ne remplace ni les tests réels ni le jugement technique.
+Après toute mise à jour, relire le document complet pour vérifier sa cohérence.Ce cahier des charges est un garde-fou de processus ; il réduit les risques mais ne remplace ni les tests réels ni le jugement technique.
 
 
 3.2. ORGANISATION DU CSS — PROTECTION DU CSS PRINCIPAL
@@ -237,8 +236,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 19. FINITIONS DES CHAMPS DE LA PAGE DE RÉDACTION
 - Le champ « Modifier le titre du sujet » (#modif_topic_title) reprend le même fond que les contrôles du dé et du nombre de lancers : #330000 en thème sombre et #ecc9ff en thème clair.
 - Le texte du champ reste blanc en thème sombre et utilise var(--textColor) en thème clair.
-- En thème clair uniquement, le signe « + » qui ajoute un dé (#dice_to_del a) est noir.
-- En thème clair uniquement, le select du formulaire name="jumpbox" reçoit un cadre fin de 1px reprenant var(--accent1), couleur de fond des boutons « Prévisualiser » et « Envoyer ».
+- En thème clair uniquement, le signe « + » qui ajoute un dé (#dice_to_del a) est noir.- En thème clair uniquement, le select du formulaire name="jumpbox" reçoit un cadre fin de 1px reprenant var(--accent1), couleur de fond des boutons « Prévisualiser » et « Envoyer ».
 - Ces ajustements sont limités à la page de rédaction et ne doivent pas affecter les autres formulaires ou les contrôles de la page des sujets publiés.
 
 20. CENTRAGE DE LA REVUE DU SUJET SOUS L'ÉDITEUR
@@ -357,7 +355,6 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - L'ombre est appliquée aux pseudo-éléments qui affichent les SVG, sans modifier les fichiers images, leur couleur, leur taille, leur position, les animations ni les états natifs du bouton.
 - Valeur de référence : drop-shadow(0 1px 2px rgba(0, 0, 0, .38)).
 - Ne pas étendre cette ombre aux autres boutons, aux textes, ni aux autres icônes du forum.
-
 34. COULEUR DES BOUTONS DE GESTION DE LA PAGE D'ACCUEIL — THÈME CLAIR
 - Les liens natifs « Tout marquer comme lu » (href contenant `mark=forums`) et « Supprimer les cookies du forum » (href contenant `mode=delete_cookies`) sont affichés comme les boutons d'administration de référence : fond violet `#bb57e6`, texte conservé selon la palette.
 - Cette correction concerne uniquement l'état normal de ces deux boutons sur la page d'accueil et uniquement le thème clair.
@@ -447,10 +444,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 43. DÉPLACEMENT DU CHAMP « MOI » SOUS LES ONGLETS DU PROFIL — THÈME SOMBRE
 - Le template viewtopic_body fournit un conteneur dédié .post_moi comme frère direct de .post_tabs dans chaque .post_profile. Ce conteneur est placé immédiatement après le cadre des onglets et avant le <br> natif puis la rangée .post_contact.
-- Le script « Champs de profil.js » est l'unique mécanisme de déplacement : il identifie le champ par son libellé (« Moi »), lui attribue la classe .field-moi et le déplace directement vers .post_moi dans le même message. Il prend en charge les libellés Forumactif .label et .field_label.
-- Le déplacement est effectué par l'unique script « Champs de profil.js ». Comme Forumactif et ses personnalisations peuvent initialiser les champs après le DOM initial, le script effectue un passage au chargement complet puis trois vérifications différées et bornées (100, 400 et 1000 ms). Chaque passage est strictement limité aux .post_profile et au champ libellé « Moi » ; aucun MutationObserver global ni surveillance permanente n'est utilisé.
-- Le champ contenant l'image/GIF ne doit jamais rester dans .post_userinfo ou .post_tabs après l'exécution du script. Il doit être un descendant de .post_profile > .post_moi, et rester avant .post_contact dans l'ordre du DOM.
+- Le script « Champs de profil.js » identifie le champ par son libellé (« Moi »), lui attribue la classe .field-moi et le déplace directement vers .post_moi dans le même message. Il prend en charge les libellés Forumactif .label et .field_label.
+- Le script observe uniquement le sous-arbre de chaque .post_profile. Si un autre script Forumactif replace ensuite le champ « Moi » dans .post_userinfo ou .post_tabs, il le remet dans .post_moi. L'observateur est local à chaque profil et ne surveille pas le document entier.
+- Le champ contenant l'image/GIF doit être un descendant direct de .post_profile > .post_moi, et rester avant .post_contact dans l'ordre du DOM.
 - Ne pas modifier le contenu de l'image/GIF ni sa source. Masquer uniquement le libellé « Moi » et le séparateur, afin de ne laisser visible que le média.
-- Le bloc média est centré, fait 200px de large au maximum (et ne dépasse jamais la largeur du cadre des onglets), avec une hauteur fixe de 125px. L'image/GIF conserve ses proportions, est contenue dans cette zone avec object-fit: contain et ne déborde jamais.
+- La contrainte de taille de l'image/GIF s'applique dès que le champ est identifié, même s'il n'a pas encore été déplacé : largeur de 200px au maximum (sans dépasser la largeur disponible), hauteur de 125px, object-fit: contain et object-position: center. L'image ne doit jamais reprendre sa taille native.
+- Le bloc média est centré, fait 200px de large au maximum (et ne dépasse jamais la largeur du cadre des onglets), avec une hauteur fixe de 125px.
 - Conserver 10px entre le cadre des onglets et le bloc média, puis 10px entre le bloc média et les boutons de contact. Conserver les 7px entre les boutons et les 10px de padding inférieur du profil.
 - Le déplacement et les règles visuelles sont limités aux profils des messages des sujets en thème sombre. Ne pas modifier les champs des pages de profil, le contenu des onglets, les boutons IG/IRL/RPG/★ ou les destinations MP/Fiche/Journal.
