@@ -2024,6 +2024,12 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page > .post_row {
   box-sizing: border-box !important;
 }
 
+/* Le coin supérieur gauche du cadre de chaque message est droit ;
+   les trois autres coins conservent leur arrondi. */
+html[data-color-scheme="dark"] #main-content .ttc-topic-page > .post_row {
+  border-top-left-radius: 0 !important;
+}
+
 /* Les liens natifs de contact restent fonctionnels ; seule leur présentation change. */
 html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post_contact {
   display: flex !important;
