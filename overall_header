@@ -350,7 +350,12 @@
 
           var smileys = block.querySelectorAll("img");
           Array.prototype.forEach.call(smileys, function (smiley, index) {
-            if ((index + 1) % 7 === 0 && index < smileys.length - 1) {
+            var smileyNumber = index + 1;
+            var isBreakPoint = smileyNumber <= 35
+              ? smileyNumber % 7 === 0
+              : (smileyNumber - 35) % 6 === 0;
+
+            if (isBreakPoint && index < smileys.length - 1) {
               var lineBreak = doc.createElement("br");
               lineBreak.className = "ttc-smiley-row-break";
               smiley.parentNode.insertBefore(lineBreak, smiley.nextSibling);
