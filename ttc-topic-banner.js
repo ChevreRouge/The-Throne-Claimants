@@ -184,20 +184,23 @@
     }
 
     function fitTitle() {
-      /* La taille normale est toujours essayée en premier : le titre peut
-         occuper deux lignes avant toute réduction typographique. */
-      title.style.fontSize = "";
+      /* Repartir de la taille CSS normale à chaque recalcul : un titre court
+         ne conserve jamais une réduction appliquée à une largeur précédente. */
+      title.style.removeProperty("font-size");
       var size = parseFloat(window.getComputedStyle(title).fontSize) || 48;
-      var minimum = 14;
       var lineCount = getTitleLineCount();
 
-      /* Réduire uniquement si le titre dépasse réellement deux lignes. */
-      while (lineCount > 2 && size > minimum) {
-        size -= 1;
-        title.style.fontSize = size + "px";
+      /* Deux lignes maximum, sans exception : la police diminue par demi-pixel
+         jusqu'à ce que le texte complet tienne. setProperty(..., important)
+         est nécessaire car la règle CSS de la police est elle-même !important. */
+      while (lineCount > 2 && size > 6) {
+        size = Math.max(6, size - 0.5);
+        title.style.setProperty("font-size", size + "px", "important");
         lineCount = getTitleLineCount();
       }
 
+      /* La classe ne sert qu'à adapter la hauteur du bandeau et le centrage
+         des décorations ; le nombre de lignes est déjà limité à deux. */
       banner.classList.toggle("ttc-topic-banner--multiline", lineCount > 1);
     }
 
