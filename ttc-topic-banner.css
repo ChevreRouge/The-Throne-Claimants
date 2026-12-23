@@ -22,18 +22,8 @@
   display: none !important;
 }
 
-:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-participants-source {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page.ttc-topic-banner-ready .ttc-topic-participants-source {
+  display: none !important;
 }
 
 :root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-banner,
