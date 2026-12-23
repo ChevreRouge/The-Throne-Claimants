@@ -555,3 +555,11 @@
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
   transform: translate(-50%, 2px);
 }
+
+/* TTC — Recentrage horizontal commun des trois éléments décoratifs.
+   Le décalage s'applique aux titres sur une ou deux lignes. */
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner__crown,
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner__ornament-bottom,
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-participants-trigger {
+  translate: -2px 0;
+}
