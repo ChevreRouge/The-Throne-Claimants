@@ -1,6 +1,7 @@
 /**
  * Champs de profil des messages — Forumactif
- * Identifie les champs et déplace « Moi » sous les onglets du profil.
+ * Déplace « Moi » sous les onglets et conserve ses dimensions même
+ * si un autre script Forumactif réorganise ensuite les champs.
  */
 (function () {
   "use strict";
@@ -13,11 +14,9 @@
   }
 
   function processProfile(profile) {
-    const target = profile.querySelector(":scope > .post_moi");
+    const target = profile.querySelector(".post_moi");
     if (!target) return;
 
-    /* Le champ peut avoir été initialement rendu dans .post_userinfo,
-       ou déplacé par un autre script de profil avant notre passage. */
     profile.querySelectorAll(".user_field").forEach(field => {
       const label = field.querySelector(".field_label, .label");
       if (!label) return;
@@ -26,50 +25,48 @@
       const slug = slugify(name);
       field.classList.add("field-" + slug);
 
-      if (slug === "moi" && field.parentElement !== target) {
-        target.appendChild(field);
+      /* La contrainte de taille est appliquée même avant le déplacement :
+         un échec temporaire du ciblage ne doit jamais réagrandir l'image. */
+      if (slug === "moi") {
+        field.querySelectorAll("img").forEach(img => {
+          img.style.setProperty("width", "200px", "important");
+          img.style.setProperty("max-width", "100%", "important");
+          img.style.setProperty("height", "125px", "important");
+          img.style.setProperty("max-height", "125px", "important");
+          img.style.setProperty("object-fit", "contain", "important");
+          img.style.setProperty("object-position", "center", "important");
+        });
+
+        if (field.parentElement !== target) target.appendChild(field);
       }
 
       label.textContent = name + ": ";
       label.style.fontWeight = "bold";
       label.style.fontSize = "13px";
-
       field.querySelectorAll(".field_content").forEach(content => {
         content.style.fontSize = "13px";
       });
     });
-
-    /* Ne marquer comme traité qu'une fois le champ effectivement déplacé. */
-    const moi = target.querySelector(".user_field.field-moi");
-    if (moi) {
-      moi.querySelectorAll("img").forEach(img => {
-        img.style.width = "100%";
-        img.style.maxWidth = "100%";
-        img.style.height = "125px";
-        img.style.maxHeight = "125px";
-        img.style.objectFit = "contain";
-      });
-    }
   }
 
-  function run() {
-    document.querySelectorAll(".post_profile").forEach(processProfile);
+  function init() {
+    document.querySelectorAll(".post_profile").forEach(profile => {
+      processProfile(profile);
+
+      /* Observation limitée à chaque colonne de profil : si un script
+         Forumactif replace « Moi » dans les onglets, on le remet dans
+         son conteneur dédié. Le test du parent évite toute boucle. */
+      if (profile.dataset.ttcMoiObserver === "1") return;
+      profile.dataset.ttcMoiObserver = "1";
+
+      const observer = new MutationObserver(() => processProfile(profile));
+      observer.observe(profile, { childList: true, subtree: true });
+    });
   }
 
-  /* Attendre le chargement complet afin que les scripts Forumactif et les
-     personnalisations des champs aient terminé leur initialisation.
-     Les passages différés sont bornés et ciblés : aucun observateur global. */
-  function schedulePasses() {
-    run();
-    [100, 400, 1000].forEach(delay => window.setTimeout(run, delay));
-  }
-
-  if (document.readyState === "complete") {
-    schedulePasses();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {
-    window.addEventListener("load", schedulePasses, { once: true });
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", run, { once: true });
-    }
+    init();
   }
 })();
