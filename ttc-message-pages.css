@@ -2222,7 +2222,7 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
   padding-right: 44px !important;
   padding-left: 0 !important;
   overflow: hidden !important;
-  text-align: center !important;
+  text-align: right !important;
   transition: padding-right .24s cubic-bezier(.2,.7,.25,1) !important;
   box-sizing: border-box !important;
 }
@@ -2232,7 +2232,7 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
   width: 100% !important;
   max-width: 100% !important;
   overflow: hidden !important;
-  text-align: center !important;
+  text-align: right !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
 }
