@@ -481,3 +481,52 @@
 
 
 /* TTC — Finitions de la première phase du bandeau de sujet. */
+
+/* Titre sur deux lignes : le bandeau grandit, les ornements latéraux
+   se centrent sur la hauteur complète du titre et le filet inférieur descend. */
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner.ttc-topic-banner--multiline {
+  aspect-ratio: auto;
+  min-height: 210px;
+}
+
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__crown {
+  top: -27%;
+}
+
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__title-row {
+  top: 16%;
+  height: 62%;
+  align-items: center;
+}
+
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__title {
+  flex: 0 1 70%;
+  max-width: 70%;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  line-height: 1.04 !important;
+}
+
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__diamond {
+  transform: none;
+}
+
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
+  top: 72%;
+}
+
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
+  top: 82%;
+}
+
+/* Sur petit écran, conserver le même centrage vertical des décorations. */
+@media (max-width: 560px) {
+  :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
+    top: 72%;
+  }
+
+  :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
+    top: 82%;
+  }
+}
