@@ -108,8 +108,8 @@
         </div>
         <!-- Fin du bandeau titre/date -->
 <!-- Colonne de profil -->
-        <div class="post_profile" id="profile{postrow.displayed.U_POST_ID}">
-            <img class="ttc-post-dragon-scales" src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0e066193f9d6e27c2d51c873d6635c4e81482da8/ttc-post-dragon-scales.webp" alt="" aria-hidden="true">
+        <div class="post_profile" id="profile{postrow.displayed.U_POST_ID}" style="position:relative !important;">
+            <img class="ttc-post-dragon-scales" src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0e066193f9d6e27c2d51c873d6635c4e81482da8/ttc-post-dragon-scales.webp" alt="" aria-hidden="true" style="position:absolute !important; z-index:20 !important; top:0 !important; left:0 !important; display:block !important; width:100% !important; height:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; border:0 !important; opacity:1 !important; visibility:visible !important; pointer-events:none !important; user-select:none !important;">
 
             <div class="post-identity">
                 <div class="post-identity__name">
