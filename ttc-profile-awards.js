@@ -87,6 +87,13 @@
   }
 
   function init() {
+    /* Le script natif des récompenses clone aussi l'infobulle sur mouseover
+       et l'ajoute à body. On neutralise uniquement ses deux événements
+       jQuery sur les médaillons de l'onglet ★ de la page sujet. */
+    if (window.jQuery) {
+      window.jQuery(selector).off("mouseover mouseout");
+    }
+
     document.querySelectorAll(selector).forEach(function (award) {
       if (award.dataset.ttcAwardTooltipReady === "1") return;
       award.dataset.ttcAwardTooltipReady = "1";
