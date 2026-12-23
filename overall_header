@@ -343,7 +343,7 @@
           });
 
           Array.prototype.forEach.call(block.childNodes, function (node) {
-            if (node.nodeType === 3 && /^[\\s\\u00a0]*$/.test(node.nodeValue)) {
+            if (node.nodeType === 3 && /^[\s\u00a0]*$/.test(node.nodeValue)) {
               node.remove();
             }
           });
