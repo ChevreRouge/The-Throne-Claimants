@@ -514,21 +514,29 @@
   transform: translateY(5px);
 }
 
+/* Les deux éléments inférieurs sont ancrés au bas du cadre :
+   leurs marges restent constantes même si la hauteur du bandeau évolue. */
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
-  top: 75%;
+  top: auto;
+  bottom: 23%;
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
-  top: 84%;
+  top: auto;
+  bottom: 7%;
+  max-height: 30px;
 }
 
-/* Sur petit écran, conserver le même centrage vertical des décorations. */
+/* Sur petit écran, conserver une marge de sécurité sous les avatars. */
 @media (max-width: 560px) {
   :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
-    top: 72%;
+    top: auto;
+    bottom: 22%;
   }
 
   :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
-    top: 82%;
+    top: auto;
+    bottom: 7%;
+    max-height: 24px;
   }
 }
