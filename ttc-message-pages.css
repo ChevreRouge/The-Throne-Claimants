@@ -2446,3 +2446,171 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_details {
     inset 0 -1px 0 rgba(0, 0, 0, .72),
     0 2px 7px rgba(0, 0, 0, .28) !important;
 }
+
+
+/* =========================================================
+   TTC — PAGE SUJET : déclinaison thème clair
+   Géométrie identique au thème sombre ; palette de la page principale :
+   surfaces mauves claires, accents verts, traits et finitions bronze.
+========================================================= */
+html[data-color-scheme="light"] #main-content .ttc-topic-page > .post_row {
+  border: 1px solid #A87945 !important;
+  border-radius: 5px !important;
+  border-top-left-radius: 0 !important;
+  box-sizing: border-box !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a,
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a:link,
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a:visited {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  min-width: 36px !important;
+  min-height: 29px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 4px 9px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #A87945 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #F3E5FA 0%, #E1BBF2 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 4px rgba(49,43,54,.12) !important;
+  color: #66503A !important;
+  -webkit-text-fill-color: #66503A !important;
+  font-family: var(--font, "Crimson Text"), serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.72) !important;
+  vertical-align: middle !important;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease, color .2s ease !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a img {
+  display: none !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a:hover,
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a:focus-visible {
+  border-color: #66875C !important;
+  background: linear-gradient(180deg, #D9EAD2 0%, #98C189 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.82), 0 3px 7px rgba(49,43,54,.16) !important;
+  color: #263A27 !important;
+  -webkit-text-fill-color: #263A27 !important;
+  transform: translateY(-1px) !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a:focus-visible {
+  outline: 2px solid #A87945 !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 700px) {
+  html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a,
+  html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a:link,
+  html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a:visited {
+    min-width: 32px !important;
+    min-height: 27px !important;
+    padding: 4px 7px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a {
+    transition: none !important;
+  }
+  html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a:hover,
+  html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_contact a:focus-visible {
+    transform: none !important;
+  }
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > br:has(+ .post_contact) {
+  display: none !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_contact {
+  margin-top: 10px !important;
+  margin-bottom: 0 !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 200px !important;
+  max-width: 100% !important;
+  height: 125px !important;
+  margin: 10px auto 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi .user_field,
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi .field_content {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi .field_label,
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi .label,
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi .field_separator {
+  display: none !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi .field_content a,
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi .field_content a:link,
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi .field_content a:visited {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi img {
+  display: block !important;
+  flex: 0 1 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 125px !important;
+  max-height: 125px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+  border: 1px solid #A87945 !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.62), 0 1px 4px rgba(49,43,54,.14) !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile > .post_moi:not(:has(img)) {
+  display: none !important;
+}
+
+/* Bandeau titre/date et Like : métal doux mauve, avec reflet bronze discret. */
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_details {
+  background:
+    linear-gradient(112deg, transparent 0%, rgba(255,255,255,.10) 17%, rgba(255,255,255,.52) 33%, rgba(168,121,69,.08) 49%, transparent 67%),
+    linear-gradient(180deg, #F3E5FA 0%, #E7D5EF 23%, #DCC7E6 54%, #E6D3EF 78%, #CDB4D7 100%) !important;
+  background-color: #E7D5EF !important;
+  border: 1px solid rgba(168,121,69,.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86), inset 0 -1px 0 rgba(102,72,48,.12), 0 2px 7px rgba(49,43,54,.10) !important;
+}
+
+/* Avatar : le même filet que le cadre des messages, décliné en bronze. */
+html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_avatar {
+  border-color: #A87945 !important;
+}
