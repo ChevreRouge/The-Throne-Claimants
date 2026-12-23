@@ -135,7 +135,7 @@ new Wombat({
   </script>
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@93468d328c8d1fceb6f7d5d81d31c4570b0648e4/ttc-topic-rank-fit.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@33780160732381701d310f177d5b77f714b09d96/ttc-topic-rpg-table.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e9c1d614b479fabc2357bc6677297fc461f9faf2/ttc-profile-awards.js"></script>
+<!-- Le survol des récompenses utilise le mécanisme natif de CSS principal. -->
   
 
 <!-- SWITCHEROO plugin : https://blankthemerpg.forumactif.com/t36-switcheroo -->
