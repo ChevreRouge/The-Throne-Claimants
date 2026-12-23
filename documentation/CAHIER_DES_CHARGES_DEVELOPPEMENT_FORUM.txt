@@ -446,7 +446,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 43. DÉPLACEMENT DU CHAMP « MOI » SOUS LES ONGLETS DU PROFIL — THÈME SOMBRE
 - Le template viewtopic_body fournit un conteneur dédié .post_moi comme frère direct de .post_tabs dans chaque .post_profile. Ce conteneur est placé immédiatement après le cadre des onglets et avant le <br> natif puis la rangée .post_contact.
-- Le script « Champs de profil.js » identifie le champ par son libellé (« Moi »), lui attribue la classe .field-moi et le déplace directement vers .post_moi dans le même message. Il prend en charge les libellés Forumactif .label et .field_label.
+- Le script « Champs de profil.js » identifie le champ par son libellé (« Moi ») ou, lorsque Forumactif renvoie un libellé vide affiché sous la forme « : », par la présence d'une image dans .field_content. Ce second cas correspond au champ « Moi » configuré sans texte de libellé ; ne pas assimiler les autres champs sans image à ce champ. Le script attribue .field-moi et déplace le champ directement vers .post_moi dans le même message. Il prend en charge les libellés Forumactif .label et .field_label.
 - Le script observe uniquement le sous-arbre de chaque .post_profile. Si un autre script Forumactif replace ensuite le champ « Moi » dans .post_userinfo ou .post_tabs, il le remet dans .post_moi. L'observateur est local à chaque profil et ne surveille pas le document entier.
 - Le champ contenant l'image/GIF doit être un descendant direct de .post_profile > .post_moi, et rester avant .post_contact dans l'ordre du DOM.
 - Ne pas modifier le contenu de l'image/GIF ni sa source. Masquer uniquement le libellé « Moi » et le séparateur, afin de ne laisser visible que le média.
