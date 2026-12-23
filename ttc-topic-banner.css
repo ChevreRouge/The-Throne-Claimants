@@ -117,7 +117,7 @@
   line-height: 1 !important;
   letter-spacing: .01em;
   text-align: center !important;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, .58);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .58) !important;
   white-space: nowrap;
   text-overflow: clip;
 }
