@@ -17,8 +17,8 @@
     field.querySelectorAll(".field_content img").forEach(img => {
       img.style.setProperty("display", "block", "important");
       img.style.setProperty("width", "200px", "important");
+      img.style.setProperty("height", "auto", "important");
       img.style.setProperty("max-width", "100%", "important");
-      img.style.setProperty("height", "125px", "important");
       img.style.setProperty("max-height", "125px", "important");
       img.style.setProperty("margin", "0 auto", "important");
       img.style.setProperty("object-fit", "contain", "important");
