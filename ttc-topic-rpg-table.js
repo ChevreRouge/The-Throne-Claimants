@@ -57,6 +57,17 @@
     });
   }
 
+  function removeNativeInventory(pane) {
+    const inventoryField = pane.querySelector("#rpg-inventaire");
+    if (!inventoryField) return;
+
+    const wrapper = inventoryField.closest("dl, fieldset, .user_field") || inventoryField.parentElement;
+    if (!wrapper || wrapper === pane) return;
+
+    removeAdjacentBreaks(wrapper);
+    wrapper.remove();
+  }
+
   function promoteHeaderCell(cell, label) {
     const header = document.createElement("th");
     Array.from(cell.attributes).forEach(function (attribute) {
@@ -313,6 +324,7 @@
 
     pane.classList.add("ttc-rpg-pane");
     removeNativeSheetLink(pane);
+    removeNativeInventory(pane);
     removeCourseField(pane);
 
     const nativeTitle = Array.from(pane.querySelectorAll("span.gen")).find(function (span) {
@@ -334,6 +346,7 @@
 
     if (!pane.dataset.ttcCourseObserver) {
       const observer = new MutationObserver(function () {
+        removeNativeInventory(pane);
         removeCourseField(pane);
       });
       observer.observe(pane, { childList: true, subtree: true });
