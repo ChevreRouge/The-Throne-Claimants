@@ -1,7 +1,7 @@
 /**
  * Champs de profil des messages — Forumactif
- * Déplace « Moi » sous les onglets et conserve ses dimensions même
- * si un autre script Forumactif réorganise ensuite les champs.
+ * Déplace « Moi » sous les onglets et limite les images des autres champs
+ * à la même fenêtre de 200 × 125px, sans les déplacer.
  */
 (function () {
   "use strict";
@@ -13,11 +13,29 @@
       .replace(/^-|-$/g, "");
   }
 
+  function fitFieldImages(field) {
+    field.querySelectorAll(".field_content img").forEach(img => {
+      img.style.setProperty("display", "block", "important");
+      img.style.setProperty("width", "200px", "important");
+      img.style.setProperty("max-width", "100%", "important");
+      img.style.setProperty("height", "125px", "important");
+      img.style.setProperty("max-height", "125px", "important");
+      img.style.setProperty("margin", "0 auto", "important");
+      img.style.setProperty("object-fit", "contain", "important");
+      img.style.setProperty("object-position", "center", "important");
+    });
+  }
+
   function processProfile(profile) {
     const target = profile.querySelector(".post_moi");
     if (!target) return;
 
     profile.querySelectorAll(".user_field").forEach(field => {
+      /* Appliqué à tous les champs, sans dépendre de leur libellé :
+         les GIF/images des onglets gardent leur place mais ne dépassent
+         jamais la fenêtre utilisée par le champ « Moi ». */
+      fitFieldImages(field);
+
       const label = field.querySelector(".field_label, .label");
       if (!label) return;
 
@@ -30,21 +48,8 @@
       if (isMoi) {
         field.classList.add("field-moi");
 
-        /* Forumactif renvoie parfois le champ « Moi » sans libellé :
-           son <span> ne contient alors que « : ». Dans ce cas, l'image
-           présente dans .field_content permet de l'identifier sans
-           confondre les autres champs textuels non libellés. */
-        field.querySelectorAll(".field_content img").forEach(img => {
-          img.style.setProperty("display", "block", "important");
-          img.style.setProperty("width", "200px", "important");
-          img.style.setProperty("max-width", "100%", "important");
-          img.style.setProperty("height", "125px", "important");
-          img.style.setProperty("max-height", "125px", "important");
-          img.style.setProperty("margin", "0 auto", "important");
-          img.style.setProperty("object-fit", "contain", "important");
-          img.style.setProperty("object-position", "center", "important");
-        });
-
+        /* Le champ « Moi » conserve son déplacement dédié ; son image
+           a déjà reçu les mêmes dimensions que les autres médias. */
         if (field.parentElement !== target) target.appendChild(field);
         return;
       }
@@ -64,9 +69,9 @@
     document.querySelectorAll(".post_profile").forEach(profile => {
       processProfile(profile);
 
-      /* Observation limitée à chaque colonne de profil : si un script
-         Forumactif replace « Moi » dans les onglets, on le remet dans
-         son conteneur dédié. Le test du parent évite toute boucle. */
+      /* Observation limitée à chaque colonne de profil : si Forumactif
+         redistribue les champs dans les onglets ou replace « Moi », le
+         dimensionnement est réappliqué sans déplacer les autres champs. */
       if (profile.dataset.ttcMoiObserver === "1") return;
       profile.dataset.ttcMoiObserver = "1";
 
