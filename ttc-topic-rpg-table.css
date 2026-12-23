@@ -33,8 +33,7 @@
   border-collapse: separate !important;
   border-spacing: 0 !important;
   margin: 0 !important;
-  --ttc-rpg-table-surface: color-mix(in srgb, var(--bg1) 82%, var(--bg2) 18%);
-  background: var(--ttc-rpg-table-surface) !important;
+  background: var(--bg2) !important;
   color: var(--textColor) !important;
   font-size: 11px;
   line-height: 1.3;
@@ -85,11 +84,11 @@
 }
 
 #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats td {
-  background: var(--ttc-rpg-table-surface) !important;
+  background: var(--bg2) !important;
 }
 
 #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats tbody tr:nth-child(even) td {
-  background: var(--ttc-rpg-table-surface) !important;
+  background: var(--bg2) !important;
 }
 
 #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats .ttc-rpg-stat-name {
@@ -116,7 +115,7 @@
   width: 100% !important;
   padding: 4px 8px 8px !important;
   border-right: 0 !important;
-  background: var(--ttc-rpg-table-surface) !important;
+  background: var(--bg2) !important;
 }
 
 #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats .ttc-rpg-head-cell {
@@ -254,4 +253,15 @@
     width: 200px;
     max-width: 100%;
   }
+}
+
+/* Contraste de surface : le tableau RPG doit être plus clair que le fond
+   extérieur de l'onglet. Ciblage par ID natif pour couvrir toutes les cellules,
+   y compris les lignes XP ajoutées par le script. */
+#main-content .ttc-topic-page .post_profile table#rpg-les-niveaux {
+  background: var(--bg2) !important;
+}
+
+#main-content .ttc-topic-page .post_profile table#rpg-les-niveaux tbody td {
+  background: var(--bg2) !important;
 }
