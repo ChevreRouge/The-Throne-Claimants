@@ -103,7 +103,7 @@
   pointer-events: none;
   /* La rangée entière remonte de 10px ; ce décalage compense 3px
      pour que les losanges ne remontent que de 7px au total. */
-  transform: translateY(3px);
+  transform: translateY(5px);
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__ornament {
@@ -127,26 +127,38 @@
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden;
-  color: #ADC8F0 !important;
-  -webkit-text-fill-color: #ADC8F0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
   background: none !important;
-  background-image: none !important;
-  background-clip: border-box !important;
-  -webkit-background-clip: border-box !important;
+  background-image: linear-gradient(
+    180deg,
+    #EAF4FF 0%,
+    #ADC8F0 18%,
+    #F7FBFF 34%,
+    #6E91C5 52%,
+    #D4E4FA 68%,
+    #5879A8 84%,
+    #E4F0FF 100%
+  ) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
   font-family: var(--titlefont, "Manufacturing Consent"), serif !important;
   font-size: clamp(17px, 5.1vw, 48px) !important;
   font-weight: 400 !important;
   line-height: 1 !important;
   letter-spacing: .01em;
   text-align: center !important;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, .58) !important;
+  text-shadow:
+    0 1px 0 rgba(8, 24, 48, .62),
+    0 -1px 0 rgba(255, 255, 255, .48),
+    0 0 8px rgba(173, 200, 240, .32) !important;
   white-space: nowrap;
   text-overflow: clip;
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__ornament-bottom {
   position: absolute;
-  top: calc(65.5% - 5px);
+  top: calc(65.5% - 13px);
   z-index: 2;
   left: 50%;
   display: block;
@@ -208,7 +220,7 @@
   height: clamp(18px, 3.15vw, 30px);
   margin-left: -6px;
   overflow: hidden;
-  border: 2px solid #8E5C64;
+  border: 2px solid #ADC8F0;
   border-radius: 50%;
   background: #2A0B12;
   box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
@@ -357,7 +369,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border: 2px solid #A76D76;
+  border: 2px solid #ADC8F0;
   border-radius: 50%;
   background: #2B0D14;
   color: #F2D8DA;
@@ -418,11 +430,11 @@
 
 @media (max-width: 560px) {
   :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__ornament-bottom {
-    top: calc(61% - 4px);
+    top: calc(61% - 12px);
   }
 
   :root[data-color-scheme="dark"] #main-content .ttc-topic-participants-trigger {
-    top: calc(76% - 7px);
+    top: calc(76% - 13px);
     gap: 5px;
   }
 
@@ -466,3 +478,6 @@
     transition: none !important;
   }
 }
+
+
+/* TTC — Finitions de la première phase du bandeau de sujet. */
