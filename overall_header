@@ -309,6 +309,13 @@
               "scrollbar-color: #152332 transparent !important;" +
               "scrollbar-width: thin !important;" +
             "}" +
+            ".smiley-element {" +
+              "text-align: center !important;" +
+            "}" +
+            "#smilies_categ select {" +
+              "color: #fff !important;" +
+              "color-scheme: dark !important;" +
+            "}" +
             "html::-webkit-scrollbar, body::-webkit-scrollbar { width: 8px; }" +
             "html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: transparent !important; }" +
             "html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {" +
