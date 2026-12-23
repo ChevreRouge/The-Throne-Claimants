@@ -2171,6 +2171,20 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
   display: none !important;
 }
 
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi .field_content a,
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi .field_content a:link,
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi .field_content a:visited {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
 html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi img {
   display: block !important;
   flex: 0 1 auto !important;
