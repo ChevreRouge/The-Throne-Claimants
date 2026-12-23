@@ -102,7 +102,7 @@ champ.querySelectorAll("img").forEach((img) => {
 
       var moiField = Array.from(source.querySelectorAll(".user_field")).find(function (field) {
         var label = field.querySelector(".field_label, .label");
-        return label && label.textContent.replace(/\\s+/g, " ").trim().replace(/\\s*:\\s*$/, "").toLocaleLowerCase("fr") === "moi";
+        return label && label.textContent.replace(":", "").trim().toLocaleLowerCase("fr") === "moi";
       });
 
       if (!moiField) return;
