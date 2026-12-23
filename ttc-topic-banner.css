@@ -414,7 +414,7 @@
 
 :root[data-color-scheme="dark"] .ttc-topic-participant-link {
   min-width: 0;
-  color: #F4E7E8;
+  color: #F4F1FA;
   font-family: var(--font, "Crimson Text"), serif;
   font-size: 16px;
   font-weight: 600;
