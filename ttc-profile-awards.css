@@ -70,3 +70,16 @@
   white-space: normal !important;
   overflow-wrap: anywhere;
 }
+
+/* Supprime le petit carré/flèche décoratif éventuel accroché à l'infobulle.
+   La fenêtre conserve son fond, son contour et son contenu. */
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award .award_tooltiptext::before,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award .award_tooltiptext::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
