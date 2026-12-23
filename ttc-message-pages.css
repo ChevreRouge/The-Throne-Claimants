@@ -2293,3 +2293,63 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   TTC — PAGE DE RÉDACTION : bloc des émojis
+   Le panneau gauche suit la hauteur réelle de l'éditeur sur desktop.
+   Le fond rouge et la scrollbar bleu nuit sont communs aux deux thèmes.
+========================================================= */
+#postingbox .message-edition #smiley-box {
+  background: #ff3d3d !important;
+}
+
+@media (min-width: 701px) {
+  #postingbox .message-edition #smiley-box {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-height: 0;
+  }
+
+  #postingbox .message-edition #smileyContainer {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-color: #152332 transparent;
+    scrollbar-width: thin;
+  }
+
+  #postingbox .message-edition #smileyContainer iframe {
+    flex: 1 1 auto;
+    height: 100% !important;
+    min-height: 100%;
+  }
+}
+
+/* Le document de la liste d'émojis est chargé dans une iframe Forumactif.
+   Ces sélecteurs ciblent sa propre zone de défilement. */
+html#sceditor_smilies,
+body#sce_smilies_body {
+  scrollbar-color: #152332 transparent;
+  scrollbar-width: thin;
+}
+
+html#sceditor_smilies::-webkit-scrollbar,
+body#sce_smilies_body::-webkit-scrollbar {
+  width: 8px;
+}
+
+html#sceditor_smilies::-webkit-scrollbar-track,
+body#sce_smilies_body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html#sceditor_smilies::-webkit-scrollbar-thumb,
+body#sce_smilies_body::-webkit-scrollbar-thumb {
+  background: #152332;
+  border-radius: 20px;
+}
