@@ -434,3 +434,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - La rangée .post_contact est centrée horizontalement sous le bloc des onglets du profil, à son emplacement vertical actuel. Les boutons doivent être alignés sur une ligne lorsque la largeur le permet, avec retour à la ligne propre sur petit écran. Le lien MP reste un libellé textuel « MP » ; les icônes des autres liens restent visibles et sont dimensionnées pour tenir dans les capsules. Ne pas transformer les autres liens du profil ni les boutons IG/IRL/RPG/★.
 - Les styles de bordure des messages et des boutons de contact sont limités aux profils/messages de la page sujet. Préserver les deux thèmes, les fonctions natives Forumactif, les scripts de personnalisation des champs de contact, les dimensions du profil et les autres pages.
 - Respecter prefers-reduced-motion pour les transitions des nouveaux boutons.
+
+42. AJUSTEMENT DES BOUTONS DE CONTACT DU PROFIL (THÈME SOMBRE)
+- Dans la rangée .post_contact de viewtopic_body, supprimer l'espace insécable explicite situé entre {postrow.displayed.PM_IMG} et les champs de contact suivants. Il crée un espace supplémentaire entre MP et le bouton suivant, en plus du gap Flexbox ; la séparation entre chaque bouton doit être uniforme.
+- Conserver un gap unique de 7px entre tous les boutons sur desktop et de 5px sur mobile.
+- Corriger l'icône du bouton central (champ de contact avec image) en préservant entièrement son ratio et son intégralité : dimensions intrinsèques automatiques, limites maximales de 18x18px, object-fit: contain, aucun étirement ni découpage, débordement visible et absence de réduction flex.
+- Ne pas modifier les liens, images sources, libellés, scripts de personnalisation, destinations, autres boutons du profil ou la présentation du thème clair.
