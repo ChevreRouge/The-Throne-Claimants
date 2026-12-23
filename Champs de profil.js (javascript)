@@ -95,7 +95,7 @@ champ.querySelectorAll("img").forEach((img) => {
 (function () {
   function normalize(value) {
     return (value || "")
-      .replace(/[\\s:：]+/g, "")
+      .replace(/[\s:：]+/g, "")
       .toLocaleLowerCase("fr");
   }
 
