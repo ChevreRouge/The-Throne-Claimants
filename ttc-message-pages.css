@@ -2201,3 +2201,9 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
   object-fit: contain !important;
   object-position: center !important;
 }
+
+/* Si le champ « Moi » est vide, supprimer son espace réservé :
+   les boutons de contact gardent leur marge supérieure de 10px. */
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_moi:not(:has(img)) {
+  display: none !important;
+}
