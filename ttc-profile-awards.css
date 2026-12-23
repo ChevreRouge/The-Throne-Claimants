@@ -58,10 +58,13 @@
   overflow-wrap: anywhere;
 }
 
-/* La troisième colonne ouvre sa fenêtre vers la gauche pour rester dans le cadre. */
+/* Aligner chaque infobulle sur la première colonne pour qu'elle reste dans le cadre. */
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:nth-child(3n + 2) .award_tooltiptext {
+  left: -50px !important;
+}
 #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:nth-child(3n) .award_tooltiptext {
   left: auto !important;
-  right: 0 !important;
+  right: -12px !important;
 }
 
 /* Déclencheur natif conservé : aucune seconde fenêtre ni script dédié. */
