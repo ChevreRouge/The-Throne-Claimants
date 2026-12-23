@@ -160,7 +160,7 @@
 :root[data-color-scheme="dark"] #main-content .ttc-topic-participants-trigger {
   position: absolute;
   z-index: 4;
-  top: calc(80% - 10px);
+  top: calc(80% - 6px);
   left: 50%;
   display: inline-flex;
   max-width: 92%;
