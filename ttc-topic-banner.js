@@ -164,23 +164,48 @@
       page.classList.add("ttc-topic-banner-ready");
     }
 
-    function fitTitle() {
-      title.style.fontSize = "";
-      var available = title.clientWidth;
-      if (!available) return;
+    function getTitleLineCount() {
+      var range = document.createRange();
+      range.selectNodeContents(title);
 
+      var tops = [];
+      Array.from(range.getClientRects()).forEach(function (rect) {
+        if (!rect.width || !rect.height) return;
+        if (!tops.some(function (top) { return Math.abs(top - rect.top) < 2; })) {
+          tops.push(rect.top);
+        }
+      });
+
+      if (tops.length) return tops.length;
+
+      var style = window.getComputedStyle(title);
+      var lineHeight = parseFloat(style.lineHeight) || (parseFloat(style.fontSize) || 48);
+      return Math.max(1, Math.round(title.scrollHeight / lineHeight));
+    }
+
+    function fitTitle() {
+      /* La taille normale est toujours essayée en premier : le titre peut
+         occuper deux lignes avant toute réduction typographique. */
+      title.style.fontSize = "";
       var size = parseFloat(window.getComputedStyle(title).fontSize) || 48;
-      var minimum = 15;
-      while (title.scrollWidth > available + 1 && size > minimum) {
+      var minimum = 14;
+      var lineCount = getTitleLineCount();
+
+      /* Réduire uniquement si le titre dépasse réellement deux lignes. */
+      while (lineCount > 2 && size > minimum) {
         size -= 1;
         title.style.fontSize = size + "px";
+        lineCount = getTitleLineCount();
       }
+
+      banner.classList.toggle("ttc-topic-banner--multiline", lineCount > 1);
     }
 
     fitTitle();
     if ("ResizeObserver" in window) {
       var resizeObserver = new ResizeObserver(fitTitle);
       resizeObserver.observe(banner);
+      resizeObserver.observe(title);
     } else {
       window.addEventListener("resize", fitTitle);
     }
