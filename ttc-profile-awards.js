@@ -108,8 +108,7 @@
     document.addEventListener("scroll", place, true);
     window.addEventListener("resize", place);
     document.addEventListener("change", function (event) {
-      if (event.target.matches(".post_tabs input[type='radio']") &&
-          !event.target.matches(":checked")) {
+      if (event.target.matches(".post_tabs input[type='radio']")) {
         restore();
       }
     });
