@@ -1,5 +1,5 @@
 /* TTC — Onglet ★ des profils de message.
-   Récompenses 48px et infobulles repositionnées hors du conteneur scrollable. */
+   Récompenses 48px et infobulles natives repositionnées hors du conteneur scrollable. */
 
 #main-content .ttc-topic-page .post_profile .post_tabs:has(> input[type="radio"]:nth-of-type(4):checked) > .post_tabs_content {
   overflow-x: hidden !important;
@@ -22,7 +22,12 @@
   box-sizing: border-box;
 }
 
-#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award {
+/* Le médaillon reste strictement transparent autour de son image :
+   aucun fond, contour, ombre ou pseudo-élément ne doit former de rectangle au survol. */
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:hover,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus-visible {
   display: block !important;
   position: relative;
   flex: 0 0 48px !important;
@@ -33,13 +38,31 @@
   max-width: 48px !important;
   max-height: 48px !important;
   box-sizing: border-box;
+  border: 0 !important;
+  border-radius: 50% !important;
   background-color: transparent !important;
-  outline: none !important;
+  background-image: var(--award-image) !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  outline: 0 !important;
   box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
 }
 
-/* Infobulle native temporairement déplacée dans le body par le script.
-   Les règles de grille et de dimensions des médaillons ci-dessus restent indépendantes. */
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award::before,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award::after,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:hover::before,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:hover::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Infobulle native temporairement déplacée dans body par le script.
+   Son apparence (fond, bordure, contenu et typographie) reste celle du CSS natif. */
 body > .ttc-award-tooltip-portal {
   display: block !important;
   position: fixed !important;
