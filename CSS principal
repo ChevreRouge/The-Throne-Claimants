@@ -233,14 +233,6 @@ body {
   z-index: 999;
 }
 
-/* La barre horizontale occupe le haut de l'écran : la barre latérale
-   commence juste en dessous pour éviter que les avatars la recouvrent. */
-@media (min-width: 901px) {
-  .sidebar {
-    top: 70px;
-  }
-}
-
 /* Conteneur de switcheroo */
 .sidebar_top {
   display: flex;
