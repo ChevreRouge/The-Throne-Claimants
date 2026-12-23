@@ -291,41 +291,43 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 
 26. ACTIONS DES MESSAGES HORS DU BANDEAU TITRE/DATE — BOUTONS CAPSULES
-- Dans le template viewtopic_body, .post_details ne contient désormais que le titre du sujet et la date ; ils restent centrés dans leur bandeau.
+- Dans le template viewtopic_body, .post_details contient le titre du sujet et le bouton J'aime natif. La date du message est placée à gauche de la ligne .ttc-post-actions, avec les boutons d'action à droite.
 - La liste .profile-icons est déplacée hors de .post_details, dans un conteneur frère .ttc-post-actions placé immédiatement sous le bandeau et avant la colonne de profil. Les boutons ne doivent jamais être une deuxième ligne du bandeau titre/date.
 - Les actions « @ » (injectée par le script de mention pour les membres connectés), « Citer », « Editer », « Supprimer » et « IP » sont alignées à droite sur cette ligne indépendante, avec retour à la ligne sur petit écran si nécessaire.
 - Apparence des actions : capsules compactes aux extrémités très arrondies, contour discret, léger dégradé et relief par ombre interne/externe, petit losange décoratif à gauche du libellé. Reprendre uniquement le style de forme de la référence visuelle ; ne pas reprendre sa couleur.
 - Les couleurs, bordures et survols utilisent les variables du thème actif afin de conserver les palettes claire et sombre. Les capsules restent rouges en thème sombre (y compris au survol/focus, sans bascule vers le bleu) et mauves en thème clair (y compris au survol/focus). Le survol doit rester lisible et ne pas modifier la destination ni le libellé des liens.
-- Le bouton « J'aime » est déplacé lui aussi dans .ttc-post-actions, à côté du groupe d'actions, sans recevoir le style capsule des liens d'édition.
-- La ligne .ttc-post-actions est intégrée comme premier enfant de .post_message (colonne de contenu), avant le texte du message : elle apparaît sous le bandeau titre/date, alignée à droite dans la seule colonne de contenu. Elle ne constitue pas une rangée pleine largeur de .post_row et ne doit pas décaler la colonne de profil.
+- Le bouton natif « J'aime » reste dans .post_details, à droite du titre ; il ne rejoint pas .ttc-post-actions et ne reçoit jamais le style capsule des liens d'édition.
+- La ligne .ttc-post-actions est intégrée comme premier enfant de .post_message (colonne de contenu), avant le texte du message : elle apparaît sous le bandeau titre/Like, avec la date à gauche et les actions à droite dans la seule colonne de contenu. Elle ne constitue pas une rangée pleine largeur de .post_row et ne doit pas décaler la colonne de profil.
 - Ne pas modifier le contenu du message, le profil/avatar, les boutons des barres d'actions de sujet au-dessus et en dessous des messages, ni les autres pages.
 
 
 27. ÉQUILIBRAGE DES ESPACEMENTS AUTOUR DES BOUTONS D'ACTION DES MESSAGES
 - Dans les messages publiés, les boutons capsules sont contenus dans `.post_row > .post_message > .ttc-post-actions`, premier enfant de `.post_message`, sous le bandeau titre/date.
-- Le bandeau `.post_details` conserve un padding vertical équilibré de 10px ; le titre/date restent centrés dans toute sa hauteur.
+- Le bandeau `.post_details` conserve un padding vertical équilibré de 10px ; le titre reste centré verticalement dans toute sa hauteur et utilise la largeur disponible jusqu'au bouton J'aime.
 - Le conteneur `.ttc-post-actions` remonte de 12px dans le padding supérieur du message avec `margin-top: -12px`, réduisant le vide entre le bord supérieur du bloc et les boutons sans modifier le padding du contenu du message.
 - Le padding inférieur de `.ttc-post-actions` passe à 15px pour augmenter l'espace entre les capsules et la ligne de séparation basse. La marge sous cette séparation reste de 12px.
 - Conserver les couleurs, le style capsule, les dimensions des boutons, l'alignement, le bouton J'aime, les deux thèmes et les règles responsive.
 - Ne pas modifier le contenu du message, le profil/avatar, les barres d'actions des sujets ou les autres composants.
 
 
-28. CENTRAGE HORIZONTAL ET VERTICAL DU TITRE/DATE DANS LE BANDEAU DES MESSAGES
-- Dans les messages publiés (template viewtopic_body), le titre du sujet et la date contenus dans `.post_details > .post_date` doivent être centrés horizontalement et verticalement dans le bandeau `.post_details`, en thème clair comme en thème sombre.
-- Le bandeau conserve un espacement vertical symétrique de 10px en haut et en bas ; son contenu occupe la largeur disponible et son texte est centré.
-- Le centrage ne doit pas déplacer ni réintégrer la ligne indépendante `.ttc-post-actions`, ni modifier les couleurs du titre/date, les capsules, le profil/avatar, le contenu des messages ou les autres composants.
+28. TITRE DU MESSAGE ET DATE — RÉPARTITION SUR DEUX LIGNES
+- Dans les messages publiés (template viewtopic_body), `.post_details > .post_date` contient uniquement le lien du titre. Le titre reste centré verticalement dans le bandeau, mais s'aligne à gauche et peut utiliser toute la largeur disponible jusqu'au bouton J'aime.
+- Le titre ne passe jamais sur une deuxième ligne : il reste sur une ligne et se termine par une ellipse « … » lorsqu'il dépasse la largeur disponible. La zone réservée à droite doit suivre la largeur réelle du bouton J'aime : 44px sans compteur, 76px dès que le compteur est positif sur desktop ; 42px et 66px respectivement sur mobile, avec 10px de respiration. Le titre récupère toute la largeur si le bouton J'aime est absent.
+- La date `{postrow.displayed.POST_DATE_NEW}` est affichée dans `.ttc-post-actions`, avant la liste `.profile-icons`, alignée à gauche sur le début du trait séparateur inférieur. Les boutons restent à droite dans leur disposition actuelle.
+- Sur petit écran, la date peut occuper sa propre ligne au-dessus des boutons, alignée à gauche ; les boutons conservent leur centrage et leur comportement responsive actuels.
+- Préserver les couleurs du titre, le mécanisme natif du Like, les capsules, le profil/avatar, le contenu des messages et les autres composants.
 
 29. BOUTON « J'AIME » INTÉGRÉ AU BANDEAU TITRE/DATE
 - Dans chaque message publié, conserver le mécanisme natif Forumactif `switch_likes_active`, le bouton `.rep-button`, ses attributs `data-href` / `data-href-rm`, sa classe dynamique `C_VOTE_LIKE` et le compteur natif `COUNT_VOTE_LIKE`. Ne jamais fabriquer un compteur indépendant ni remplacer la logique AJAX de Forumactif.
 - Déplacer le conteneur natif `.like_button` dans le bandeau `.post_details`, à droite, collé au bord droit et sur toute la hauteur du bandeau. Il ne doit plus apparaître dans la rangée indépendante `.ttc-post-actions`.
-- Le titre et la date doivent rester centrés horizontalement par rapport à toute la largeur du bandeau et verticalement dans celui-ci. Le bouton ne doit pas décentrer le texte ni provoquer de chevauchement ; prévoir une zone de respiration symétrique dans le texte et une adaptation responsive.
+- Le titre reste verticalement centré et utilise l'espace disponible à gauche du bouton. Il ne doit jamais passer sous le Like : une ellipse « … » apparaît en fin de ligne. La largeur réservée suit la largeur réelle du Like, qu'il soit compact ou élargi par un compteur positif. La date n'est plus dans le bandeau : elle est affichée à gauche de la rangée .ttc-post-actions.
 - Présenter le compteur natif à gauche du cœur. Masquer uniquement le libellé textuel natif « J'aime » ; conserver le bouton accessible et son compteur.
 - Cœur non liké : contour vide au repos, cœur rouge plein au survol. Cœur liké : rouge plein au repos, contour vide au survol pour indiquer l'action de retrait (« unlike »). Utiliser l'état natif Forumactif de la classe du bouton, sans état JS parallèle.
 - Prévoir une transition visuelle douce du cœur, une zone cliquable confortable, un focus clavier visible et une présentation cohérente en thème clair et sombre. Ne pas modifier les couleurs ni le style des autres boutons capsules, la ligne d'actions, le contenu du message, le profil/avatar ou les autres pages.
 
 
 30. REFONTE VISUELLE DU BOUTON « J'AIME » — DEUX THÈMES
-- Le bouton natif Forumactif reste placé à l'extrémité droite du bandeau .post_details, sur toute sa hauteur ; le titre/date restent centrés et le compteur natif reste placé avant le cœur.
+- Le bouton natif Forumactif reste placé à l'extrémité droite du bandeau .post_details, sur toute sa hauteur ; le titre utilise la largeur disponible à sa gauche et le compteur natif reste placé avant le cœur. La date est affichée à gauche de la ligne .ttc-post-actions.
 - Remplacer les caractères Unicode/emoji par deux ressources SVG distinctes : assets/ttc-like-outline.svg (cœur contour au repos) et assets/ttc-like-filled.svg (cœur rouge plein lorsque liké).
 - État non liké : cœur contour au repos, cœur plein au survol et au focus clavier. État liké (classe native .fa_liked) : cœur plein au repos, cœur contour au survol et au focus pour signaler le retrait du like.
 - Présentation de la case plus épurée : fond légèrement plus sombre que le bandeau au repos dans les deux thèmes, séparateur vertical discret lorsque le compteur est positif, compteur sobre, retour de survol/focus léger et focus clavier visible. Préserver une zone cliquable pleine hauteur et les dimensions responsive.
