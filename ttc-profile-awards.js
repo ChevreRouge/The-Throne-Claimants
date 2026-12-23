@@ -1,6 +1,6 @@
-/* TTC — Infobulles natives des récompenses.
-   Le span reste enfant de .award : aucun déplacement, clone ou panneau parallèle.
-   Les dimensions et la grille des médaillons ne sont jamais modifiées. */
+/* TTC — Infobulles des récompenses.
+   Le span natif est déplacé temporairement dans body : aucun clone, aucun panneau parallèle.
+   Les médaillons et leur grille ne sont jamais modifiés par ce script. */
 (function () {
   "use strict";
 
@@ -12,6 +12,15 @@
     var state = active;
     active = null;
 
+    if (state.tooltip.parentNode === document.body) {
+      if (state.next && state.next.parentNode === state.parent) {
+        state.parent.insertBefore(state.tooltip, state.next);
+      } else {
+        state.parent.appendChild(state.tooltip);
+      }
+    }
+
+    state.tooltip.classList.remove("ttc-award-tooltip-portal");
     if (state.originalStyle === null) state.tooltip.removeAttribute("style");
     else state.tooltip.setAttribute("style", state.originalStyle);
   }
@@ -29,17 +38,7 @@
     if (top + box.height > vh - 12) top = anchor.top - box.height - 8;
     top = Math.max(12, Math.min(top, vh - box.height - 12));
 
-    tooltip.style.setProperty("position", "fixed", "important");
-    tooltip.style.setProperty("display", "block", "important");
     tooltip.style.setProperty("transform", "none", "important");
-    tooltip.style.setProperty("width", "180px", "important");
-    tooltip.style.setProperty("max-width", "calc(100vw - 24px)", "important");
-    tooltip.style.setProperty("max-height", "calc(100vh - 24px)", "important");
-    tooltip.style.setProperty("box-sizing", "border-box", "important");
-    tooltip.style.setProperty("overflow-x", "hidden", "important");
-    tooltip.style.setProperty("overflow-y", "auto", "important");
-    tooltip.style.setProperty("z-index", "100000", "important");
-    tooltip.style.setProperty("pointer-events", "none", "important");
     tooltip.style.setProperty("left", Math.round(left) + "px", "important");
     tooltip.style.setProperty("top", Math.round(top) + "px", "important");
   }
@@ -52,8 +51,23 @@
     active = {
       award: award,
       tooltip: tooltip,
+      parent: tooltip.parentNode,
+      next: tooltip.nextSibling,
       originalStyle: tooltip.getAttribute("style")
     };
+
+    tooltip.classList.add("ttc-award-tooltip-portal");
+    document.body.appendChild(tooltip);
+    tooltip.style.setProperty("position", "fixed", "important");
+    tooltip.style.setProperty("display", "block", "important");
+    tooltip.style.setProperty("transform", "none", "important");
+    tooltip.style.setProperty("width", "180px", "important");
+    tooltip.style.setProperty("max-width", "calc(100vw - 24px)", "important");
+    tooltip.style.setProperty("max-height", "calc(100vh - 24px)", "important");
+    tooltip.style.setProperty("box-sizing", "border-box", "important");
+    tooltip.style.setProperty("overflow-x", "hidden", "important");
+    tooltip.style.setProperty("overflow-y", "auto", "important");
+    tooltip.style.setProperty("z-index", "100000", "important");
     place();
   }
 
