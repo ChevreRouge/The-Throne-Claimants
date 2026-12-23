@@ -6,7 +6,7 @@
 #main-content .ttc-topic-page .post_profile .post_rank {
   display: inline-block !important;
   box-sizing: border-box !important;
-  max-width: 100% !important;
+  max-width: min(100%, 200px) !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
