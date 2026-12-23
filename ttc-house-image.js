@@ -7,7 +7,7 @@
 
   function normalizedLabel(field) {
     var label = field.querySelector(".field_label, .label");
-    return label ? label.textContent.replace(/\\s*:\\s*$/, "").trim().toLocaleLowerCase("fr") : "";
+    return label ? label.textContent.replace(/\s*:\s*$/, "").trim().toLocaleLowerCase("fr") : "";
   }
 
   function imageSource(field) {
@@ -18,12 +18,12 @@
     if (image && image.getAttribute("src")) return image.getAttribute("src").trim();
 
     var linkedImage = content.querySelector("a[href]");
-    if (linkedImage && /\\.(?:png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(linkedImage.href)) {
+    if (linkedImage && /\.(?:png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(linkedImage.href)) {
       return linkedImage.href;
     }
 
     var value = (content.textContent || "").trim();
-    var match = value.match(/https?:\\/\\/[^\\s"'<>]+/i);
+    var match = value.match(/https?:\/\/[^\s"'<>]+/i);
     return match ? match[0] : "";
   }
 
