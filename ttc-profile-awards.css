@@ -1,17 +1,17 @@
 /* TTC — Onglet ★ des profils de message.
-   Grille de récompenses à taille native et défilement vertical uniquement. */
+   Récompenses à leur taille native, trois par rangée, sans scroll horizontal. */
 
-/* Ne pas créer de débordement horizontal dans la zone des onglets. */
+/* Le panneau des onglets ne défile que verticalement lorsque l'onglet ★ est actif. */
 #main-content .ttc-topic-page .post_profile .post_tabs:has(> input[type="radio"]:nth-of-type(4):checked) > .post_tabs_content {
   overflow-x: hidden !important;
   overflow-y: auto !important;
 }
 
-/* Trois colonnes de 40px : les images conservent leur taille native.
-   Seul l'espacement est resserré pour tenir dans le panneau. */
+/* Trois colonnes fixes : aucune réduction ni compression des médaillons. */
 #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards {
   display: grid !important;
   grid-template-columns: repeat(3, 40px) !important;
+  grid-auto-rows: 40px;
   justify-content: center;
   justify-items: center;
   align-items: start;
@@ -24,28 +24,36 @@
   box-sizing: border-box;
 }
 
-/* On ne redéfinit ni le fond-image ni le rendu de la récompense :
-   seule la taille native est garantie, sans réduire les images. */
+/* Taille d'origine de chaque récompense : 40 × 40px. */
 #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award {
+  display: block;
+  flex: 0 0 40px;
   width: 40px !important;
   height: 40px !important;
   min-width: 40px !important;
   min-height: 40px !important;
-  max-width: none !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
   box-sizing: border-box;
 }
 
-/* Une seule infobulle : on conserve le mécanisme natif .award:hover.
-   La fenêtre est fixe pour ne pas étendre la zone de défilement du panneau.
-   Aucun changement de contenu, de couleur, de bordure ou de typographie. */
+/* Retour au positionnement natif de l'infobulle.
+   Le déclenchement reste celui du CSS principal : .award:hover .award_tooltiptext. */
 #main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award .award_tooltiptext {
-  position: fixed !important;
-  top: auto !important;
-  left: auto !important;
+  display: none;
+  position: absolute !important;
+  top: 25% !important;
+  left: 25px !important;
   z-index: 9999 !important;
   width: max-content;
   max-width: min(180px, calc(100vw - 16px));
   box-sizing: border-box;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:hover .award_tooltiptext,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus .award_tooltiptext,
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus-within .award_tooltiptext {
+  display: block;
 }
