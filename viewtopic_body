@@ -181,6 +181,9 @@
                 </div>
             </div>
 
+            <!-- Emplacement dédié au champ de profil « Moi », hors du cadre des onglets. -->
+            <div class="post_moi" aria-label="Illustration du profil"></div>
+
             <br />
 
             <!-- Lien de contact -->
