@@ -135,7 +135,7 @@ html[data-color-scheme="dark"] #postingbox .sceditor-toolbar {
 }
 
 html[data-color-scheme="dark"] #postingbox .sceditor-toolbar {
-  background: var(--accent1) !important;
+  background: #3a0000 !important;
 }
 
 html[data-color-scheme="dark"] #postingbox .word-count,
@@ -1193,7 +1193,7 @@ html[data-color-scheme="light"] #postingbox .sceditor-container textarea {
 
 html[data-color-scheme="light"] #postingbox .sceditor-toolbar {
   padding: 3px 5px 2px;
-  background: var(--accent1) !important;
+  background: #3a0000 !important;
 }
 
 /* Compteur : conserve sa présence, son centrage et sa hauteur de 24px. */
