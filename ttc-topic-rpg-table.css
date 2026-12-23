@@ -1,3 +1,8 @@
+/* Traits fins du module RPG : rouge profond, volontairement plus sombre que les surfaces. */
+#main-content .ttc-topic-page .post_profile .ttc-rpg-pane {
+  --ttc-rpg-line: #5A171B;
+}
+
 /* TTC — Tableau RPG des profils de message : deux colonnes, deux thèmes.
    Le style ne s'applique qu'au tableau natif rpg-les-niveaux de la page sujet. */
 
@@ -12,7 +17,7 @@
   box-sizing: border-box;
   margin: 0 0 9px;
   padding: 0 2px 7px;
-  border-bottom: 1px solid var(--accent1);
+  border-bottom: 1px solid var(--ttc-rpg-line);
   color: var(--accent3);
   font-family: inherit;
   font-size: 14px;
@@ -29,7 +34,7 @@
   max-width: 100% !important;
   min-width: 0 !important;
   table-layout: fixed !important;
-  border: 1px solid var(--accent1) !important;
+  border: 1px solid var(--ttc-rpg-line) !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
   margin: 0 !important;
@@ -55,7 +60,7 @@
   max-width: 100% !important;
   padding: 6px 5px !important;
   border: 0 !important;
-  border-right: 1px solid color-mix(in srgb, var(--accent1) 65%, transparent) !important;
+  border-right: 1px solid color-mix(in srgb, var(--ttc-rpg-line) 82%, transparent) !important;
   border-bottom: 1px solid color-mix(in srgb, var(--accent1) 65%, transparent) !important;
   color: var(--textColor) !important;
   text-align: left !important;
@@ -176,7 +181,7 @@
   width: 100%;
   height: 8px;
   overflow: hidden;
-  border: 1px solid var(--accent1);
+  border: 1px solid var(--ttc-rpg-line);
   border-radius: 999px;
   background: var(--bg2);
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, .22);
@@ -219,7 +224,7 @@
   flex: 0 0 auto;
   margin: 0;
   padding: 4px 6px;
-  border-bottom: 1px solid var(--accent1);
+  border-bottom: 1px solid var(--ttc-rpg-line);
   background: var(--accent2);
   color: var(--textAccent2);
   font-size: 10px;
@@ -238,7 +243,7 @@
   line-height: 1.35;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  scrollbar-color: var(--accent1) var(--bg1);
+  scrollbar-color: var(--ttc-rpg-line) var(--bg1);
   scrollbar-width: thin;
 }
 
