@@ -193,6 +193,12 @@
   transition: width .35s ease;
 }
 
+/* En thème sombre, conserver le bleu du début de jauge et éclaircir
+   uniquement l'extrémité rouge du dégradé. */
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile table.ttc-rpg-stats .ttc-rpg-xp-fill {
+  background: linear-gradient(90deg, var(--accent2), #f04f4f);
+}
+
 /* Inventaire : largeur du média de profil et hauteur fixe avec défilement interne. */
 #main-content .ttc-topic-page .post_profile .ttc-rpg-inventory {
   display: flex;
