@@ -19,8 +19,21 @@
 }
 
 #main-content .ttc-topic-page .post_profile .post-identity__name .post_pseudo {
+  display: -webkit-box;
+  flex: 0 1 auto;
   min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-align: center;
+}
+
+/* Quand le médaillon est visible, réserver sa largeur et l'espacement
+   pour que le pseudo puisse se répartir sur deux lignes à sa gauche. */
+#main-content .ttc-topic-page .post_profile .post-identity__name:has(.post-house-image:not([hidden])) .post_pseudo {
+  max-width: calc(100% - 52px);
 }
 
 #main-content .ttc-topic-page .post_profile .post-house-image {
