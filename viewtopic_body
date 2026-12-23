@@ -41,13 +41,44 @@
 
 
 <!-- Contenenur des messages -->
-<div class="container">
+<div class="container ttc-topic-page">
 
-    <!-- Titre du poste -->
-    <h1 class="page-title">{TOPIC_TITLE}</h1>
-  
-    <!-- Liste des participants du sujet -->
-    {POSTERS_LIST}
+    <!-- Bandeau graphique du sujet : éléments du thème sombre. -->
+    <header class="ttc-topic-banner" aria-labelledby="ttc-topic-title">
+        <img class="ttc-topic-banner__crown" src="https://i.postimg.cc/YqtS0g6B/couronne.png" alt="" aria-hidden="true">
+
+        <div class="ttc-topic-banner__title-row">
+            <img class="ttc-topic-banner__diamond" src="https://i.postimg.cc/wT9BMJXH/losangesombre.png" alt="" aria-hidden="true">
+            <img class="ttc-topic-banner__ornament" src="https://i.postimg.cc/jdRj2NHs/ornementtitre.png" alt="" aria-hidden="true">
+            <h1 class="page-title ttc-topic-banner__title" id="ttc-topic-title">{TOPIC_TITLE}</h1>
+            <img class="ttc-topic-banner__ornament ttc-topic-banner__ornament--right" src="https://i.postimg.cc/jdRj2NHs/ornementtitre.png" alt="" aria-hidden="true">
+            <img class="ttc-topic-banner__diamond" src="https://i.postimg.cc/wT9BMJXH/losangesombre.png" alt="" aria-hidden="true">
+        </div>
+
+        <img class="ttc-topic-banner__ornament-bottom" src="https://i.postimg.cc/yY7Nx9mK/ornement-sous-titresombre.png" alt="" aria-hidden="true">
+
+        <button class="ttc-topic-participants-trigger" type="button" aria-controls="ttc-topic-participants-dialog" aria-expanded="false" hidden>
+            <span class="ttc-topic-participants-preview" aria-hidden="true"></span>
+            <span class="ttc-topic-participants-label"></span>
+        </button>
+    </header>
+
+    <!-- Repli natif pour le thème clair, en attente de ses éléments graphiques. -->
+    <h1 class="page-title ttc-topic-title-fallback">{TOPIC_TITLE}</h1>
+
+    <!-- Source native Forumactif : conservée pour le thème clair et l'initialisation du bandeau sombre. -->
+    <div class="ttc-topic-participants-source">{POSTERS_LIST}</div>
+
+    <!-- Fenêtre des participants au sujet. -->
+    <dialog class="ttc-topic-dialog" id="ttc-topic-participants-dialog" aria-labelledby="ttc-topic-dialog-title">
+        <div class="ttc-topic-dialog__panel">
+            <div class="ttc-topic-dialog__header">
+                <h2 class="ttc-topic-dialog__title" id="ttc-topic-dialog-title">Participants du sujet</h2>
+                <button class="ttc-topic-dialog__close" type="button" aria-label="Fermer la fenêtre">×</button>
+            </div>
+            <div class="ttc-topic-dialog__list"></div>
+        </div>
+    </dialog>
 
     <!-- Sondage (template : viewtopic_poll_ballot /// viewtopic_poll_result) -->
     {POLL_DISPLAY}
@@ -373,3 +404,4 @@
     //]]>
 
 </script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@16986e0f7f1c9a89e1355f4cae9b3d3ae0338719/ttc-topic-banner.js" defer></script>
