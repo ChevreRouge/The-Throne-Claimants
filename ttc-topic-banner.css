@@ -2,13 +2,25 @@
    Première livraison : assets du thème sombre uniquement.
    Le thème clair conserve volontairement le titre et la liste natifs. */
 
+/* Le wrapper hérite de .container dans le CSS principal.
+   On retire uniquement son fond et son padding en thème sombre :
+   le bandeau et les messages retrouvent les 900px disponibles. */
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner {
   position: relative;
   isolation: isolate;
   display: block;
   width: min(900px, 100%);
   aspect-ratio: 900 / 170;
-  margin: 7% auto 2.5%;
+  /* +10px compensent le padding supprimé du wrapper et préservent
+     la position verticale de la couronne par rapport au haut de page. */
+  margin: calc(7% + 10px) auto 2.5%;
   padding: 0;
   box-sizing: border-box;
   background-color: #18070B;
@@ -16,6 +28,18 @@
   background-repeat: no-repeat;
   background-position: center center;
   background-size: 100% 100%;
+}
+
+/* Cadre doré posé sur l'image de fond uniquement.
+   Il reste sous la couronne (z-index:3) et au-dessus de l'image. */
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid #D8B563;
+  box-sizing: border-box;
+  pointer-events: none;
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page > .ttc-topic-title-fallback {
@@ -57,7 +81,7 @@
 :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__title-row {
   position: absolute;
   z-index: 2;
-  top: 20.5%;
+  top: calc(20.5% - 10px);
   left: 0;
   display: flex;
   width: 100%;
@@ -77,6 +101,9 @@
   height: auto;
   object-fit: contain;
   pointer-events: none;
+  /* La rangée entière remonte de 10px ; ce décalage compense 3px
+     pour que les losanges ne remontent que de 7px au total. */
+  transform: translateY(3px);
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__ornament {
@@ -100,17 +127,12 @@
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  background-image: linear-gradient(
-    180deg,
-    #FFE7E0 0%,
-    #E8B2B3 34%,
-    #C87580 68%,
-    #8F3D4B 100%
-  ) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
+  color: #ADC8F0 !important;
+  -webkit-text-fill-color: #ADC8F0 !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
   font-family: var(--titlefont, "Manufacturing Consent"), serif !important;
   font-size: clamp(17px, 5.1vw, 48px) !important;
   font-weight: 400 !important;
@@ -124,7 +146,8 @@
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__ornament-bottom {
   position: absolute;
-  top: 65.5%;
+  top: calc(65.5% - 5px);
+  z-index: 2;
   left: 50%;
   display: block;
   width: 23.56%;
@@ -137,7 +160,7 @@
 :root[data-color-scheme="dark"] #main-content .ttc-topic-participants-trigger {
   position: absolute;
   z-index: 4;
-  top: 80%;
+  top: calc(80% - 10px);
   left: 50%;
   display: inline-flex;
   max-width: 92%;
@@ -395,11 +418,11 @@
 
 @media (max-width: 560px) {
   :root[data-color-scheme="dark"] #main-content .ttc-topic-banner__ornament-bottom {
-    top: 61%;
+    top: calc(61% - 4px);
   }
 
   :root[data-color-scheme="dark"] #main-content .ttc-topic-participants-trigger {
-    top: 76%;
+    top: calc(76% - 7px);
     gap: 5px;
   }
 
