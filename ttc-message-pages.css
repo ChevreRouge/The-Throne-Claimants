@@ -2380,13 +2380,13 @@ html[data-color-scheme="light"] .posting-buttons input:not(:hover):not(:focus):n
 }
 
 /* TTC — Ornement permanent en écailles de dragon sur chaque message de sujet.
-   L'image est superposée au bord supérieur sans modifier la grille ni les dimensions
-   des colonnes ; pointer-events:none la laisse entièrement décorative. */
-:root[data-color-scheme="dark"] #main-content .ttc-topic-page > .post_row {
+   Ciblage de tous les .post_row descendants du conteneur de sujet.
+   Le sélecteur html correspond à l'élément qui porte réellement le thème sombre. */
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_row {
   position: relative;
 }
 
-:root[data-color-scheme="dark"] #main-content .ttc-topic-page > .post_row::before {
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_row::before {
   content: "";
   position: absolute;
   z-index: 5;
@@ -2394,7 +2394,7 @@ html[data-color-scheme="light"] .posting-buttons input:not(:hover):not(:focus):n
   left: 0;
   display: block;
   width: 100%;
-  aspect-ratio: 640 / 141;
+  height: clamp(110px, 16vw, 190px);
   background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0e066193f9d6e27c2d51c873d6635c4e81482da8/ttc-post-dragon-scales.webp");
   background-repeat: no-repeat;
   background-position: top left;
