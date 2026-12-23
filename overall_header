@@ -318,7 +318,7 @@
             ".smiley-element img {" +
               "display: inline-block !important;" +
               "vertical-align: middle !important;" +
-              "margin: 0 !important;" +
+              "margin: 2px 3px !important;" +
             "}" +
             "#smilies_categ select {" +
               "color: #fff !important;" +
