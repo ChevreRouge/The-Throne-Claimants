@@ -312,7 +312,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 
 28. TITRE DU MESSAGE ET DATE — RÉPARTITION SUR DEUX LIGNES
-- Dans les messages publiés (template viewtopic_body), `.post_details > .post_date` contient uniquement le lien du titre. Le titre reste centré verticalement dans le bandeau, mais s'aligne à gauche et peut utiliser toute la largeur disponible jusqu'au bouton J'aime.
+- Dans les messages publiés (template viewtopic_body), `.post_details > .post_date` contient uniquement le lien du titre. Le titre reste centré verticalement et horizontalement dans la largeur disponible du bandeau, à gauche du bouton J'aime ; il ne doit pas être aligné à gauche.
 - Le titre ne passe jamais sur une deuxième ligne : il reste sur une ligne et se termine par une ellipse « … » lorsqu'il dépasse la largeur disponible. La zone réservée à droite doit suivre la largeur réelle du bouton J'aime : 44px sans compteur, 76px dès que le compteur est positif sur desktop ; 42px et 66px respectivement sur mobile, avec 10px de respiration. Le titre récupère toute la largeur si le bouton J'aime est absent.
 - La date `{postrow.displayed.POST_DATE_NEW}` est affichée dans `.ttc-post-actions`, avant la liste `.profile-icons`, alignée à gauche sur le début du trait séparateur inférieur. Les boutons restent à droite dans leur disposition actuelle.
 - Sur petit écran, la date peut occuper sa propre ligne au-dessus des boutons, alignée à gauche ; les boutons conservent leur centrage et leur comportement responsive actuels.
