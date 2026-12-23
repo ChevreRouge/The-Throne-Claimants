@@ -133,6 +133,7 @@ new Wombat({
     });
 });
   </script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@16d6704dedfb7a00218fd7b75f9e3103847e3651/ttc-topic-rank-fit.js"></script>
   
 
 <!-- SWITCHEROO plugin : https://blankthemerpg.forumactif.com/t36-switcheroo -->
