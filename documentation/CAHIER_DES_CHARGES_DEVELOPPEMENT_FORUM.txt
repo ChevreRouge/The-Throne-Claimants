@@ -573,3 +573,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le positionnement doit garder l'infobulle dans la zone visible de la fenêtre : à droite du médaillon si l'espace le permet, sinon à gauche, avec correction verticale et sans débordement horizontal. Recalculer lors du scroll et du redimensionnement.
 - Limiter strictement ces règles au panneau #content4-* de .post_tabs dans .ttc-topic-page .post_profile. Ne pas modifier les images des autres onglets, les illustrations RPG, le champ « Moi », les avatars, les autres profils ni les récompenses sur les autres pages.
 - Isoler la présentation dans ttc-profile-awards.css, chargée depuis overall_header. Le script ttc-profile-awards.js est chargé depuis overall_footer_end. Les URL CDN CSS et JS doivent être épinglées sur leurs commits respectifs. Le script ne modifie jamais les dimensions, le placement ou la grille des médaillons.
+
+54. AJUSTEMENT VERTICAL DES ÉLÉMENTS DU BANDEAU DE SUJET
+- Dans le bandeau graphique sombre des pages sujet, remonter de 10px le groupe composé du titre, des deux ornements latéraux et des deux losanges. Le déplacement s'applique en mode une ligne, deux lignes et sur petit écran ; conserver les décalages relatifs déjà validés entre les éléments.
+- Remonter l'ornement centré sous le titre de 2px en mode une ligne, deux lignes et sur petit écran. Ne pas déplacer le contrôle des participants ni son aperçu d'avatars.
+- Ne modifier ni les dimensions du fond (900 × 170px), ni le cadrage ou les proportions des assets, ni la typographie, ni les espacements horizontaux, ni le thème clair.
+- Limiter les règles à ttc-topic-banner.css et conserver son chargement depuis overall_header avec une URL CDN épinglée sur le commit exact.
