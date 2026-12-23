@@ -117,7 +117,8 @@ Ne pas fournir uniquement des liens vers des CSS externes si l'utilisateur doit 
 
 10. MISE À JOUR DU CAHIER DES CHARGES
 Toute règle nouvelle ou précision durable demandée par l'utilisateur doit être intégrée à ce document avant ou en même temps que la prochaine intervention de code.
-Après toute mise à jour, relire le document complet pour vérifier sa cohérence.Ce cahier des charges est un garde-fou de processus ; il réduit les risques mais ne remplace ni les tests réels ni le jugement technique.
+Après toute mise à jour, relire le document complet pour vérifier sa cohérence.
+Ce cahier des charges est un garde-fou de processus ; il réduit les risques mais ne remplace ni les tests réels ni le jugement technique.
 
 
 3.2. ORGANISATION DU CSS — PROTECTION DU CSS PRINCIPAL
@@ -236,7 +237,8 @@ Après toute mise à jour, relire le document complet pour vérifier sa cohéren
 19. FINITIONS DES CHAMPS DE LA PAGE DE RÉDACTION
 - Le champ « Modifier le titre du sujet » (#modif_topic_title) reprend le même fond que les contrôles du dé et du nombre de lancers : #330000 en thème sombre et #ecc9ff en thème clair.
 - Le texte du champ reste blanc en thème sombre et utilise var(--textColor) en thème clair.
-- En thème clair uniquement, le signe « + » qui ajoute un dé (#dice_to_del a) est noir.- En thème clair uniquement, le select du formulaire name="jumpbox" reçoit un cadre fin de 1px reprenant var(--accent1), couleur de fond des boutons « Prévisualiser » et « Envoyer ».
+- En thème clair uniquement, le signe « + » qui ajoute un dé (#dice_to_del a) est noir.
+- En thème clair uniquement, le select du formulaire name="jumpbox" reçoit un cadre fin de 1px reprenant var(--accent1), couleur de fond des boutons « Prévisualiser » et « Envoyer ».
 - Ces ajustements sont limités à la page de rédaction et ne doivent pas affecter les autres formulaires ou les contrôles de la page des sujets publiés.
 
 20. CENTRAGE DE LA REVUE DU SUJET SOUS L'ÉDITEUR
