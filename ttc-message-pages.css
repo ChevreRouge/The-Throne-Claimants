@@ -2334,3 +2334,20 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
     min-height: 100%;
   }
 }
+
+
+/* =========================================================
+   TTC — PAGE DE RÉDACTION : fonds au repos
+   Les états hover/focus des boutons restent gérés par le thème.
+========================================================= */
+html[data-color-scheme="dark"] #postingbox .sceditor-toolbar,
+html[data-color-scheme="light"] #postingbox .sceditor-toolbar {
+  background: #3a0000 !important;
+  background-color: #3a0000 !important;
+}
+
+html[data-color-scheme="dark"] #postingbox .posting-buttons input:not(:hover):not(:focus-visible),
+html[data-color-scheme="light"] #postingbox .posting-buttons input:not(:hover):not(:focus-visible) {
+  background: #3a0000 !important;
+  background-color: #3a0000 !important;
+}
