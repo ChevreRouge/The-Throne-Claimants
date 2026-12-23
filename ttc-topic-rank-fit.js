@@ -63,14 +63,21 @@
       span.style.fontSize = base + "px";
     });
 
-    const textWidth = spans.reduce(function (sum, span) {
+    const spanTextWidth = spans.reduce(function (sum, span) {
       return sum + span.getBoundingClientRect().width;
     }, 0);
+    /* scrollWidth inclut aussi les espaces du balisage entre le texte et
+       une éventuelle image de rang ; le fallback couvre les moteurs qui
+       plafonnent cette mesure à la largeur maximale du rang. */
+    const intrinsicTextWidth = Math.max(
+      spanTextWidth,
+      rank.scrollWidth - horizontalSpace - fixedWidth
+    );
 
     const available = Math.max(0, parentWidth - horizontalSpace - fixedWidth);
-    if (!textWidth || textWidth <= available) return;
+    if (!intrinsicTextWidth || intrinsicTextWidth <= available) return;
 
-    const scale = available / textWidth;
+    const scale = available / intrinsicTextWidth;
     spans.forEach(function (span) {
       const base = parseFloat(span.dataset.ttcBaseFontSize) || 14;
       span.style.fontSize = Math.max(1, base * scale) + "px";
