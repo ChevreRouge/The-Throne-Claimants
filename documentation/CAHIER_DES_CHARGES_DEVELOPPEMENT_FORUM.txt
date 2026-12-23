@@ -440,5 +440,6 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Afficher trois boutons textuels dans cet ordre : « MP », « Fiche », « Journal ». Le lien MP est identifié par son URL native /privmsg?mode=post&u=. Les deux liens personnalisés suivants sont renommés par leur ordre d'apparition, sans modifier leurs href.
 - Retirer les logos/images à l'intérieur des deux liens personnalisés et afficher les libellés Fiche et Journal à leur place. Le bouton MP reste textuel.
 - Uniformiser l'écart horizontal entre tous les boutons à 7px, sur ordinateur comme sur mobile. Le script supprime les nœuds texte isolés entre les liens pour que le gap CSS soit la seule source d'espacement.
+- Égaliser l'espace vertical autour de la rangée de boutons : conserver en dessous l'espace existant correspondant au padding inférieur de 10px de `.post_profile`, et appliquer exactement 10px au-dessus. Masquer le `<br>` isolé immédiatement avant `.post_contact` afin qu'il ne crée pas une marge supérieure supplémentaire.
 - Les trois boutons conservent la DA rouge sombre et dorée de la version précédente, leur centrage, leur dimensionnement souple selon le libellé et leurs états hover/focus.
 - Ne pas modifier les liens ou champs de contact sur les pages de profil hors sujet, ni les boutons IG/IRL/RPG/★.
