@@ -520,16 +520,17 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 50. MASQUER LE CHAMP INVENTAIRE NATIF AU-DESSUS DU TITRE RPG
 - Dans l'onglet RPG des profils de message de la page sujet uniquement, masquer le champ natif « Inventaire » qui apparaît au-dessus du titre « Feuille de personnage ».
-- Le rendu de l'onglet des messages peut présenter ce champ sous forme de .user_field avec un libellé, sans reprendre l'identifiant #rpg-inventaire utilisé sur la fiche RPG complète. Le ciblage doit donc reconnaître le libellé normalisé « Inventaire » dans le wrapper du champ, tout en conservant #rpg-inventaire comme repli lorsque cet identifiant est présent.
-- Supprimer du DOM de cet onglet le wrapper du champ natif et ses retours à la ligne directement associés si présents.
+- Dans le HTML réellement rendu par POSTER_RPG, ce champ n'est pas enveloppé dans .user_field : il est constitué d'un <span class="gen">Inventaire</span>, du séparateur textuel « : », de <textarea id="rpg-inventaire">, puis d'un retour à la ligne <br>.
+- Supprimer cette séquence native directement insérée dans l'onglet, y compris le retour à la ligne associé. Ne pas cibler le titre personnalisé « Inventaire » du bloc ajouté après le tableau.
 - Conserver impérativement le bloc Inventaire personnalisé placé après la dernière jauge XP, avec son contenu récupéré depuis la feuille publique du membre, sa largeur maximale de 200px, sa hauteur de 125px et sa scrollbar interne.
 - Cette suppression est uniquement visuelle dans l'onglet RPG des messages. Ne pas supprimer le champ RPG ID 7, ne pas modifier la feuille complète /u…rpgsheet, ni le formulaire natif de modification des membres ou leurs données.
 - Le traitement reste limité au script ttc-topic-rpg-table.js, dans .ttc-topic-page .post_profile .post_tab_content, et doit également retirer le champ natif s'il est injecté après l'initialisation du script.
 
 51. RETIRER LES ANCIENS CHAMPS XP NATIFS DE L'ONGLET RPG
-- Dans l'onglet RPG des profils de message de la page sujet uniquement, retirer les cinq champs XP natifs affichés séparément sous le tableau lorsqu'ils font doublon avec les nouvelles jauges intégrées au tableau.
-- Identifier les champs par leurs libellés normalisés : « XP de Siège », « XP Le combat à pied », « XP Le combat monté », « XP Le combat aérien » et « XP L'infiltration ». Retirer uniquement leur wrapper .user_field et les retours à la ligne directement associés.
+- Dans l'onglet RPG des profils de message de la page sujet uniquement, retirer les cinq anciennes jauges XP natives affichées séparément sous le tableau lorsqu'elles font doublon avec les nouvelles jauges intégrées au tableau.
+- Dans le HTML réellement rendu par POSTER_RPG, chaque ancienne jauge est une séquence de nœuds frères directs : <span class="gen">XP …</span>, le séparateur textuel « : », les images left_bar_bleue.jpg / full_bar_bleue.jpg / empty_bar_bleue.jpg / right_bar_bleue.jpg, le compteur <span id="rpg-xp-…"> et un retour à la ligne <br>. Il ne s'agit pas de wrappers .user_field.
+- Identifier les cinq séquences à partir des libellés normalisés « XP de Siège », « XP Le combat à pied », « XP Le combat monté », « XP Le combat aérien » et « XP L'infiltration », puis retirer chaque séquence jusqu'au compteur natif inclus et son retour à la ligne associé.
 - Conserver les nouvelles jauges XP ajoutées immédiatement après chaque statistique correspondante dans #rpg-les-niveaux. Leurs valeurs restent lues dans la feuille publique propre à chaque membre ; le calcul, l'affichage du ratio et la borne de 0 à 100 % ne changent pas.
 - Conserver le bloc Inventaire personnalisé après la dernière jauge et ne modifier aucun champ, aucune donnée enregistrée, aucun formulaire de modification ni la feuille RPG complète /u…rpgsheet.
-- Le nettoyage des champs natifs doit être exécuté à l'initialisation et lors des injections tardives dans l'onglet.
+- Le nettoyage des séquences natives doit être exécuté à l'initialisation et lors des injections tardives dans l'onglet.
 - Limiter strictement ce comportement à .ttc-topic-page .post_profile .post_tab_content.
