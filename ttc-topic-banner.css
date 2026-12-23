@@ -548,7 +548,7 @@
 
 /* TTC — Micro-ajustement réservé aux bandeaux dont le titre passe sur deux lignes. */
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
-  transform: translate(-50%, 3px);
+  transform: translate(-50%, 5px);
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
