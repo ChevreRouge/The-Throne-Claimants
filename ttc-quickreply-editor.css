@@ -1,0 +1,164 @@
+/* THE THRONE CLAIMANTS — Harmonisation de l'éditeur de réponse rapide
+   Reprend les couleurs et les états déjà validés sur l'éditeur normal.
+   Portée limitée à l'éditeur SCEditor de la réponse rapide. */
+
+/* Surface générale et zone de saisie : mêmes fonds que l'éditeur normal. */
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-container {
+  border: var(--border) !important;
+  border-radius: 8px;
+  background: #1a0000 !important;
+  background-color: #1a0000 !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container {
+  border: var(--border) !important;
+  border-radius: 8px;
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-container iframe,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-container textarea {
+  background: #1a0000 !important;
+  background-color: #1a0000 !important;
+  color: var(--textColor) !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container iframe,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container textarea {
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
+  color: var(--textColor) !important;
+}
+
+/* Barre d'outils et groupes : même bordeaux que l'éditeur normal. */
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-toolbar,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 3px 5px 2px !important;
+  text-align: center !important;
+  box-sizing: border-box;
+  background: #3a0000 !important;
+  background-color: #3a0000 !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-toolbar .sceditor-group,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar .sceditor-group {
+  display: inline-block !important;
+  vertical-align: middle;
+  margin: 0 7px 0 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: #3a0000 !important;
+  background-color: #3a0000 !important;
+  background-image: none !important;
+}
+
+/* Boutons gras, italique, etc. : mêmes dimensions, fond et états. */
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle;
+  box-sizing: border-box !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button > div,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button > div {
+  flex: 0 0 16px;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button:not(:hover):not(:focus):not(.active),
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button:not(:hover):not(:focus):not(.active) {
+  background: #3a0000 !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button:is(:hover, :focus, .active),
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button:is(:hover, :focus, .active) {
+  position: relative !important;
+  z-index: 5 !important;
+  background: var(--accent2) !important;
+  border: none !important;
+  outline: 1px solid var(--accent1);
+  box-shadow: none !important;
+}
+
+/* Menus déroulants (dont les smileys) et scrollbars internes :
+   reprendre le bleu nuit de la palette des smileys de l'éditeur normal. */
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown {
+  color: var(--textColor) !important;
+  border: var(--border) !important;
+  background: #1a0000 !important;
+  background-color: #1a0000 !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown input,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown select,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown textarea,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown input,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown select,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown textarea {
+  color: var(--textColor) !important;
+  background: var(--fond) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-container,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-container iframe,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown *,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container iframe,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown * {
+  scrollbar-color: #152332 transparent !important;
+  scrollbar-width: thin !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar-track,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar-track,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar-track,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar-thumb,
+html[data-color-scheme="dark"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar-thumb,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar-thumb,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar-thumb {
+  background: #152332 !important;
+  border-radius: 20px;
+}
+
+/* Boutons d'action de la réponse rapide : même fond au repos que ceux
+   de Prévisualiser / Brouillon / Envoyer dans l'éditeur normal. */
+html[data-color-scheme="dark"] .quickreply #quick_reply input:is([type="submit"], [type="button"]),
+html[data-color-scheme="light"] .quickreply #quick_reply input:is([type="submit"], [type="button"]) {
+  background: #3a0000 !important;
+  color: var(--textAccent2) !important;
+}
+
+html[data-color-scheme="dark"] .quickreply #quick_reply input:is([type="submit"], [type="button"]):is(:hover, :focus),
+html[data-color-scheme="light"] .quickreply #quick_reply input:is([type="submit"], [type="button"]):is(:hover, :focus) {
+  background: var(--accent2) !important;
+  color: var(--fond) !important;
+}
