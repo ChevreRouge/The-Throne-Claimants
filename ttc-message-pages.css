@@ -2298,12 +2298,17 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
 /* =========================================================
    TTC — PAGE DE RÉDACTION : bloc des émojis
    La hauteur suit celle de l'éditeur sur desktop.
-   Le fond rouge est appliqué au document interne de l'iframe,
-   jamais au conteneur extérieur ni à la piste de scrollbar.
+   Le fond de la palette est appliqué à l'iframe et à son document
+   interne ; la piste de scrollbar reste transparente.
 ========================================================= */
 #postingbox .message-edition #smiley-box,
 #postingbox .message-edition #smileyContainer {
   background: transparent !important;
+}
+
+#postingbox .message-edition #smileyContainer iframe {
+  background: #1a0000 !important;
+  background-color: #1a0000 !important;
 }
 
 @media (min-width: 701px) {
@@ -2327,6 +2332,5 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
     flex: 1 1 auto;
     height: 100% !important;
     min-height: 100%;
-    background: transparent !important;
   }
 }
