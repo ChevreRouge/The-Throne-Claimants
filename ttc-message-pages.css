@@ -2120,3 +2120,17 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post
     transform: none !important;
   }
 }
+
+
+/* TTC — Égalisation des marges verticales des boutons MP / Fiche / Journal. */
+/* Le template place un <br> juste avant .post_contact.
+   On le neutralise et on remplace son espace irrégulier par 10px,
+   identiques aux 10px de padding inférieur de .post_profile. */
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > br:has(+ .post_contact) {
+  display: none !important;
+}
+
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .post_contact {
+  margin-top: 10px !important;
+  margin-bottom: 0 !important;
+}
