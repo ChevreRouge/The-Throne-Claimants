@@ -408,7 +408,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - La feuille CSS est chargée une seule fois depuis `overall_header`, après les feuilles de style des cartes et les palettes. Son URL CDN est épinglée sur le commit qui contient la feuille.
 - Ne pas modifier le sujet, la date, l'auteur, l'avatar, les statistiques, les onglets de sous-forums, ni les flèches des listes de sujets. `index_box` reste inchangé.
 
-18. BANDEAU GRAPHIQUE DES PAGES SUJET
+40. BANDEAU GRAPHIQUE DES PAGES SUJET
 - Remplacer visuellement le titre standard de la page sujet par un bandeau graphique dédié, placé avant le sondage et les messages. Ne pas modifier la structure ni le rendu des messages eux-mêmes.
 - Première phase : intégrer uniquement les éléments graphiques du thème sombre fournis par l'utilisateur : fond du bandeau (900 × 170 px), couronne (101 × 67 px), ornements latéraux du titre (89 × 58 px, miroir horizontal à droite), losanges latéraux (20 × 22 px) et ornement sous le titre (212 × 23 px).
 - Positionner la couronne au centre du bord supérieur du bandeau, en chevauchement avec son cadre. Centrer le titre dans une rangée horizontale comprenant, de l'extérieur vers l'intérieur, un losange, un ornement, le titre, l'ornement en miroir et un losange. Les espaces entre ces éléments restent constants ; les ornements se déplacent avec la largeur réelle du titre, sans coordonnées horizontales fixes.
