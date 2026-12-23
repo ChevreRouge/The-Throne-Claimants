@@ -565,3 +565,573 @@
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner__ornament-bottom {
   translate: -3px 0;
 }
+
+/* THE THRONE CLAIMANTS — Bandeau graphique des pages sujet.
+   Première livraison : assets du thème sombre uniquement.
+   Le thème clair conserve volontairement le titre et la liste natifs. */
+
+/* Le wrapper hérite de .container dans le CSS principal.
+   On retire uniquement son fond et son padding en thème sombre :
+   le bandeau et les messages retrouvent les 900px disponibles. */
+:root[data-color-scheme="light"] #main-content .ttc-topic-page {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: min(900px, 100%);
+  aspect-ratio: 900 / 170;
+  /* +10px compensent le padding supprimé du wrapper et préservent
+     la position verticale de la couronne par rapport au haut de page. */
+  margin: calc(7% + 10px) auto 2.5%;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #E1BBF2;
+  background-image: url("https://i.postimg.cc/W3qsrHQT/fondblocclair.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+}
+
+/* Cadre doré posé sur l'image de fond uniquement.
+   Il reste sous la couronne (z-index:3) et au-dessus de l'image. */
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid #A87945;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page > .ttc-topic-title-fallback {
+  display: none !important;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page.ttc-topic-banner-ready .ttc-topic-participants-source {
+  display: none !important;
+}
+
+:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-banner,
+:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-participants-trigger,
+:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-dialog {
+  display: none !important;
+}
+
+:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page > .ttc-topic-title-fallback {
+  display: block !important;
+}
+
+:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-participants-source {
+  display: contents;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-banner__crown {
+  position: absolute;
+  z-index: 3;
+  top: -33%;
+  left: 50%;
+  display: block;
+  width: 11.22%;
+  height: auto;
+  max-width: 101px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .48));
+  pointer-events: none;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-banner__title-row {
+  position: absolute;
+  z-index: 2;
+  top: calc(20.5% - 20px);
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: 36%;
+  align-items: center;
+  justify-content: center;
+  gap: 1%;
+  padding: 0 2%;
+  box-sizing: border-box;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-banner__diamond {
+  display: block;
+  flex: 0 0 2.22%;
+  width: 2.22%;
+  max-width: 20px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  /* La rangée entière remonte de 10px ; ce décalage compense 3px
+     pour que les losanges ne remontent que de 7px au total. */
+  transform: translateY(5px);
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-banner__ornament {
+  display: block;
+  flex: 0 0 9.89%;
+  width: 9.89%;
+  max-width: 89px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-banner__ornament--right {
+  transform: scaleX(-1);
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-banner__title {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 70%;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background: none !important;
+  background-image: linear-gradient(
+    180deg,
+    #EAF4FF 0%,
+    #98C189 18%,
+    #F7FBFF 34%,
+    #6E91C5 52%,
+    #D4E4FA 68%,
+    #5879A8 84%,
+    #E4F0FF 100%
+  ) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  font-family: var(--titlefont, "Manufacturing Consent"), serif !important;
+  font-size: clamp(17px, 5.1vw, 48px) !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: .01em;
+  text-align: center !important;
+  text-shadow:
+    0 1px 0 rgba(8, 24, 48, .62),
+    0 -1px 0 rgba(255, 255, 255, .48),
+    0 0 8px rgba(173, 200, 240, .32) !important;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-banner__ornament-bottom {
+  position: absolute;
+  top: calc(65.5% - 15px);
+  z-index: 2;
+  left: 50%;
+  display: block;
+  width: 23.56%;
+  max-width: 212px;
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-participants-trigger {
+  position: absolute;
+  z-index: 4;
+  top: calc(80% - 12px);
+  left: 50%;
+  display: inline-flex;
+  max-width: 92%;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.2vw, 12px);
+  margin: 0;
+  padding: 0 4px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #312B36;
+  font-family: var(--font, "Crimson Text"), serif;
+  font-size: clamp(10px, 1.65vw, 16px);
+  font-weight: 400;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .18s ease, text-shadow .18s ease;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-participants-trigger:hover,
+:root[data-color-scheme="light"] #main-content .ttc-topic-participants-trigger:focus-visible {
+  color: #66875C;
+  text-shadow: 0 0 8px rgba(102, 135, 92, .28);
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-participants-trigger:focus-visible {
+  outline: 1px solid rgba(168, 121, 69, .85);
+  outline-offset: 4px;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-participants-preview {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-left: 5px;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-preview-avatar {
+  position: relative;
+  display: block;
+  width: clamp(18px, 3.15vw, 30px);
+  height: clamp(18px, 3.15vw, 30px);
+  margin-left: -6px;
+  overflow: hidden;
+  border: 2px solid #98C189;
+  border-radius: 50%;
+  background: #F3E5FA;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+  box-sizing: border-box;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-preview-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-participants-label {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:root[data-color-scheme="light"] dialog.ttc-topic-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(440px, calc(100vw - 32px));
+  max-width: 440px;
+  max-height: min(78vh, 680px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: 12px;
+  background: var(--boxcol);
+  color: var(--textColor);
+  box-shadow: 0 24px 80px rgba(49, 43, 54, .22), inset 0 1px 0 rgba(255, 255, 255, .06);
+  opacity: 0;
+  transform: translateY(12px) scale(.985);
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+:root[data-color-scheme="light"] dialog.ttc-topic-dialog.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+:root[data-color-scheme="light"] dialog.ttc-topic-dialog::backdrop {
+  background: rgba(49, 43, 54, .42);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+
+:root[data-color-scheme="light"] dialog.ttc-topic-dialog.is-visible::backdrop {
+  opacity: 1;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-dialog__panel {
+  display: flex;
+  max-height: min(78vh, 680px);
+  flex-direction: column;
+  padding: 22px 22px 18px;
+  box-sizing: border-box;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-dialog__header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--muted);
+}
+
+:root[data-color-scheme="light"] .ttc-topic-dialog__title {
+  margin: 0;
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(75, 48, 12, .38),
+    0 -1px 0 rgba(255, 250, 220, .30),
+    0 0 8px rgba(238, 198, 108, .24) !important;
+  font-family: var(--titlefont, "Manufacturing Consent"), serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-dialog__close {
+  display: inline-flex;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: var(--fond);
+  color: var(--accent3);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-dialog__close:hover,
+:root[data-color-scheme="light"] .ttc-topic-dialog__close:focus-visible {
+  border-color: var(--accent3);
+  background: var(--accent1);
+  color: var(--textAccent2);
+  transform: rotate(4deg);
+}
+
+:root[data-color-scheme="light"] .ttc-topic-dialog__close:focus-visible {
+  outline: 2px solid var(--accent3);
+  outline-offset: 2px;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-dialog__list {
+  display: grid;
+  min-height: 0;
+  gap: 8px;
+  overflow: auto;
+  padding: 0 4px 2px 0;
+  overscroll-behavior: contain;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-participant-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+  padding: 8px 10px;
+  border: 1px solid var(--muted);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+:root[data-color-scheme="light"] .ttc-topic-participant-avatar {
+  display: flex;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid var(--accent3);
+  border-radius: 50%;
+  background: var(--bg2);
+  color: var(--textColor);
+  font-family: var(--titlefont, serif);
+  font-size: 20px;
+  box-shadow: 0 2px 7px rgba(49, 43, 54, .18);
+  box-sizing: border-box;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-participant-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-participant-name {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font, "Crimson Text"), serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-participant-name a {
+  color: var(--textColor);
+  text-decoration: none;
+  transition: filter .18s ease;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-participant-name a:hover,
+:root[data-color-scheme="light"] .ttc-topic-participant-name a:focus-visible {
+  filter: brightness(1.2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-participant-link {
+  min-width: 0;
+  color: var(--textColor);
+  font-family: var(--font, "Crimson Text"), serif;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+:root[data-color-scheme="light"] .ttc-topic-participant-link:hover,
+:root[data-color-scheme="light"] .ttc-topic-participant-link:focus-visible {
+  color: var(--accent3);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  :root[data-color-scheme="light"] #main-content .ttc-topic-banner__ornament-bottom {
+    top: calc(61% - 14px);
+  }
+
+  :root[data-color-scheme="light"] #main-content .ttc-topic-participants-trigger {
+    top: calc(76% - 13px);
+    gap: 5px;
+  }
+
+  :root[data-color-scheme="light"] #main-content .ttc-topic-preview-avatar {
+    width: clamp(12px, 3.15vw, 22px);
+    height: clamp(12px, 3.15vw, 22px);
+    margin-left: -5px;
+    border-width: 1px;
+  }
+
+  :root[data-color-scheme="light"] #main-content .ttc-topic-participants-trigger {
+    font-size: clamp(9px, 1.65vw, 12px);
+  }
+
+  :root[data-color-scheme="light"] .ttc-topic-dialog__panel {
+    padding: 16px 14px 14px;
+  }
+
+  :root[data-color-scheme="light"] .ttc-topic-dialog__title {
+    font-size: 22px;
+  }
+
+  :root[data-color-scheme="light"] .ttc-topic-participant-row {
+    gap: 10px;
+    padding: 7px;
+  }
+
+  :root[data-color-scheme="light"] .ttc-topic-participant-avatar {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-color-scheme="light"] .ttc-topic-participants-trigger,
+  :root[data-color-scheme="light"] dialog.ttc-topic-dialog,
+  :root[data-color-scheme="light"] dialog.ttc-topic-dialog::backdrop,
+  :root[data-color-scheme="light"] .ttc-topic-dialog__close,
+  :root[data-color-scheme="light"] .ttc-topic-participant-name a {
+    transition: none !important;
+  }
+}
+
+
+/* TTC — Finitions de la première phase du bandeau de sujet. */
+
+/* Titre sur deux lignes : le bandeau grandit, les ornements latéraux
+   se centrent sur la hauteur complète du titre et le filet inférieur descend. */
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner.ttc-topic-banner--multiline {
+  /* La géométrie du fond reste strictement celle du bandeau court : 900 × 170.
+     Seuls le titre et les ornements s'adaptent au retour à la ligne. */
+  aspect-ratio: 900 / 170;
+  min-height: 0;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__crown {
+  top: -27%;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__title-row {
+  top: calc(16% - 10px);
+  height: 62%;
+  align-items: center;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__title {
+  flex: 0 1 70%;
+  max-width: 70%;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  line-height: 1.04 !important;
+  font-size: calc(clamp(17px, 5.1vw, 48px) - 2px) !important;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__diamond {
+  /* Conserver le décalage vertical validé de 5px également sur deux lignes. */
+  transform: translateY(5px);
+}
+
+/* Les deux éléments inférieurs sont ancrés au bas du cadre :
+   leurs marges restent constantes même si la hauteur du bandeau évolue. */
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
+  top: auto;
+  bottom: calc(23%);
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
+  top: auto;
+  bottom: calc(7% - 1px);
+  max-height: 30px;
+}
+
+/* Sur petit écran, conserver une marge de sécurité sous les avatars. */
+@media (max-width: 560px) {
+  :root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
+    top: auto;
+    bottom: calc(22%);
+  }
+
+  :root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
+    top: auto;
+    bottom: calc(7% - 1px);
+    max-height: 24px;
+  }
+}
+
+/* TTC — Micro-ajustement réservé aux bandeaux dont le titre passe sur deux lignes. */
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
+  transform: translate(-50%, 8px);
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-participants-trigger {
+  transform: translate(-50%, 2px);
+}
+
+/* TTC — Recentrage horizontal des trois éléments, pour les titres courts et longs. */
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner__crown,
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-participants-trigger {
+  translate: -2px 0;
+}
+
+:root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner__ornament-bottom {
+  translate: -3px 0;
+}
+
+
