@@ -54,15 +54,36 @@ function customizeField(data, target) {
  * @param {string} selector - The selector needed to target the contact fields' links
  */
 function customContactField_inTopic(customFields, selector) {
-  const allFields = document.querySelectorAll(selector + " a");
-  if (!allFields.length) {
+  const contactBlocks = document.querySelectorAll(selector);
+  if (!contactBlocks.length) {
     console.log(
       "%c ⚠️ Script des champs de contact personnalisés — Aucun champ de profil n'a été trouvé sur cette page. Vérifiez le sélecteur contactFields_selectorInTopic dans la configuration du script.",
       logStyle
     );
     return;
   }
-  customContactField(customFields, allFields);
+
+  /* Dans les sujets, les deux liens personnalisés deviennent des boutons texte.
+     On remplace uniquement leur contenu : leurs href natifs restent intacts. */
+  contactBlocks.forEach((block) => {
+    const links = Array.from(block.querySelectorAll("a"));
+    let customIndex = 0;
+
+    links.forEach((link) => {
+      if (link.href.includes("/privmsg?mode=post&u=")) {
+        link.textContent = "MP";
+        link.setAttribute("aria-label", "Envoyer un message privé");
+        return;
+      }
+
+      const label = ["Fiche", "Journal"][customIndex];
+      if (!label) return;
+
+      link.textContent = label;
+      link.setAttribute("aria-label", label);
+      customIndex += 1;
+    });
+  });
 }
 
 /**
