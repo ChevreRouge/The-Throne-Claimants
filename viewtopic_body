@@ -95,9 +95,6 @@
             <span class="post_date">
                 <!-- Lien d'ancre vers le message -->
                 <a href="{postrow.displayed.POST_URL}">{postrow.displayed.POST_SUBJECT}</a>
-			&nbsp;
-                <!-- Date du message -->
-                <time>{postrow.displayed.POST_DATE_NEW}</time>
             </span>
 
             <!-- Bouton J'aime natif Forumactif : compteur et état gérés par Forumactif -->
@@ -203,6 +200,8 @@
         <div class="post_message postbody content">
             <!-- Actions du message : ligne autonome dans la colonne de contenu -->
             <div class="ttc-post-actions">
+                <!-- Date déplacée à gauche des actions, sur la ligne du séparateur. -->
+                <time class="ttc-post-date">{postrow.displayed.POST_DATE_NEW}</time>
                 <ul class="profile-icons">
                     <li class="btn-quote"><a href="{postrow.displayed.QUOTE_URL}">Citer</a></li>
                     <li class="btn-edit"><a href="{postrow.displayed.EDIT_URL}">Editer</a></li>
