@@ -5,7 +5,22 @@
 
   function initializeTopicBanner() {
     var page = document.querySelector("#main-content .ttc-topic-page");
-    if (!page || document.documentElement.getAttribute("data-color-scheme") !== "dark") return;
+    if (!page) return;
+
+    function syncThemeAssets() {
+      var isLight = document.documentElement.getAttribute("data-color-scheme") === "light";
+      page.querySelectorAll("[data-light-src][data-dark-src]").forEach(function (image) {
+        var nextSrc = isLight ? image.getAttribute("data-light-src") : image.getAttribute("data-dark-src");
+        if (nextSrc && image.getAttribute("src") !== nextSrc) image.setAttribute("src", nextSrc);
+      });
+    }
+    syncThemeAssets();
+
+    if (!page.dataset.themeAssetsObserver && "MutationObserver" in window) {
+      var themeObserver = new MutationObserver(syncThemeAssets);
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-color-scheme"] });
+      page.dataset.themeAssetsObserver = "1";
+    }
 
     var banner = page.querySelector(".ttc-topic-banner");
     var title = page.querySelector(".ttc-topic-banner__title");
