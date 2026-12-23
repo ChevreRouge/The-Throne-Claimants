@@ -2614,3 +2614,13 @@ html[data-color-scheme="light"] #main-content .ttc-topic-page .post_details {
 html[data-color-scheme="light"] #main-content .ttc-topic-page .post_profile .post_avatar {
   border-color: #A87945 !important;
 }
+
+
+/* L'image d'écailles est désormais portée par l'élément <img> du template,
+   qui reçoit la bonne URL selon le thème. Désactivation de l'ancien pseudo
+   élément global pour éviter un doublon ou la réapparition de l'ancien fichier. */
+#main-content .ttc-topic-page .post_profile::before {
+  content: none !important;
+  display: none !important;
+  background-image: none !important;
+}
