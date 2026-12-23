@@ -89,40 +89,70 @@ champ.querySelectorAll("img").forEach((img) => {
   document.addEventListener("DOMContentLoaded", main);
 })();
 
-/* TTC — Sortir le champ « Moi » du cadre des onglets du profil dans les sujets.
-   Le champ est identifié par son libellé Forumactif, puis déplacé sous .post_tabs. */
+/* TTC — Déplacer le champ « Moi » entre le cadre des onglets et les boutons de contact.
+   Le ciblage ne dépend pas de .post_userinfo : le champ peut déjà avoir été redistribué
+   par un autre script Forumactif. */
 (function () {
-  function moveMoiField() {
-    document.querySelectorAll(".ttc-topic-page .post_profile").forEach(function (profile) {
-      if (profile.dataset.ttcMoiMoved === "1") return;
+  function normalize(value) {
+    return (value || "")
+      .replace(/[\\s:：]+/g, "")
+      .toLocaleLowerCase("fr");
+  }
 
-      var source = profile.querySelector(".post_userinfo");
-      var tabs = profile.querySelector(".post_tabs");
-      if (!source || !tabs) return;
+  function findMoiField(profile) {
+    var fields = Array.from(profile.querySelectorAll(".user_field"));
+    return fields.find(function (field) {
+      if (field.closest(".post_moi")) return false;
 
-      var moiField = Array.from(source.querySelectorAll(".user_field")).find(function (field) {
-        var label = field.querySelector(".field_label, .label");
-        return label && label.textContent.replace(":", "").trim().toLocaleLowerCase("fr") === "moi";
-      });
+      if (field.classList.contains("field-moi") && field.querySelector("img")) {
+        return true;
+      }
 
-      if (!moiField) return;
-
-      var media = moiField.querySelector(".field_content") || moiField;
-      if (!media.querySelector("img")) return;
-
-      var wrapper = document.createElement("div");
-      wrapper.className = "post_moi";
-      wrapper.setAttribute("aria-label", "Illustration du profil");
-
-      tabs.insertAdjacentElement("afterend", wrapper);
-      wrapper.appendChild(moiField);
-      profile.dataset.ttcMoiMoved = "1";
+      var label = field.querySelector(".field_label, .label");
+      return label &&
+        normalize(label.textContent) === "moi" &&
+        !!field.querySelector("img");
     });
   }
 
+  function moveMoiFields() {
+    document.querySelectorAll(".ttc-topic-page .post_profile").forEach(function (profile) {
+      var contact = profile.querySelector(".post_contact");
+      if (!contact) return;
+
+      var wrapper = profile.querySelector(":scope > .post_moi");
+      var field = findMoiField(profile);
+
+      if (!field && wrapper && wrapper.querySelector(".user_field img")) return;
+      if (!field) return;
+
+      if (!wrapper) {
+        wrapper = document.createElement("div");
+        wrapper.className = "post_moi";
+        wrapper.setAttribute("aria-label", "Illustration du profil");
+      }
+
+      /* Insérer avant le <br> natif qui précède les boutons, donc hors du cadre .post_tabs. */
+      var insertionPoint = contact.previousElementSibling;
+      if (!insertionPoint || insertionPoint.tagName !== "BR") insertionPoint = contact;
+      contact.parentNode.insertBefore(wrapper, insertionPoint);
+      wrapper.appendChild(field);
+    });
+  }
+
+  function initialize() {
+    moveMoiFields();
+
+    /* Forumactif ou ses scripts peuvent finir de construire les champs après DOMContentLoaded. */
+    var observer = new MutationObserver(function () {
+      moveMoiFields();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", moveMoiField);
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
   } else {
-    moveMoiField();
+    initialize();
   }
 })();
