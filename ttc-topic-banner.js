@@ -160,6 +160,10 @@
       list.appendChild(row);
     });
 
+    if (participantList.length) {
+      page.classList.add("ttc-topic-banner-ready");
+    }
+
     function fitTitle() {
       title.style.fontSize = "";
       var available = title.clientWidth;
