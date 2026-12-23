@@ -158,7 +158,20 @@
       if (ratio) return ratio;
     }
 
-    return null;
+    /* Dernier repli : la feuille publique affiche aussi les valeurs sous la forme (actuel/total). */
+    const bodyText = doc.body ? (doc.body.innerText || doc.body.textContent || "") : "";
+    const escapedLabel = field.label.replace(/[.*+?^$\{\}()|[\]\\\\]/g, "\\\\    for (const label of labels) {
+      const container = label.closest("fieldset, dl");
+      const ratio = parseRatio(container);
+      if (ratio) return ratio;
+    }
+
+    return null;");
+    const bodyMatch = bodyText.match(new RegExp(
+      escapedLabel + "[\\\\s\\\\S]{0,120}?\\\\(?\\\\s*(\\\\d+(?:[.,]\\\\d+)?)\\\\s*\\\\/\\\\s*(\\\\d+(?:[.,]\\\\d+)?)",
+      "i"
+    ));
+    return bodyMatch ? { current: bodyMatch[1], total: bodyMatch[2] } : null;
   }
 
   function readMemberSheet(memberPath) {
