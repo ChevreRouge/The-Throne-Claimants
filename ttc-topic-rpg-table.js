@@ -182,7 +182,7 @@
           xp[field.key] = extractXp(doc, field);
         });
 
-        return { inventory: inventory, xp: xp };
+        return { inventory: inventory, inventoryAvailable: Boolean(inventoryField), xp: xp };
       })
       .catch(function (error) {
         console.warn("[TTC RPG] Impossible de lire la feuille de personnage :", memberPath, error);
@@ -255,7 +255,7 @@
     return "";
   }
 
-  function addInventory(pane, text) {
+  function addInventory(pane, text, available) {
     if (pane.querySelector(".ttc-rpg-inventory")) return;
 
     const block = document.createElement("section");
@@ -268,7 +268,7 @@
 
     const content = document.createElement("div");
     content.className = "ttc-rpg-inventory-content";
-    content.textContent = text || "Inventaire vide.";
+    content.textContent = available ? (text || "Inventaire vide.") : "Inventaire indisponible.";
 
     block.append(title, content);
     const table = pane.querySelector("table#rpg-les-niveaux");
@@ -293,7 +293,7 @@
         row.insertAdjacentElement("afterend", gaugeRow);
       });
 
-      addInventory(pane, data ? data.inventory : "");
+      addInventory(pane, data ? data.inventory : "", Boolean(data && data.inventoryAvailable));
       table.dataset.ttcRpgEnhanced = "true";
     });
   }
