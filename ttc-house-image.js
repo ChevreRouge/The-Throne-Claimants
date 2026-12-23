@@ -7,7 +7,7 @@
 
   function normalizedLabel(field) {
     var label = field.querySelector(".field_label, .label");
-    return label ? label.textContent.replace(/\\s*:\\s*$/, "").trim().toLocaleLowerCase("fr") : "";
+    return label ? label.textContent.replace(/\s*:\s*$/, "").trim().toLocaleLowerCase("fr") : "";
   }
 
   function imageSource(field) {
@@ -19,13 +19,13 @@
     }
 
     var linkedImage = content.querySelector("a[href]");
-    if (linkedImage && (linkedImage.querySelector("img") || /\\.(?:png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(linkedImage.href))) {
+    if (linkedImage && (linkedImage.querySelector("img") || /\.(?:png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(linkedImage.href))) {
       return linkedImage.href.trim();
     }
 
     /* Certains rendus Forumactif exposent l'URL comme texte brut. */
     var value = (content.textContent || "").trim();
-    var match = value.match(/https?:\\/\\/[^\\s"'<>]+/i);
+    var match = value.match(/https?:\/\/[^\s"'<>]+/i);
     return match ? match[0].replace(/[),.;]+$/, "") : "";
   }
 
@@ -33,17 +33,14 @@
     var badge = profile.querySelector(".post-house-image");
     if (!badge) return;
 
-    var fields = Array.from(profile.querySelectorAll(".user_field"));
-    var field = fields.find(function (item) {
+    var field = Array.from(profile.querySelectorAll(".user_field")).find(function (item) {
       return normalizedLabel(item) === FIELD_NAME;
     });
     if (!field) return;
 
     var src = imageSource(field);
 
-    /* Ne surtout pas supprimer le champ tant qu'une source exploitable
-       n'a pas été trouvée : cela permet aux mutations ultérieures de
-       compléter le rendu sans perdre la donnée dans les onglets. */
+    /* Ne pas supprimer le champ tant qu'une source exploitable n'a pas été trouvée. */
     if (!src) return;
 
     if (badge.dataset.houseImageSrc !== src) {
@@ -57,8 +54,7 @@
       badge.dataset.houseImageSrc = src;
     }
 
-    /* Une fois l'image récupérée, le champ est réservé au médaillon
-       et ne doit pas apparaître en doublon dans les onglets. */
+    /* Le champ est retiré des onglets uniquement après récupération de l'image. */
     field.remove();
   }
 
