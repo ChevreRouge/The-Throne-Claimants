@@ -1,0 +1,35 @@
+/* TTC — Espacement équilibré des champs contenant une image dans les onglets des profils de message.
+   Le champ « Moi » hors onglets et les champs textuels restent inchangés. */
+
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content
+.user_field:has(> .field_content img),
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content
+.user_field:has(> .field_content a img) {
+  /* Aucun espacement supplémentaire sur le conteneur du champ. */
+}
+
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content
+.user_field:has(.field_content img) > .field_label {
+  display: block;
+  margin: 0 0 8px !important;
+}
+
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content
+.user_field:has(.field_content img) > .field_content {
+  display: block;
+  margin: 0 !important;
+  padding: 0 0 8px !important;
+}
+
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content
+.user_field:has(.field_content img) > .field_separator {
+  display: none !important;
+}
+
+#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content
+.user_field:has(.field_content img) > .field_content a:has(img) {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
