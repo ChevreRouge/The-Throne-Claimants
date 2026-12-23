@@ -545,3 +545,12 @@
     max-height: 24px;
   }
 }
+
+/* TTC — Micro-ajustement vertical des éléments sous le titre du sujet. */
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner__ornament-bottom {
+  transform: translate(-50%, 3px);
+}
+
+:root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-participants-trigger {
+  transform: translate(-50%, 2px);
+}
