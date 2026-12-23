@@ -39,7 +39,7 @@
   max-height: 48px !important;
   box-sizing: border-box;
   border: 0 !important;
-  border-radius: 50% !important;
+  border-radius: 0 !important;
   background: transparent !important;
   background-image: var(--award-image) !important;
   background-position: center center !important;
