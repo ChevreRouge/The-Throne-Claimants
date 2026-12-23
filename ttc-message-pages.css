@@ -2380,26 +2380,31 @@ html[data-color-scheme="light"] .posting-buttons input:not(:hover):not(:focus):n
 }
 
 /* TTC — Écailles de dragon en surimpression sur le haut du panneau de profil.
-   L'image est retirée du flux : elle ne modifie aucune dimension ni disposition.
-   Sa hauteur reste proportionnelle à l'image source. */
-html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile {
+   Pseudo-élément décoratif : aucun élément ajouté au flux, aucune dimension modifiée.
+   Fonctionne sur les deux thèmes et passe au-dessus du pseudo. */
+#main-content .ttc-topic-page .post_profile {
   position: relative !important;
+  isolation: isolate !important;
 }
 
-html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .ttc-post-dragon-scales {
+#main-content .ttc-topic-page .post_profile::before {
+  content: "" !important;
   position: absolute !important;
   z-index: 2147483647 !important;
   top: 0 !important;
   left: 0 !important;
   display: block !important;
   width: 100% !important;
+  aspect-ratio: 640 / 141 !important;
   height: auto !important;
-  max-width: none !important;
+  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0e066193f9d6e27c2d51c873d6635c4e81482da8/ttc-post-dragon-scales.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: top left !important;
+  background-size: 100% 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: none !important;
-  user-select: none !important;
 }
