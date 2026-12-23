@@ -2273,7 +2273,7 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile > .po
   }
 
   .post_details:has(> .like_button:not(.ttc-like-empty-count)) > .post_date {
-    padding-right: 76px !important;
+    padding-right: 66px !important;
   }
 
   .post_details:not(:has(> .like_button)) > .post_date {
