@@ -2075,11 +2075,14 @@ html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post
 
 html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_profile .post_contact a img {
   display: block !important;
-  width: 16px !important;
-  height: 16px !important;
-  max-width: 16px !important;
-  max-height: 16px !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
   object-fit: contain !important;
+  object-position: center !important;
+  overflow: visible !important;
   margin: 0 !important;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .42));
 }
