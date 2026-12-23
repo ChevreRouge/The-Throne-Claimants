@@ -283,7 +283,70 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d1aa12c71d285f86732233603edfd36c6e6a2732/ttc-theme-toggle.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e69994f2ee2e6df8f54be2b9a3e58711025506f5/ttc-wombat-profile.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c51aa5ed84c2a138dae6ebc71a2c578bb18878bd/ttc-message-pages.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b26f8f31eeeb140d8196bf0234b45566444663a6/ttc-message-pages.css">
+<script type="text/javascript">
+//<![CDATA[
+(function () {
+  "use strict";
+  var frameSelector = "#postingbox .message-edition #smileyContainer iframe";
+  var styleId = "ttc-smiley-frame-colors";
+
+  function styleSmileyFrame(frame) {
+    function applyStyle() {
+      try {
+        var doc = frame.contentDocument;
+        if (!doc || !doc.documentElement) return;
+        var style = doc.getElementById(styleId);
+        if (!style) {
+          style = doc.createElement("style");
+          style.id = styleId;
+          style.type = "text/css";
+          style.textContent =
+            "html, body {" +
+              "background-color: #ff3d3d !important;" +
+              "background-image: none !important;" +
+              "scrollbar-color: #152332 transparent !important;" +
+              "scrollbar-width: thin !important;" +
+            "}" +
+            "html::-webkit-scrollbar, body::-webkit-scrollbar { width: 8px; }" +
+            "html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: transparent !important; }" +
+            "html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {" +
+              "background: #152332 !important; border-radius: 20px;" +
+            "}";
+          (doc.head || doc.documentElement).appendChild(style);
+        }
+      } catch (error) {
+        /* Le navigateur bloque l'accès si l'iframe est d'une autre origine. */
+      }
+    }
+    frame.addEventListener("load", applyStyle);
+    applyStyle();
+  }
+
+  function scanSmileyFrames() {
+    document.querySelectorAll(frameSelector).forEach(function (frame) {
+      if (frame.dataset.ttcSmileyStyled === "1") return;
+      frame.dataset.ttcSmileyStyled = "1";
+      styleSmileyFrame(frame);
+    });
+  }
+
+  function init() {
+    scanSmileyFrames();
+    new MutationObserver(scanSmileyFrames).observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+//]]>
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@01e98d11186bf499a0ad00ce35befb9f99453863/ttc-topic-profile-finish.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ff0b50df174fc93a3c5ab0e34d38bdb8f023a466/ttc-profile-tab-image-spacing.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@26436e55364a4572ef3e33f7dc8c4f1ffff47918/ttc-topic-banner.css">
