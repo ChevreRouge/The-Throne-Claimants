@@ -2379,12 +2379,29 @@ html[data-color-scheme="light"] .posting-buttons input:not(:hover):not(:focus):n
   background: #3a0000 !important;
 }
 
-/* TTC — Décor en écailles de dragon sur toute la surface de chaque message.
-   L'image est appliquée comme fond du message : elle couvre toute sa hauteur,
-   reste derrière le contenu et accompagne les messages courts comme longs. */
+/* TTC — Écailles de dragon en surimpression au-dessus du contenu des messages.
+   Couche décorative absolue, étendue sur toute la hauteur du message. */
 html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_row {
-  background-image: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0e066193f9d6e27c2d51c873d6635c4e81482da8/ttc-post-dragon-scales.webp") !important;
-  background-position: center center !important;
-  background-size: 100% 100% !important;
-  background-repeat: no-repeat !important;
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+
+html[data-color-scheme="dark"] #main-content .ttc-topic-page .post_row > .ttc-post-dragon-scales {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: fill !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  user-select: none !important;
 }
