@@ -510,7 +510,8 @@
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__diamond {
-  transform: none;
+  /* Conserver le décalage vertical validé de 5px également sur deux lignes. */
+  transform: translateY(5px);
 }
 
 :root[data-color-scheme="dark"] #main-content .ttc-topic-page .ttc-topic-banner--multiline .ttc-topic-banner__ornament-bottom {
