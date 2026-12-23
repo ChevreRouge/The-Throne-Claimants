@@ -38,12 +38,15 @@
   box-shadow: none !important;
 }
 
-/* L'infobulle reste dans son .award : le survol natif continue donc de fonctionner.
-   position:fixed la sort visuellement du conteneur défilant sans déplacer le nœud. */
-#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:hover .award_tooltiptext,
-#main-content .ttc-topic-page .post_profile .post_tabs .post_tab_content[id^="content4-"] #list_awards .award:focus-within .award_tooltiptext {
+/* Infobulle native temporairement déplacée dans le body par le script.
+   Les règles de grille et de dimensions des médaillons ci-dessus restent indépendantes. */
+body > .ttc-award-tooltip-portal {
   display: block !important;
   position: fixed !important;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
   transform: none !important;
   z-index: 100000 !important;
   width: 180px !important;
