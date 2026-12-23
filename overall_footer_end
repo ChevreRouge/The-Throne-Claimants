@@ -244,6 +244,7 @@ document.addEventListener('change', function(e) {
     }
 });
 </script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d5dec4b07f455b46d58316a377f21c0e3120b28b/ttc-house-image.js" defer></script>
 
 </body>
 </html>
