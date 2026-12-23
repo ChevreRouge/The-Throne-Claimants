@@ -111,16 +111,20 @@
 <!-- Colonne de profil -->
         <div class="post_profile" id="profile{postrow.displayed.U_POST_ID}">
 
-            <center>
-                <!-- Pseudo -->
-                <span class="post_pseudo">{postrow.displayed.POSTER_NAME}</span><br />
+            <div class="post-identity">
+                <div class="post-identity__name">
+                    <!-- Pseudo -->
+                    <span class="post_pseudo">{postrow.displayed.POSTER_NAME}</span>
+                    <!-- Image de Maison : remplie depuis le champ de profil correspondant. -->
+                    <span class="post-house-image" aria-label="Image de Maison" hidden></span>
+                </div>
 
-                <!-- Rang -->
-                <span class="post_rank">
+                <!-- Rang / titre du membre -->
+                <div class="post_rank">
                     {postrow.displayed.POSTER_RANK_NEW} <!-- Textuel -->
                     {postrow.displayed.RANK_IMAGE} <!-- Image -->
-                </span><br />
-            </center>
+                </div>
+            </div>
 
             <!-- Avatar -->
             <div class="post_avatar">
