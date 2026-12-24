@@ -744,3 +744,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver les couleurs, fonds, bordures, typographies, survols et effets déjà définis pour chacun des thèmes clair et sombre. Cette modification concerne uniquement la structure/alignement des colonnes.
 - Sur écran étroit (650 px et moins), conserver la présentation responsive existante : en-tête masqué et métadonnées sous le sujet.
 - Préserver les cases à cocher, icônes, liens de sujet, macros/variables Forumactif et comportements de sélection.
+
+
+75. BOUTONS DE SÉLECTION GLOBALE DES MESSAGES PRIVÉS
+- Remplacer les liens textuels natifs de sélection globale situés sous la liste des messages par deux véritables boutons : « Tout sélectionner » et « Tout désélectionner », en conservant les libellés natifs Forumactif {L_MARK_ALL} et {L_UNMARK_ALL}.
+- Les boutons appellent respectivement la fonction native select_switch_privmsg(true) et select_switch_privmsg(false). Ils ne soumettent pas le formulaire et ne modifient les cases individuelles que par cette fonction native.
+- Leur présentation reprend exactement celle des boutons d'action du bloc central : hauteur minimale de 36px, bordure, rayon, fond, typographie, relief et états hover/focus issus des variables de palette du panneau de messagerie.
+- Conserver les couleurs déjà définies dans les thèmes clair et sombre ; ne créer aucune nouvelle couleur ni modifier les palettes.
+- Les deux boutons sont alignés à droite sous la liste, avec un espacement régulier, et passent à la ligne si la largeur disponible l'exige.
+- Préserver les cases à cocher individuelles, les noms/valeurs des champs et le comportement de sélection natif Forumactif.
