@@ -766,3 +766,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver le mode de fusion luminosity de l'image et le dégradé soft-light déjà appliqué au bandeau.
 - Le support coloré derrière l'image du bandeau utilise désormais exactement la couleur de fond du panneau (--ttc-pm-panel-bg), comme l'illustration inférieure, au lieu de la couleur d'accent du titre.
 - Ne pas modifier la source de l'image, son cadrage, les dimensions du bandeau, le texte, la bordure, les couleurs des boutons ou les autres éléments du panneau. Le traitement doit rester cohérent dans les thèmes clair et sombre.
+
+
+78. RENFORCEMENT DU TITRE « MESSAGERIE » DANS LE PANNEAU LATÉRAL
+- Le libellé « Messagerie » doit être nettement lisible et visuellement mis en valeur dans le bandeau supérieur : taille de 27px, graisse 700, léger espacement des lettres et relief typographique par ombre portée.
+- En thème sombre, utiliser une teinte or clair (#F4D38A) qui s'accorde à la palette rouge/bleu/or et ressort sur l'image désaturée.
+- En thème clair, utiliser un prune profond (#4B285D) qui contraste avec la palette mauve/vert/bronze et l'image désaturée.
+- Le texte doit rester centré dans le bandeau. Ne pas modifier sa hauteur, son image, son cadrage, le traitement de fusion, les bordures, ni les boutons du panneau.
+- Le texte reste un libellé HTML accessible distinct de l'image décorative.

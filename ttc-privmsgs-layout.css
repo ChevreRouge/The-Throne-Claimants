@@ -1468,3 +1468,25 @@ html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
 .ttc-pm-sidebar-title {
   background-color: var(--ttc-pm-panel-bg) !important;
 }
+
+/* Titre « Messagerie » : hiérarchie typographique renforcée.
+   Les teintes restent propres à chaque thème et contrastent avec l'image désaturée. */
+html[data-color-scheme="dark"] .ttc-pm-sidebar-title {
+  --ttc-pm-title-text: #f4d38a;
+}
+html:not([data-color-scheme="dark"]) .ttc-pm-sidebar-title {
+  --ttc-pm-title-text: #4b285d;
+}
+.ttc-pm-sidebar-title .ttc-pm-title-label {
+  display: block !important;
+  font-size: 27px !important;
+  font-weight: 700 !important;
+  letter-spacing: .35px !important;
+  line-height: 1.05 !important;
+  color: var(--ttc-pm-title-text) !important;
+  -webkit-text-fill-color: var(--ttc-pm-title-text) !important;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.16),
+    0 2px 3px rgba(0,0,0,.62),
+    0 0 8px color-mix(in srgb, var(--ttc-pm-title-text) 34%, transparent) !important;
+}
