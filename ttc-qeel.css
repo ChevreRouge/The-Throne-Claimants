@@ -105,6 +105,13 @@
 
 
 
+/* Le portrait du dernier membre et son bandeau de nom descendent ensemble de 15px,
+   sans déplacer le cadre décoratif. Le réglage vaut pour les deux thèmes. */
+.ttc-qeel-portrait #lastuser_avatar,
+.ttc-qeel-portrait .ttc-qeel-newest {
+  transform: translateY(15px);
+}
+
 .ttc-qeel-portrait #lastuser_avatar {
   position: absolute;
   inset: 0;
