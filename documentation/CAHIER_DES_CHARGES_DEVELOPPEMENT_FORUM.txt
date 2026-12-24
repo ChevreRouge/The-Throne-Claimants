@@ -681,3 +681,17 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - En thème clair uniquement, utiliser le fond mauve #C49ADD, la bordure #A77ABD et le texte #312B36 pour l'état hover/focus des boutons concernés.
 - Le mauve de survol doit être nettement plus clair que le mauve au repos (#76558A), mais rester distinct du dossier actif (#D7A5F0 / #C58AE5).
 - Ne modifier aucune valeur de la palette sombre, aucun état au repos, aucune dimension, fonction native, disposition ou structure.
+
+
+68. VOCABULAIRE ET COMMANDES PAR DOSSIER DE MESSAGERIE
+- Dans le panneau gauche, remplacer visuellement le libellé natif « Messages envoyés » par « Corbeaux envoyés », sans modifier son lien, sa destination, ses compteurs ni son état actif.
+- Le titre du bloc central reflète le dossier actif : « Boîte de réception », « Corbeaux envoyés », « Boîte d'envoi » ou « Archives ». Le titre « Messagerie » du panneau gauche reste inchangé.
+- Dans le filtre, remplacer uniquement le libellé de l'option « Tous mes messages » par « Tous mes corbeaux », sans modifier la valeur ni le fonctionnement du filtre.
+- Ajouter le lien natif de composition « Envoyer un corbeau » dans le bloc central de chacun des quatre dossiers. Il ouvre la composition d'un nouveau message privé via la route Forumactif /privmsg?mode=post.
+- Les commandes du bloc central sont organisées en rangées et varient selon le dossier actif :
+  - Boîte de réception : rangée 1 « Envoyer un corbeau », « Marquer comme lu », « Marquer comme non lu » ; rangée 2 « Archiver la sélection », « Supprimer la sélection », « Tout supprimer ».
+  - Corbeaux envoyés : une seule rangée dans l'ordre « Envoyer un corbeau », « Archiver la sélection », « Marquer comme lu », « Marquer comme non lu ».
+  - Boîte d'envoi : une seule rangée dans l'ordre « Envoyer un corbeau », « Supprimer la sélection », « Tout supprimer ».
+  - Archives : une seule rangée dans l'ordre « Envoyer un corbeau », « Supprimer la sélection », « Tout supprimer ».
+- Conserver les contrôles d'action natifs Forumactif (noms de champs, formulaire, champs cachés et conditions switch_*). Le déplacement/masquage visuel des commandes ne doit pas modifier leurs destinations ni leur mécanisme de soumission.
+- Conserver la palette, le style, les dimensions, le responsive et les états hover/focus du bloc central définis aux sections 66 et 67. Ne modifier ni le fond général, ni les autres pages.

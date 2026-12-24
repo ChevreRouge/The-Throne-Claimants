@@ -1317,3 +1317,56 @@ html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
     transition: none !important;
   }
 }
+
+
+/* TTC — Actions de messagerie : rangées et lien de composition natif. */
+.ttc-pm-main .ttc-pm-actions {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+}
+.ttc-pm-main .ttc-pm-actions-row {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:8px;
+  width:100%;
+}
+.ttc-pm-main .ttc-pm-actions-row[hidden] {
+  display:none !important;
+}
+.ttc-pm-main .ttc-pm-actions a.ttc-pm-compose {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  min-height:36px !important;
+  margin:0 !important;
+  padding:7px 12px !important;
+  border:1px solid var(--ttc-pm-button-border) !important;
+  border-radius:4px !important;
+  background:var(--ttc-pm-button-bg) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 1px 2px rgba(0,0,0,.22) !important;
+  color:var(--ttc-pm-button-text) !important;
+  font-family:var(--font),serif !important;
+  font-size:14px !important;
+  font-weight:500 !important;
+  line-height:1.1 !important;
+  text-decoration:none !important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease !important;
+}
+.ttc-pm-main .ttc-pm-actions a.ttc-pm-compose:hover,
+.ttc-pm-main .ttc-pm-actions a.ttc-pm-compose:focus-visible {
+  border-color:var(--ttc-pm-button-hover-border) !important;
+  background:var(--ttc-pm-button-hover-bg) !important;
+  color:var(--ttc-pm-button-hover-text) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 4px rgba(0,0,0,.2) !important;
+}
+.ttc-pm-main .ttc-pm-actions a.ttc-pm-compose:focus-visible {
+  outline:2px solid var(--ttc-pm-active-border) !important;
+  outline-offset:2px !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  .ttc-pm-main .ttc-pm-actions a.ttc-pm-compose { transition:none !important; }
+}
