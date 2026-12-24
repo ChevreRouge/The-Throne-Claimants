@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e8aae1dcc62d83dc84d69910dbe3120809dd46da/ttc-privmsgs-layout.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@8e67ed46c57886feeda243adf73491d9af96c0bc/ttc-privmsgs-layout.css" />
 
 <!-- Interface de messagerie TTC : navigation latérale + contenu -->
 <div class="ttc-pm-layout">
@@ -6,7 +6,7 @@
   <aside class="ttc-pm-sidebar">
     <h2 class="ttc-pm-sidebar-title">Messagerie</h2>
 
-    <!-- Dossiers natifs Forumactif : les liens conservent leurs fonctions -->
+    <!-- Navigation native Forumactif : les liens conservent leurs dossiers et leurs compteurs. -->
     <ul id="privmsgs-menu" class="ttc-pm-menu">
       <li>{INBOX_IMG} {INBOX}</li>
       <li>{SENTBOX_IMG} {SENTBOX}</li>
@@ -14,56 +14,26 @@
       <li>{SAVEBOX_IMG} {SAVEBOX}</li>
     </ul>
 
-    <!-- Emplacement de l'illustration décorative basse du panneau latéral -->
+    <div class="ttc-pm-sidebar-actions">
+      <a href="/privmsg?mode=post" class="newpm_button buttons ttc-pm-new">Nouveau message privé</a>
+    </div>
+
+    <!-- Illustration décorative existante, conservée sans modification. -->
     <div class="ttc-pm-sidebar-art" aria-hidden="true"></div>
   </aside>
 
   <main class="ttc-pm-main">
     <form action="{S_PRIVMSGS_ACTION}" method="post" name="privmsg_list">
-      <div class="ttc-pm-toolbar">
-        <a href="/privmsg?mode=post" class="newpm_button buttons ttc-pm-new">Nouveau message privé</a>
 
+      <div class="ttc-pm-toolbar">
+        <h1 class="ttc-pm-toolbar-title">{BOX_NAME}</h1>
         <div class="ttc-pm-filter">
           <select name="msgdays">{S_SELECT_MSG_DAYS}</select>
           <input class="button2" type="submit" name="submit_msgdays" value="Filtrer" />
         </div>
       </div>
 
-      <section class="ttc-pm-list">
-        <div class="ttc-pm-list-head" aria-hidden="true">
-          <span></span>
-          <span>Message</span>
-          <span>Expéditeur · Date</span>
-          <span></span>
-        </div>
-
-        <!-- BEGIN listrow -->
-        <div class="mp_row">
-          <div class="mp_img"><img src="{listrow.PRIVMSG_FOLDER_IMG}" alt="" /></div>
-          <div class="mp_infos">
-            <a href="{listrow.U_READ}" class="topictitle {listrow.MSG_UNANSWERED}">{listrow.SUBJECT}</a>
-            <br />
-            <span>{listrow.FROM} · {listrow.DATE}</span>
-            <input type="checkbox" name="mark[]2" value="{listrow.S_MARK_ID}" />
-          </div>
-        </div>
-        <!-- END listrow -->
-
-        <!-- BEGIN switch_no_messages -->
-        <div class="ttc-pm-empty">{L_NO_MESSAGES}</div>
-        <!-- END switch_no_messages -->
-
-        <!-- BEGIN switch_box_size_notice -->
-        <span class="ttc-pm-capacity">{BOX_SIZE_STATUS}</span>
-        <!-- END switch_box_size_notice -->
-
-        <div class="ttc-pm-selectall">
-          <a href="javascript:select_switch_privmsg(true);">{L_MARK_ALL}</a>
-          ou
-          <a href="javascript:select_switch_privmsg(false);">{L_UNMARK_ALL}</a>
-        </div>
-      </section>
-
+      <!-- Les actions natives restent dans le formulaire et au-dessus de la liste. -->
       <div class="ttc-pm-actions">
         {S_HIDDEN_FIELDS}
         <!-- BEGIN switch_save -->
@@ -79,10 +49,50 @@
         <input class="button2" type="submit" name="delete" value="{L_DELETE_MARKED}" />
         <input class="button2" type="submit" name="deleteall" value="{L_DELETE_ALL}" />
       </div>
+
+      <!-- BEGIN switch_box_size_notice -->
+      <div class="ttc-pm-capacity">{BOX_SIZE_STATUS}</div>
+      <!-- END switch_box_size_notice -->
+
+      <section class="ttc-pm-list" aria-label="{BOX_NAME}">
+        <div class="ttc-pm-list-head" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span>Sujet</span>
+          <span>Expéditeur · Date</span>
+        </div>
+
+        <!-- BEGIN listrow -->
+        <div class="mp_row">
+          <div class="mp-select">
+            <input type="checkbox" name="mark[]2" value="{listrow.S_MARK_ID}" aria-label="Sélectionner le message {listrow.SUBJECT}" />
+          </div>
+          <div class="mp_img">
+            <img src="{listrow.PRIVMSG_FOLDER_IMG}" alt="" />
+          </div>
+          <div class="mp_infos">
+            <a href="{listrow.U_READ}" class="topictitle {listrow.MSG_UNANSWERED}">{listrow.SUBJECT}</a>
+            <span>
+              <span>{listrow.FROM}</span>
+              <span>{listrow.DATE}</span>
+            </span>
+          </div>
+        </div>
+        <!-- END listrow -->
+
+        <!-- BEGIN switch_no_messages -->
+        <div class="ttc-pm-empty">{L_NO_MESSAGES}</div>
+        <!-- END switch_no_messages -->
+
+        <div class="ttc-pm-selectall">
+          <a href="javascript:select_switch_privmsg(true);">{L_MARK_ALL}</a>
+          <span aria-hidden="true"> / </span>
+          <a href="javascript:select_switch_privmsg(false);">{L_UNMARK_ALL}</a>
+        </div>
+      </section>
     </form>
 
     <div class="ttc-pm-bottom">
-      <a href="/privmsg?mode=post" class="newpm_button buttons ttc-pm-new">Nouveau message privé</a>
       <span class="pagination">{PAGINATION} {PAGE_NUMBER}</span>
     </div>
   </main>
