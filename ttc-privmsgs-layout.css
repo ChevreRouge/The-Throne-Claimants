@@ -1372,3 +1372,46 @@ html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
 }
 
 
+
+
+/* TTC — Colonnes de la liste des MP : Sujet / Expéditeur / Date.
+   Les deux premières colonnes restent réservées à la sélection et à l'icône.
+   Les variables de couleur et les surfaces existantes sont volontairement conservées. */
+@media (min-width: 651px) {
+  .ttc-pm-main .ttc-pm-list-head,
+  .ttc-pm-layout .mp_row {
+    grid-template-columns: 26px 26px minmax(0, 1fr) minmax(130px, 190px) minmax(145px, 175px) !important;
+    column-gap: 10px !important;
+  }
+
+  .ttc-pm-main .ttc-pm-list-head {
+    text-align: left !important;
+  }
+
+  .ttc-pm-main .ttc-pm-list-head > span:nth-child(4) {
+    text-align: left !important;
+  }
+
+  .ttc-pm-main .ttc-pm-list-head > span:nth-child(5) {
+    text-align: right !important;
+  }
+
+  .ttc-pm-layout .mp_infos > span {
+    display: contents !important;
+  }
+
+  .ttc-pm-layout .mp_infos > span > span:first-child {
+    grid-column: 4 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  .ttc-pm-layout .mp_infos > span > span:last-child {
+    grid-column: 5 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+  }
+}
