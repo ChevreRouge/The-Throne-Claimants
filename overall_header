@@ -303,11 +303,17 @@
           style.id = styleId;
           style.type = "text/css";
         }
+        var isDark = document.documentElement.getAttribute("data-color-scheme") === "dark";
+        var smileyBackground = isDark ? "#1a0000" : "#E8D5F0";
+        var smileyText = isDark ? "#E8DADA" : "#312B36";
+        var smileyScrollbar = isDark ? "#6B2020" : "#98C189";
         style.textContent =
             "html, body {" +
-              "background-color: #1a0000 !important;" +
+              "background-color: " + smileyBackground + " !important;" +
               "background-image: none !important;" +
-              "scrollbar-color: #152332 transparent !important;" +
+              "color: " + smileyText + " !important;" +
+              "color-scheme: " + (isDark ? "dark" : "light") + " !important;" +
+              "scrollbar-color: " + smileyScrollbar + " transparent !important;" +
               "scrollbar-width: thin !important;" +
             "}" +
             ".smiley-element {" +
@@ -331,9 +337,11 @@
               "background: #152332 !important; border-radius: 20px;" +
             "}";
         (doc.head || doc.documentElement).appendChild(style);
-        doc.documentElement.style.setProperty("background-color", "#1a0000", "important");
+        doc.documentElement.style.setProperty("background-color", smileyBackground, "important");
+        doc.documentElement.style.setProperty("color", smileyText, "important");
         if (doc.body) {
-          doc.body.style.setProperty("background-color", "#1a0000", "important");
+          doc.body.style.setProperty("background-color", smileyBackground, "important");
+          doc.body.style.setProperty("color", smileyText, "important");
         }
 
         /* Limite chaque rangée à 7 smileys, sans redimensionner les images. */
