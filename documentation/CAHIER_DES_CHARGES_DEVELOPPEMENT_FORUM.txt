@@ -637,3 +637,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - L'image du bandeau supérieur est intégrée directement dans le h2 sous forme d'un élément img avec la source Servimg fournie.
 - Ne pas dépendre uniquement d'une déclaration CSS background-image pour afficher cette illustration.
 - L'image remplit le bandeau en object-fit: cover, tandis que le texte « Messagerie » reste au premier plan et conserve le titre sémantique.
+
+
+63. FUSION DES ILLUSTRATIONS DU PANNEAU DE MESSAGERIE
+- Les deux illustrations du panneau latéral de messagerie (« bandeaumessagerie » en haut et « baspanneau » en bas) reprennent exactement le principe de fusion des images de fond des bandeaux de catégories.
+- Utiliser comme support la couleur var(--accent2), puis superposer le même dégradé métallique et appliquer background-blend-mode: soft-light, luminosity, avec les mêmes positions et tailles : 100% 100% pour le dégradé et cover pour l'image.
+- Pour le bandeau supérieur, conserver l'image en élément HTML <img> direct. La fusion luminosity s'applique à l'image elle-même ; le dégradé métallique soft-light est placé entre le support coloré et l'image. Le libellé « Messagerie » reste au premier plan.
+- Pour l'illustration inférieure, appliquer les deux couches de fond CSS avec les mêmes modes de fusion.
+- Conserver les sources d'images, le cadrage central, les dimensions, les bordures, le texte et la structure du panneau. Ne pas modifier le fond général de la page, les dossiers natifs, ni les autres pages.
+- Les deux thèmes utilisent les variables du thème actif ; le rendu doit rester identique dans sa structure, seule la palette du support varie.
