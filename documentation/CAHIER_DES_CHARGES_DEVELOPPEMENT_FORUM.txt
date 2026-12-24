@@ -657,3 +657,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - L'illustration inférieure utilise comme support de fusion exactement la couleur du fond du panneau latéral dans le thème actif. Elle ne doit pas recevoir l'accent secondaire de la palette (vert en thème clair, bleu ou autre accent en thème sombre). Conserver le mode de fusion soft-light, luminosity et le dégradé métallique.
 - Préserver les quatre macros et destinations natives, les compteurs, les icônes, les deux images et leur fusion, le focus clavier, le responsive, les deux thèmes et le reste de la page.
 - Ne pas réintroduire la section Action, « Nouveau message », « Gérer mes dossiers » ni une Corbeille dans le panneau gauche.
+
+
+65. CONTRASTE DU MESSAGE DE STATUT DE LA BOÎTE PRIVÉE
+- Le texte natif fourni par {BOX_SIZE_STATUS}, affiché au-dessus de l'en-tête des colonnes (« Sujet »), doit être blanc (#FFFFFF) en thème sombre et noir (#000000) en thème clair.
+- Limiter strictement cette couleur au conteneur .ttc-pm-capacity. Ne pas modifier les textes de la liste, les titres de colonnes, les actions ni le message vide de la liste.
+- Conserver le contenu natif Forumactif, sa position, sa typographie et ses dimensions.
