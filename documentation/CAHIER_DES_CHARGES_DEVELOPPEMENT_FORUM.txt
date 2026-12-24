@@ -711,3 +711,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les présenter obligatoirement en grille de deux colonnes et deux rangées : les deux premières actions sur la première rangée, les deux suivantes sur la seconde.
 - Chaque bouton occupe la largeur de sa cellule, conserve la typographie, les couleurs, les bordures, le relief et les états hover/focus du bloc central. Autoriser le retour à la ligne du libellé si nécessaire ; ne pas réduire artificiellement la taille du texte.
 - Cette disposition ne s'applique qu'au dossier « Corbeaux envoyés ». Ne modifier ni les autres dossiers, ni les fonctions natives, ni les thèmes.
+
+
+71. CORRECTION FINALE — DEUX RANGÉES POUR « CORBEAUX ENVOYÉS »
+- Dans le dossier « Corbeaux envoyés », utiliser les deux rangées HTML déjà prévues dans le bloc central, et non une grille de deux colonnes occupant une seule rangée.
+- Première rangée : « Envoyer un corbeau » puis « Archiver la sélection ».
+- Deuxième rangée : « Marquer comme lu » puis « Marquer comme non lu ».
+- Chaque rangée contient exactement deux boutons, disposés côte à côte selon le comportement flex normal du bloc d'actions. Les deux rangées restent visibles.
+- Ne pas étirer les deux boutons pour qu'ils couvrent toute la largeur de la première rangée ; conserver leur taille/présentation de bouton habituelle.
+- Cette correction remplace les dispositions contradictoires des sections 69 et 70 pour le dossier « Corbeaux envoyés ». Les autres dossiers ne changent pas.

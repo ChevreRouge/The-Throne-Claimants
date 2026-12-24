@@ -170,7 +170,7 @@
     var primary = actions.querySelector(".ttc-pm-actions-primary");
     var secondary = actions.querySelector(".ttc-pm-actions-secondary");
     if (!primary || !secondary) return;
-    primary.classList.toggle("ttc-pm-actions-sentbox", activeIndex === 1);
+    primary.classList.remove("ttc-pm-actions-sentbox");
 
     var send = primary.querySelector(".ttc-pm-compose");
     var archive = actions.querySelector('input[name="save"]');
@@ -199,8 +199,11 @@
       [archive, remove, removeAll].forEach(function (element) { place(element, secondary); });
       secondary.hidden = !secondary.children.length;
     } else if (activeIndex === 1) {
+      /* Deux rangées distinctes : 2 actions par rangée, ordre conservé. */
       place(send, primary);
-      [archive, markRead, markUnread].forEach(function (element) { place(element, primary); });
+      place(archive, primary);
+      [markRead, markUnread].forEach(function (element) { place(element, secondary); });
+      secondary.hidden = false;
     } else if (activeIndex === 2 || activeIndex === 3) {
       place(send, primary);
       [remove, removeAll].forEach(function (element) { place(element, primary); });
