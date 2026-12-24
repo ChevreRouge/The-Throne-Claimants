@@ -98,9 +98,9 @@
 
 <!-- BEGIN switch_on_index -->
 <div class="links_bar ttc-index-secondary-links">
-    <span class="ttc-index-secondary-links-list"><a href="{U_TODAY_ACTIVE}">{L_TODAY_ACTIVE}</a><span class="ttc-index-separator" aria-hidden="true">•</span><a href="{U_TODAY_POSTERS}">{L_TODAY_POSTERS}</a><span class="ttc-index-separator" aria-hidden="true">•</span><a href="{U_OVERALL_POSTERS}">{L_OVERALL_POSTERS}</a></span>
     <!-- BEGIN switch_delete_cookies -->
-    <a class="specials_links right" href="{switch_on_index.switch_delete_cookies.U_DELETE_COOKIES}" rel="nofollow">{switch_on_index.switch_delete_cookies.L_DELETE_COOKIES}</a>
+    <a class="specials_links" href="{switch_on_index.switch_delete_cookies.U_DELETE_COOKIES}" rel="nofollow">{switch_on_index.switch_delete_cookies.L_DELETE_COOKIES}</a>
     <!-- END switch_delete_cookies -->
+    <span class="ttc-index-secondary-links-list"><a href="{U_TODAY_ACTIVE}">{L_TODAY_ACTIVE}</a><span class="ttc-index-separator" aria-hidden="true">•</span><a href="{U_TODAY_POSTERS}">{L_TODAY_POSTERS}</a><span class="ttc-index-separator" aria-hidden="true">•</span><a href="{U_OVERALL_POSTERS}">{L_OVERALL_POSTERS}</a></span>
 </div>
 <!-- END switch_on_index -->
