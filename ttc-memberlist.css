@@ -265,7 +265,8 @@
 
 /* Barre de filtres de la liste des membres */
 .memberlist-filterbar {
-  border: var(--border);
+  --memberlist-filter-border: #824D8D;
+  border: 1px solid var(--memberlist-filter-border);
   background: color-mix(in srgb, var(--mutedDark) 34%, var(--bg2));
   padding: 12px 14px;
 }
@@ -289,12 +290,13 @@
   min-width: 135px;
   background: #f7e6ff !important;
   color: #24152b !important;
-  border: var(--border) !important;
+  border: 1px solid var(--memberlist-filter-border) !important;
   border-radius: 5px;
   margin: 0;
 }
 
 [data-color-scheme="dark"] .memberlist-filterbar {
+  --memberlist-filter-border: var(--border-color, #2F0000);
   background: color-mix(in srgb, var(--rouge) 34%, var(--bg2));
 }
 
@@ -304,21 +306,21 @@
 }
 
 .memberlist-filterbar select {
-  border: var(--border) !important;
+  border: 1px solid var(--memberlist-filter-border) !important;
   border-radius: 5px;
   margin: 0;
 }
 
 .memberlist-filterbar input.memberlist-filter-submit {
-  background: var(--accent1) !important;
-  color: var(--textAccent2) !important;
-  border: var(--border) !important;
+  background: #A967AA !important;
+  color: #fff !important;
+  border: 1px solid var(--memberlist-filter-border) !important;
   border-radius: 5px;
   margin: 0;
   padding: 8px 15px !important;
 }
 
 .memberlist-filterbar input.memberlist-filter-submit:hover {
-  background: var(--accent2) !important;
-  color: var(--fond) !important;
+  background: #824D8D !important;
+  color: #fff !important;
 }
