@@ -302,7 +302,7 @@ html:root[data-color-scheme="dark"] form.ttc-advanced-search {
 html:root[data-color-scheme="dark"] form.ttc-advanced-search > .panel {
   border: 1px solid #C6A36B !important;
   border-radius: 7px !important;
-  background: rgba(0,0,0,.12) !important;
+  background: rgba(0,0,0,.18) !important;
   box-shadow: none !important;
 }
 html:root[data-color-scheme="dark"] form.ttc-advanced-search h2.h3 {
