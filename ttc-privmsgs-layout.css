@@ -330,3 +330,230 @@
   .ttc-pm-filter { width: 100%; margin-left: 0; }
   .ttc-pm-filter select { flex: 1 1 auto; max-width: none; min-width: 0; }
 }
+
+
+/* =========================================================
+   TTC — FINITION PREMIUM DE LA NAVIGATION ET DES ACTIONS MP
+   Styles isolés à la messagerie : reprend le langage visuel
+   des capsules d'action des messages publiés.
+========================================================= */
+
+/* Les images de dossiers Forumactif sont remplacées visuellement
+   par des pictogrammes vectoriels, sans toucher aux liens natifs. */
+#privmsgs-menu.ttc-pm-menu li img {
+  display: none !important;
+}
+
+#privmsgs-menu.ttc-pm-menu li a {
+  position: relative;
+  min-height: 48px;
+  gap: 11px;
+  padding: 9px 12px !important;
+  border: 1px solid color-mix(in srgb, var(--accent1) 22%, transparent);
+  border-radius: 7px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ttc-pm-surface-strong) 78%, var(--fond)),
+    color-mix(in srgb, var(--ttc-pm-surface) 92%, var(--fond))
+  );
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 2px 5px rgba(0,0,0,.10);
+  font-weight: 600;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease,
+    color .2s ease;
+}
+
+#privmsgs-menu.ttc-pm-menu li a::before {
+  content: "";
+  display: block;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  background-color: var(--accent3);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  opacity: .96;
+}
+
+/* Réception : enveloppe */
+#privmsgs-menu.ttc-pm-menu li:nth-child(1) a::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='2'/%3E%3Cpath d='m3.5 6 8.5 7 8.5-7'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='2'/%3E%3Cpath d='m3.5 6 8.5 7 8.5-7'/%3E%3C/svg%3E");
+}
+
+/* Envoyés : flèche de transmission */
+#privmsgs-menu.ttc-pm-menu li:nth-child(2) a::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 21 3l-6.5 18-3.1-7.4L3 11.5Z'/%3E%3Cpath d='m11.4 13.6 4.8-5.1'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.5 21 3l-6.5 18-3.1-7.4L3 11.5Z'/%3E%3Cpath d='m11.4 13.6 4.8-5.1'/%3E%3C/svg%3E");
+}
+
+/* Boîte d'envoi : plateau de courrier */
+#privmsgs-menu.ttc-pm-menu li:nth-child(3) a::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10h18l-1.5 10h-15L3 10Z'/%3E%3Cpath d='M8 10V7.5h8V10M9 14h6'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10h18l-1.5 10h-15L3 10Z'/%3E%3Cpath d='M8 10V7.5h8V10M9 14h6'/%3E%3C/svg%3E");
+}
+
+/* Archives : coffret */
+#privmsgs-menu.ttc-pm-menu li:nth-child(4) a::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h18v13H3zM2 4h20v3H2z'/%3E%3Cpath d='M9 11h6v4H9z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h18v13H3zM2 4h20v3H2z'/%3E%3Cpath d='M9 11h6v4H9z'/%3E%3C/svg%3E");
+}
+
+#privmsgs-menu.ttc-pm-menu li a:hover,
+#privmsgs-menu.ttc-pm-menu li a:focus-visible {
+  border-color: color-mix(in srgb, var(--accent1) 76%, var(--accent3));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent1) 24%, var(--ttc-pm-surface)),
+    color-mix(in srgb, var(--accent1) 12%, var(--ttc-pm-surface-strong))
+  );
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 4px 10px rgba(0,0,0,.16);
+  transform: translateY(-1px);
+}
+
+/* Bouton principal : capsule plus nette, avec pictogramme d'enveloppe. */
+.ttc-pm-sidebar-actions .ttc-pm-new,
+.ttc-pm-new {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 9px 14px !important;
+  border: 1px solid color-mix(in srgb, var(--accent1) 72%, var(--textColor)) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent1) 92%, white),
+    var(--accent1)
+  ) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 3px 7px rgba(0,0,0,.20) !important;
+  color: var(--textAccent2, var(--textColor)) !important;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+}
+
+.ttc-pm-sidebar-actions .ttc-pm-new::before,
+.ttc-pm-new::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='2'/%3E%3Cpath d='m3.5 6 8.5 7 8.5-7M12 2v5M9.5 4.5h5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='2'/%3E%3Cpath d='m3.5 6 8.5 7 8.5-7M12 2v5M9.5 4.5h5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.ttc-pm-sidebar-actions .ttc-pm-new:hover,
+.ttc-pm-sidebar-actions .ttc-pm-new:focus-visible,
+.ttc-pm-new:hover,
+.ttc-pm-new:focus-visible {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent1) 92%, white),
+    var(--accent1)
+  ) !important;
+  border-color: var(--accent1) !important;
+  color: var(--textAccent2, var(--textColor)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 5px 10px rgba(0,0,0,.26) !important;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Les commandes natives deviennent des capsules cohérentes avec
+   les actions « Citer / Éditer » des messages publiés. */
+.ttc-pm-filter input[type="submit"],
+.ttc-pm-actions input[type="submit"] {
+  min-height: 34px;
+  margin: 0 !important;
+  padding: 6px 13px !important;
+  border: 1px solid color-mix(in srgb, var(--accent1) 72%, var(--textColor)) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent1) 19%, var(--fond)),
+    color-mix(in srgb, var(--accent1) 34%, var(--fond))
+  ) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 2px 4px rgba(0,0,0,.18) !important;
+  color: var(--textColor) !important;
+  font: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-shadow: none !important;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+
+html[data-color-scheme="dark"] .ttc-pm-filter input[type="submit"]:hover,
+html[data-color-scheme="dark"] .ttc-pm-filter input[type="submit"]:focus-visible,
+html[data-color-scheme="dark"] .ttc-pm-actions input[type="submit"]:hover,
+html[data-color-scheme="dark"] .ttc-pm-actions input[type="submit"]:focus-visible {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent1) 92%, white), var(--accent1)) !important;
+  border-color: var(--accent1) !important;
+  color: var(--textAccent2, var(--textColor)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 3px 6px rgba(0,0,0,.28) !important;
+  transform: translateY(-1px);
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-pm-filter input[type="submit"]:hover,
+:root:not([data-color-scheme="dark"]) .ttc-pm-filter input[type="submit"]:focus-visible,
+:root:not([data-color-scheme="dark"]) .ttc-pm-actions input[type="submit"]:hover,
+:root:not([data-color-scheme="dark"]) .ttc-pm-actions input[type="submit"]:focus-visible {
+  background: linear-gradient(180deg, var(--muted), var(--fond)) !important;
+  border-color: var(--accent1) !important;
+  color: var(--textColor) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 3px 6px rgba(0,0,0,.18) !important;
+  transform: translateY(-1px);
+}
+
+.ttc-pm-actions {
+  gap: 9px;
+  margin: 14px 0;
+  padding: 13px 14px;
+  border: var(--ttc-pm-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ttc-pm-surface-strong) 78%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04), var(--ttc-pm-shadow);
+}
+
+.ttc-pm-filter input[type="submit"]:focus-visible,
+.ttc-pm-actions input[type="submit"]:focus-visible,
+.ttc-pm-new:focus-visible,
+#privmsgs-menu.ttc-pm-menu li a:focus-visible {
+  outline: 2px solid var(--accent3);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  #privmsgs-menu.ttc-pm-menu li a {
+    min-height: 43px;
+    justify-content: flex-start;
+    padding-inline: 10px !important;
+  }
+
+  .ttc-pm-sidebar-actions .ttc-pm-new {
+    width: 100%;
+  }
+
+  .ttc-pm-actions {
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .ttc-pm-actions input[type="submit"] {
+    flex: 1 1 auto;
+  }
+}
