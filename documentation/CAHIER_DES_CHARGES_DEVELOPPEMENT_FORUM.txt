@@ -720,3 +720,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Chaque rangée contient exactement deux boutons, disposés côte à côte selon le comportement flex normal du bloc d'actions. Les deux rangées restent visibles.
 - Ne pas étirer les deux boutons pour qu'ils couvrent toute la largeur de la première rangée ; conserver leur taille/présentation de bouton habituelle.
 - Cette correction remplace les dispositions contradictoires des sections 69 et 70 pour le dossier « Corbeaux envoyés ». Les autres dossiers ne changent pas.
+
+
+72. CORRECTION VALIDÉE PAR LE TEST — UNE SEULE RANGÉE POUR « CORBEAUX ENVOYÉS »
+- Dans le dossier « Corbeaux envoyés », afficher les quatre commandes sur une seule rangée, dans cet ordre : « Envoyer un corbeau », « Archiver la sélection », « Marquer comme lu », « Marquer comme non lu ».
+- Utiliser uniquement la rangée principale (.ttc-pm-actions-primary) pour ces quatre commandes. Masquer complètement la rangée secondaire (.ttc-pm-actions-secondary) dans ce dossier.
+- Conserver les dimensions habituelles des boutons et le comportement flex avec retour à la ligne uniquement si la largeur disponible l'impose ; ne pas étirer artificiellement les boutons pour remplir la rangée.
+- Cette règle remplace les sections 70 et 71 pour « Corbeaux envoyés » et confirme la disposition en une rangée déjà énoncée aux sections 68 et 69. Les autres dossiers conservent leurs dispositions propres.
+- Préserver les contrôles natifs Forumactif, leurs noms, leurs valeurs, le formulaire, les macros, la palette, les états hover/focus et le responsive.
