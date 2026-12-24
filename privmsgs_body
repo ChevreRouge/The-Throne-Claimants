@@ -26,7 +26,7 @@
     <form action="{S_PRIVMSGS_ACTION}" method="post" name="privmsg_list">
 
       <div class="ttc-pm-toolbar">
-        <h1 class="ttc-pm-toolbar-title">{BOX_NAME}</h1>
+        <h1 class="ttc-pm-toolbar-title">Messagerie</h1>
         <div class="ttc-pm-filter">
           <select name="msgdays">{S_SELECT_MSG_DAYS}</select>
           <input class="button2" type="submit" name="submit_msgdays" value="Filtrer" />
@@ -54,7 +54,7 @@
       <div class="ttc-pm-capacity">{BOX_SIZE_STATUS}</div>
       <!-- END switch_box_size_notice -->
 
-      <section class="ttc-pm-list" aria-label="{BOX_NAME}">
+      <section class="ttc-pm-list" aria-label="Messagerie">
         <div class="ttc-pm-list-head" aria-hidden="true">
           <span></span>
           <span></span>
