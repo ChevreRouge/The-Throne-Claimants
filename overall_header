@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a350c0f5379bc7082fbfdd526608609ccb816c13/ttc-forum-controls.css">
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@669da3bf1f2e860120ccb329c95ad8b292888c2f/ttc-group-usernames.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@2ec0a046c49b34091899040cb8f6f3573ca2ed5f/ttc-info-confirmation.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@7dc72ebb104534e31220ea616790ce6c3b70b718/ttc-search-popup.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@aa71964cb0a7b183159f9f4cf90d45db556e55b4/ttc-search-popup.css">
 
     <!-- Couleur du losange décoratif des onglets de sous-forums -->
     <style id="ttc-forum-subforum-diamond-colors">
@@ -507,6 +507,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@01618a87d8ce1e43c37254d74df2e0c6f46a9890/ttc-topic-rpg-table.css">
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b412cba976d2c95796e4cbedb2bd753831563ad4/ttc-post-editor.css">
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@8cf80aa83f9afe27357552e5a541712b79e27907/ttc-search-popup.js"></script>
 </head>
 
 <body id="blanktheme">
