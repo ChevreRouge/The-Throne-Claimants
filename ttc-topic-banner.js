@@ -39,8 +39,8 @@
     page.querySelectorAll(".post_details .post_date a").forEach(function (postTitle) {
       var fullPostTitle = postTitle.textContent.trim();
       var characters = Array.from(fullPostTitle);
-      if (characters.length > 50) {
-        postTitle.textContent = characters.slice(0, 47).join("") + "...";
+      if (characters.length > 65) {
+        postTitle.textContent = characters.slice(0, 62).join("") + "...";
         postTitle.setAttribute("title", fullPostTitle);
       }
     });
