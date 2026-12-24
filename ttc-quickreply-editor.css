@@ -164,3 +164,102 @@ html[data-color-scheme="light"] .quickreply #quick_reply input:is([type="submit"
   background: var(--accent2) !important;
   color: var(--fond) !important;
 }
+
+
+/* =========================================================
+   TTC — ÉDITEUR DE RÉPONSE RAPIDE : déclinaison thème clair
+   Palette de la page principale : mauve / vert / bronze.
+   Les règles sombres ci-dessus restent réservées au thème sombre.
+========================================================= */
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container {
+  border: 1px solid #A87945 !important;
+  background: #F3E5FA !important;
+  background-color: #F3E5FA !important;
+  box-shadow: inset 0 1px 3px rgba(73,43,91,.12), 0 2px 6px rgba(73,43,91,.10) !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container iframe,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container textarea {
+  background: #F3E5FA !important;
+  background-color: #F3E5FA !important;
+  color: #312B36 !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar .sceditor-group {
+  background: linear-gradient(180deg, #E8D5F0 0%, #D7BFE3 52%, #C9AED8 100%) !important;
+  background-color: #D7BFE3 !important;
+  border-color: #A87945 !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar .sceditor-group {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.62), inset 0 -1px 0 rgba(73,43,91,.12) !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button:not(:hover):not(:focus):not(.active) {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-toolbar a.sceditor-button:is(:hover, :focus, .active) {
+  background: linear-gradient(180deg, #B5D2A9 0%, #98C189 55%, #78A66B 100%) !important;
+  border: 1px solid #66875C !important;
+  outline: 1px solid rgba(168,121,69,.65) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.62), 0 1px 3px rgba(73,43,91,.14) !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown {
+  color: #312B36 !important;
+  border: 1px solid #A87945 !important;
+  background: #F3E5FA !important;
+  background-color: #F3E5FA !important;
+  box-shadow: 0 4px 14px rgba(73,43,91,.18) !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown input,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown select,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown textarea {
+  color: #312B36 !important;
+  background: #EAD8F2 !important;
+  border: 1px solid #B99AC8 !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container iframe,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown * {
+  scrollbar-color: #98C189 #E8D5F0 !important;
+  scrollbar-width: thin !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar-track,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar-track {
+  background: #E8D5F0 !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-container::-webkit-scrollbar-thumb,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown::-webkit-scrollbar-thumb,
+html[data-color-scheme="light"] .quickreply #quick_reply .sceditor-dropdown *::-webkit-scrollbar-thumb {
+  background: #98C189 !important;
+  border: 1px solid #66875C !important;
+  border-radius: 20px;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply input:is([type="submit"], [type="button"]) {
+  background: linear-gradient(180deg, #B5D2A9 0%, #98C189 55%, #78A66B 100%) !important;
+  border: 1px solid #66875C !important;
+  color: #263A27 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.62), 0 1px 3px rgba(73,43,91,.12) !important;
+}
+
+html[data-color-scheme="light"] .quickreply #quick_reply input:is([type="submit"], [type="button"]):is(:hover, :focus) {
+  background: linear-gradient(180deg, #A87945 0%, #8E6338 100%) !important;
+  border-color: #734B2A !important;
+  color: #FFFFFF !important;
+}
