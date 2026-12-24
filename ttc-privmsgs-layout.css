@@ -1460,3 +1460,11 @@ html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
 @media (prefers-reduced-motion:reduce) {
   .ttc-pm-main .ttc-pm-selectall-button { transition:none !important; }
 }
+
+
+/* TTC — Bandeau Messagerie : même désaturation et même support que l'illustration basse.
+   L'image conserve son mode luminosity et son dégradé soft-light ; seul le
+   support coloré passe de la teinte d'accent à la couleur du panneau. */
+.ttc-pm-sidebar-title {
+  background-color: var(--ttc-pm-panel-bg) !important;
+}

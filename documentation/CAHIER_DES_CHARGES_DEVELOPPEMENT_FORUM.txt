@@ -759,3 +759,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Remplacer uniquement la source de l'illustration inférieure du panneau latéral par https://i23.servimg.com/u/f23/20/65/10/39/baspan11.png.
 - La source est définie par --ttc-pm-sidebar-image dans ttc-privmsgs-layout.css ; toutes les règles de fusion et de cadrage existantes continuent de consommer cette variable.
 - Ne pas modifier le bandeau supérieur, les dimensions, le cadrage, les modes de fusion, les couleurs des thèmes, les bordures ou la structure du panneau.
+
+
+77. HARMONISATION DU TRAITEMENT DE L'IMAGE DU BANDEAU « MESSAGERIE »
+- L'image du bandeau supérieur « Messagerie » doit recevoir le même traitement de désaturation et de fusion que l'illustration inférieure du panneau latéral.
+- Conserver le mode de fusion luminosity de l'image et le dégradé soft-light déjà appliqué au bandeau.
+- Le support coloré derrière l'image du bandeau utilise désormais exactement la couleur de fond du panneau (--ttc-pm-panel-bg), comme l'illustration inférieure, au lieu de la couleur d'accent du titre.
+- Ne pas modifier la source de l'image, son cadrage, les dimensions du bandeau, le texte, la bordure, les couleurs des boutons ou les autres éléments du panneau. Le traitement doit rester cohérent dans les thèmes clair et sombre.
