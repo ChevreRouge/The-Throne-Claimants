@@ -2647,22 +2647,21 @@ html[data-color-scheme="light"] #main-content .ttc-topic-page .post_row .post_me
   background-color: #EAD8F2 !important;
 }
 
-/* TTC — Boutons de navigation et d'action du sujet : vert clair du panneau,
-   thème clair uniquement. Inclut les liens haut/bas, les favoris et les
-   boutons Aller des sélecteurs de forum et de modération. */
+
+/* TTC — Boutons des liens de sujet : même fond que les panneaux du thème clair. */
 html[data-color-scheme="light"] #page-body .links_bar > a.buttons,
 html[data-color-scheme="light"] #page-body .links_bar > .specials_links a,
 html[data-color-scheme="light"] #page-body .links_bar > a.specials_links,
 html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a,
 html[data-color-scheme="light"] #page-body form.left fieldset.jumpbox input:is([type="submit"],[type="button"]),
 html[data-color-scheme="light"] #page-body form.right fieldset.quickmod input:is([type="submit"],[type="button"]) {
-  background: #DCE8D8 !important;
-  background-color: #DCE8D8 !important;
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
   background-image: none !important;
-  color: #263A27 !important;
-  -webkit-text-fill-color: #263A27 !important;
-  border: 1px solid #98B58F !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 1px 3px rgba(55,75,48,.12) !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+  border: var(--border) !important;
+  box-shadow: none !important;
 }
 
 html[data-color-scheme="light"] #page-body .links_bar > a.buttons:hover,
@@ -2675,17 +2674,8 @@ html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a:ho
 html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a:focus-visible,
 html[data-color-scheme="light"] #page-body form.left fieldset.jumpbox input:is([type="submit"],[type="button"]):is(:hover,:focus-visible),
 html[data-color-scheme="light"] #page-body form.right fieldset.quickmod input:is([type="submit"],[type="button"]):is(:hover,:focus-visible) {
-  background: #C9DCC3 !important;
-  background-color: #C9DCC3 !important;
-  color: #203522 !important;
-  -webkit-text-fill-color: #203522 !important;
-}
-
-
-
-/* TTC — Compensation isolée du décor d'écailles pour le RP d'Edwin.
-   Le code de ce message utilise .edwin-chronicle ; seul son profil remonte
-   d'un pixel, sans modifier les autres publications. */
-#main-content .ttc-topic-page .post_row:has(.edwin-chronicle) .post_profile > img.ttc-post-dragon-scales {
-  top: -46px !important;
+  background: var(--fond) !important;
+  background-color: var(--fond) !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
 }
