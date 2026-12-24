@@ -620,3 +620,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Réduire leur hauteur visuelle à environ 39px sur ordinateur et 38px sur mobile, avec un espacement intérieur plus compact et des pictogrammes légèrement réduits.
 - Conserver les séparateurs, les quatre destinations/macros Forumactif, les états de survol/focus et la structure identique dans les deux thèmes.
 - Ne pas modifier le fond général, le bandeau illustré ni l'illustration inférieure.
+
+60. MISE À JOUR DES ILLUSTRATIONS ET CONTRASTE DU DOSSIER ACTIF
+- Le bandeau supérieur du panneau de messagerie utilise l'image fournie à l'adresse https://i.postimg.cc/Y9JJ2vs9/bandeau-messagerie.png.
+- L'illustration inférieure utilise l'image fournie à l'adresse https://i.postimg.cc/LXrr4JbJ/baspanneau.png.
+- Conserver le mode d'affichage en image de fond, le cadrage central et la structure des deux zones ; ne pas substituer d'autres illustrations.
+- Le dossier actuellement sélectionné doit rester lisible avec la couleur de texte du thème actif, même lorsque Forumactif le rend sous forme de texte ou de span plutôt que sous forme de lien. Aucun texte noir hérité ne doit apparaître en thème sombre.
+- Ne pas modifier les destinations, macros ou états natifs des dossiers.
