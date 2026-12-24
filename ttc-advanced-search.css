@@ -216,50 +216,138 @@ form.ttc-advanced-search .ttc-search-google input[type="text"] {
   }
 }
 
-/* Le thème clair reprend les surfaces mauves et le vert de la charte TTC. */
+/* PALETTE TTC — reprise exacte de la hiérarchie chromatique de la page d'accueil.
+   Clair : mauve extérieur / mauve panneau / intérieur très pâle / titres verts / bronze.
+   Sombre : prune extérieur / panneau prune / intérieur profond / texte clair / or. */
+
+/* Géométrie extérieure et surfaces communes */
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search {
+  padding: 14px !important;
+  border: 1px solid #A87945 !important;
+  border-radius: 9px !important;
+  background: #B871DE !important;
+  color: #312B36 !important;
+  box-shadow: 0 0 20px #49334A18;
+}
+
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search > .panel {
-  border-color: #A87945 !important;
-  background: #D5C1E0 !important;
+  border: 1px solid #A87945 !important;
+  border-radius: 7px !important;
+  background: #E1BBF2 !important;
+  box-shadow: none !important;
 }
 
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search h2.h3 {
-  color: #5D3C70 !important;
-  background: linear-gradient(110deg, #E6D8EC, #CBB2D7) !important;
-  border-bottom-color: #A87945;
+  color: #66875C !important;
+  -webkit-text-fill-color: #66875C !important;
+  background: #E1BBF2 !important;
+  border-bottom: 1px solid #A87945 !important;
+  text-shadow: none !important;
+}
+
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search fieldset > dl {
+  border-bottom-color: color-mix(in srgb, #A87945 55%, transparent) !important;
+}
+
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search dt,
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search dd,
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search label {
+  color: #312B36 !important;
+}
+
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search input[type="text"],
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search input.inputbox,
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search select {
+  border: 1px solid #A87945 !important;
+  background: #F3E5FA !important;
+  color: #312B36 !important;
+  box-shadow: inset 0 1px 3px rgba(73,43,91,.10);
 }
 
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search input[type="radio"],
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search input[type="checkbox"] {
-  accent-color: #66875E;
+  accent-color: #66875C !important;
+}
+
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search input:focus-visible,
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search select:focus-visible {
+  outline-color: #66875C !important;
 }
 
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search input.button1,
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search input[type="submit"],
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search input.button2 {
-  background: linear-gradient(180deg, #91B184 0%, #66875E 54%, #496746 100%) !important;
-  color: #FFFDF7 !important;
+  border: 1px solid #A87945 !important;
+  background: linear-gradient(180deg, #80A774 0%, #66875C 55%, #496746 100%) !important;
+  color: #FFFFFF !important;
 }
 
-/* Le thème sombre conserve la même géométrie, avec ses surfaces prune et accents or. */
+/* Thème sombre : mêmes volumes et mêmes contrastes fonctionnels,
+   couleurs directement reprises des variables du thème principal. */
+html[data-color-scheme="dark"] form.ttc-advanced-search {
+  padding: 14px !important;
+  border: 1px solid #64578A !important;
+  border-radius: 9px !important;
+  background: #0A0610 !important;
+  color: #F2EEF7 !important;
+  box-shadow: 0 0 20px #23265730;
+}
+
 html[data-color-scheme="dark"] form.ttc-advanced-search > .panel {
-  border-color: #A87945 !important;
+  border: 1px solid #64578A !important;
+  border-radius: 7px !important;
   background: #241A36 !important;
+  box-shadow: none !important;
 }
 
 html[data-color-scheme="dark"] form.ttc-advanced-search h2.h3 {
+  color: #E2C06B !important;
+  -webkit-text-fill-color: #E2C06B !important;
+  background: #241A36 !important;
+  border-bottom: 1px solid #8A7BB0 !important;
+  text-shadow: 0 1px 0 rgba(0,0,0,.45), 0 0 8px rgba(226,192,107,.14) !important;
+}
+
+html[data-color-scheme="dark"] form.ttc-advanced-search fieldset > dl {
+  border-bottom-color: color-mix(in srgb, #8A7BB0 55%, transparent) !important;
+}
+
+html[data-color-scheme="dark"] form.ttc-advanced-search dt,
+html[data-color-scheme="dark"] form.ttc-advanced-search dd,
+html[data-color-scheme="dark"] form.ttc-advanced-search label {
   color: #F2EEF7 !important;
-  background: linear-gradient(110deg, #382746, #1B1428) !important;
-  border-bottom-color: #A87945;
+}
+
+html[data-color-scheme="dark"] form.ttc-advanced-search input[type="text"],
+html[data-color-scheme="dark"] form.ttc-advanced-search input.inputbox,
+html[data-color-scheme="dark"] form.ttc-advanced-search select {
+  border: 1px solid #64578A !important;
+  background: #120C1A !important;
+  color: #F2EEF7 !important;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.35);
 }
 
 html[data-color-scheme="dark"] form.ttc-advanced-search input[type="radio"],
 html[data-color-scheme="dark"] form.ttc-advanced-search input[type="checkbox"] {
-  accent-color: #E2C06B;
+  accent-color: #E2C06B !important;
+}
+
+html[data-color-scheme="dark"] form.ttc-advanced-search input:focus-visible,
+html[data-color-scheme="dark"] form.ttc-advanced-search select:focus-visible {
+  outline-color: #E2C06B !important;
 }
 
 html[data-color-scheme="dark"] form.ttc-advanced-search input.button1,
 html[data-color-scheme="dark"] form.ttc-advanced-search input[type="submit"],
 html[data-color-scheme="dark"] form.ttc-advanced-search input.button2 {
-  background: linear-gradient(180deg, #8B7440 0%, #6D572D 54%, #49391F 100%) !important;
+  border: 1px solid #A88C4B !important;
+  background: linear-gradient(180deg, #8A7138 0%, #6E572A 55%, #49391F 100%) !important;
   color: #FFF7E8 !important;
+}
+
+@media (max-width: 680px) {
+  html:not([data-color-scheme="dark"]) form.ttc-advanced-search,
+  html[data-color-scheme="dark"] form.ttc-advanced-search {
+    padding: 10px !important;
+  }
 }
