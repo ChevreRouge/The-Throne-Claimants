@@ -154,6 +154,15 @@
   line-height: 1.05;
 }
 
+/* Thème clair — alignement au pixel près sur le thème sombre.
+   Le bandeau remonte de 1px et seule sa première ligne de texte est relevée de 1px. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel-newest {
+  bottom: 1px;
+}
+:root:not([data-color-scheme="dark"]) .ttc-qeel-newest a::first-line {
+  vertical-align: 1px;
+}
+
 .ttc-qeel-newest a {
   display: -webkit-box;
   width: 100%;
