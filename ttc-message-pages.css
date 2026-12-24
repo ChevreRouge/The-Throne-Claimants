@@ -186,6 +186,16 @@ html[data-color-scheme="dark"] #preview {
   border-radius: 5px;
 }
 
+/* Prévisualisation : neutralise la marge ModernBB de 211px également en thème sombre. */
+html[data-color-scheme="dark"] #preview .postbody,
+html[data-color-scheme="dark"] .wrapped .postbody {
+  width: auto !important;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: 0 !important;
+  box-sizing: border-box;
+}
+
 /* Messages publiés et réponse rapide dans un sujet. */
 html[data-color-scheme="dark"] .post_message {
   color: var(--textColor);
