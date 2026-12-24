@@ -178,7 +178,7 @@
    puis remontée de l'ensemble du texte de 1px. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel-newest a {
   line-height: calc(1.05em + 1px);
-  transform: translateY(-1px);
+  transform: translateY(0);
 }
 
 .ttc-qeel-credits {
