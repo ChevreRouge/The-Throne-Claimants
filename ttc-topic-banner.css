@@ -1249,3 +1249,26 @@
     0 -1px 0 rgba(28,43,12,.34),
     0 0 7px rgba(61,89,28,.16) !important;
 }
+
+
+/* Correctif prioritaire final — le titre du sujet clair doit rester vert.
+   Sélecteur plus précis que les anciennes règles de dégradé bronze. */
+html[data-color-scheme="light"] #main-content .ttc-topic-page header.ttc-topic-banner h1.page-title.ttc-topic-banner__title {
+  background: linear-gradient(
+    180deg,
+    #718B4D 0%,
+    #526F2E 18%,
+    #3D591C 38%,
+    #304817 57%,
+    #496A25 76%,
+    #263D12 100%
+  ) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,.52),
+    0 -1px 0 rgba(28,43,12,.34),
+    0 0 7px rgba(61,89,28,.16) !important;
+}
