@@ -2648,19 +2648,21 @@ html[data-color-scheme="light"] #main-content .ttc-topic-page .post_row .post_me
 }
 
 
-/* TTC — Boutons des liens de sujet : même fond que les panneaux du thème clair. */
+/* TTC — Boutons de navigation des sujets et commandes « Aller ».
+   Thème clair uniquement : palette demandée, sans toucher au thème sombre. */
+html[data-color-scheme="light"] #page-body .links_bar {
+  border: 1px solid #8945AD !important;
+}
+
 html[data-color-scheme="light"] #page-body .links_bar > a.buttons,
 html[data-color-scheme="light"] #page-body .links_bar > .specials_links a,
 html[data-color-scheme="light"] #page-body .links_bar > a.specials_links,
-html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a,
-html[data-color-scheme="light"] #page-body form.left fieldset.jumpbox input:is([type="submit"],[type="button"]),
-html[data-color-scheme="light"] #page-body form.right fieldset.quickmod input:is([type="submit"],[type="button"]) {
-  background: var(--fond) !important;
-  background-color: var(--fond) !important;
+html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a {
+  background: #BB57E6 !important;
+  background-color: #BB57E6 !important;
   background-image: none !important;
   color: var(--textColor) !important;
   -webkit-text-fill-color: var(--textColor) !important;
-  border: var(--border) !important;
   box-shadow: none !important;
 }
 
@@ -2671,11 +2673,26 @@ html[data-color-scheme="light"] #page-body .links_bar > .specials_links a:focus-
 html[data-color-scheme="light"] #page-body .links_bar > a.specials_links:hover,
 html[data-color-scheme="light"] #page-body .links_bar > a.specials_links:focus-visible,
 html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a:hover,
-html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a:focus-visible,
+html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a:focus-visible {
+  background: #BB57E6 !important;
+  background-color: #BB57E6 !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+}
+
+html[data-color-scheme="light"] #page-body form.left fieldset.jumpbox input:is([type="submit"],[type="button"]),
+html[data-color-scheme="light"] #page-body form.right fieldset.quickmod input:is([type="submit"],[type="button"]) {
+  background: #BB57E6 !important;
+  background-color: #BB57E6 !important;
+  background-image: none !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+}
+
 html[data-color-scheme="light"] #page-body form.left fieldset.jumpbox input:is([type="submit"],[type="button"]):is(:hover,:focus-visible),
 html[data-color-scheme="light"] #page-body form.right fieldset.quickmod input:is([type="submit"],[type="button"]):is(:hover,:focus-visible) {
-  background: var(--fond) !important;
-  background-color: var(--fond) !important;
+  background: #BB57E6 !important;
+  background-color: #BB57E6 !important;
   color: var(--textColor) !important;
   -webkit-text-fill-color: var(--textColor) !important;
 }
