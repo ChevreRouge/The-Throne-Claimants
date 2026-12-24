@@ -837,3 +837,188 @@
   background-position: center center, center center !important;
   background-size: 100% 100%, cover !important;
 }
+
+
+/* =========================================================
+   TTC — PANNEAU GAUCHE : PROPORTIONS ET PALETTE ROUGE
+   Référence : panneau vertical compact de 242px de large.
+========================================================= */
+.ttc-pm-layout {
+  grid-template-columns: minmax(0, 242px) minmax(0, 1fr) !important;
+}
+
+.ttc-pm-sidebar {
+  width: 242px !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 8px !important;
+  gap: 0 !important;
+  align-self: start !important;
+  background: #160204 !important;
+  border: 1px solid #6f3438 !important;
+  border-radius: 5px !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.32) !important;
+}
+
+.ttc-pm-sidebar-title {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 49px !important;
+  min-height: 49px !important;
+  margin: 0 0 13px !important;
+  padding: 5px 8px !important;
+  border: 1px solid #87333a !important;
+  border-radius: 3px !important;
+  background-color: #50090f !important;
+  color: #f3e7df !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  box-shadow: inset 0 1px 0 rgba(255,220,210,.12), 0 2px 5px rgba(0,0,0,.25) !important;
+}
+
+.ttc-pm-sidebar-title::before {
+  background-image: linear-gradient(
+    112deg,
+    rgba(255,255,255,.16) 0%,
+    rgba(255,255,255,.045) 18%,
+    rgba(0,0,0,.12) 43%,
+    rgba(255,255,255,.07) 66%,
+    rgba(0,0,0,.16) 100%
+  ) !important;
+}
+
+#privmsgs-menu.ttc-pm-menu {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  gap: 3px !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li {
+  border: 0 !important;
+  min-height: 0 !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 5px 9px !important;
+  gap: 9px !important;
+  border: 1px solid #4b1117 !important;
+  border-radius: 4px !important;
+  background: #280508 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 1px 2px rgba(0,0,0,.22) !important;
+  color: #eadbd5 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.1 !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img))::before {
+  flex: 0 0 19px !important;
+  width: 19px !important;
+  height: 19px !important;
+  background-color: #d7c2b5 !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)):hover,
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)):focus-visible {
+  border-color: #a64b51 !important;
+  background: #520b13 !important;
+  color: #fff0e8 !important;
+}
+
+/* Le dossier courant peut être rendu comme un span/texte par Forumactif.
+   Les états natifs éventuels active/selected/aria-current sont également pris en charge. */
+#privmsgs-menu.ttc-pm-menu > li:has(> span),
+#privmsgs-menu.ttc-pm-menu > li:has(> strong),
+#privmsgs-menu.ttc-pm-menu > li.active,
+#privmsgs-menu.ttc-pm-menu > li.selected,
+#privmsgs-menu.ttc-pm-menu > li:has(a.active),
+#privmsgs-menu.ttc-pm-menu > li:has(a.selected),
+#privmsgs-menu.ttc-pm-menu > li:has(a[aria-current="page"]) {
+  border: 0 !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li:has(> span),
+#privmsgs-menu.ttc-pm-menu > li:has(> strong),
+#privmsgs-menu.ttc-pm-menu > li.active,
+#privmsgs-menu.ttc-pm-menu > li.selected,
+#privmsgs-menu.ttc-pm-menu > li:has(a.active),
+#privmsgs-menu.ttc-pm-menu > li:has(a.selected),
+#privmsgs-menu.ttc-pm-menu > li:has(a[aria-current="page"]) {
+  box-sizing: border-box !important;
+  min-height: 36px !important;
+  padding: 0 9px !important;
+  border: 1px solid #c34a50 !important;
+  border-radius: 4px !important;
+  background: linear-gradient(180deg, #a51620 0%, #850b15 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,225,220,.2), 0 2px 5px rgba(0,0,0,.28) !important;
+  color: #fff2ec !important;
+  font-weight: 700 !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li:has(> span) *,
+#privmsgs-menu.ttc-pm-menu > li:has(> strong) *,
+#privmsgs-menu.ttc-pm-menu > li.active *,
+#privmsgs-menu.ttc-pm-menu > li.selected *,
+#privmsgs-menu.ttc-pm-menu > li:has(a.active) *,
+#privmsgs-menu.ttc-pm-menu > li:has(a.selected) *,
+#privmsgs-menu.ttc-pm-menu > li:has(a[aria-current="page"]) * {
+  color: #fff2ec !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li:has(> span)::before,
+#privmsgs-menu.ttc-pm-menu > li:has(> strong)::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 19px !important;
+  height: 19px !important;
+  margin-right: 9px !important;
+  vertical-align: middle !important;
+  background: #fff0e8 !important;
+}
+
+.ttc-pm-sidebar-art {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 138px !important;
+  min-height: 138px !important;
+  flex: 0 0 138px !important;
+  margin: 12px 0 0 !important;
+  border: 1px solid #6f3438 !important;
+  border-radius: 3px !important;
+}
+
+@media (max-width: 900px) {
+  .ttc-pm-layout {
+    grid-template-columns: minmax(0, 242px) minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 650px) {
+  .ttc-pm-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .ttc-pm-sidebar {
+    width: 100% !important;
+    max-width: 242px !important;
+  }
+  .ttc-pm-sidebar-title {
+    height: 49px !important;
+    min-height: 49px !important;
+  }
+  #privmsgs-menu.ttc-pm-menu > li a:not(:has(img)) {
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #privmsgs-menu.ttc-pm-menu > li a:not(:has(img)) {
+    transition: none !important;
+  }
+}
