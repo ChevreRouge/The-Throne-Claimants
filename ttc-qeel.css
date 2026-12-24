@@ -182,7 +182,7 @@
 /* Thème clair : 1px d'espace supplémentaire entre les deux lignes,
    puis remontée de l'ensemble du texte de 1px. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel-newest a {
-  line-height: calc(1.05em + 1px);
+  line-height: 1.05em;
   transform: translateY(0);
 }
 
