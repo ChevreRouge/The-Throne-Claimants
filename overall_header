@@ -377,6 +377,7 @@
       }
     }
     frame.addEventListener("load", applyStyle);
+    frame._ttcApplySmileyTheme = applyStyle;
     applyStyle();
   }
 
@@ -388,11 +389,29 @@
     });
   }
 
+  function refreshSmileyFrames() {
+    scanSmileyFrames();
+    document.querySelectorAll(frameSelector).forEach(function (frame) {
+      if (typeof frame._ttcApplySmileyTheme === "function") {
+        frame._ttcApplySmileyTheme();
+      }
+    });
+  }
+
   function init() {
     scanSmileyFrames();
-    new MutationObserver(scanSmileyFrames).observe(document.documentElement, {
+    new MutationObserver(function (mutations) {
+      mutations.forEach(function (mutation) {
+        if (mutation.type === "attributes" && mutation.attributeName === "data-color-scheme") {
+          refreshSmileyFrames();
+        }
+      });
+      scanSmileyFrames();
+    }).observe(document.documentElement, {
       childList: true,
-      subtree: true
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-color-scheme"]
     });
   }
 
