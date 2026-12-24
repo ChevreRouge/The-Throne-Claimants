@@ -29,7 +29,7 @@
 .userlist_visual {
   position: relative;
   width: min(100%, 138px);
-  height: 190px;
+  height: 320px;
   isolation: isolate;
 }
 
@@ -37,7 +37,9 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border: 2px solid color-mix(in srgb, var(--member-group-color) 72%, var(--textColor));
+  z-index: 2;
+  border: 1px solid color-mix(in srgb, var(--member-group-color) 72%, var(--textColor));
+  transition: transform .55s cubic-bezier(.22,.75,.25,1);
   border-radius: 3px;
   background: var(--fond);
   box-shadow: 0 4px 12px rgba(0, 0, 0, .22);
@@ -60,9 +62,10 @@
   z-index: 3;
   top: -8px;
   left: 50%;
-  width: 48px;
-  height: 82px;
+  width: 36px;
+  height: 60px;
   transform: translateX(-50%);
+  transition: transform .55s cubic-bezier(.22,.75,.25,1);
   clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
   background: linear-gradient(
     115deg,
@@ -86,13 +89,13 @@
 /* Le panneau ne s'affiche qu'au survol ou au focus clavier. */
 .userlist_hover {
   position: absolute;
-  z-index: 4;
+  z-index: 1;
   inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 10px;
-  padding: 66px 9px 10px;
+  padding: 12px 9px 10px;
   border: 1px solid color-mix(in srgb, var(--member-group-color) 70%, var(--textColor));
   border-radius: 3px;
   background: color-mix(in srgb, var(--fond) 94%, transparent);
@@ -103,6 +106,23 @@
   pointer-events: none;
   transition: opacity .18s ease, visibility .18s ease;
   backdrop-filter: blur(5px);
+}
+
+/* Le portrait joue le rôle d'un panneau coulissant : il glisse latéralement
+   pour dévoiler les informations placées derrière lui. */
+.userlist_profil:hover,
+.userlist_profil:focus-within {
+  z-index: 10;
+}
+
+.userlist_profil:hover .userlist_avatar,
+.userlist_profil:focus-within .userlist_avatar {
+  transform: translateX(100px);
+}
+
+.userlist_profil:hover .userlist_group-banner,
+.userlist_profil:focus-within .userlist_group-banner {
+  transform: translateX(calc(-50% + 100px));
 }
 
 .userlist_profil:hover .userlist_hover,
@@ -172,8 +192,8 @@
   width: min(100%, 138px);
   min-height: 2.5em;
   margin: 10px auto 0;
-  font-family: var(--titlefont);
-  font-size: 17px;
+  font-family: var(--font, 'Crimson Text'), serif;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
@@ -182,9 +202,10 @@
   text-wrap: balance;
 }
 
-.userlist_pseudo a {
-  color: var(--textColor);
-  -webkit-text-fill-color: currentColor;
+.userlist_pseudo a,
+.userlist_pseudo .usr_grp_clr {
+  color: var(--member-group-color) !important;
+  -webkit-text-fill-color: var(--member-group-color) !important;
 }
 
 /* Couleurs exactes des groupes Forumactif, remappées vers les variables
@@ -222,7 +243,7 @@
   }
 
   .userlist_visual {
-    height: 178px;
+    height: 320px;
   }
 }
 
@@ -234,12 +255,14 @@
 
   .userlist_visual {
     width: min(100%, 142px);
-    height: 190px;
+    height: 320px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .userlist_hover {
+  .userlist_hover,
+  .userlist_avatar,
+  .userlist_group-banner {
     transition: none;
   }
 }
