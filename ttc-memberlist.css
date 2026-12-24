@@ -330,3 +330,18 @@
   background: #824D8D !important;
   color: #fff !important;
 }
+
+/* Correction ciblée : bouton OK de la liste des membres en thème sombre.
+   La palette claire conserve ses couleurs mauves d'origine. */
+[data-color-scheme="dark"] .memberlist-filterbar input.memberlist-filter-submit {
+  background: var(--accent1, #A60000) !important;
+  border-color: #2F0000 !important;
+  color: #F1EDF0 !important;
+}
+
+[data-color-scheme="dark"] .memberlist-filterbar input.memberlist-filter-submit:hover,
+[data-color-scheme="dark"] .memberlist-filterbar input.memberlist-filter-submit:focus-visible {
+  background: #470000 !important;
+  border-color: #A60000 !important;
+  color: #F1EDF0 !important;
+}
