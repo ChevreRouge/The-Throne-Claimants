@@ -64,7 +64,7 @@
 <!-- QUI EST EN LIGNE -------------->
 
 <!-- BEGIN disable_viewonline -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@7fde51ee0bdef71156914c6d141abc64bf2e41e8/ttc-qeel.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4f0eaf1d570ec7fea7558d4b1f02b04bcda7e3f3/ttc-qeel.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4e0c0b9c9507e7997bdf31b65c4634ca2f58bd4f/ttc-title-metallic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@26a5fd1484aaebb2bc96ab86d8bfc30271416bfb/ttc-light-palette.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@75c7d98dd748cfabd6afc1a5a904b2e252cb5e87/ttc-qeel-dark-surfaces.css">
@@ -80,8 +80,8 @@
       <div class="ttc-qeel-portrait">
         <span id="lastuser_avatar"></span>
         <div class="ttc-qeel-newest" id="newest_user">{NEWEST_USER}</div>
-        <img class="ttc-qeel-portrait-frame ttc-qeel-portrait-frame--light" src="https://i.postimg.cc/L6gHJ5yW/clair.png" width="994" height="1536" alt="">
-        <img class="ttc-qeel-portrait-frame ttc-qeel-portrait-frame--dark" src="https://i.postimg.cc/PrvtCJ3h/sombre.png" width="804" height="1258" alt="">
+        <img class="ttc-qeel-portrait-frame ttc-qeel-portrait-frame--light" src="https://i.postimg.cc/4d6BfvxL/cadreimagenouveaumembreclair.png" width="223" height="409" alt="">
+        <img class="ttc-qeel-portrait-frame ttc-qeel-portrait-frame--dark" src="https://i.postimg.cc/HxwBY0kv/cadreimagenouveaumembresombre.png" width="223" height="409" alt="">
       </div>
     </section>
 
