@@ -29,15 +29,13 @@ body.ttc-info-confirmation-page .ttc-info-confirmation-title {
   font-size: clamp(25px, 3vw, 34px) !important;
   line-height: 1.25 !important;
   text-align: center !important;
-  background-image: linear-gradient(180deg, #FFF0C8 0%, #D7B16B 34%, #8E5A2F 55%, #E8C88C 78%, #8B5B32 100%) !important;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, .45) !important;
+  background-image: linear-gradient(180deg, #F5D7A5 0%, #B97A34 28%, #FFF0D8 42%, #8E4E20 57%, #D9A56D 78%, #73411E 100%) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, .45) !important;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, .55) !important;
 }
-
 body.ttc-info-confirmation-page .ttc-info-confirmation-status {
   margin: 0 auto 25px !important;
   color: #F0E4D2 !important;
@@ -122,8 +120,8 @@ html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-c
 }
 
 html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-title {
-  background-image: linear-gradient(180deg, #F5D7A5 0%, #B97A34 28%, #FFF0D8 42%, #8E4E20 57%, #D9A56D 78%, #73411E 100%) !important;
-  text-shadow: 0 1px 1px rgba(255, 255, 255, .55) !important;
+  background-image: linear-gradient(180deg, #FFF0C8 0%, #D7B16B 34%, #8E5A2F 55%, #E8C88C 78%, #8B5B32 100%) !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .45) !important;
 }
 
 html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-status {
