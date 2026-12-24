@@ -1,0 +1,248 @@
+/* TTC — Fenêtre contextuelle « Rechercher » de la navigation
+   Le formulaire et ses actions restent entièrement natifs Forumactif. */
+
+/* Géométrie commune */
+#search_menu {
+  position: fixed !important;
+  top: 62px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  box-sizing: border-box !important;
+  width: min(390px, calc(100vw - 28px)) !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 28px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  z-index: 10000 !important;
+  border-radius: 5px !important;
+  font-family: "Crimson Text", Georgia, serif !important;
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+  box-sizing: border-box !important;
+}
+
+#search_menu form {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 0 12px !important;
+}
+
+#search_menu .title-overview {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 0 0 14px !important;
+  padding: 11px 18px 10px !important;
+  font-family: "Crimson Text", Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: .07em !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+}
+
+#search_menu .center-overview {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 18px !important;
+  text-align: center !important;
+}
+
+#search_menu input[name="search_keywords"] {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 39px !important;
+  margin: 0 0 11px !important;
+  padding: 7px 11px !important;
+  border-radius: 3px !important;
+  font-family: "Crimson Text", Georgia, serif !important;
+  font-size: 15px !important;
+  line-height: 1.3 !important;
+  outline: none !important;
+}
+
+#search_menu input[name="search_keywords"]:focus {
+  outline: 1px solid currentColor !important;
+  outline-offset: 1px !important;
+}
+
+#search_menu input.button1,
+#search_menu input[type="submit"] {
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  min-width: 72px !important;
+  height: 34px !important;
+  margin: 0 0 12px !important;
+  padding: 5px 17px !important;
+  border-radius: 3px !important;
+  font-family: "Crimson Text", Georgia, serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  transition: filter .18s ease, transform .18s ease !important;
+}
+
+#search_menu input.button1:hover,
+#search_menu input[type="submit"]:hover {
+  filter: brightness(1.12) !important;
+  transform: translateY(-1px);
+}
+
+#search_menu label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 0 7px 0 0 !important;
+  font-family: "Crimson Text", Georgia, serif !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  cursor: pointer !important;
+}
+
+#search_menu input[type="radio"] {
+  margin: 0 !important;
+  accent-color: var(--accent3, #A87945);
+}
+
+#search_menu hr.dashed {
+  display: block !important;
+  height: 0 !important;
+  margin: 13px 18px 10px !important;
+  border: 0 !important;
+  border-top: 1px solid currentColor !important;
+  opacity: .28 !important;
+}
+
+#search_menu a {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 3px 0 !important;
+  font-family: "Crimson Text", Georgia, serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: .025em !important;
+  text-decoration: none !important;
+}
+
+#search_menu a:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+/* Thème clair — panneau mauve, bronze et vert sauge */
+html:not([data-color-scheme="dark"]) #search_menu {
+  color: #312B36 !important;
+  background: linear-gradient(145deg, #E8DFEA 0%, #D8C9DE 100%) !important;
+  border: 1px solid #A87945 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.72),
+    0 8px 24px rgba(37,25,42,.28),
+    0 2px 5px rgba(50,32,55,.18) !important;
+}
+
+html:not([data-color-scheme="dark"]) #search_menu .title-overview {
+  color: #FFF9EF !important;
+  background: linear-gradient(180deg, #789875 0%, #557451 48%, #3E593D 100%) !important;
+  border-bottom: 1px solid #A87945 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+
+html:not([data-color-scheme="dark"]) #search_menu input[name="search_keywords"] {
+  color: #312B36 !important;
+  background: #F4EFF5 !important;
+  border: 1px solid #A98DAD !important;
+  box-shadow: inset 0 1px 3px rgba(48,35,52,.12) !important;
+}
+
+html:not([data-color-scheme="dark"]) #search_menu input[name="search_keywords"]::placeholder {
+  color: #756A79 !important;
+}
+
+html:not([data-color-scheme="dark"]) #search_menu input.button1,
+html:not([data-color-scheme="dark"]) #search_menu input[type="submit"] {
+  color: #FFFDF7 !important;
+  background: linear-gradient(180deg, #91B184 0%, #66875E 52%, #496746 100%) !important;
+  border: 1px solid #A87945 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 2px 4px rgba(43,54,38,.2) !important;
+}
+
+html:not([data-color-scheme="dark"]) #search_menu label {
+  color: #3D3542 !important;
+}
+
+html:not([data-color-scheme="dark"]) #search_menu a,
+html:not([data-color-scheme="dark"]) #search_menu a:visited {
+  color: #70451F !important;
+}
+
+/* Thème sombre — panneau lie-de-vin, bronze et texte ivoire */
+html[data-color-scheme="dark"] #search_menu {
+  color: #E8DCCB !important;
+  background: linear-gradient(145deg, #292024 0%, #1B1519 100%) !important;
+  border: 1px solid #9A7045 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.09),
+    0 9px 26px rgba(0,0,0,.58),
+    0 2px 5px rgba(0,0,0,.36) !important;
+}
+
+html[data-color-scheme="dark"] #search_menu .title-overview {
+  color: #F4E5CE !important;
+  background: linear-gradient(180deg, #652C34 0%, #451B23 52%, #2C1118 100%) !important;
+  border-bottom: 1px solid #A87945 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.65) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+
+html[data-color-scheme="dark"] #search_menu input[name="search_keywords"] {
+  color: #F0E7DC !important;
+  background: #171316 !important;
+  border: 1px solid #73533D !important;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.55) !important;
+}
+
+html[data-color-scheme="dark"] #search_menu input[name="search_keywords"]::placeholder {
+  color: #B5A69A !important;
+}
+
+html[data-color-scheme="dark"] #search_menu input.button1,
+html[data-color-scheme="dark"] #search_menu input[type="submit"] {
+  color: #FFF5E7 !important;
+  background: linear-gradient(180deg, #87424A 0%, #642C35 52%, #451C25 100%) !important;
+  border: 1px solid #A87945 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 4px rgba(0,0,0,.4) !important;
+}
+
+html[data-color-scheme="dark"] #search_menu label {
+  color: #E8DCCB !important;
+}
+
+html[data-color-scheme="dark"] #search_menu a,
+html[data-color-scheme="dark"] #search_menu a:visited {
+  color: #D8B27C !important;
+}
+
+/* Petit écran : conserve un panneau centré et lisible */
+@media (max-width: 600px) {
+  #search_menu {
+    top: 58px !important;
+    width: calc(100vw - 20px) !important;
+    max-width: 390px !important;
+  }
+
+  #search_menu .center-overview {
+    padding-right: 14px !important;
+    padding-left: 14px !important;
+  }
+}
