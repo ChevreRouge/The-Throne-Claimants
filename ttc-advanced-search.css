@@ -51,7 +51,7 @@ form.ttc-advanced-search fieldset {
 
 form.ttc-advanced-search fieldset > dl {
   display: grid !important;
-  grid-template-columns: minmax(165px, 205px) minmax(0, 1fr) !important;
+  grid-template-columns: minmax(230px, 260px) minmax(0, 1fr) !important;
   align-items: start;
   gap: 8px 18px !important;
   margin: 0 !important;
