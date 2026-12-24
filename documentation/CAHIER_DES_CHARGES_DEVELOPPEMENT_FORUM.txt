@@ -753,3 +753,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver les couleurs déjà définies dans les thèmes clair et sombre ; ne créer aucune nouvelle couleur ni modifier les palettes.
 - Les deux boutons sont alignés à droite sous la liste, avec un espacement régulier, et passent à la ligne si la largeur disponible l'exige.
 - Préserver les cases à cocher individuelles, les noms/valeurs des champs et le comportement de sélection natif Forumactif.
+
+
+76. REMPLACEMENT DE L'ILLUSTRATION INFÉRIEURE DU PANNEAU DE MESSAGERIE
+- Remplacer uniquement la source de l'illustration inférieure du panneau latéral par https://i23.servimg.com/u/f23/20/65/10/39/baspan11.png.
+- La source est définie par --ttc-pm-sidebar-image dans ttc-privmsgs-layout.css ; toutes les règles de fusion et de cadrage existantes continuent de consommer cette variable.
+- Ne pas modifier le bandeau supérieur, les dimensions, le cadrage, les modes de fusion, les couleurs des thèmes, les bordures ou la structure du panneau.

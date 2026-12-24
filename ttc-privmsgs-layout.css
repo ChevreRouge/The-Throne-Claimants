@@ -7,7 +7,7 @@
   --ttc-pm-border: var(--border);
   --ttc-pm-shadow: 0 8px 24px rgba(20, 12, 18, .10);
   --ttc-pm-sidebar-title-image: url('https://i23.servimg.com/u/f23/20/65/10/39/bandea10.png');
-  --ttc-pm-sidebar-image: url('https://i.postimg.cc/LXrr4JbJ/baspanneau.png');
+  --ttc-pm-sidebar-image: url('https://i23.servimg.com/u/f23/20/65/10/39/baspan11.png');
 }
 [data-color-scheme="dark"] {
   --ttc-pm-surface: color-mix(in srgb, var(--bg2) 82%, var(--fond));
