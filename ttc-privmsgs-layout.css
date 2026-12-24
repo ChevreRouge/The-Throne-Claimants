@@ -6,7 +6,7 @@
   --ttc-pm-surface-strong: color-mix(in srgb, var(--bg1) 78%, var(--bg2));
   --ttc-pm-border: var(--border);
   --ttc-pm-shadow: 0 8px 24px rgba(20, 12, 18, .10);
-  --ttc-pm-banner-image: url('https://i.postimg.cc/vmP7hQZ1/bandeau-messagerie.png');
+  --ttc-pm-sidebar-title-image: url('https://i.postimg.cc/vmP7hQZ1/bandeau-messagerie.png');
   --ttc-pm-sidebar-image: url('https://i.postimg.cc/Xv2KLVYg/baspanneau.png');
 }
 [data-color-scheme="dark"] {
@@ -40,15 +40,28 @@
   box-shadow: var(--ttc-pm-shadow);
 }
 .ttc-pm-sidebar-title {
-  margin: 0 0 15px;
-  padding: 0 0 12px;
-  border-bottom: 1px solid color-mix(in srgb, var(--accent2) 55%, transparent);
-  color: var(--accent2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  margin: 0 0 16px;
+  padding: 14px 10px;
+  border: var(--ttc-pm-border);
+  border-radius: 7px;
+  background-color: var(--accent1);
+  background-image:
+    linear-gradient(var(--accent1), var(--accent1)),
+    var(--ttc-pm-sidebar-title-image);
+  background-blend-mode: color, normal;
+  background-size: cover;
+  background-position: center;
+  color: var(--textAccent2);
   font-family: var(--titlefont), serif;
-  font-size: 27px;
+  font-size: 25px;
   font-weight: normal;
   line-height: 1.1;
   text-align: center;
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--bg) 75%, transparent);
 }
 #privmsgs-menu.ttc-pm-menu {
   display: flex !important;
@@ -117,35 +130,8 @@
   overflow: hidden;
 }
 
-/* Zone principale et bandeau titre. */
+/* Zone principale : le contenu commence directement par les actions et filtres. */
 .ttc-pm-main { min-width: 0; }
-.ttc-pm-heading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 142px;
-  margin: 0 0 17px;
-  padding: 22px;
-  border: var(--ttc-pm-border);
-  border-radius: 9px;
-  background-color: var(--accent1);
-  background-image:
-    linear-gradient(var(--accent1), var(--accent1)),
-    var(--ttc-pm-banner-image);
-  background-blend-mode: color, normal;
-  background-size: cover;
-  background-position: center;
-  box-shadow: var(--ttc-pm-shadow);
-}
-.ttc-pm-heading h1 {
-  margin: 0;
-  color: var(--accent2);
-  font-family: var(--titlefont), serif;
-  font-size: clamp(30px, 4vw, 43px);
-  font-weight: normal;
-  text-align: center;
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--bg2) 60%, transparent);
-}
 .ttc-pm-toolbar {
   display: flex;
   align-items: center;
@@ -314,7 +300,6 @@
   #privmsgs-menu.ttc-pm-menu { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #privmsgs-menu.ttc-pm-menu li a { justify-content: center; font-size: 14px; }
   .ttc-pm-sidebar-art { min-height: 90px; flex-basis: 90px; margin-top: 12px; }
-  .ttc-pm-heading { min-height: 105px; }
   .ttc-pm-list-head { display: none; }
   .mp_row { grid-template-columns: 25px minmax(0, 1fr) 24px; gap: 8px; }
   .mp_infos > span { grid-column: 2; grid-row: 2; text-align: left; }
