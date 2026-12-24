@@ -249,3 +249,22 @@ document.addEventListener('change', function(e) {
 </body>
 </html>
             
+
+<script type="text/javascript">
+//<![CDATA[
+(function () {
+  function correctEdwinScalesOffset() {
+    document.querySelectorAll(".post_row").forEach(function (post) {
+      if (!post.querySelector(".edwin-chronicle")) return;
+      var scales = post.querySelector(".post_profile > .ttc-post-dragon-scales");
+      if (scales) scales.style.setProperty("top", "-46px", "important");
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", correctEdwinScalesOffset);
+  } else {
+    correctEdwinScalesOffset();
+  }
+})();
+//]]>
+</script>
