@@ -1,13 +1,6 @@
 /* TTC — Fenêtre contextuelle « Rechercher » de la navigation
    Le formulaire et ses actions restent entièrement natifs Forumactif. */
 
-/* La fenêtre est imbriquée dans la navigation : son z-index ne peut pas
-   dépasser celui du contexte d'empilement parent. On élève donc la barre
-   au-dessus de la bannière, puis la fenêtre au-dessus de la barre. */
-html body #page-header > nav.navbar {
-  z-index: 10001 !important;
-}
-
 /* Géométrie commune */
 #search_menu {
   position: fixed !important;
