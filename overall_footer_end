@@ -248,6 +248,7 @@ document.addEventListener('change', function(e) {
 
 
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5ebdc73c2bbc46c5350217e7048611040092a634/Javascript-de-la-PA.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4837f086a8b1d0197ae325d72de47f555ee3c849/ttc-info-confirmation.js" defer></script>
 </body>
 </html>
             
