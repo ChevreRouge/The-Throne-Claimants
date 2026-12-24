@@ -121,7 +121,7 @@ html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-c
 
 html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-title {
   background-image: linear-gradient(180deg, #FFF0C8 0%, #D7B16B 34%, #8E5A2F 55%, #E8C88C 78%, #8B5B32 100%) !important;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, .45) !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .18) !important;
 }
 
 html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-status {
