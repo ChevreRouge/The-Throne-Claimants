@@ -704,3 +704,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Pour « Corbeaux envoyés », afficher sur une seule rangée « Envoyer un corbeau », « Archiver la sélection », « Marquer comme lu », « Marquer comme non lu ».
 - Le titre central doit être « Corbeaux envoyés » dans ce dossier. Conserver les trois autres configurations définies à la section 68.
 - Ne pas modifier les destinations, les macros ni les fonctions natives Forumactif.
+
+
+70. DISPOSITION DES ACTIONS DU DOSSIER « CORBEAUX ENVOYÉS »
+- Dans le dossier « Corbeaux envoyés », les quatre actions restent dans l'ordre demandé : « Envoyer un corbeau », « Archiver la sélection », « Marquer comme lu », « Marquer comme non lu ».
+- Les présenter obligatoirement en grille de deux colonnes et deux rangées : les deux premières actions sur la première rangée, les deux suivantes sur la seconde.
+- Chaque bouton occupe la largeur de sa cellule, conserve la typographie, les couleurs, les bordures, le relief et les états hover/focus du bloc central. Autoriser le retour à la ligne du libellé si nécessaire ; ne pas réduire artificiellement la taille du texte.
+- Cette disposition ne s'applique qu'au dossier « Corbeaux envoyés ». Ne modifier ni les autres dossiers, ni les fonctions natives, ni les thèmes.
