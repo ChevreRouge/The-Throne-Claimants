@@ -34,22 +34,16 @@
 
     if (!banner || !title || !source || !trigger || !preview || !label || !dialog || !list || !closeButton) return;
 
-    /* Limiter le titre visible à 50 caractères pour qu'il ne passe pas sous
-       l'illustration d'écailles. Le titre complet reste accessible au survol. */
-    var fullTopicTitle = title.textContent.trim();
-    var visibleTopicTitle = Array.from(fullTopicTitle).length > 50
-      ? Array.from(fullTopicTitle).slice(0, 47).join("") + "..."
-      : fullTopicTitle;
-
-    title.textContent = visibleTopicTitle;
-    title.setAttribute("title", fullTopicTitle);
-
-    var fallbackTitle = page.querySelector(".ttc-topic-title-fallback");
-    if (fallbackTitle) {
-      fallbackTitle.textContent = visibleTopicTitle;
-      fallbackTitle.setAttribute("title", fullTopicTitle);
-    }
-
+    /* Le titre sous la couronne conserve intégralement son comportement d'origine.
+       Seul le titre de chaque message, placé à côté du bouton J'aime, est tronqué. */
+    page.querySelectorAll(".post_details .post_date a").forEach(function (postTitle) {
+      var fullPostTitle = postTitle.textContent.trim();
+      var characters = Array.from(fullPostTitle);
+      if (characters.length > 50) {
+        postTitle.textContent = characters.slice(0, 47).join("") + "...";
+        postTitle.setAttribute("title", fullPostTitle);
+      }
+    });
 
     var participants = new Map();
 
