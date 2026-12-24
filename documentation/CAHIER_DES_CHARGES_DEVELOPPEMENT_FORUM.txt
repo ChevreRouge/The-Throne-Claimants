@@ -663,3 +663,14 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le texte natif fourni par {BOX_SIZE_STATUS}, affiché au-dessus de l'en-tête des colonnes (« Sujet »), doit être blanc (#FFFFFF) en thème sombre et noir (#000000) en thème clair.
 - Limiter strictement cette couleur au conteneur .ttc-pm-capacity. Ne pas modifier les textes de la liste, les titres de colonnes, les actions ni le message vide de la liste.
 - Conserver le contenu natif Forumactif, sa position, sa typographie et ses dimensions.
+
+
+66. HARMONISATION DU BLOC CENTRAL DE LA MESSAGERIE
+- Le contenu central de la page de messagerie reprend la palette du panneau latéral, dans les deux thèmes, sans modifier la structure ni les fonctions natives Forumactif.
+- Les surfaces de la barre supérieure, du bloc des actions et de la liste des messages utilisent exactement la couleur de fond du panneau gauche et sa bordure.
+- Le titre central « Messagerie » reprend la couleur de texte du bandeau-titre latéral. L'en-tête des colonnes reprend le fond et le texte du bandeau-titre.
+- Le filtre et tous les boutons d'action natifs (« Filtrer », sauvegarder, marquer comme lu/non lu, supprimer, tout supprimer) reprennent exactement le fond, la bordure, la typographie, les arrondis et le relief des boutons inactifs du panneau gauche. Leurs états hover/focus reprennent la couleur d'interaction de ces mêmes boutons ; le focus clavier reste visible.
+- Les lignes, liens de sujet, expéditeur/date, message vide et liens de sélection utilisent les couleurs de texte du thème et les couleurs d'interaction de la palette du panneau. Ne pas réintroduire les accents généraux verts ou bleus dans le bloc central.
+- Le texte de statut {BOX_SIZE_STATUS} conserve impérativement le contraste défini à la section 65 : blanc en thème sombre et noir en thème clair.
+- Conserver les dimensions, l'ordre, les espacements, le responsive, les macros, les formulaires, les destinations, les actions et les données natifs. Ne modifier ni le panneau gauche ni les autres pages.
+- Les variables de palette sont partagées depuis .ttc-pm-layout afin que les deux panneaux utilisent les mêmes valeurs. Les styles restent isolés dans ttc-privmsgs-layout.css, chargé depuis privmsgs_body avec une URL CDN épinglée sur le commit livré.

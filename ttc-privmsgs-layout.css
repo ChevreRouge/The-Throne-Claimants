@@ -1025,14 +1025,14 @@
 
 
 /* TTC — Panneau de messagerie : palettes par thème */
-html[data-color-scheme="dark"] .ttc-pm-sidebar {
+html[data-color-scheme="dark"] .ttc-pm-layout {
   --ttc-pm-panel-bg:#160204; --ttc-pm-panel-border:#6f3438;
   --ttc-pm-title-bg:#50090f; --ttc-pm-title-border:#87333a; --ttc-pm-title-text:#f3e7df;
   --ttc-pm-button-bg:#280508; --ttc-pm-button-border:#4b1117; --ttc-pm-button-text:#eadbd5; --ttc-pm-button-icon:#d7c2b5;
   --ttc-pm-button-hover-bg:#520b13; --ttc-pm-button-hover-border:#a64b51; --ttc-pm-button-hover-text:#fff0e8;
   --ttc-pm-active-top:#b51e2b; --ttc-pm-active-bottom:#970f1b; --ttc-pm-active-border:#d05b62; --ttc-pm-active-text:#fff2ec; --ttc-pm-active-icon:#fff0e8;
 }
-html:not([data-color-scheme="dark"]) .ttc-pm-sidebar {
+html:not([data-color-scheme="dark"]) .ttc-pm-layout {
   --ttc-pm-panel-bg:#D7C6E0; --ttc-pm-panel-border:#A87945;
   --ttc-pm-title-bg:#A77ABD; --ttc-pm-title-border:#8957A1; --ttc-pm-title-text:#FFFFFF;
   --ttc-pm-button-bg:#76558A; --ttc-pm-button-border:#684477; --ttc-pm-button-text:#F9F4FC; --ttc-pm-button-icon:#EADCF0;
@@ -1182,4 +1182,130 @@ html[data-color-scheme="dark"] .ttc-pm-capacity {
 }
 html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
   color: #000000 !important;
+}
+
+
+/* =========================================================
+   TTC — CONTENU CENTRAL : MÊME PALETTE ET MÊME FINITION
+   QUE LES BOUTONS DU PANNEAU LATÉRAL, DANS LES DEUX THÈMES.
+   Les variables sont portées par .ttc-pm-layout et partagées
+   par la navigation gauche et le contenu central.
+========================================================= */
+.ttc-pm-main {
+  color: var(--textColor) !important;
+}
+
+/* Les trois surfaces principales reprennent le fond du panneau. */
+.ttc-pm-main .ttc-pm-toolbar,
+.ttc-pm-main .ttc-pm-actions,
+.ttc-pm-main .ttc-pm-list {
+  border: 1px solid var(--ttc-pm-panel-border) !important;
+  border-radius: 5px !important;
+  background: var(--ttc-pm-panel-bg) !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.18) !important;
+}
+
+/* Barre supérieure : même teinte de titre que le bandeau latéral. */
+.ttc-pm-main .ttc-pm-toolbar-title {
+  color: var(--ttc-pm-title-text) !important;
+}
+
+/* Le bloc des commandes conserve sa disposition et ses espacements. */
+.ttc-pm-main .ttc-pm-actions {
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px !important;
+}
+
+/* Filtre et actions : même bouton plein, même bordure et même relief
+   que les dossiers inactifs du panneau gauche. */
+.ttc-pm-main .ttc-pm-filter select,
+.ttc-pm-main .ttc-pm-filter input[type="submit"],
+.ttc-pm-main .ttc-pm-actions input[type="submit"] {
+  box-sizing: border-box !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 7px 12px !important;
+  border: 1px solid var(--ttc-pm-button-border) !important;
+  border-radius: 4px !important;
+  background: var(--ttc-pm-button-bg) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 1px 2px rgba(0,0,0,.22) !important;
+  color: var(--ttc-pm-button-text) !important;
+  font-family: var(--font), serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.1 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease !important;
+}
+
+.ttc-pm-main .ttc-pm-filter select {
+  padding-right: 28px !important;
+}
+
+.ttc-pm-main .ttc-pm-filter select:hover,
+.ttc-pm-main .ttc-pm-filter select:focus-visible,
+.ttc-pm-main .ttc-pm-filter input[type="submit"]:hover,
+.ttc-pm-main .ttc-pm-filter input[type="submit"]:focus-visible,
+.ttc-pm-main .ttc-pm-actions input[type="submit"]:hover,
+.ttc-pm-main .ttc-pm-actions input[type="submit"]:focus-visible {
+  border-color: var(--ttc-pm-button-hover-border) !important;
+  background: var(--ttc-pm-button-hover-bg) !important;
+  color: var(--ttc-pm-button-hover-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 4px rgba(0,0,0,.2) !important;
+}
+
+.ttc-pm-main .ttc-pm-filter select:focus-visible,
+.ttc-pm-main .ttc-pm-filter input[type="submit"]:focus-visible,
+.ttc-pm-main .ttc-pm-actions input[type="submit"]:focus-visible {
+  outline: 2px solid var(--ttc-pm-active-border) !important;
+  outline-offset: 2px !important;
+}
+
+/* En-tête de liste : couleur du bandeau-titre du panneau gauche. */
+.ttc-pm-main .ttc-pm-list-head {
+  border-bottom: 1px solid var(--ttc-pm-title-border) !important;
+  background: var(--ttc-pm-title-bg) !important;
+  color: var(--ttc-pm-title-text) !important;
+}
+
+/* Lignes et textes : palette neutre du panneau, sans accent vert/bleu
+   hérité des styles généraux du forum. */
+.ttc-pm-main .mp_row {
+  background: var(--ttc-pm-panel-bg) !important;
+  border-bottom-color: color-mix(in srgb, var(--ttc-pm-panel-border) 72%, transparent) !important;
+}
+.ttc-pm-main .mp_row:hover {
+  background: var(--ttc-pm-button-hover-bg) !important;
+}
+.ttc-pm-main .mp_infos > a.topictitle {
+  color: var(--ttc-pm-button-text) !important;
+}
+.ttc-pm-main .mp_infos > a.topictitle:hover,
+.ttc-pm-main .mp_infos > a.topictitle:focus-visible {
+  color: var(--ttc-pm-button-hover-text) !important;
+}
+.ttc-pm-main .mp_infos > span,
+.ttc-pm-main .ttc-pm-empty,
+.ttc-pm-main .ttc-pm-selectall {
+  color: var(--textColor) !important;
+}
+.ttc-pm-main .ttc-pm-selectall a {
+  color: var(--ttc-pm-button-text) !important;
+}
+.ttc-pm-main .ttc-pm-selectall a:hover,
+.ttc-pm-main .ttc-pm-selectall a:focus-visible {
+  color: var(--ttc-pm-button-hover-text) !important;
+}
+.ttc-pm-main .mp-select input {
+  accent-color: var(--ttc-pm-active-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttc-pm-main .ttc-pm-filter select,
+  .ttc-pm-main .ttc-pm-filter input[type="submit"],
+  .ttc-pm-main .ttc-pm-actions input[type="submit"] {
+    transition: none !important;
+  }
 }
