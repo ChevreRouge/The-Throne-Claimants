@@ -102,35 +102,62 @@
 
 <script>
 (function () {
+  function getTtcActiveFolder(items) {
+    /* La route native Forumactif est la source la plus fiable, y compris
+       lorsque le dossier actif est rendu sans lien. */
+    var params = new URLSearchParams(window.location.search);
+    var folder = (params.get("folder") || "").toLowerCase();
+    var folderMap = { inbox: 0, sentbox: 1, outbox: 2, savebox: 3 };
+    if (Object.prototype.hasOwnProperty.call(folderMap, folder)) return folderMap[folder];
+
+    /* Certaines variantes Forumactif peuvent utiliser un chemin ou un
+       identifiant d'état différent : repli sur le dossier sans lien natif. */
+    var active = items.findIndex(function (item) {
+      return item.classList.contains("active") ||
+        item.classList.contains("selected") ||
+        !!item.querySelector('a[aria-current="page"]') ||
+        !item.querySelector("a");
+    });
+    return active;
+  }
+
+  function renameSentFolder(item) {
+    if (!item) return;
+    var walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+    var node, changed = false;
+    while ((node = walker.nextNode())) {
+      var updated = node.nodeValue.replace(/Messages\s+envoy[eé]s/ig, "Corbeaux envoyés");
+      if (updated !== node.nodeValue) {
+        node.nodeValue = updated;
+        changed = true;
+      }
+    }
+    /* Le nom accessible est également mis à jour, sans toucher au href,
+       aux compteurs, à l'icône ni à l'état actif natif. */
+    item.querySelectorAll("a").forEach(function (link) {
+      link.setAttribute("aria-label", "Corbeaux envoyés");
+      link.setAttribute("title", "Corbeaux envoyés");
+    });
+    if (!changed && item.textContent.trim().toLowerCase().includes("corbeaux envoyés")) return;
+  }
+
   function initTtcPrivateMessages() {
     var menu = document.getElementById("privmsgs-menu");
     var items = menu ? Array.prototype.slice.call(menu.querySelectorAll(":scope > li")) : [];
-    var activeIndex = items.findIndex(function (item) {
-      return !item.querySelector("a") || item.classList.contains("active") ||
-        item.classList.contains("selected") || !!item.querySelector('a[aria-current="page"]');
-    });
+    var activeIndex = getTtcActiveFolder(items);
     var folderTitles = ["Boîte de réception", "Corbeaux envoyés", "Boîte d'envoi", "Archives"];
     var title = document.querySelector(".ttc-pm-toolbar-title");
+
+    /* Le renommage cible tout le deuxième <li>, lien ou texte actif. */
+    renameSentFolder(items[1]);
+
     if (activeIndex >= 0 && folderTitles[activeIndex] && title) {
       title.textContent = folderTitles[activeIndex];
       var list = document.querySelector(".ttc-pm-list");
       if (list) list.setAttribute("aria-label", folderTitles[activeIndex]);
     }
 
-    /* Renommage du libellé uniquement : le lien natif et ses compteurs restent intacts. */
-    if (items[1]) {
-      var sentLink = items[1].querySelector("a");
-      if (sentLink) {
-        var walker = document.createTreeWalker(sentLink, NodeFilter.SHOW_TEXT);
-        var node;
-        while ((node = walker.nextNode())) {
-          node.nodeValue = node.nodeValue.replace(/Messages envoyés/i, "Corbeaux envoyés");
-        }
-        sentLink.setAttribute("aria-label", "Corbeaux envoyés");
-      }
-    }
-
-    /* Le texte de l'option change, jamais sa value ni le mécanisme de filtrage. */
+    /* Changer le libellé de l'option sans modifier sa value native. */
     var filter = document.querySelector('.ttc-pm-filter select[name="msgdays"]');
     if (filter) {
       Array.prototype.forEach.call(filter.options, function (option) {

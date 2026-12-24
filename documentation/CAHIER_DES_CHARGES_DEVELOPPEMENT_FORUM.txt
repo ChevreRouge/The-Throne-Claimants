@@ -695,3 +695,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
   - Archives : une seule rangée dans l'ordre « Envoyer un corbeau », « Supprimer la sélection », « Tout supprimer ».
 - Conserver les contrôles d'action natifs Forumactif (noms de champs, formulaire, champs cachés et conditions switch_*). Le déplacement/masquage visuel des commandes ne doit pas modifier leurs destinations ni leur mécanisme de soumission.
 - Conserver la palette, le style, les dimensions, le responsive et les états hover/focus du bloc central définis aux sections 66 et 67. Ne modifier ni le fond général, ni les autres pages.
+
+
+69. CORRECTION DU DOSSIER « CORBEAUX ENVOYÉS »
+- Le libellé du deuxième dossier natif doit devenir « Corbeaux envoyés » dans tous les états, y compris lorsque Forumactif retire le lien du dossier actif et ne laisse que son texte dans le <li>.
+- Appliquer le renommage au contenu textuel de tout le deuxième <li>, et non uniquement à un descendant <a>. Préserver le lien natif lorsqu'il existe, son href, les compteurs, l'icône et l'état actif.
+- Déterminer le dossier courant en priorité à partir du paramètre natif folder de l'URL (inbox, sentbox, outbox, savebox), puis utiliser les marqueurs d'état DOM en solution de repli.
+- Pour « Corbeaux envoyés », afficher sur une seule rangée « Envoyer un corbeau », « Archiver la sélection », « Marquer comme lu », « Marquer comme non lu ».
+- Le titre central doit être « Corbeaux envoyés » dans ce dossier. Conserver les trois autres configurations définies à la section 68.
+- Ne pas modifier les destinations, les macros ni les fonctions natives Forumactif.
