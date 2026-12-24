@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4c42a22acddb05d1768a038f2c00fe13e2a7ec52/ttc-privmsgs-layout.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@fa84705a718f39b35d5a4f70f920f568f93053a5/ttc-privmsgs-layout.css" />
 
 <!-- Interface de messagerie TTC : navigation latérale + contenu -->
 <div class="ttc-pm-layout">
