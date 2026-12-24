@@ -59,7 +59,7 @@
 /* Bannière de faction : aucune icône ni aucun logo. */
 .userlist_group-banner {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   top: -8px;
   left: 50%;
   width: 36px;
@@ -117,12 +117,7 @@
 
 .userlist_profil:hover .userlist_avatar,
 .userlist_profil:focus-within .userlist_avatar {
-  transform: translateX(100px);
-}
-
-.userlist_profil:hover .userlist_group-banner,
-.userlist_profil:focus-within .userlist_group-banner {
-  transform: translateX(calc(-50% + 100px));
+  transform: translateX(150px);
 }
 
 .userlist_profil:hover .userlist_hover,
