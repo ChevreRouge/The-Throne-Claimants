@@ -96,7 +96,7 @@
 
 /* Le cadre clair est remonté d'un pixel, indépendamment du thème sombre. */
 :root:not([data-color-scheme="dark"]) .ttc-qeel-portrait-frame--light {
-  top: calc(50% + 16.5px);
+  top: calc(50% + 15.5px);
 }
 
 [data-color-scheme="dark"] .ttc-qeel-portrait-frame--dark {
