@@ -78,7 +78,7 @@
 .ttc-qeel-portrait-frame {
   position: absolute;
   z-index: 2;
-  top: calc(50% + 17.5px);
+  top: calc(50% + 15.5px);
   left: calc(50% - 0.5px);
   display: none;
   width: 223px;
