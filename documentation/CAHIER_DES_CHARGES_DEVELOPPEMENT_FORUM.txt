@@ -605,3 +605,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne jamais supprimer le champ de sa zone d'origine tant qu'une URL d'image exploitable n'a pas été récupérée ; en cas de rendu incomplet, le champ reste disponible et le script peut réessayer après mutation du profil.
 - Une fois l'image récupérée et affichée dans le médaillon, retirer le champ des onglets pour éviter le doublon.
 - Conserver le périmètre, la taille, le cadrage et la disposition définis dans la section 56. Le chargement de ttc-house-image.js depuis overall_footer_end doit rester épinglé sur le commit livré.
+
+
+58. PANNEAU LATÉRAL DE LA MESSAGERIE PRIVÉE
+- Le panneau de gauche de la page de messagerie contient uniquement le bandeau-titre « Messagerie », les quatre dossiers natifs Forumactif et l'illustration inférieure.
+- Le bandeau « Messagerie » utilise l'image dédiée bandeaumessagerie ; l'illustration située sous la navigation utilise baspanneau. Ne pas modifier le fond général de la page ni détourner ces images vers d'autres zones.
+- La navigation présente, dans cet ordre et sans espace entre les cases : « Boîte de réception », « Messages envoyés », « Boîte d'envoi » et « Archives ». Chaque case entière constitue un lien cliquable vers son dossier natif ; préserver les macros et destinations générées par Forumactif ainsi que les éventuels compteurs/états natifs.
+- Ne pas ajouter de « Corbeille », car ce dossier n'existe pas dans la messagerie native Forumactif.
+- Ne pas afficher de section « Action », de bouton « Nouveau message » ni de commande « Gérer mes dossiers » dans le panneau gauche. Ces actions ne relèvent pas de ce panneau.
+- Conserver une structure identique en thème clair et sombre ; seules les couleurs dérivées des variables de thème peuvent varier. Préserver le comportement responsive et l'accessibilité clavier.

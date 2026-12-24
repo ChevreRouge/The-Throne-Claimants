@@ -585,3 +585,89 @@
     flex: 1 1 auto;
   }
 }
+
+
+/* =========================================================
+   TTC — PANNEAU LATÉRAL DE MESSAGERIE : NAVIGATION CONTINUE
+   Quatre dossiers natifs, sans section Action.
+========================================================= */
+.ttc-pm-sidebar {
+  gap: 0 !important;
+}
+
+.ttc-pm-sidebar-title {
+  min-height: 104px !important;
+  margin: 0 0 13px !important;
+  flex: 0 0 auto;
+}
+
+#privmsgs-menu.ttc-pm-menu {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--accent3) 38%, var(--border)) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent3) 38%, var(--border)) !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li + li {
+  border-top: 1px solid color-mix(in srgb, var(--textColor) 18%, transparent) !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)) {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: 49px !important;
+  margin: 0 !important;
+  padding: 11px 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--textColor) !important;
+  text-decoration: none !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)):hover,
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)):focus-visible {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: color-mix(in srgb, var(--accent1) 16%, var(--ttc-pm-surface-strong)) !important;
+  color: var(--accent3) !important;
+}
+
+.ttc-pm-sidebar-art {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-height: 170px !important;
+  margin: 14px 0 0 !important;
+}
+
+@media (max-width: 650px) {
+  #privmsgs-menu.ttc-pm-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+
+  #privmsgs-menu.ttc-pm-menu > li a:not(:has(img)) {
+    justify-content: flex-start !important;
+    min-height: 46px !important;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+  }
+
+  .ttc-pm-sidebar-art {
+    min-height: 120px !important;
+    margin-top: 12px !important;
+  }
+}
