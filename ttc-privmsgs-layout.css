@@ -6,8 +6,8 @@
   --ttc-pm-surface-strong: color-mix(in srgb, var(--bg1) 78%, var(--bg2));
   --ttc-pm-border: var(--border);
   --ttc-pm-shadow: 0 8px 24px rgba(20, 12, 18, .10);
-  --ttc-pm-sidebar-title-image: url('https://i.postimg.cc/vmP7hQZ1/bandeau-messagerie.png');
-  --ttc-pm-sidebar-image: url('https://i.postimg.cc/Xv2KLVYg/baspanneau.png');
+  --ttc-pm-sidebar-title-image: url('https://i.postimg.cc/Y9JJ2vs9/bandeau-messagerie.png');
+  --ttc-pm-sidebar-image: url('https://i.postimg.cc/LXrr4JbJ/baspanneau.png');
 }
 [data-color-scheme="dark"] {
   --ttc-pm-surface: color-mix(in srgb, var(--bg2) 82%, var(--fond));
@@ -704,4 +704,27 @@
     min-height: 38px !important;
     padding: 7px 10px !important;
   }
+}
+
+
+/* =========================================================
+   TTC — MESSAGERIE : ÉTAT DU DOSSIER ACTIF
+   Forumactif peut rendre le dossier courant en texte/span
+   plutôt qu'en lien : garantir son contraste dans les deux thèmes.
+========================================================= */
+#privmsgs-menu.ttc-pm-menu > li {
+  color: var(--textColor) !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li:first-child,
+#privmsgs-menu.ttc-pm-menu > li:first-child *,
+#privmsgs-menu.ttc-pm-menu > li:first-child a:not(:has(img)) {
+  color: var(--textColor) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li:first-child a:not(:has(img)) {
+  background: color-mix(in srgb, var(--accent1) 13%, var(--ttc-pm-surface-strong)) !important;
+  font-weight: 700 !important;
 }
