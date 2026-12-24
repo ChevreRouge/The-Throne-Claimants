@@ -632,3 +632,8 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le bandeau du titre « Messagerie » utilise désormais l'image Servimg fournie : https://i23.servimg.com/u/f23/20/65/10/39/bandea10.png.
 - Cette adresse remplace l'ancienne adresse Postimages uniquement pour le bandeau supérieur. L'illustration inférieure conserve son adresse distincte.
 - Afficher l'image sans voile coloré ni mélange de calques, centrée et en couverture de la zone du titre.
+
+62. BANDEAU-TITRE DE MESSAGERIE — RENDU HTML DIRECT
+- L'image du bandeau supérieur est intégrée directement dans le h2 sous forme d'un élément img avec la source Servimg fournie.
+- Ne pas dépendre uniquement d'une déclaration CSS background-image pour afficher cette illustration.
+- L'image remplit le bandeau en object-fit: cover, tandis que le texte « Messagerie » reste au premier plan et conserve le titre sémantique.
