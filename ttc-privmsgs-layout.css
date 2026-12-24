@@ -113,6 +113,14 @@
   object-fit: contain;
   margin: 0;
 }
+.ttc-pm-sidebar-actions {
+  margin: 18px 0 14px;
+}
+.ttc-pm-sidebar-actions .ttc-pm-new {
+  display: flex !important;
+  width: 100%;
+  min-height: 46px;
+}
 .ttc-pm-sidebar-art {
   display: block;
   flex: 1 1 170px;
@@ -138,7 +146,22 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+  min-height: 72px;
   margin: 0 0 14px;
+  padding: 12px 16px;
+  border: var(--ttc-pm-border);
+  border-radius: 8px;
+  background: var(--ttc-pm-surface);
+  box-shadow: var(--ttc-pm-shadow);
+}
+.ttc-pm-toolbar-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--accent3);
+  font-family: var(--titlefont), serif;
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.2;
 }
 .ttc-pm-new {
   display: inline-flex !important;
@@ -196,20 +219,20 @@
 }
 .ttc-pm-list-head {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) minmax(130px, 190px) 28px;
+  grid-template-columns: 30px 30px minmax(0, 1fr) minmax(160px, 220px);
   align-items: center;
   gap: 10px;
-  padding: 12px 15px;
+  padding: 13px 15px;
   border-bottom: var(--ttc-pm-border);
   background: var(--ttc-pm-surface-strong);
-  color: var(--accent2);
+  color: var(--accent3);
   font-family: var(--font), serif;
   font-size: 15px;
   font-weight: 700;
 }
-.mp_row {
+.ttc-pm-layout .mp_row {
   display: grid !important;
-  grid-template-columns: 38px minmax(0, 1fr) minmax(130px, 190px) 28px;
+  grid-template-columns: 30px 30px minmax(0, 1fr) minmax(160px, 220px);
   align-items: center;
   gap: 10px;
   min-height: 68px;
@@ -220,14 +243,14 @@
   border-radius: 0 !important;
   background: transparent !important;
 }
-.mp_row:last-child { border-bottom: 0 !important; }
-.mp_img { grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: center; }
-.mp_img img { max-width: 25px; max-height: 25px; object-fit: contain; }
-.mp_infos {
-  display: contents;
-}
-.mp_infos > a.topictitle {
-  grid-column: 2;
+.ttc-pm-layout .mp_row:last-child { border-bottom: 0 !important; }
+.ttc-pm-layout .mp-select { grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: center; }
+.ttc-pm-layout .mp-select input { margin: 0 !important; }
+.ttc-pm-layout .mp_img { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: center; }
+.ttc-pm-layout .mp_img img { max-width: 25px; max-height: 25px; object-fit: contain; }
+.ttc-pm-layout .mp_infos { display: contents; }
+.ttc-pm-layout .mp_infos > a.topictitle {
+  grid-column: 3;
   grid-row: 1;
   min-width: 0;
   color: var(--textColor) !important;
@@ -235,22 +258,20 @@
   font-weight: 700;
   text-decoration: none;
 }
-.mp_infos > a.topictitle:hover { color: var(--accent2) !important; }
-.mp_infos > br { display: none; }
-.mp_infos > span {
-  grid-column: 3;
+.ttc-pm-layout .mp_infos > a.topictitle:hover { color: var(--accent2) !important; }
+.ttc-pm-layout .mp_infos > span {
+  grid-column: 4;
   grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  min-width: 0;
   color: var(--mutedDarker);
   font-size: 13px;
   text-align: right;
 }
-.mp_infos > input[type="checkbox"] {
-  grid-column: 4;
-  grid-row: 1;
-  justify-self: center;
-  margin: 0 !important;
-}
-.mp_row:hover { background: color-mix(in srgb, var(--accent1) 9%, transparent) !important; }
+.ttc-pm-layout .mp_row:hover { background: color-mix(in srgb, var(--accent1) 9%, transparent) !important; }
 .ttc-pm-empty {
   padding: 34px 18px;
   color: var(--textColor);
@@ -291,7 +312,7 @@
   .ttc-pm-sidebar { padding: 12px; }
   .ttc-pm-sidebar-title { font-size: 23px; }
   .ttc-pm-list-head,
-  .mp_row { grid-template-columns: 28px minmax(0, 1fr) minmax(95px, 130px) 24px; gap: 7px; padding-inline: 10px !important; }
+  .ttc-pm-layout .mp_row { grid-template-columns: 26px 26px minmax(0, 1fr) minmax(120px, 160px); gap: 7px; padding-inline: 10px !important; }
 }
 @media (max-width: 650px) {
   .ttc-pm-layout { display: flex; flex-direction: column; }
@@ -301,11 +322,11 @@
   #privmsgs-menu.ttc-pm-menu li a { justify-content: center; font-size: 14px; }
   .ttc-pm-sidebar-art { min-height: 90px; flex-basis: 90px; margin-top: 12px; }
   .ttc-pm-list-head { display: none; }
-  .mp_row { grid-template-columns: 25px minmax(0, 1fr) 24px; gap: 8px; }
-  .mp_infos > span { grid-column: 2; grid-row: 2; text-align: left; }
-  .mp_infos > a.topictitle { grid-column: 2; grid-row: 1; }
-  .mp_infos > input[type="checkbox"] { grid-column: 3; grid-row: 1 / span 2; }
-  .mp_img { grid-row: 1 / span 2; }
+  .ttc-pm-layout .mp_row { grid-template-columns: 24px 24px minmax(0, 1fr); gap: 8px; }
+  .ttc-pm-layout .mp_infos > span { grid-column: 3; grid-row: 2; justify-content: flex-start; text-align: left; }
+  .ttc-pm-layout .mp_infos > a.topictitle { grid-column: 3; grid-row: 1; }
+  .ttc-pm-layout .mp-select { grid-column: 1; grid-row: 1 / span 2; }
+  .ttc-pm-layout .mp_img { grid-column: 2; grid-row: 1 / span 2; }
   .ttc-pm-filter { width: 100%; margin-left: 0; }
   .ttc-pm-filter select { flex: 1 1 auto; max-width: none; min-width: 0; }
 }
