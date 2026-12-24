@@ -1129,11 +1129,11 @@ html:not([data-color-scheme="dark"]) .ttc-pm-sidebar {
   border:1px solid var(--ttc-pm-active-border) !important;
   border-radius:4px !important;
   background:linear-gradient(180deg,var(--ttc-pm-active-top) 0%,var(--ttc-pm-active-bottom) 100%) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 2px rgba(0,0,0,.22) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 1px 2px rgba(0,0,0,.22) !important;
   color:var(--ttc-pm-active-text) !important;
   font-family:var(--font),serif !important;
   font-size:14px !important;
-  font-weight:600 !important;
+  font-weight:500 !important;
   line-height:1.1 !important;
   text-align:left !important;
   text-decoration:none !important;
