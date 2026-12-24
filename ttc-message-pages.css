@@ -2681,3 +2681,11 @@ html[data-color-scheme="light"] #page-body form.right fieldset.quickmod input:is
   -webkit-text-fill-color: #203522 !important;
 }
 
+
+
+/* TTC — Compensation isolée du décor d'écailles pour le RP d'Edwin.
+   Le code de ce message utilise .edwin-chronicle ; seul son profil remonte
+   d'un pixel, sans modifier les autres publications. */
+#main-content .ttc-topic-page .post_row:has(.edwin-chronicle) .post_profile > img.ttc-post-dragon-scales {
+  top: -46px !important;
+}
