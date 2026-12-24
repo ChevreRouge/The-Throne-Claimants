@@ -368,8 +368,8 @@ html:not([data-color-scheme="dark"]) body form[name="post"] #postingbox .message
 }
 html[data-color-scheme="dark"] body form[name="post"] #postingbox .message-edition #smiley-box,
 html[data-color-scheme="dark"] body form[name="post"] #postingbox .message-edition #smileyContainer {
-  background: #260606 !important;
-  background-color: #260606 !important;
+  background: #1A0000 !important;
+  background-color: #1A0000 !important;
   background-image: none !important;
   color: #E8DADA !important;
   border-color: #6B2020 !important;
