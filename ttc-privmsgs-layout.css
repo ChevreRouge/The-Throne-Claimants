@@ -762,3 +762,78 @@
   border: 0 !important;
   pointer-events: none !important;
 }
+
+
+/* =========================================================
+   TTC — MESSAGERIE : FUSION DES ILLUSTRATIONS AVEC LE THÈME
+   Reprend les deux modes de fusion des bandeaux de catégories.
+========================================================= */
+
+/* Le bandeau conserve l'image HTML directe ; le dégradé métallique
+   est fusionné au support avant l'image monochromatique. */
+.ttc-pm-sidebar-title {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background-color: var(--accent2) !important;
+  background-image: none !important;
+}
+
+.ttc-pm-sidebar-title::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-image: linear-gradient(
+    112deg,
+    rgba(255,255,255,.22) 0%,
+    rgba(255,255,255,.07) 18%,
+    rgba(0,0,0,.075) 43%,
+    rgba(255,255,255,.10) 66%,
+    rgba(0,0,0,.11) 100%
+  ) !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  mix-blend-mode: soft-light !important;
+}
+
+.ttc-pm-sidebar-title .ttc-pm-title-art {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  border: 0 !important;
+  pointer-events: none !important;
+  mix-blend-mode: luminosity !important;
+}
+
+.ttc-pm-sidebar-title .ttc-pm-title-label {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* Illustration inférieure : mêmes couches et mêmes modes que
+   les bandeaux de catégories, sans toucher à son cadrage. */
+.ttc-pm-sidebar-art {
+  background-color: var(--accent2) !important;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.22) 0%,
+      rgba(255,255,255,.07) 18%,
+      rgba(0,0,0,.075) 43%,
+      rgba(255,255,255,.10) 66%,
+      rgba(0,0,0,.11) 100%
+    ),
+    var(--ttc-pm-sidebar-image) !important;
+  background-blend-mode: soft-light, luminosity !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center center, center center !important;
+  background-size: 100% 100%, cover !important;
+}
