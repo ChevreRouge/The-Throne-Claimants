@@ -6,8 +6,8 @@
   --ttc-pm-surface-strong: color-mix(in srgb, var(--bg1) 78%, var(--bg2));
   --ttc-pm-border: var(--border);
   --ttc-pm-shadow: 0 8px 24px rgba(20, 12, 18, .10);
-  --ttc-pm-banner-image: none;
-  --ttc-pm-sidebar-image: none;
+  --ttc-pm-banner-image: url('https://i.postimg.cc/vmP7hQZ1/bandeau-messagerie.png');
+  --ttc-pm-sidebar-image: url('https://i.postimg.cc/Xv2KLVYg/baspanneau.png');
 }
 [data-color-scheme="dark"] {
   --ttc-pm-surface: color-mix(in srgb, var(--bg2) 82%, var(--fond));
@@ -107,11 +107,11 @@
   margin-top: auto;
   border: var(--ttc-pm-border);
   border-radius: 7px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--bg) 8%, transparent), color-mix(in srgb, var(--bg) 62%, transparent)),
-    var(--ttc-pm-sidebar-image),
-    radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--accent1) 28%, transparent), transparent 68%),
-    var(--ttc-pm-surface-strong);
+  background-color: var(--accent1);
+  background-image:
+    linear-gradient(var(--accent1), var(--accent1)),
+    var(--ttc-pm-sidebar-image);
+  background-blend-mode: color, normal;
   background-size: cover;
   background-position: center;
   overflow: hidden;
@@ -128,10 +128,11 @@
   padding: 22px;
   border: var(--ttc-pm-border);
   border-radius: 9px;
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--bg2) 12%, transparent), color-mix(in srgb, var(--bg2) 58%, transparent)),
-    var(--ttc-pm-banner-image),
-    linear-gradient(125deg, var(--bg1), var(--bg2));
+  background-color: var(--accent1);
+  background-image:
+    linear-gradient(var(--accent1), var(--accent1)),
+    var(--ttc-pm-banner-image);
+  background-blend-mode: color, normal;
   background-size: cover;
   background-position: center;
   box-shadow: var(--ttc-pm-shadow);
