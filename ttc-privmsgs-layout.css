@@ -1205,9 +1205,17 @@ html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
   box-shadow: 0 3px 12px rgba(0,0,0,.18) !important;
 }
 
-/* Barre supérieure : même teinte de titre que le bandeau latéral. */
+/* Titre central : petit bandeau reprenant la palette du titre latéral. */
 .ttc-pm-main .ttc-pm-toolbar-title {
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border: 1px solid var(--ttc-pm-title-border) !important;
+  border-radius: 4px !important;
+  background: var(--ttc-pm-title-bg) !important;
+  background-image: none !important;
   color: var(--ttc-pm-title-text) !important;
+  -webkit-text-fill-color: var(--ttc-pm-title-text) !important;
+  text-shadow: none !important;
 }
 
 /* Le bloc des commandes conserve sa disposition et ses espacements. */
