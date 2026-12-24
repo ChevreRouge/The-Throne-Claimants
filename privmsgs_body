@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5361bdfc87ae278679620c45858c70683347b238/ttc-privmsgs-layout.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@290d08b9e88c3b7c70e2e8c6d5d92c23b0a75fde/ttc-privmsgs-layout.css" />
 
 <!-- Interface de messagerie TTC : navigation latérale + contenu -->
 <div class="ttc-pm-layout">
@@ -199,11 +199,9 @@
       [archive, remove, removeAll].forEach(function (element) { place(element, secondary); });
       secondary.hidden = !secondary.children.length;
     } else if (activeIndex === 1) {
-      /* Deux rangées distinctes : 2 actions par rangée, ordre conservé. */
-      place(send, primary);
-      place(archive, primary);
-      [markRead, markUnread].forEach(function (element) { place(element, secondary); });
-      secondary.hidden = false;
+      /* Les quatre commandes tiennent sur une seule rangée dans cet onglet. */
+      [send, archive, markRead, markUnread].forEach(function (element) { place(element, primary); });
+      secondary.hidden = true;
     } else if (activeIndex === 2 || activeIndex === 3) {
       place(send, primary);
       [remove, removeAll].forEach(function (element) { place(element, primary); });
