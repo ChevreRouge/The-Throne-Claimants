@@ -1228,14 +1228,14 @@
 }
 
 
-/* Titre du sujet en vert #3D591C : effet métallique conservé,
+/* Titre du sujet en vert #3D730F : effet métallique conservé,
    avec reflets clairs et ombres profondes autour de la teinte demandée. */
 :root[data-color-scheme="light"] #main-content .ttc-topic-page .ttc-topic-banner__title {
   background-image: linear-gradient(
     180deg,
     #718B4D 0%,
     #526F2E 18%,
-    #3D591C 38%,
+    #3D730F 38%,
     #304817 57%,
     #496A25 76%,
     #263D12 100%
@@ -1258,7 +1258,7 @@ html[data-color-scheme="light"] #main-content .ttc-topic-page header.ttc-topic-b
     180deg,
     #718B4D 0%,
     #526F2E 18%,
-    #3D591C 38%,
+    #3D730F 38%,
     #304817 57%,
     #496A25 76%,
     #263D12 100%
@@ -1276,13 +1276,13 @@ html[data-color-scheme="light"] #main-content .ttc-topic-page header.ttc-topic-b
 /* TTC — Titre du sujet clair : remplissage vert explicite.
    Le dégradé précédent restait visuellement gris/argenté sur le rendu Forumactif.
    On conserve le relief métallique par les reflets et les ombres, avec un vrai
-   remplissage #3D591C pour que la teinte demandée soit immédiatement visible. */
+   remplissage #3D730F pour que la teinte demandée soit immédiatement visible. */
 html[data-color-scheme="light"] #main-content .ttc-topic-page header.ttc-topic-banner h1.page-title.ttc-topic-banner__title,
 html[data-color-scheme="light"] #main-content .ttc-topic-page header.ttc-topic-banner h1.page-title.ttc-topic-banner__title * {
   background: none !important;
   background-image: none !important;
-  color: #3D591C !important;
-  -webkit-text-fill-color: #3D591C !important;
+  color: #3D730F !important;
+  -webkit-text-fill-color: #3D730F !important;
   -webkit-text-stroke: 0 !important;
   text-shadow:
     0 1px 0 rgba(255,255,255,.72),
