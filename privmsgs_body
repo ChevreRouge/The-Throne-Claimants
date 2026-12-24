@@ -84,10 +84,9 @@
         <div class="ttc-pm-empty">{L_NO_MESSAGES}</div>
         <!-- END switch_no_messages -->
 
-        <div class="ttc-pm-selectall">
-          <a href="javascript:select_switch_privmsg(true);">{L_MARK_ALL}</a>
-          <span aria-hidden="true"> / </span>
-          <a href="javascript:select_switch_privmsg(false);">{L_UNMARK_ALL}</a>
+        <div class="ttc-pm-selectall" role="group" aria-label="Sélection des messages">
+          <button type="button" class="ttc-pm-selectall-button" onclick="select_switch_privmsg(true);">{L_MARK_ALL}</button>
+          <button type="button" class="ttc-pm-selectall-button" onclick="select_switch_privmsg(false);">{L_UNMARK_ALL}</button>
         </div>
       </section>
     </form>
