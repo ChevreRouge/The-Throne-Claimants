@@ -749,11 +749,8 @@
   margin: 22.02px 0 56.02px;
 }
 
-/* Le cadre sombre étant légèrement plus haut, ses débordements sont compensés séparément. */
-[data-color-scheme="dark"] .ttc-qeel-portrait {
-  margin-top: 24.50px;
-  margin-bottom: 58.50px;
-}
+/* Le conteneur du portrait conserve strictement les mêmes marges dans les deux thèmes.
+   Le bandeau du dernier membre reste ainsi ancré au même emplacement vertical. */
 
 /* Thème sombre — l'avatar descend de 1px uniquement dans ce thème. */
 [data-color-scheme="dark"] .ttc-qeel-portrait #lastuser_avatar {
