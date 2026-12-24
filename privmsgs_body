@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@290d08b9e88c3b7c70e2e8c6d5d92c23b0a75fde/ttc-privmsgs-layout.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@667d4afc26f06570ed013da6aee24a6618e1bfaf/ttc-privmsgs-layout.css" />
 
 <!-- Interface de messagerie TTC : navigation latérale + contenu -->
 <div class="ttc-pm-layout">
@@ -58,7 +58,8 @@
           <span></span>
           <span></span>
           <span>Sujet</span>
-          <span>Expéditeur · Date</span>
+          <span>Expéditeur</span>
+          <span>Date</span>
         </div>
 
         <!-- BEGIN listrow -->
