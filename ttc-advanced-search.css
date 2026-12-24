@@ -1,0 +1,265 @@
+/* THE THRONE CLAIMANTS — Recherche avancée
+   Une structure commune aux deux thèmes ; seules les couleurs changent. */
+
+form.ttc-advanced-search {
+  width: min(100% - 32px, 920px);
+  margin: 24px auto 34px;
+  color: var(--textColor);
+  font-family: var(--font, "Crimson Text", Georgia, serif);
+  font-size: 16px;
+}
+
+form.ttc-advanced-search > .panel {
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--accent3) !important;
+  border-radius: 6px;
+  background: var(--boxcol) !important;
+  box-shadow: var(--shadowBox, 0 5px 16px rgba(0,0,0,.12));
+}
+
+form.ttc-advanced-search > .panel > .inner {
+  padding: 0 22px 20px !important;
+  background: transparent !important;
+}
+
+form.ttc-advanced-search > .panel > .inner > .corners-top,
+form.ttc-advanced-search > .panel > .inner > .corners-bottom {
+  display: none !important;
+}
+
+form.ttc-advanced-search h2.h3 {
+  display: block;
+  margin: 0 -22px 20px !important;
+  padding: 13px 20px 12px !important;
+  border-bottom: 1px solid var(--accent3);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent1) 28%, var(--fond)), var(--fond));
+  color: var(--textColor) !important;
+  font-family: var(--titlefont, "Crimson Text", Georgia, serif);
+  font-size: 21px !important;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-align: center;
+}
+
+form.ttc-advanced-search fieldset {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+form.ttc-advanced-search fieldset > dl {
+  display: grid !important;
+  grid-template-columns: minmax(170px, 230px) minmax(0, 1fr) !important;
+  align-items: center;
+  gap: 10px 22px !important;
+  margin: 0 !important;
+  padding: 0 0 14px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent3) 38%, transparent);
+}
+
+form.ttc-advanced-search fieldset > dl:last-child {
+  padding-bottom: 0 !important;
+  border-bottom: 0;
+}
+
+form.ttc-advanced-search dt {
+  margin: 0 !important;
+  color: var(--textColor);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+form.ttc-advanced-search dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 18px;
+  min-width: 0;
+  margin: 0 !important;
+  color: var(--textColor);
+}
+
+form.ttc-advanced-search dd:has(input[type="radio"]),
+form.ttc-advanced-search dd:has(input[type="checkbox"]) {
+  line-height: 1.45;
+}
+
+form.ttc-advanced-search label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 !important;
+  color: var(--textColor);
+  cursor: pointer;
+}
+
+form.ttc-advanced-search input[type="text"],
+form.ttc-advanced-search input.inputbox,
+form.ttc-advanced-search select {
+  box-sizing: border-box !important;
+  width: min(100%, 440px);
+  min-height: 39px;
+  margin: 0 !important;
+  padding: 7px 11px !important;
+  border: 1px solid color-mix(in srgb, var(--accent3) 65%, var(--textColor)) !important;
+  border-radius: 4px !important;
+  background: var(--fond) !important;
+  color: var(--textColor) !important;
+  font: inherit !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.10);
+}
+
+form.ttc-advanced-search select {
+  width: min(100%, 440px);
+  cursor: pointer;
+}
+
+form.ttc-advanced-search input[type="radio"],
+form.ttc-advanced-search input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0 !important;
+  accent-color: var(--accent1);
+  cursor: pointer;
+}
+
+form.ttc-advanced-search input:focus-visible,
+form.ttc-advanced-search select:focus-visible {
+  outline: 2px solid var(--accent3) !important;
+  outline-offset: 2px;
+}
+
+form.ttc-advanced-search hr.dashed {
+  display: none !important;
+}
+
+form.ttc-advanced-search .submit-buttons {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 0;
+}
+
+form.ttc-advanced-search input.button1,
+form.ttc-advanced-search input[type="submit"],
+form.ttc-advanced-search input.button2 {
+  min-width: 150px;
+  min-height: 42px;
+  padding: 8px 24px !important;
+  border: 1px solid var(--accent3) !important;
+  border-radius: 4px !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent1) 85%, white), var(--accent1)) !important;
+  color: #fff !important;
+  font-family: var(--font, Georgia, serif) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 5px rgba(0,0,0,.16);
+  cursor: pointer;
+  transition: filter .18s ease, transform .18s ease;
+}
+
+form.ttc-advanced-search input.button1:hover,
+form.ttc-advanced-search input[type="submit"]:hover,
+form.ttc-advanced-search input.button2:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+form.ttc-advanced-search .ttc-search-google {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+form.ttc-advanced-search .ttc-search-google input.button2 {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 14px !important;
+  font-size: 14px !important;
+}
+
+form.ttc-advanced-search .ttc-search-google input[type="text"] {
+  width: min(100%, 440px);
+}
+
+@media (max-width: 680px) {
+  form.ttc-advanced-search {
+    width: calc(100% - 20px);
+    margin-top: 16px;
+  }
+
+  form.ttc-advanced-search > .panel > .inner {
+    padding: 0 14px 16px !important;
+  }
+
+  form.ttc-advanced-search h2.h3 {
+    margin-right: -14px !important;
+    margin-left: -14px !important;
+    font-size: 19px !important;
+  }
+
+  form.ttc-advanced-search fieldset > dl {
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+  }
+
+  form.ttc-advanced-search dd {
+    padding-left: 2px;
+  }
+
+  form.ttc-advanced-search .ttc-search-google {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+/* Le thème clair reprend les surfaces mauves et le vert de la charte TTC. */
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search > .panel {
+  border-color: #A87945 !important;
+  background: #D5C1E0 !important;
+}
+
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search h2.h3 {
+  color: #5D3C70 !important;
+  background: linear-gradient(110deg, #E6D8EC, #CBB2D7) !important;
+  border-bottom-color: #A87945;
+}
+
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search input[type="radio"],
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search input[type="checkbox"] {
+  accent-color: #66875E;
+}
+
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search input.button1,
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search input[type="submit"],
+html:not([data-color-scheme="dark"]) form.ttc-advanced-search input.button2 {
+  background: linear-gradient(180deg, #91B184 0%, #66875E 54%, #496746 100%) !important;
+  color: #FFFDF7 !important;
+}
+
+/* Le thème sombre conserve la même géométrie, avec ses surfaces prune et accents or. */
+html[data-color-scheme="dark"] form.ttc-advanced-search > .panel {
+  border-color: #A87945 !important;
+  background: #241A36 !important;
+}
+
+html[data-color-scheme="dark"] form.ttc-advanced-search h2.h3 {
+  color: #F2EEF7 !important;
+  background: linear-gradient(110deg, #382746, #1B1428) !important;
+  border-bottom-color: #A87945;
+}
+
+html[data-color-scheme="dark"] form.ttc-advanced-search input[type="radio"],
+html[data-color-scheme="dark"] form.ttc-advanced-search input[type="checkbox"] {
+  accent-color: #E2C06B;
+}
+
+html[data-color-scheme="dark"] form.ttc-advanced-search input.button1,
+html[data-color-scheme="dark"] form.ttc-advanced-search input[type="submit"],
+html[data-color-scheme="dark"] form.ttc-advanced-search input.button2 {
+  background: linear-gradient(180deg, #8B7440 0%, #6D572D 54%, #49391F 100%) !important;
+  color: #FFF7E8 !important;
+}
