@@ -112,6 +112,11 @@
   transform: translateY(15px);
 }
 
+/* L'avatar remonte de 3px sur les deux thèmes ; le bandeau de nom reste inchangé. */
+.ttc-qeel-portrait #lastuser_avatar {
+  transform: translateY(12px);
+}
+
 .ttc-qeel-portrait #lastuser_avatar {
   position: absolute;
   inset: 0;
