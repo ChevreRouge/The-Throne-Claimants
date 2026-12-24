@@ -1469,24 +1469,30 @@ html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
   background-color: var(--ttc-pm-panel-bg) !important;
 }
 
-/* Titre « Messagerie » : hiérarchie typographique renforcée.
-   Les teintes restent propres à chaque thème et contrastent avec l'image désaturée. */
-html[data-color-scheme="dark"] .ttc-pm-sidebar-title {
-  --ttc-pm-title-text: #f4d38a;
-}
-html:not([data-color-scheme="dark"]) .ttc-pm-sidebar-title {
-  --ttc-pm-title-text: #4b285d;
-}
+/* Titre « Messagerie » : reprend exactement le dégradé métallique global.
+   --ttc-title-gold-gradient est doré en thème sombre et devient bronze
+   via ttc-light-palette.css en thème clair. */
 .ttc-pm-sidebar-title .ttc-pm-title-label {
   display: block !important;
   font-size: 27px !important;
   font-weight: 700 !important;
   letter-spacing: .35px !important;
   line-height: 1.05 !important;
-  color: var(--ttc-pm-title-text) !important;
-  -webkit-text-fill-color: var(--ttc-pm-title-text) !important;
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
   text-shadow:
-    0 1px 0 rgba(255,255,255,.16),
-    0 2px 3px rgba(0,0,0,.62),
-    0 0 8px color-mix(in srgb, var(--ttc-pm-title-text) 34%, transparent) !important;
+    0 1px 0 rgba(75, 48, 12, .38),
+    0 -1px 0 rgba(255, 250, 220, .30),
+    0 0 8px rgba(238, 198, 108, .24) !important;
+}
+
+/* Thème clair : même relief, avec les ombres bronze définies par la palette. */
+:root:not([data-color-scheme="dark"]) .ttc-pm-sidebar-title .ttc-pm-title-label {
+  text-shadow:
+    0 1px 0 rgba(68, 42, 24, .38),
+    0 -1px 0 rgba(255, 244, 225, .42),
+    0 0 8px rgba(201, 154, 104, .24) !important;
 }

@@ -774,3 +774,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - En thème clair, utiliser un prune profond (#4B285D) qui contraste avec la palette mauve/vert/bronze et l'image désaturée.
 - Le texte doit rester centré dans le bandeau. Ne pas modifier sa hauteur, son image, son cadrage, le traitement de fusion, les bordures, ni les boutons du panneau.
 - Le texte reste un libellé HTML accessible distinct de l'image décorative.
+
+
+79. TITRE « MESSAGERIE » — DÉGRADÉ MÉTALLIQUE IDENTIQUE AUX TITRES DU FORUM
+- Le texte « Messagerie » dans le bandeau du panneau latéral reprend exactement le dégradé métallique typographique partagé par les titres du forum, et non une couleur unie.
+- En thème sombre, le dégradé est le doré défini par --ttc-title-gold-gradient dans ttc-title-metallic.css.
+- En thème clair, la même variable est remplacée par le dégradé bronze poli défini dans ttc-light-palette.css.
+- Reprendre également les ombres typographiques exactes de chaque thème : ombres or du thème sombre et ombres bronze du thème clair.
+- Conserver la taille 27px, la graisse 700, l'espacement des lettres, le centrage, la hauteur du bandeau, l'image, son cadrage et ses modes de fusion. Ne modifier aucun autre titre, bouton, fond ou composant de la messagerie.
+- Le titre utilise la variable partagée existante ; ne pas recopier une palette indépendante ni créer un nouveau dégradé propre à la messagerie.
