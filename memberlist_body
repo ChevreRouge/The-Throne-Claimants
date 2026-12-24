@@ -1,17 +1,24 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e81dcfdb75d7097f3319c50396998fa948af3711/ttc-memberlist.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@7e1580a41009c182fe8cc965061e9dd9e20e0b3f/ttc-memberlist.css">
 
 <!----------------------------------------------->
 <!-- BARRE DE SELECTION -------------->
 
-<div class="links_bar">
+<div class="links_bar memberlist-filterbar">
     <form action="{S_MODE_ACTION}" method="get">
-        <span>
-            {L_USER_SELECT}&nbsp;<input type="text" class="inputbox tiny" name="username" maxlength="25" size="20" value="{L_USER_SELECT_VALUE}" />&nbsp;&nbsp;&nbsp;&nbsp;
-            {L_SELECT_SORT_METHOD}&nbsp;{S_MODE_SELECT}&nbsp;&nbsp;&nbsp;&nbsp;
-            {L_ORDER}&nbsp;{S_ORDER_SELECT}&nbsp;&nbsp;&nbsp;&nbsp;
-            {S_HIDDEN_SID}
-            <input class="button2" type="submit" name="submit" value="{L_SUBMIT}" />
+        <span class="memberlist-filter-field">
+            <label for="memberlist-filter-username">{L_USER_SELECT}</label>
+            <input id="memberlist-filter-username" type="text" class="inputbox tiny" name="username" maxlength="25" size="20" value="{L_USER_SELECT_VALUE}" />
         </span>
+        <span class="memberlist-filter-field">
+            <label>{L_SELECT_SORT_METHOD}</label>
+            {S_MODE_SELECT}
+        </span>
+        <span class="memberlist-filter-field">
+            <label>{L_ORDER}</label>
+            {S_ORDER_SELECT}
+        </span>
+        {S_HIDDEN_SID}
+        <input class="button2 memberlist-filter-submit" type="submit" name="submit" value="{L_SUBMIT}" />
     </form>
 </div>
 
