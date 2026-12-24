@@ -728,3 +728,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver les dimensions habituelles des boutons et le comportement flex avec retour à la ligne uniquement si la largeur disponible l'impose ; ne pas étirer artificiellement les boutons pour remplir la rangée.
 - Cette règle remplace les sections 70 et 71 pour « Corbeaux envoyés » et confirme la disposition en une rangée déjà énoncée aux sections 68 et 69. Les autres dossiers conservent leurs dispositions propres.
 - Préserver les contrôles natifs Forumactif, leurs noms, leurs valeurs, le formulaire, les macros, la palette, les états hover/focus et le responsive.
+
+
+73. DISPONIBILITÉ DES ACTIONS DE LECTURE DANS « CORBEAUX ENVOYÉS »
+- Les commandes « Marquer comme lu » et « Marquer comme non lu » doivent être présentes dans le formulaire de messagerie même lorsque Forumactif ne rend pas le bloc conditionnel switch_mark_as_read pour le dossier actif.
+- Ne pas enfermer ces deux champs natifs (name="mark_as_read" et name="mark_as_unread") dans switch_mark_as_read : le test réel a confirmé que cette condition les supprimait dans « Corbeaux envoyés », laissant seulement deux commandes visibles.
+- Conserver leurs noms de champs, types submit, libellés, formulaire parent et champs cachés natifs. Le script de disposition les place avec « Envoyer un corbeau » et « Archiver la sélection » sur l'unique rangée de « Corbeaux envoyés ».
+- Cette correction complète la section 72. Les autres dossiers conservent leurs dispositions prévues ; vérifier que les actions restent soumises par le formulaire natif.
