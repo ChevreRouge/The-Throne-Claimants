@@ -783,3 +783,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Reprendre également les ombres typographiques exactes de chaque thème : ombres or du thème sombre et ombres bronze du thème clair.
 - Conserver la taille 27px, la graisse 700, l'espacement des lettres, le centrage, la hauteur du bandeau, l'image, son cadrage et ses modes de fusion. Ne modifier aucun autre titre, bouton, fond ou composant de la messagerie.
 - Le titre utilise la variable partagée existante ; ne pas recopier une palette indépendante ni créer un nouveau dégradé propre à la messagerie.
+
+
+80. LISIBILITÉ DES SUJETS ET EXPÉDITEURS DANS LA LISTE DES MESSAGES — THÈME CLAIR
+- Dans la liste des messages privés, les liens de sujet (classe .topictitle) sont noirs au repos (#17120F), y compris les états lien et visité, afin de remplacer le blanc trop peu lisible sur la surface claire.
+- Au survol et au focus clavier, le titre devient blanc (#FFFFFF), avec une ombre très légère pour conserver sa lisibilité.
+- Le pseudo de l'expéditeur, rendu par {listrow.FROM} dans le premier sous-élément de .mp_infos > span, utilise un bronze foncé (#704522) et une ombre portée discrète.
+- Ces règles sont strictement limitées au thème clair et à la liste des messages privés. Le thème sombre, la date, les titres de la barre d'outils, les autres liens du forum, les couleurs des dossiers, les surfaces, la structure des colonnes et le responsive ne changent pas.
+- La structure native Forumactif et la macro {listrow.FROM} restent intactes.

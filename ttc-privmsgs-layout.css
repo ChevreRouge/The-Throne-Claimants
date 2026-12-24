@@ -1496,3 +1496,33 @@ html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
     0 -1px 0 rgba(255, 244, 225, .42),
     0 0 8px rgba(201, 154, 104, .24) !important;
 }
+
+
+/* TTC — Lisibilité des titres et expéditeurs des messages (thème clair uniquement).
+   Le thème sombre et les couleurs des autres zones restent inchangés. */
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > a.topictitle,
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > a.topictitle:link,
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > a.topictitle:visited {
+  color: #17120F !important;
+  -webkit-text-fill-color: #17120F !important;
+  text-shadow: none !important;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > a.topictitle:hover,
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > a.topictitle:focus,
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > a.topictitle:focus-visible {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(54, 35, 18, .32) !important;
+}
+
+/* Le premier sous-élément contient l'expéditeur ; le second contient la date.
+   Cibler aussi un éventuel lien généré par la macro native {listrow.FROM}. */
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > span > span:first-child,
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > span > span:first-child a,
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > span > span:first-child a:link,
+:root:not([data-color-scheme="dark"]) .ttc-pm-main .mp_infos > span > span:first-child a:visited {
+  color: #704522 !important;
+  -webkit-text-fill-color: #704522 !important;
+  text-shadow: 0 1px 1px rgba(48, 30, 17, .24) !important;
+}
