@@ -14,10 +14,6 @@
       <li>{SAVEBOX_IMG} {SAVEBOX}</li>
     </ul>
 
-    <div class="ttc-pm-sidebar-actions">
-      <a href="/privmsg?mode=post" class="newpm_button buttons ttc-pm-new">Nouveau message privé</a>
-    </div>
-
     <!-- Illustration décorative existante, conservée sans modification. -->
     <div class="ttc-pm-sidebar-art" aria-hidden="true"></div>
   </aside>
