@@ -306,7 +306,8 @@
         var isDark = document.documentElement.getAttribute("data-color-scheme") === "dark";
         var smileyBackground = isDark ? "#1a0000" : "#E8D5F0";
         var smileyText = isDark ? "#E8DADA" : "#312B36";
-        var smileyScrollbar = isDark ? "#6B2020" : "#98C189";
+        var smileyScrollbar = "#152332";
+        var smileySelectText = isDark ? "#FFFFFF" : "#000000";
         style.textContent =
             "html, body {" +
               "background-color: " + smileyBackground + " !important;" +
@@ -328,8 +329,8 @@
               "margin: 2px 3px !important;" +
             "}" +
             "#smilies_categ select {" +
-              "color: #fff !important;" +
-              "color-scheme: dark !important;" +
+              "color: " + smileySelectText + " !important;" +
+              "color-scheme: " + (isDark ? "dark" : "light") + " !important;" +
             "}" +
             "html::-webkit-scrollbar, body::-webkit-scrollbar { width: 8px; }" +
             "html::-webkit-scrollbar-track, body::-webkit-scrollbar-track { background: transparent !important; }" +
