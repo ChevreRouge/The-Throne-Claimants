@@ -50,17 +50,17 @@
   display: none !important;
 }
 
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-banner,
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-participants-trigger,
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-dialog {
+:root:not([data-color-scheme]) #main-content .ttc-topic-page .ttc-topic-banner,
+:root:not([data-color-scheme]) #main-content .ttc-topic-page .ttc-topic-participants-trigger,
+:root:not([data-color-scheme]) #main-content .ttc-topic-page .ttc-topic-dialog {
   display: none !important;
 }
 
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page > .ttc-topic-title-fallback {
+:root:not([data-color-scheme]) #main-content .ttc-topic-page > .ttc-topic-title-fallback {
   display: block !important;
 }
 
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-participants-source {
+:root:not([data-color-scheme]) #main-content .ttc-topic-page .ttc-topic-participants-source {
   display: contents;
 }
 
@@ -618,17 +618,17 @@
   display: none !important;
 }
 
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-banner,
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-participants-trigger,
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-dialog {
+:root:not([data-color-scheme]) #main-content .ttc-topic-page .ttc-topic-banner,
+:root:not([data-color-scheme]) #main-content .ttc-topic-page .ttc-topic-participants-trigger,
+:root:not([data-color-scheme]) #main-content .ttc-topic-page .ttc-topic-dialog {
   display: none !important;
 }
 
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page > .ttc-topic-title-fallback {
+:root:not([data-color-scheme]) #main-content .ttc-topic-page > .ttc-topic-title-fallback {
   display: block !important;
 }
 
-:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .ttc-topic-participants-source {
+:root:not([data-color-scheme]) #main-content .ttc-topic-page .ttc-topic-participants-source {
   display: contents;
 }
 
