@@ -30,6 +30,7 @@ body.ttc-info-confirmation-page .ttc-info-confirmation-title {
   line-height: 1.25 !important;
   text-align: center !important;
   background-image: linear-gradient(180deg, #FFF0C8 0%, #D7B16B 34%, #8E5A2F 55%, #E8C88C 78%, #8B5B32 100%) !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .45) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   color: transparent !important;
@@ -64,9 +65,10 @@ body.ttc-info-confirmation-page .ttc-info-confirmation-action {
 }
 
 body.ttc-info-confirmation-page .ttc-info-confirmation-action--primary {
-  background: linear-gradient(180deg, #9B6A3C 0%, #68401F 52%, #48270F 100%) !important;
-  color: #FFF0D6 !important;
-  -webkit-text-fill-color: #FFF0D6 !important;
+  background: linear-gradient(180deg, #315A80 0%, #203F60 52%, #142B45 100%) !important;
+  border-color: #6687A8 !important;
+  color: #EDF5FF !important;
+  -webkit-text-fill-color: #EDF5FF !important;
   box-shadow: inset 0 1px 0 rgba(255, 235, 198, .32), 0 3px 8px rgba(0, 0, 0, .28) !important;
 }
 
