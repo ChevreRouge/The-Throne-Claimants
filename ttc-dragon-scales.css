@@ -41,7 +41,7 @@ html:root[data-color-scheme="dark"] {
 .ttc-topic-page .post_profile > .ttc-post-dragon-scales {
   position: absolute !important;
   z-index: 20 !important;
-  top: -1px !important;
+  top: var(--ttc-dragon-scales-top, -46px) !important;
   left: 0 !important;
   display: block !important;
   width: 100% !important;
@@ -54,4 +54,14 @@ html:root[data-color-scheme="dark"] {
   visibility: visible !important;
   pointer-events: none !important;
   user-select: none !important;
+}
+
+
+/* Ajustement fin de l'image selon le thème, en demi-pixel. */
+html:root:not([data-color-scheme="dark"]) {
+  --ttc-dragon-scales-top: -45.5px;
+}
+
+html:root[data-color-scheme="dark"] {
+  --ttc-dragon-scales-top: -46.5px;
 }
