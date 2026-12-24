@@ -1036,7 +1036,7 @@ html:not([data-color-scheme="dark"]) .ttc-pm-layout {
   --ttc-pm-panel-bg:#D7C6E0; --ttc-pm-panel-border:#A87945;
   --ttc-pm-title-bg:#A77ABD; --ttc-pm-title-border:#8957A1; --ttc-pm-title-text:#FFFFFF;
   --ttc-pm-button-bg:#76558A; --ttc-pm-button-border:#684477; --ttc-pm-button-text:#F9F4FC; --ttc-pm-button-icon:#EADCF0;
-  --ttc-pm-button-hover-bg:#8957A1; --ttc-pm-button-hover-border:#6A427F; --ttc-pm-button-hover-text:#FFFFFF;
+  --ttc-pm-button-hover-bg:#C49ADD; --ttc-pm-button-hover-border:#A77ABD; --ttc-pm-button-hover-text:#312B36;
   --ttc-pm-active-top:#D7A5F0; --ttc-pm-active-bottom:#C58AE5; --ttc-pm-active-border:#A77ABD; --ttc-pm-active-text:#312B36; --ttc-pm-active-icon:#312B36;
 }
 .ttc-pm-sidebar {

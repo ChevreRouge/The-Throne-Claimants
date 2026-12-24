@@ -674,3 +674,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le texte de statut {BOX_SIZE_STATUS} conserve impérativement le contraste défini à la section 65 : blanc en thème sombre et noir en thème clair.
 - Conserver les dimensions, l'ordre, les espacements, le responsive, les macros, les formulaires, les destinations, les actions et les données natifs. Ne modifier ni le panneau gauche ni les autres pages.
 - Les variables de palette sont partagées depuis .ttc-pm-layout afin que les deux panneaux utilisent les mêmes valeurs. Les styles restent isolés dans ttc-privmsgs-layout.css, chargé depuis privmsgs_body avec une URL CDN épinglée sur le commit livré.
+
+
+67. RENFORCEMENT DU SURVOL EN THÈME CLAIR — MESSAGERIE
+- Augmenter nettement la luminosité de l'état hover/focus des boutons du bloc central, des contrôles du filtre et des lignes interactives, en conservant la cohérence avec le panneau latéral.
+- En thème clair uniquement, utiliser le fond mauve #C49ADD, la bordure #A77ABD et le texte #312B36 pour l'état hover/focus des boutons concernés.
+- Le mauve de survol doit être nettement plus clair que le mauve au repos (#76558A), mais rester distinct du dossier actif (#D7A5F0 / #C58AE5).
+- Ne modifier aucune valeur de la palette sombre, aucun état au repos, aucune dimension, fonction native, disposition ou structure.
