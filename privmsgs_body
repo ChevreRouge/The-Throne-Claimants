@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@08fe66a1a68fa2ea9ea02c917eb59b4f1addfc86/ttc-privmsgs-layout.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e8aae1dcc62d83dc84d69910dbe3120809dd46da/ttc-privmsgs-layout.css" />
 
 <!-- Interface de messagerie TTC : navigation latérale + contenu -->
 <div class="ttc-pm-layout">
@@ -19,10 +19,6 @@
   </aside>
 
   <main class="ttc-pm-main">
-    <header class="ttc-pm-heading">
-      <h1>Messagerie</h1>
-    </header>
-
     <form action="{S_PRIVMSGS_ACTION}" method="post" name="privmsg_list">
       <div class="ttc-pm-toolbar">
         <a href="/privmsg?mode=post" class="newpm_button buttons ttc-pm-new">Nouveau message privé</a>
