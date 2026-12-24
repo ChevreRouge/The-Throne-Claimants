@@ -2702,3 +2702,37 @@ html[data-color-scheme="light"] #main-content .ttc-topic-page .post_row .post_me
   -webkit-text-fill-color: var(--textAccent2) !important;
   opacity: 1 !important;
 }
+
+
+/* TTC — Animation de survol harmonisée pour les 8 boutons violets
+   (3 actions sujet dans chacune des 2 barres + 2 boutons Aller). */
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link > a,
+:root:not([data-color-scheme="dark"]) #page-body form.left input.button2[type="submit"],
+:root:not([data-color-scheme="dark"]) #page-body form.right fieldset.quickmod input.button2[type="submit"] {
+  transition: background-color .22s ease, color .22s ease, box-shadow .22s ease, transform .22s ease !important;
+}
+
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons:hover,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons:focus-visible,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link > a:hover,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link > a:focus-visible,
+:root:not([data-color-scheme="dark"]) #page-body form.left input.button2[type="submit"]:hover,
+:root:not([data-color-scheme="dark"]) #page-body form.left input.button2[type="submit"]:focus-visible,
+:root:not([data-color-scheme="dark"]) #page-body form.right fieldset.quickmod input.button2[type="submit"]:hover,
+:root:not([data-color-scheme="dark"]) #page-body form.right fieldset.quickmod input.button2[type="submit"]:focus-visible {
+  background: #A64BCB !important;
+  background-color: #A64BCB !important;
+  color: var(--textAccent2) !important;
+  -webkit-text-fill-color: var(--textAccent2) !important;
+  box-shadow: 0 2px 7px rgba(137, 69, 173, .28) !important;
+  transform: translateY(-1px);
+}
+
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons:active,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link > a:active,
+:root:not([data-color-scheme="dark"]) #page-body form.left input.button2[type="submit"]:active,
+:root:not([data-color-scheme="dark"]) #page-body form.right fieldset.quickmod input.button2[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: none !important;
+}
