@@ -707,29 +707,6 @@
 }
 
 
-/* =========================================================
-   TTC — MESSAGERIE : ÉTAT DU DOSSIER ACTIF
-   Forumactif peut rendre le dossier courant en texte/span
-   plutôt qu'en lien : garantir son contraste dans les deux thèmes.
-========================================================= */
-#privmsgs-menu.ttc-pm-menu > li {
-  color: var(--textColor) !important;
-}
-
-#privmsgs-menu.ttc-pm-menu > li:first-child,
-#privmsgs-menu.ttc-pm-menu > li:first-child *,
-#privmsgs-menu.ttc-pm-menu > li:first-child a:not(:has(img)) {
-  color: var(--textColor) !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-}
-
-#privmsgs-menu.ttc-pm-menu > li:first-child a:not(:has(img)) {
-  background: color-mix(in srgb, var(--accent1) 13%, var(--ttc-pm-surface-strong)) !important;
-  font-weight: 700 !important;
-}
-
-
 /* Bandeau Messagerie : utiliser l'hébergement Servimg fourni. */
 .ttc-pm-sidebar-title {
   background-image: url("https://i23.servimg.com/u/f23/20/65/10/39/bandea10.png") !important;
