@@ -1045,3 +1045,91 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h18v13H3zM2 4h20v3H2z'/%3E%3Cpath d='M9 11h6v4H9z'/%3E%3C/svg%3E") center / contain no-repeat !important;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h18v13H3zM2 4h20v3H2z'/%3E%3Cpath d='M9 11h6v4H9z'/%3E%3C/svg%3E") center / contain no-repeat !important;
 }
+
+
+/* TTC — Panneau de messagerie : palettes par thème */
+html[data-color-scheme="dark"] .ttc-pm-sidebar {
+  --ttc-pm-panel-bg:#160204; --ttc-pm-panel-border:#6f3438;
+  --ttc-pm-title-bg:#50090f; --ttc-pm-title-border:#87333a; --ttc-pm-title-text:#f3e7df;
+  --ttc-pm-button-bg:#280508; --ttc-pm-button-border:#4b1117; --ttc-pm-button-text:#eadbd5; --ttc-pm-button-icon:#d7c2b5;
+  --ttc-pm-button-hover-bg:#520b13; --ttc-pm-button-hover-border:#a64b51; --ttc-pm-button-hover-text:#fff0e8;
+  --ttc-pm-active-top:#b51e2b; --ttc-pm-active-bottom:#970f1b; --ttc-pm-active-border:#d05b62; --ttc-pm-active-text:#fff2ec; --ttc-pm-active-icon:#fff0e8;
+}
+html:not([data-color-scheme="dark"]) .ttc-pm-sidebar {
+  --ttc-pm-panel-bg:#D7C6E0; --ttc-pm-panel-border:#A87945;
+  --ttc-pm-title-bg:#A77ABD; --ttc-pm-title-border:#8957A1; --ttc-pm-title-text:#FFFFFF;
+  --ttc-pm-button-bg:#76558A; --ttc-pm-button-border:#684477; --ttc-pm-button-text:#F9F4FC; --ttc-pm-button-icon:#EADCF0;
+  --ttc-pm-button-hover-bg:#8957A1; --ttc-pm-button-hover-border:#6A427F; --ttc-pm-button-hover-text:#FFFFFF;
+  --ttc-pm-active-top:#D7A5F0; --ttc-pm-active-bottom:#C58AE5; --ttc-pm-active-border:#A77ABD; --ttc-pm-active-text:#312B36; --ttc-pm-active-icon:#312B36;
+}
+.ttc-pm-sidebar {
+  background:var(--ttc-pm-panel-bg) !important;
+  border-color:var(--ttc-pm-panel-border) !important;
+}
+.ttc-pm-sidebar-title {
+  background-color:var(--ttc-pm-title-bg) !important;
+  border-color:var(--ttc-pm-title-border) !important;
+  color:var(--ttc-pm-title-text) !important;
+}
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)) {
+  border-color:var(--ttc-pm-button-border) !important;
+  background:var(--ttc-pm-button-bg) !important;
+  color:var(--ttc-pm-button-text) !important;
+}
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img))::before {
+  background-color:var(--ttc-pm-button-icon) !important;
+}
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)):hover,
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)):focus-visible {
+  border-color:var(--ttc-pm-button-hover-border) !important;
+  background:var(--ttc-pm-button-hover-bg) !important;
+  color:var(--ttc-pm-button-hover-text) !important;
+}
+/* L'onglet actif garde la géométrie d'un bouton ordinaire : seule sa couleur change. */
+#privmsgs-menu.ttc-pm-menu > li:has(> span),
+#privmsgs-menu.ttc-pm-menu > li:has(> strong),
+#privmsgs-menu.ttc-pm-menu > li.active,
+#privmsgs-menu.ttc-pm-menu > li.selected,
+#privmsgs-menu.ttc-pm-menu > li:has(a.active),
+#privmsgs-menu.ttc-pm-menu > li:has(a.selected),
+#privmsgs-menu.ttc-pm-menu > li:has(a[aria-current="page"]) {
+  display:flex !important; align-items:center !important; box-sizing:border-box !important;
+  width:100% !important; height:36px !important; min-height:36px !important;
+  margin:0 !important; padding:5px 9px !important; gap:9px !important;
+  border:1px solid var(--ttc-pm-active-border) !important; border-radius:4px !important;
+  background:linear-gradient(180deg,var(--ttc-pm-active-top) 0%,var(--ttc-pm-active-bottom) 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 5px rgba(0,0,0,.22) !important;
+  color:var(--ttc-pm-active-text) !important; font-weight:700 !important; line-height:1.1 !important;
+}
+#privmsgs-menu.ttc-pm-menu > li:has(> span) *,
+#privmsgs-menu.ttc-pm-menu > li:has(> strong) *,
+#privmsgs-menu.ttc-pm-menu > li.active *,
+#privmsgs-menu.ttc-pm-menu > li.selected *,
+#privmsgs-menu.ttc-pm-menu > li:has(a.active) *,
+#privmsgs-menu.ttc-pm-menu > li:has(a.selected) *,
+#privmsgs-menu.ttc-pm-menu > li:has(a[aria-current="page"]) * {
+  color:var(--ttc-pm-active-text) !important;
+}
+#privmsgs-menu.ttc-pm-menu > li a.active,
+#privmsgs-menu.ttc-pm-menu > li a.selected,
+#privmsgs-menu.ttc-pm-menu > li a[aria-current="page"] {
+  border:1px solid var(--ttc-pm-active-border) !important; border-radius:4px !important;
+  background:linear-gradient(180deg,var(--ttc-pm-active-top) 0%,var(--ttc-pm-active-bottom) 100%) !important;
+  color:var(--ttc-pm-active-text) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 5px rgba(0,0,0,.22) !important;
+}
+#privmsgs-menu.ttc-pm-menu > li:has(> span)::before,
+#privmsgs-menu.ttc-pm-menu > li:has(> strong)::before {
+  flex:0 0 19px !important; width:19px !important; height:19px !important;
+  margin:0 9px 0 0 !important; background-color:var(--ttc-pm-active-icon) !important;
+}
+/* L'illustration basse se fond dans la couleur du panneau, pas dans l'accent vert/bleu. */
+.ttc-pm-sidebar-art {
+  background-color:var(--ttc-pm-panel-bg) !important;
+  border-color:var(--ttc-pm-panel-border) !important;
+  background-image:linear-gradient(112deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 18%,rgba(0,0,0,.075) 43%,rgba(255,255,255,.10) 66%,rgba(0,0,0,.11) 100%),var(--ttc-pm-sidebar-image) !important;
+  background-blend-mode:soft-light,luminosity !important;
+  background-repeat:no-repeat,no-repeat !important;
+  background-position:center center,center center !important;
+  background-size:100% 100%,cover !important;
+}
