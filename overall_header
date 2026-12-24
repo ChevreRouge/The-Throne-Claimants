@@ -475,6 +475,8 @@
 </script>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@01618a87d8ce1e43c37254d74df2e0c6f46a9890/ttc-topic-rpg-table.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a4f770ed81d204616b0ad7da5c6466793d123db8/ttc-post-editor.css">
 </head>
 
 <body id="blanktheme">
