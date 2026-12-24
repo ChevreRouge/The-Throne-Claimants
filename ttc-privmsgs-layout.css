@@ -1526,3 +1526,11 @@ html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
   -webkit-text-fill-color: #704522 !important;
   text-shadow: 0 1px 1px rgba(48, 30, 17, .24) !important;
 }
+
+
+/* TTC — Sujet des messages privés : survol noir en thème sombre uniquement. */
+html[data-color-scheme="dark"] .ttc-pm-main .mp_infos > a.topictitle:hover {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  text-shadow: none !important;
+}

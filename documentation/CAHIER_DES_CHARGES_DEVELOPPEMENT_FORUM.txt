@@ -791,3 +791,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le pseudo de l'expéditeur, rendu par {listrow.FROM} dans le premier sous-élément de .mp_infos > span, utilise un bronze foncé (#704522) et une ombre portée discrète.
 - Ces règles sont strictement limitées au thème clair et à la liste des messages privés. Le thème sombre, la date, les titres de la barre d'outils, les autres liens du forum, les couleurs des dossiers, les surfaces, la structure des colonnes et le responsive ne changent pas.
 - La structure native Forumactif et la macro {listrow.FROM} restent intactes.
+
+
+81. SURVOL NOIR DES SUJETS DE MESSAGES PRIVÉS — THÈME SOMBRE
+- Dans la liste des messages privés, le lien du sujet (.mp_infos > a.topictitle) devient noir (#000000) au survol en thème sombre uniquement.
+- Conserver sans changement sa couleur au repos, ses autres états, le focus clavier, le thème clair, les expéditeurs, la date, les colonnes, les boutons et les autres liens du forum.
+- Limiter strictement la règle à html[data-color-scheme="dark"] .ttc-pm-main ; ne pas modifier la palette générale ni les styles partagés des autres pages.
