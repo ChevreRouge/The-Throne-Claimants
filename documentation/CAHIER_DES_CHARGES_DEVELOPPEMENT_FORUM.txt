@@ -797,3 +797,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Dans la liste des messages privés, le lien du sujet (.mp_infos > a.topictitle) devient noir (#000000) au survol en thème sombre uniquement.
 - Conserver sans changement sa couleur au repos, ses autres états, le focus clavier, le thème clair, les expéditeurs, la date, les colonnes, les boutons et les autres liens du forum.
 - Limiter strictement la règle à html[data-color-scheme="dark"] .ttc-pm-main ; ne pas modifier la palette générale ni les styles partagés des autres pages.
+
+
+82. LISTE DES MESSAGES PRIVÉS — TROIS MESSAGES VISIBLES AU MAXIMUM
+- Dans chaque dossier de la messagerie privée, afficher au maximum trois lignes de messages simultanément.
+- Les lignes natives de messages (.mp_row) sont regroupées dans un conteneur dédié .ttc-pm-rows dont la hauteur maximale est de 204px. Chaque ligne conserve sa hauteur minimale actuelle de 68px : trois lignes au maximum sont donc visibles dans la fenêtre.
+- Lorsque davantage de messages existent, seule cette zone de lignes défile verticalement avec une scrollbar. Le défilement horizontal est désactivé.
+- L'en-tête « Sujet / Expéditeur / Date » reste fixe au-dessus de la zone défilante. Les boutons « Tout sélectionner » et « Tout désélectionner » restent fixes sous celle-ci et continuent d'agir sur toutes les cases du formulaire, y compris les messages hors champ.
+- Le message d'état vide, les couleurs des deux thèmes, les bordures, les colonnes, les dimensions des lignes, les liens, les cases à cocher, les macros et les actions natives Forumactif restent inchangés.
+- La règle s'applique à la liste des messages privés sur ordinateur et mobile ; ne pas modifier la liste des sujets des forums ni les autres pages.

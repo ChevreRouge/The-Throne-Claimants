@@ -1534,3 +1534,26 @@ html[data-color-scheme="dark"] .ttc-pm-main .mp_infos > a.topictitle:hover {
   -webkit-text-fill-color: #000000 !important;
   text-shadow: none !important;
 }
+
+
+/* TTC — Liste des MP : trois lignes visibles au maximum, puis défilement.
+   L'en-tête et les commandes de sélection restent hors de la zone scrollable. */
+.ttc-pm-main .ttc-pm-rows {
+  max-height: 204px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ttc-pm-button-border) var(--ttc-pm-panel-bg);
+}
+.ttc-pm-main .ttc-pm-rows::-webkit-scrollbar {
+  width: 9px;
+}
+.ttc-pm-main .ttc-pm-rows::-webkit-scrollbar-track {
+  background: var(--ttc-pm-panel-bg);
+}
+.ttc-pm-main .ttc-pm-rows::-webkit-scrollbar-thumb {
+  border: 2px solid var(--ttc-pm-panel-bg);
+  border-radius: 8px;
+  background: var(--ttc-pm-button-border);
+}
