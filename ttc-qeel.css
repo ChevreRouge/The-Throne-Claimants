@@ -159,11 +159,6 @@
   line-height: 1.05;
 }
 
-/* Thème clair — le bandeau reste remonté de 1px. */
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest {
-  bottom: 1px;
-}
-
 .ttc-qeel-newest a {
   display: -webkit-box;
   width: 100%;
@@ -178,13 +173,6 @@
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-/* Thème clair : 1px d'espace supplémentaire entre les deux lignes,
-   puis remontée de l'ensemble du texte de 1px. */
-:root:not([data-color-scheme="dark"]) .ttc-qeel-newest a {
-  line-height: 1.05em;
-  transform: translateY(-15px);
 }
 
 .ttc-qeel-credits {
