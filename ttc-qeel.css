@@ -159,6 +159,9 @@
 :root:not([data-color-scheme="dark"]) .ttc-qeel-newest {
   bottom: 1px;
 }
+:root:not([data-color-scheme="dark"]) .ttc-qeel-newest a {
+  transform: translateY(1px);
+}
 :root:not([data-color-scheme="dark"]) .ttc-qeel-newest a::first-line {
   vertical-align: 1px;
 }
