@@ -51,7 +51,7 @@ form.ttc-advanced-search fieldset {
 
 form.ttc-advanced-search fieldset > dl {
   display: grid !important;
-  grid-template-columns: minmax(230px, 260px) minmax(0, 1fr) !important;
+  grid-template-columns: minmax(260px, 260px) minmax(0, 1fr) !important;
   align-items: start;
   gap: 8px 18px !important;
   margin: 0 !important;
@@ -65,10 +65,22 @@ form.ttc-advanced-search fieldset > dl:last-child {
 }
 
 form.ttc-advanced-search dt {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  min-width: max-content !important;
   margin: 0 !important;
+  white-space: nowrap !important;
   color: var(--textColor);
   font-size: 16px;
   font-weight: 700;
+}
+
+form.ttc-advanced-search dt label {
+  display: inline-block !important;
+  width: max-content !important;
+  max-width: none !important;
+  white-space: nowrap !important;
 }
 
 form.ttc-advanced-search dd {
@@ -276,55 +288,64 @@ html:not([data-color-scheme="dark"]) form.ttc-advanced-search input.button2 {
   color: #FFFFFF !important;
 }
 
-/* Thème sombre : palette exacte définie dans « CSS principal ». */
+/* Thème sombre — couleurs reprises de l'identité visuelle de la PA :
+   rouge-noir profond, or et bleu clair. Aucun violet ni vert. */
 html[data-color-scheme="dark"] form.ttc-advanced-search {
   padding: 14px !important;
-  border: 1px solid #64578A !important;
+  border: 1px solid #8B6845 !important;
   border-radius: 9px !important;
-  background: #0A0610 !important;
-  color: #F2EEF7 !important;
-  box-shadow: 0 0 20px #23265730;
+  background: #0B0000 !important;
+  color: #EEF6FC !important;
+  box-shadow: 0 0 20px #00000070;
 }
 html[data-color-scheme="dark"] form.ttc-advanced-search > .panel {
-  border: 1px solid #64578A !important;
+  border: 1px solid #8B6845 !important;
   border-radius: 7px !important;
-  background: #241A36 !important;
+  background: #1A0000 !important;
   box-shadow: none !important;
 }
 html[data-color-scheme="dark"] form.ttc-advanced-search h2.h3 {
-  color: #E2C06B !important;
-  -webkit-text-fill-color: #E2C06B !important;
-  background: #241A36 !important;
-  border-bottom: 1px solid #8A7BB0 !important;
+  color: #8EB9FA !important;
+  -webkit-text-fill-color: #8EB9FA !important;
+  background: #1A0000 !important;
+  border-bottom: 1px solid #C6A36B !important;
   text-shadow: none !important;
 }
 html[data-color-scheme="dark"] form.ttc-advanced-search fieldset > dl {
-  border-bottom-color: color-mix(in srgb, #64578A 65%, transparent) !important;
+  border-bottom-color: #76502F !important;
 }
 html[data-color-scheme="dark"] form.ttc-advanced-search dt,
 html[data-color-scheme="dark"] form.ttc-advanced-search dd,
 html[data-color-scheme="dark"] form.ttc-advanced-search label {
-  color: #F2EEF7 !important;
+  color: #EEF6FC !important;
 }
 html[data-color-scheme="dark"] form.ttc-advanced-search input[type="text"],
 html[data-color-scheme="dark"] form.ttc-advanced-search input.inputbox,
 html[data-color-scheme="dark"] form.ttc-advanced-search select {
-  border: 1px solid #64578A !important;
-  background: #120C1A !important;
-  color: #F2EEF7 !important;
+  border: 1px solid #76502F !important;
+  background: #100000 !important;
+  color: #EEF6FC !important;
 }
 html[data-color-scheme="dark"] form.ttc-advanced-search input[type="radio"],
 html[data-color-scheme="dark"] form.ttc-advanced-search input[type="checkbox"] {
-  accent-color: #3F7A4F !important;
+  accent-color: #C6A36B !important;
 }
 html[data-color-scheme="dark"] form.ttc-advanced-search input:focus-visible,
 html[data-color-scheme="dark"] form.ttc-advanced-search select:focus-visible {
-  outline-color: #E2C06B !important;
+  outline-color: #C6A36B !important;
 }
 html[data-color-scheme="dark"] form.ttc-advanced-search input.button1,
 html[data-color-scheme="dark"] form.ttc-advanced-search input[type="submit"],
 html[data-color-scheme="dark"] form.ttc-advanced-search input.button2 {
-  border: 1px solid #E2C06B !important;
-  background: linear-gradient(180deg, #579064 0%, #3F7A4F 55%, #2B5738 100%) !important;
-  color: #F4EFF9 !important;
+  border: 1px solid #C6A36B !important;
+  background: linear-gradient(180deg, #D9B978 0%, #A77B45 55%, #76502F 100%) !important;
+  color: #180400 !important;
+  text-shadow: 0 1px 1px #FFFFFF30;
+}
+html[data-color-scheme="dark"] form.ttc-advanced-search .ttc-search-google input.button2 {
+  min-width: 148px !important;
+  flex: 0 0 148px !important;
+  padding: 6px 10px !important;
+  white-space: nowrap !important;
+  font-size: 13px !important;
 }
