@@ -738,3 +738,27 @@
   background-size: cover !important;
   background-blend-mode: normal !important;
 }
+
+
+/* FIX DEFINITIF — bandeau Messagerie rendu comme véritable image HTML.
+   Le titre conserve sa sémantique et le texte reste au premier plan. */
+.ttc-pm-sidebar-title {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  background: var(--accent1) !important;
+  background-image: none !important;
+}
+.ttc-pm-sidebar-title .ttc-pm-title-art {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  margin: 0 !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
