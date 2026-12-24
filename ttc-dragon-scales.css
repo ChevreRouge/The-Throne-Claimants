@@ -41,7 +41,7 @@ html:root[data-color-scheme="dark"] {
 .ttc-topic-page .post_profile > .ttc-post-dragon-scales {
   position: absolute !important;
   z-index: 20 !important;
-  top: 0 !important;
+  top: -1px !important;
   left: 0 !important;
   display: block !important;
   width: 100% !important;
