@@ -293,14 +293,14 @@ html:not([data-color-scheme="dark"]) form.ttc-advanced-search input.button2 {
    accents = bleu clair et or, comme les titres et séparateurs de la PA. */
 html:root[data-color-scheme="dark"] form.ttc-advanced-search {
   padding: 14px !important;
-  border: 1px solid var(--muted) !important;
+  border: 1px solid #C6A36B !important;
   border-radius: 9px !important;
   background: var(--bg2) !important;
   color: var(--textColor) !important;
   box-shadow: 0 0 20px rgba(0,0,0,.35);
 }
 html:root[data-color-scheme="dark"] form.ttc-advanced-search > .panel {
-  border: 1px solid var(--muted) !important;
+  border: 1px solid #C6A36B !important;
   border-radius: 7px !important;
   background: rgba(0,0,0,.12) !important;
   box-shadow: none !important;
@@ -313,7 +313,7 @@ html:root[data-color-scheme="dark"] form.ttc-advanced-search h2.h3 {
   text-shadow: none !important;
 }
 html:root[data-color-scheme="dark"] form.ttc-advanced-search fieldset > dl {
-  border-bottom-color: color-mix(in srgb, #C6A36B 55%, transparent) !important;
+  border-bottom-color: #C6A36B !important;
 }
 html:root[data-color-scheme="dark"] form.ttc-advanced-search dt,
 html:root[data-color-scheme="dark"] form.ttc-advanced-search dd,
@@ -323,7 +323,7 @@ html:root[data-color-scheme="dark"] form.ttc-advanced-search label {
 html:root[data-color-scheme="dark"] form.ttc-advanced-search input[type="text"],
 html:root[data-color-scheme="dark"] form.ttc-advanced-search input.inputbox,
 html:root[data-color-scheme="dark"] form.ttc-advanced-search select {
-  border: 1px solid var(--muted) !important;
+  border: 1px solid #C6A36B !important;
   background: var(--bg2) !important;
   color: var(--textColor) !important;
 }
@@ -339,8 +339,8 @@ html:root[data-color-scheme="dark"] form.ttc-advanced-search input.button1,
 html:root[data-color-scheme="dark"] form.ttc-advanced-search input[type="submit"],
 html:root[data-color-scheme="dark"] form.ttc-advanced-search input.button2 {
   border: 1px solid #C6A36B !important;
-  background: var(--accent3) !important;
-  color: var(--bg2) !important;
+  background: linear-gradient(180deg, #8EB9FA 0%, #5F8FCB 55%, #3E679B 100%) !important;
+  color: #0B1422 !important;
   text-shadow: none !important;
 }
 html:root[data-color-scheme="dark"] form.ttc-advanced-search .ttc-search-google input.button2 {
