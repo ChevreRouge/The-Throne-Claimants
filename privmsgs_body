@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@916c49a495c079768b949ff101cd125bc178ef18/ttc-privmsgs-layout.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@24811ed97df858a8545dd79b84280c3822f38b51/ttc-privmsgs-layout.css" />
 
 <!-- Interface de messagerie TTC : navigation latérale + contenu -->
 <div class="ttc-pm-layout">
@@ -22,28 +22,33 @@
     <form action="{S_PRIVMSGS_ACTION}" method="post" name="privmsg_list">
 
       <div class="ttc-pm-toolbar">
-        <h1 class="ttc-pm-toolbar-title">Messagerie</h1>
+        <h1 class="ttc-pm-toolbar-title">Boîte de réception</h1>
         <div class="ttc-pm-filter">
           <select name="msgdays">{S_SELECT_MSG_DAYS}</select>
           <input class="button2" type="submit" name="submit_msgdays" value="Filtrer" />
         </div>
       </div>
 
-      <!-- Les actions natives restent dans le formulaire et au-dessus de la liste. -->
+      <!-- Les actions natives restent dans le formulaire ; leur ordre dépend du dossier actif. -->
       <div class="ttc-pm-actions">
         {S_HIDDEN_FIELDS}
-        <!-- BEGIN switch_save -->
-        <input class="button1" type="submit" name="save" value="{L_SAVE_MARKED}" />
-        <!-- END switch_save -->
-        <!-- BEGIN switch_move_profile -->
-        <input class="button1" type="submit" name="moveprofile" value="{L_MOVE_PROFILE_MARKED}" />
-        <!-- END switch_move_profile -->
-        <!-- BEGIN switch_mark_as_read -->
-        <input class="button2" type="submit" name="mark_as_read" value="{switch_mark_as_read.L_MARK_AS_READ}" />
-        <input class="button2" type="submit" name="mark_as_unread" value="{switch_mark_as_read.L_MARK_AS_UNREAD}" />
-        <!-- END switch_mark_as_read -->
-        <input class="button2" type="submit" name="delete" value="{L_DELETE_MARKED}" />
-        <input class="button2" type="submit" name="deleteall" value="{L_DELETE_ALL}" />
+        <div class="ttc-pm-actions-row ttc-pm-actions-primary">
+          <a class="ttc-pm-compose" href="/privmsg?mode=post" rel="nofollow">Envoyer un corbeau</a>
+        </div>
+        <div class="ttc-pm-actions-row ttc-pm-actions-secondary">
+          <!-- BEGIN switch_save -->
+          <input class="button1" type="submit" name="save" value="Archiver la sélection" />
+          <!-- END switch_save -->
+          <!-- BEGIN switch_move_profile -->
+          <input class="button1 ttc-pm-move-profile" type="submit" name="moveprofile" value="{L_MOVE_PROFILE_MARKED}" hidden />
+          <!-- END switch_move_profile -->
+          <!-- BEGIN switch_mark_as_read -->
+          <input class="button2" type="submit" name="mark_as_read" value="Marquer comme lu" />
+          <input class="button2" type="submit" name="mark_as_unread" value="Marquer comme non lu" />
+          <!-- END switch_mark_as_read -->
+          <input class="button2" type="submit" name="delete" value="Supprimer la sélection" />
+          <input class="button2" type="submit" name="deleteall" value="Tout supprimer" />
+        </div>
       </div>
 
       <!-- BEGIN switch_box_size_notice -->
@@ -93,6 +98,98 @@
     </div>
   </main>
 </div>
+
+
+<script>
+(function () {
+  function initTtcPrivateMessages() {
+    var menu = document.getElementById("privmsgs-menu");
+    var items = menu ? Array.prototype.slice.call(menu.querySelectorAll(":scope > li")) : [];
+    var activeIndex = items.findIndex(function (item) {
+      return !item.querySelector("a") || item.classList.contains("active") ||
+        item.classList.contains("selected") || !!item.querySelector('a[aria-current="page"]');
+    });
+    var folderTitles = ["Boîte de réception", "Corbeaux envoyés", "Boîte d'envoi", "Archives"];
+    var title = document.querySelector(".ttc-pm-toolbar-title");
+    if (activeIndex >= 0 && folderTitles[activeIndex] && title) {
+      title.textContent = folderTitles[activeIndex];
+      var list = document.querySelector(".ttc-pm-list");
+      if (list) list.setAttribute("aria-label", folderTitles[activeIndex]);
+    }
+
+    /* Renommage du libellé uniquement : le lien natif et ses compteurs restent intacts. */
+    if (items[1]) {
+      var sentLink = items[1].querySelector("a");
+      if (sentLink) {
+        var walker = document.createTreeWalker(sentLink, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          node.nodeValue = node.nodeValue.replace(/Messages envoyés/i, "Corbeaux envoyés");
+        }
+        sentLink.setAttribute("aria-label", "Corbeaux envoyés");
+      }
+    }
+
+    /* Le texte de l'option change, jamais sa value ni le mécanisme de filtrage. */
+    var filter = document.querySelector('.ttc-pm-filter select[name="msgdays"]');
+    if (filter) {
+      Array.prototype.forEach.call(filter.options, function (option) {
+        option.textContent = option.textContent.replace(/Tous mes messages/i, "Tous mes corbeaux");
+      });
+    }
+
+    var actions = document.querySelector(".ttc-pm-actions");
+    if (!actions) return;
+    var primary = actions.querySelector(".ttc-pm-actions-primary");
+    var secondary = actions.querySelector(".ttc-pm-actions-secondary");
+    if (!primary || !secondary) return;
+
+    var send = primary.querySelector(".ttc-pm-compose");
+    var archive = actions.querySelector('input[name="save"]');
+    var markRead = actions.querySelector('input[name="mark_as_read"]');
+    var markUnread = actions.querySelector('input[name="mark_as_unread"]');
+    var remove = actions.querySelector('input[name="delete"]');
+    var removeAll = actions.querySelector('input[name="deleteall"]');
+    var moveProfile = actions.querySelector('input[name="moveprofile"]');
+    if (moveProfile) moveProfile.hidden = true;
+
+    function place(element, row) {
+      if (element && row) {
+        element.hidden = false;
+        row.appendChild(element);
+      }
+    }
+    function hide(element) {
+      if (element) element.hidden = true;
+    }
+    [archive, markRead, markUnread, remove, removeAll].forEach(hide);
+    secondary.hidden = true;
+
+    if (activeIndex === 0) {
+      place(send, primary);
+      [markRead, markUnread].forEach(function (element) { place(element, primary); });
+      [archive, remove, removeAll].forEach(function (element) { place(element, secondary); });
+      secondary.hidden = !secondary.children.length;
+    } else if (activeIndex === 1) {
+      place(send, primary);
+      [archive, markRead, markUnread].forEach(function (element) { place(element, primary); });
+    } else if (activeIndex === 2 || activeIndex === 3) {
+      place(send, primary);
+      [remove, removeAll].forEach(function (element) { place(element, primary); });
+    } else {
+      place(send, primary);
+      [archive, markRead, markUnread, remove, removeAll].forEach(function (element) { place(element, secondary); });
+      secondary.hidden = !secondary.children.length;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTtcPrivateMessages, { once: true });
+  } else {
+    initTtcPrivateMessages();
+  }
+})();
+</script>
 
 <div class="ttc-pm-jump">{JUMPBOX}</div>
 <br style="clear:both" />
