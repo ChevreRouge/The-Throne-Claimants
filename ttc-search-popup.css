@@ -246,3 +246,74 @@ html[data-color-scheme="dark"] #search_menu a:visited {
     padding-left: 14px !important;
   }
 }
+
+
+/* Correctif structurel : Forumactif place .overview en position absolute.
+   Cela retire le formulaire du calcul de hauteur de #search_menu (2px).
+   On le remet dans le flux pour que le panneau épouse son contenu. */
+#search_menu > .overview {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  padding: 18px !important;
+}
+
+#search_menu {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+#search_menu .overview form {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#search_menu .overview .input-wrap {
+  display: flex !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  gap: 6px !important;
+  margin: 0 0 12px !important;
+}
+
+#search_menu .overview input[name="search_keywords"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+#search_menu .overview .input-wrap button[type="submit"] {
+  display: inline-flex !important;
+  flex: 0 0 40px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 40px !important;
+  height: 39px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 3px !important;
+  cursor: pointer !important;
+}
+
+#search_menu .overview .label-group {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px 12px !important;
+  margin: 0 0 8px !important;
+}
+
+#search_menu .overview > form > label {
+  margin: 0 10px 0 0 !important;
+}
