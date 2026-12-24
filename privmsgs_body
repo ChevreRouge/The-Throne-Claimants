@@ -42,10 +42,8 @@
           <!-- BEGIN switch_move_profile -->
           <input class="button1 ttc-pm-move-profile" type="submit" name="moveprofile" value="{L_MOVE_PROFILE_MARKED}" hidden />
           <!-- END switch_move_profile -->
-          <!-- BEGIN switch_mark_as_read -->
           <input class="button2" type="submit" name="mark_as_read" value="Marquer comme lu" />
           <input class="button2" type="submit" name="mark_as_unread" value="Marquer comme non lu" />
-          <!-- END switch_mark_as_read -->
           <input class="button2" type="submit" name="delete" value="Supprimer la sélection" />
           <input class="button2" type="submit" name="deleteall" value="Tout supprimer" />
         </div>
