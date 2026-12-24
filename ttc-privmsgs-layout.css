@@ -1372,28 +1372,3 @@ html:not([data-color-scheme="dark"]) .ttc-pm-capacity {
 }
 
 
-/* TTC — Corbeaux envoyés : grille stable de quatre commandes en 2 × 2. */
-.ttc-pm-main .ttc-pm-actions-primary.ttc-pm-actions-sentbox {
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  align-items:stretch !important;
-  justify-content:stretch !important;
-  gap:8px !important;
-  width:100% !important;
-}
-.ttc-pm-main .ttc-pm-actions-primary.ttc-pm-actions-sentbox > .ttc-pm-compose,
-.ttc-pm-main .ttc-pm-actions-primary.ttc-pm-actions-sentbox > input[type="submit"] {
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  box-sizing:border-box !important;
-  width:100% !important;
-  min-width:0 !important;
-  max-width:100% !important;
-  min-height:38px !important;
-  margin:0 !important;
-  padding:8px 10px !important;
-  white-space:normal !important;
-  overflow-wrap:anywhere !important;
-  text-align:center !important;
-}
