@@ -349,4 +349,78 @@ $(function(){
 
 {SCEDITOR}
 
+<style id="ttc-post-editor-final-overrides">
+/* Correctif local au template : chargé après les styles globaux Forumactif. */
+/* Thème clair : même mauve/vert/bronze que l'éditeur rapide. */
+html:not([data-color-scheme="dark"]) body #postingbox .message-edition #smiley-box,
+html:not([data-color-scheme="dark"]) body #postingbox .message-edition #smileyContainer {
+  background: #E8D5F0 !important;
+  background-color: #E8D5F0 !important;
+  background-image: none !important;
+  color: #312B36 !important;
+  border-color: #A87945 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 4px rgba(73,43,91,.10) !important;
+}
+html:not([data-color-scheme="dark"]) body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="preview"],
+html:not([data-color-scheme="dark"]) body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="draft"],
+html:not([data-color-scheme="dark"]) body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="publish"],
+html:not([data-color-scheme="dark"]) body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="post"] {
+  background: linear-gradient(180deg,#B5D2A9 0%,#98C189 55%,#78A66B 100%) !important;
+  background-color: #98C189 !important;
+  background-image: linear-gradient(180deg,#B5D2A9 0%,#98C189 55%,#78A66B 100%) !important;
+  border: 1px solid #66875C !important;
+  color: #263A27 !important;
+  -webkit-text-fill-color: #263A27 !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.62),0 1px 3px rgba(73,43,91,.12) !important;
+}
+html:not([data-color-scheme="dark"]) body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="preview"]:is(:hover,:focus),
+html:not([data-color-scheme="dark"]) body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="draft"]:is(:hover,:focus),
+html:not([data-color-scheme="dark"]) body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="publish"]:is(:hover,:focus),
+html:not([data-color-scheme="dark"]) body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="post"]:is(:hover,:focus) {
+  background: linear-gradient(180deg,#A87945 0%,#8E6338 100%) !important;
+  background-color: #8E6338 !important;
+  background-image: linear-gradient(180deg,#A87945 0%,#8E6338 100%) !important;
+  border-color: #734B2A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Thème sombre : surface rouge-noir et boutons bleu acier au repos. */
+html[data-color-scheme="dark"] body #postingbox .message-edition #smiley-box,
+html[data-color-scheme="dark"] body #postingbox .message-edition #smileyContainer {
+  background: #260606 !important;
+  background-color: #260606 !important;
+  background-image: none !important;
+  color: #E8DADA !important;
+  border-color: #6B2020 !important;
+  box-shadow: inset 0 1px 0 rgba(255,150,150,.08),0 1px 4px rgba(0,0,0,.28) !important;
+}
+html[data-color-scheme="dark"] body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="preview"],
+html[data-color-scheme="dark"] body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="draft"],
+html[data-color-scheme="dark"] body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="publish"],
+html[data-color-scheme="dark"] body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="post"] {
+  background: linear-gradient(180deg,#426F8D 0%,#315B78 55%,#203F56 100%) !important;
+  background-color: #315B78 !important;
+  background-image: linear-gradient(180deg,#426F8D 0%,#315B78 55%,#203F56 100%) !important;
+  border: 1px solid #6386A0 !important;
+  color: #F0F5F8 !important;
+  -webkit-text-fill-color: #F0F5F8 !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35) !important;
+  box-shadow: inset 0 1px 0 rgba(220,240,255,.20),0 1px 4px rgba(0,0,0,.32) !important;
+}
+html[data-color-scheme="dark"] body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="preview"]:is(:hover,:focus),
+html[data-color-scheme="dark"] body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="draft"]:is(:hover,:focus),
+html[data-color-scheme="dark"] body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="publish"]:is(:hover,:focus),
+html[data-color-scheme="dark"] body form[name="post"] fieldset.submit-buttons.posting-buttons input[name="post"]:is(:hover,:focus) {
+  background: linear-gradient(180deg,#A87945 0%,#80552F 100%) !important;
+  background-color: #80552F !important;
+  background-image: linear-gradient(180deg,#A87945 0%,#80552F 100%) !important;
+  border-color: #C49A65 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+</style>
+
+
                 
