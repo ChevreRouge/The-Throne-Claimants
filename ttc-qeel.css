@@ -765,3 +765,8 @@
   margin-top: 24.50px;
   margin-bottom: 58.50px;
 }
+
+/* Thème sombre — l'avatar descend de 1px uniquement dans ce thème. */
+[data-color-scheme="dark"] .ttc-qeel-portrait #lastuser_avatar {
+  transform: translateY(13px);
+}
