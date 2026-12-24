@@ -2648,51 +2648,31 @@ html[data-color-scheme="light"] #main-content .ttc-topic-page .post_row .post_me
 }
 
 
-/* TTC — Boutons de navigation des sujets et commandes « Aller ».
-   Thème clair uniquement : palette demandée, sans toucher au thème sombre. */
-html[data-color-scheme="light"] #page-body .links_bar {
+/* TTC — Boutons des barres de sujet : violet demandé, thème clair uniquement.
+   La spécificité reprend celle des règles historiques :root:not(...),
+   afin de les supplanter réellement. Les deux barres (haut et bas) sont ciblées. */
+:root:not([data-color-scheme="dark"]) #page-body .links_bar {
   border: 1px solid #8945AD !important;
 }
 
-html[data-color-scheme="light"] #page-body .links_bar > a.buttons,
-html[data-color-scheme="light"] #page-body .links_bar > .specials_links a,
-html[data-color-scheme="light"] #page-body .links_bar > a.specials_links,
-html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a {
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link > a {
   background: #BB57E6 !important;
   background-color: #BB57E6 !important;
   background-image: none !important;
-  color: var(--textColor) !important;
-  -webkit-text-fill-color: var(--textColor) !important;
+  color: var(--textAccent2) !important;
+  -webkit-text-fill-color: var(--textAccent2) !important;
+  opacity: 1 !important;
   box-shadow: none !important;
 }
 
-html[data-color-scheme="light"] #page-body .links_bar > a.buttons:hover,
-html[data-color-scheme="light"] #page-body .links_bar > a.buttons:focus-visible,
-html[data-color-scheme="light"] #page-body .links_bar > .specials_links a:hover,
-html[data-color-scheme="light"] #page-body .links_bar > .specials_links a:focus-visible,
-html[data-color-scheme="light"] #page-body .links_bar > a.specials_links:hover,
-html[data-color-scheme="light"] #page-body .links_bar > a.specials_links:focus-visible,
-html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a:hover,
-html[data-color-scheme="light"] #page-body .links_bar > .ttc-favourite-link a:focus-visible {
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons:hover,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > a.buttons:focus-visible,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link > a:hover,
+:root:not([data-color-scheme="dark"]) #page-body .links_bar > .ttc-favourite-link > a:focus-visible {
   background: #BB57E6 !important;
   background-color: #BB57E6 !important;
-  color: var(--textColor) !important;
-  -webkit-text-fill-color: var(--textColor) !important;
-}
-
-html[data-color-scheme="light"] #page-body form.left fieldset.jumpbox input:is([type="submit"],[type="button"]),
-html[data-color-scheme="light"] #page-body form.right fieldset.quickmod input:is([type="submit"],[type="button"]) {
-  background: #BB57E6 !important;
-  background-color: #BB57E6 !important;
-  background-image: none !important;
-  color: var(--textColor) !important;
-  -webkit-text-fill-color: var(--textColor) !important;
-}
-
-html[data-color-scheme="light"] #page-body form.left fieldset.jumpbox input:is([type="submit"],[type="button"]):is(:hover,:focus-visible),
-html[data-color-scheme="light"] #page-body form.right fieldset.quickmod input:is([type="submit"],[type="button"]):is(:hover,:focus-visible) {
-  background: #BB57E6 !important;
-  background-color: #BB57E6 !important;
-  color: var(--textColor) !important;
-  -webkit-text-fill-color: var(--textColor) !important;
+  color: var(--textAccent2) !important;
+  -webkit-text-fill-color: var(--textAccent2) !important;
+  opacity: 1 !important;
 }
