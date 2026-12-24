@@ -735,3 +735,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas enfermer ces deux champs natifs (name="mark_as_read" et name="mark_as_unread") dans switch_mark_as_read : le test réel a confirmé que cette condition les supprimait dans « Corbeaux envoyés », laissant seulement deux commandes visibles.
 - Conserver leurs noms de champs, types submit, libellés, formulaire parent et champs cachés natifs. Le script de disposition les place avec « Envoyer un corbeau » et « Archiver la sélection » sur l'unique rangée de « Corbeaux envoyés ».
 - Cette correction complète la section 72. Les autres dossiers conservent leurs dispositions prévues ; vérifier que les actions restent soumises par le formulaire natif.
+
+
+74. LISTE DES MESSAGES PRIVÉS — COLONNES DISTINCTES
+- Dans le bloc situé sous les commandes, l'en-tête doit présenter « Sujet » à gauche, « Expéditeur » au milieu et « Date » à droite, comme sur la référence fournie.
+- Les deux premières colonnes restent dédiées à la case de sélection et à l'icône de dossier/message ; elles ne portent pas de libellé.
+- Chaque ligne doit aligner le sujet, l'expéditeur et la date sous leurs en-têtes respectifs. L'expéditeur est aligné à gauche dans sa colonne ; la date est alignée à droite dans sa propre colonne.
+- Conserver les couleurs, fonds, bordures, typographies, survols et effets déjà définis pour chacun des thèmes clair et sombre. Cette modification concerne uniquement la structure/alignement des colonnes.
+- Sur écran étroit (650 px et moins), conserver la présentation responsive existante : en-tête masqué et métadonnées sous le sujet.
+- Préserver les cases à cocher, icônes, liens de sujet, macros/variables Forumactif et comportements de sélection.
