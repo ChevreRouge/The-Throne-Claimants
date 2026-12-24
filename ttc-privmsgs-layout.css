@@ -6,7 +6,7 @@
   --ttc-pm-surface-strong: color-mix(in srgb, var(--bg1) 78%, var(--bg2));
   --ttc-pm-border: var(--border);
   --ttc-pm-shadow: 0 8px 24px rgba(20, 12, 18, .10);
-  --ttc-pm-sidebar-title-image: url('https://i.postimg.cc/Y9JJ2vs9/bandeau-messagerie.png');
+  --ttc-pm-sidebar-title-image: url('https://i23.servimg.com/u/f23/20/65/10/39/bandea10.png');
   --ttc-pm-sidebar-image: url('https://i.postimg.cc/LXrr4JbJ/baspanneau.png');
 }
 [data-color-scheme="dark"] {
@@ -727,4 +727,14 @@
 #privmsgs-menu.ttc-pm-menu > li:first-child a:not(:has(img)) {
   background: color-mix(in srgb, var(--accent1) 13%, var(--ttc-pm-surface-strong)) !important;
   font-weight: 700 !important;
+}
+
+
+/* Bandeau Messagerie : utiliser l'hébergement Servimg fourni. */
+.ttc-pm-sidebar-title {
+  background-image: url("https://i23.servimg.com/u/f23/20/65/10/39/bandea10.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-blend-mode: normal !important;
 }
