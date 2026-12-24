@@ -614,3 +614,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Ne pas ajouter de « Corbeille », car ce dossier n'existe pas dans la messagerie native Forumactif.
 - Ne pas afficher de section « Action », de bouton « Nouveau message » ni de commande « Gérer mes dossiers » dans le panneau gauche. Ces actions ne relèvent pas de ce panneau.
 - Conserver une structure identique en thème clair et sombre ; seules les couleurs dérivées des variables de thème peuvent varier. Préserver le comportement responsive et l'accessibilité clavier.
+
+59. COMPACTAGE DES LIENS DU PANNEAU DE MESSAGERIE
+- Les quatre dossiers natifs du panneau gauche restent accolés verticalement, sans espace entre les cases.
+- Réduire leur hauteur visuelle à environ 39px sur ordinateur et 38px sur mobile, avec un espacement intérieur plus compact et des pictogrammes légèrement réduits.
+- Conserver les séparateurs, les quatre destinations/macros Forumactif, les états de survol/focus et la structure identique dans les deux thèmes.
+- Ne pas modifier le fond général, le bandeau illustré ni l'illustration inférieure.
