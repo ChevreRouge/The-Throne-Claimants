@@ -671,3 +671,37 @@
     margin-top: 12px !important;
   }
 }
+
+/* =========================================================
+   TTC — MESSAGERIE : COMPACTAGE DES DOSSIERS (CORRECTIF)
+   Réduit la hauteur visuelle des quatre liens sans créer
+   d'espace entre les cases ni modifier leurs destinations.
+========================================================= */
+#privmsgs-menu.ttc-pm-menu {
+  gap: 0 !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li {
+  gap: 0 !important;
+  min-height: 0 !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img)) {
+  min-height: 39px !important;
+  padding: 7px 10px !important;
+  line-height: 1.15 !important;
+  gap: 9px !important;
+}
+
+#privmsgs-menu.ttc-pm-menu > li a:not(:has(img))::before {
+  flex-basis: 19px !important;
+  width: 19px !important;
+  height: 19px !important;
+}
+
+@media (max-width: 650px) {
+  #privmsgs-menu.ttc-pm-menu > li a:not(:has(img)) {
+    min-height: 38px !important;
+    padding: 7px 10px !important;
+  }
+}
