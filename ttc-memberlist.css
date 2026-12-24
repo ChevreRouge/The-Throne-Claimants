@@ -1,0 +1,245 @@
+/* THE THRONE CLAIMANTS — Page de la liste des membres
+   Grille de portraits, bannière de faction et informations au survol.
+   Les couleurs de groupe sont reliées aux variables existantes du thème. */
+
+.userlist {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 52px;
+  align-items: start;
+  padding: 12px 8px 30px;
+}
+
+.userlist_profil {
+  --member-group-color: var(--neutre);
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+}
+
+.userlist_visual {
+  position: relative;
+  width: min(100%, 138px);
+  height: 190px;
+  isolation: isolate;
+}
+
+.userlist_avatar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--member-group-color) 72%, var(--textColor));
+  border-radius: 3px;
+  background: var(--fond);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .22);
+}
+
+.userlist_avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Bannière de faction : aucune icône ni aucun logo. */
+.userlist_group-banner {
+  position: absolute;
+  z-index: 3;
+  top: -8px;
+  left: 50%;
+  width: 48px;
+  height: 82px;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--member-group-color) 72%, #fff 28%) 0%,
+    var(--member-group-color) 48%,
+    color-mix(in srgb, var(--member-group-color) 76%, #000 24%) 100%
+  );
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .48));
+  pointer-events: none;
+}
+
+.userlist_group-banner::after {
+  content: "";
+  position: absolute;
+  inset: 3px 4px 7px;
+  clip-path: polygon(0 0, 100% 0, 100% 77%, 50% 100%, 0 77%);
+  border: 1px solid color-mix(in srgb, var(--member-group-color) 45%, #fff 55%);
+  opacity: .7;
+}
+
+/* Le panneau ne s'affiche qu'au survol ou au focus clavier. */
+.userlist_hover {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 66px 9px 10px;
+  border: 1px solid color-mix(in srgb, var(--member-group-color) 70%, var(--textColor));
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--fond) 94%, transparent);
+  color: var(--textColor);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s ease, visibility .18s ease;
+  backdrop-filter: blur(5px);
+}
+
+.userlist_profil:hover .userlist_hover,
+.userlist_profil:focus-within .userlist_hover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.userlist_infos {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.userlist_stats {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.userlist_stats span {
+  display: block;
+  padding: 5px 4px;
+  border: 1px solid color-mix(in srgb, var(--member-group-color) 55%, var(--textColor));
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--member-group-color) 18%, var(--fond));
+  color: var(--textColor) !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.userlist_contact {
+  width: 100%;
+  margin: 0;
+}
+
+.userlist_contact a {
+  display: block;
+  width: 100%;
+  padding: 6px 4px;
+  border: 1px solid var(--member-group-color);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--member-group-color) 22%, var(--fond));
+  color: var(--textColor) !important;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.userlist_contact a:hover {
+  background: var(--member-group-color);
+  color: #fff !important;
+}
+
+.userlist_contact a img {
+  display: none;
+}
+
+.userlist_contact a::after {
+  content: "Envoyer un corbeau";
+}
+
+.userlist_pseudo {
+  display: block;
+  width: min(100%, 138px);
+  min-height: 2.5em;
+  margin: 10px auto 0;
+  font-family: var(--titlefont);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-wrap: balance;
+}
+
+.userlist_pseudo a {
+  color: var(--textColor);
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Couleurs exactes des groupes Forumactif, remappées vers les variables
+   déjà définies dans CSS principal et adaptées aux deux thèmes. */
+.userlist_profil:has(.userlist_pseudo .usr_grp_clr[style*="#81A9E5" i]) {
+  --member-group-color: var(--bleu);
+}
+.userlist_profil:has(.userlist_pseudo .usr_grp_clr[style*="#CA909D" i]) {
+  --member-group-color: var(--rose);
+}
+.userlist_profil:has(.userlist_pseudo .usr_grp_clr[style*="#CC5757" i]) {
+  --member-group-color: var(--rouge);
+}
+.userlist_profil:has(.userlist_pseudo .usr_grp_clr[style*="#47AE69" i]) {
+  --member-group-color: var(--vert);
+}
+.userlist_profil:has(.userlist_pseudo .usr_grp_clr[style*="#AA7EC3" i]) {
+  --member-group-color: var(--violet);
+}
+.userlist_profil:has(.userlist_pseudo .usr_grp_clr[style*="#FF8000" i]) {
+  --member-group-color: var(--endom);
+}
+
+@media (max-width: 900px) {
+  .userlist {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+}
+
+@media (max-width: 680px) {
+  .userlist {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 42px;
+  }
+
+  .userlist_visual {
+    height: 178px;
+  }
+}
+
+@media (max-width: 480px) {
+  .userlist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  .userlist_visual {
+    width: min(100%, 142px);
+    height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .userlist_hover {
+    transition: none;
+  }
+}
