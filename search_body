@@ -64,7 +64,7 @@
         </dl>
 
         <dl>
-          <dt><label>{L_DISPLAY_RESULTS}:</label></dt>
+          <dt><label>Afficher les résultats<br />sous forme de :</label></dt>
           <dd>
             <label for="topics"><input id="topics" type="radio" name="show_results" value="topics" checked="checked" /> {L_TOPICS}</label>
             <label for="posts"><input id="posts" type="radio" name="show_results" value="posts" /> {L_POSTS}</label>
