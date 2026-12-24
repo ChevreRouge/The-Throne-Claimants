@@ -261,3 +261,64 @@
     transition: none;
   }
 }
+
+
+/* Barre de filtres de la liste des membres */
+.memberlist-filterbar {
+  border: var(--border);
+  background: color-mix(in srgb, var(--mutedDark) 34%, var(--bg2));
+  padding: 12px 14px;
+}
+
+.memberlist-filterbar form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.memberlist-filter-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--textColor);
+}
+
+.memberlist-filterbar input#memberlist-filter-username {
+  min-width: 135px;
+  background: #f7e6ff !important;
+  color: #24152b !important;
+  border: var(--border) !important;
+  border-radius: 5px;
+  margin: 0;
+}
+
+[data-color-scheme="dark"] .memberlist-filterbar {
+  background: color-mix(in srgb, var(--rouge) 34%, var(--bg2));
+}
+
+[data-color-scheme="dark"] .memberlist-filterbar input#memberlist-filter-username {
+  background: color-mix(in srgb, var(--rouge) 28%, var(--bg2)) !important;
+  color: var(--textColor) !important;
+}
+
+.memberlist-filterbar select {
+  border: var(--border) !important;
+  border-radius: 5px;
+  margin: 0;
+}
+
+.memberlist-filterbar input.memberlist-filter-submit {
+  background: var(--accent1) !important;
+  color: var(--textAccent2) !important;
+  border: var(--border) !important;
+  border-radius: 5px;
+  margin: 0;
+  padding: 8px 15px !important;
+}
+
+.memberlist-filterbar input.memberlist-filter-submit:hover {
+  background: var(--accent2) !important;
+  color: var(--fond) !important;
+}
