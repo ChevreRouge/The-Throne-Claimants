@@ -627,3 +627,8 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver le mode d'affichage en image de fond, le cadrage central et la structure des deux zones ; ne pas substituer d'autres illustrations.
 - Le dossier actuellement sélectionné doit rester lisible avec la couleur de texte du thème actif, même lorsque Forumactif le rend sous forme de texte ou de span plutôt que sous forme de lien. Aucun texte noir hérité ne doit apparaître en thème sombre.
 - Ne pas modifier les destinations, macros ou états natifs des dossiers.
+
+61. HÉBERGEMENT DU BANDEAU-TITRE DE MESSAGERIE
+- Le bandeau du titre « Messagerie » utilise désormais l'image Servimg fournie : https://i23.servimg.com/u/f23/20/65/10/39/bandea10.png.
+- Cette adresse remplace l'ancienne adresse Postimages uniquement pour le bandeau supérieur. L'illustration inférieure conserve son adresse distincte.
+- Afficher l'image sans voile coloré ni mélange de calques, centrée et en couverture de la zone du titre.
