@@ -756,3 +756,13 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > .profile
     padding: 7px 6px !important;
   }
 }
+
+
+/* Les éléments masqués par le script restent réellement masqués malgré les tableaux forcés en display:table. */
+.wombat-aside #wombat .wombat-rpg-stats[hidden] {
+  display: none !important;
+}
+
+.wombat-aside #wombat .wombat-profile-tabs {
+  position: relative;
+}
