@@ -110,7 +110,7 @@
                       subtree: true,
                       characterData: true,
                       attributes: true,
-                      attributeFilter: ["data-status", "aria-label", "title", "class"]
+                      attributeFilter: ["data-status", "aria-label", "title", "class", "style"]
                     });
                   }
                 })();
