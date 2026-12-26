@@ -425,7 +425,7 @@ function initWombatProfileTabs(aside) {
 }
 
 new Wombat({
-    excludes: ['.view-full-profile'],
+    excludes: [],
     afterLoad: function(aside, overlay) {
         hideEditIfNotOwn(aside);
         initWombatProfileStatus(aside);
