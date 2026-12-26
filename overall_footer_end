@@ -129,7 +129,7 @@ function relocateProfileActions(aside) {
             link.querySelector('img') && link.querySelector('img').getAttribute('alt')
         ].filter(Boolean).join(' ');
         return /privmsg|mode=post|folder=inbox/i.test(href) ||
-            /message\\s+prive|private\\s+message|\\bmp\\b/i.test(label);
+            /message\s+prive|private\s+message|\\bmp\\b/i.test(label);
     });
     if (!mpLink && contactLinks.length === 1) mpLink = contactLinks[0];
     if (mpLink) mpLink.classList.add('wombat-mp-button');
