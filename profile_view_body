@@ -28,17 +28,39 @@
                 <div class="wombat-profile-status">{USER_ONLINE}</div>
                 <script>
                 (function () {
-                  var status = document.querySelector("#wombat .wombat-profile-status");
-                  if (!status) return;
-                  var img = status.querySelector("img");
-                  var value = [
-                    status.textContent,
-                    status.getAttribute("title"),
-                    status.getAttribute("aria-label"),
-                    img && img.getAttribute("alt"),
-                    img && img.getAttribute("title")
-                  ].filter(Boolean).join(" ").toLocaleLowerCase("fr");
-                  status.setAttribute("data-status", /hors\s*ligne|offline/.test(value) ? "offline" : "online");
+                  /* Le profil est déplacé dans #wombat après le parsing :
+                     on cible donc le statut voisin du script, pas son parent futur. */
+                  var script = document.currentScript;
+                  var status = script && script.previousElementSibling;
+                  if (!status || !status.classList.contains("wombat-profile-status")) return;
+
+                  function detectStatus() {
+                    var img = status.querySelector("img");
+                    var value = [
+                      status.textContent,
+                      status.getAttribute("title"),
+                      status.getAttribute("aria-label"),
+                      img && img.getAttribute("alt"),
+                      img && img.getAttribute("title"),
+                      img && img.getAttribute("src"),
+                      status.className
+                    ].filter(Boolean).join(" ").toLocaleLowerCase("fr");
+
+                    status.setAttribute(
+                      "data-status",
+                      /hors[\\s_-]*ligne|offline|\baway\b/.test(value) ? "offline" : "online"
+                    );
+                  }
+
+                  detectStatus();
+                  if (window.MutationObserver) {
+                    new MutationObserver(detectStatus).observe(status, {
+                      childList: true,
+                      subtree: true,
+                      characterData: true,
+                      attributes: true
+                    });
+                  }
                 })();
                 </script>
                 <!-- END switch_show_status -->
