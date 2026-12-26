@@ -1703,3 +1703,22 @@ body:has(.wombat-aside.open) .sidebar_bottom {
     white-space: nowrap !important;
   }
 }
+
+
+/* Centrage du groupe d'actions sous l'avatar */
+@media (min-width: 641px) {
+  .wombat-aside #wombat form.profile_contact {
+    justify-content: center !important;
+    align-items: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .wombat-aside #wombat form.profile_contact > .profile_admin,
+  .wombat-aside #wombat form.profile_contact > div:not(.profile_admin),
+  .wombat-aside #wombat form.profile_contact > .wombat-profile-status {
+    justify-content: center !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
