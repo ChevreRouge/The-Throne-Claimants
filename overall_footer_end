@@ -96,18 +96,27 @@ function getLoggedInUsername() {
 
 function hideEditIfNotOwn(scope) {
     var loggedIn = getLoggedInUsername();
-    var titleEl = scope.querySelector('.page-title');
-    var profileUsername = titleEl ? titleEl.textContent.trim() : null;
+    var profileNameEl = scope.querySelector('.profile-username') || scope.querySelector('.page-title');
+    var profileUsername = profileNameEl ? profileNameEl.textContent.replace(/\\s+/g, ' ').trim() : null;
     var isOwnProfile = !!loggedIn && !!profileUsername &&
         loggedIn.localeCompare(profileUsername, undefined, { sensitivity: 'accent' }) === 0;
-    /* Par sécurité, le bouton de modification n'est affiché que sur sa propre fiche.
-       Aucun droit de modération n'est supposé : il faut une autorisation explicite de Forumactif. */
+
+    /* Le lien est masqué avec une règle inline prioritaire : le CSS du thème
+       définit un display sur les liens de .profile_admin et peut neutraliser
+       l'attribut HTML hidden. Seule la fiche du compte connecté le conserve. */
     scope.querySelectorAll('.profile_admin a').forEach(function(link) {
-        var label = (link.textContent || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+        var label = (link.textContent || '').replace(/\\s+/g, ' ').trim().toLocaleLowerCase();
         if (label !== 'modifier le profil') return;
 
-        link.hidden = !isOwnProfile;
-        link.setAttribute('aria-hidden', link.hidden ? 'true' : 'false');
+        if (isOwnProfile) {
+            link.style.removeProperty('display');
+            link.hidden = false;
+            link.setAttribute('aria-hidden', 'false');
+        } else {
+            link.hidden = true;
+            link.style.setProperty('display', 'none', 'important');
+            link.setAttribute('aria-hidden', 'true');
+        }
     });
 }
 
