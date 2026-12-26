@@ -1637,79 +1637,20 @@ body:has(.wombat-aside.open) .sidebar_bottom {
 }
 
 
-/* FIX ACTIONS SOUS AVATAR — MP, Modifier le profil et statut sur une seule ligne.
-   profile_admin est maintenant un enfant direct du formulaire contact. */
+/* ACTIONS SOUS AVATAR — conserver la taille naturelle des boutons.
+   Aucun écrasement de largeur, de padding ou de typographie tant que
+   le groupe tient dans les 200px de l'avatar. */
 @media (min-width: 641px) {
   .wombat-aside #wombat form.profile_contact {
     display: flex !important;
     flex-flow: row nowrap !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
     align-items: center !important;
-    align-content: center !important;
     gap: 4px !important;
     width: 200px !important;
     min-width: 200px !important;
     max-width: 200px !important;
     min-height: 36px !important;
-    flex-wrap: nowrap !important;
-  }
-
-  .wombat-aside #wombat form.profile_contact > .profile_admin {
-    display: inline-flex !important;
-    flex: 0 1 auto !important;
-    flex-wrap: nowrap !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    gap: 4px !important;
-    white-space: nowrap !important;
-  }
-
-  .wombat-aside #wombat form.profile_contact > .profile_admin .view-full-profile {
-    min-width: 0 !important;
-    min-height: 32px !important;
-    padding: 4px 6px !important;
-    font-size: 10px !important;
-    letter-spacing: -.02em !important;
-    white-space: nowrap !important;
-  }
-
-  .wombat-aside #wombat form.profile_contact > div:not(.profile_admin) {
-    display: inline-flex !important;
-    flex: 0 1 auto !important;
-    min-width: 0 !important;
-    max-width: max-content !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  .wombat-aside #wombat form.profile_contact > div:not(.profile_admin) a {
-    min-width: 0 !important;
-    min-height: 32px !important;
-    padding: 4px 6px !important;
-    font-size: 10px !important;
-    white-space: nowrap !important;
-  }
-
-  .wombat-aside #wombat form.profile_contact > .wombat-profile-status {
-    display: inline-flex !important;
-    flex: 0 1 auto !important;
-    min-width: 0 !important;
-    min-height: 32px !important;
-    padding: 4px 6px !important;
-    font-size: 10px !important;
-    white-space: nowrap !important;
-  }
-}
-
-
-/* Centrage du groupe d'actions sous l'avatar */
-@media (min-width: 641px) {
-  .wombat-aside #wombat form.profile_contact {
-    justify-content: center !important;
-    align-items: center !important;
     margin-left: auto !important;
     margin-right: auto !important;
   }
@@ -1717,9 +1658,36 @@ body:has(.wombat-aside.open) .sidebar_bottom {
   .wombat-aside #wombat form.profile_contact > .profile_admin,
   .wombat-aside #wombat form.profile_contact > div:not(.profile_admin),
   .wombat-aside #wombat form.profile_contact > .wombat-profile-status {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    align-items: center !important;
     justify-content: center !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .wombat-aside #wombat form.profile_contact > .profile_admin .view-full-profile,
+  .wombat-aside #wombat form.profile_contact > div:not(.profile_admin) a {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    padding: revert !important;
+    font-size: revert !important;
+    letter-spacing: normal !important;
+    white-space: nowrap !important;
+  }
+
+  .wombat-aside #wombat form.profile_contact > .wombat-profile-status {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    padding: revert !important;
+    font-size: revert !important;
   }
 }
 
