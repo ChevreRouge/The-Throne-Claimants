@@ -405,3 +405,40 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > .profile
   filter: brightness(.96);
   transform: translateY(0);
 }
+
+
+/* Alignement final : les trois actions forment un groupe compact à droite.
+   Le formulaire est une rangée flex ; aucun bloc d'action ne doit prendre
+   toute la largeur ni utiliser de marge automatique qui sépare les boutons. */
+.wombat-aside #wombat form.profile_contact {
+  display: flex !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 7px !important;
+}
+
+.wombat-aside #wombat form.profile_contact > .profile_admin,
+.wombat-aside #wombat form.profile_contact > div {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: max-content !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.wombat-aside #wombat form.profile_contact > .profile_admin {
+  order: 1 !important;
+}
+
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) {
+  order: 2 !important;
+}
