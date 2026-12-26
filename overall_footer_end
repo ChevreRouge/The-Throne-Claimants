@@ -108,6 +108,20 @@ function hideEditIfNotOwn(scope) {
 
 /* Déplace le champ « Image de Maison » dans le bandeau du profil Wombat.
    Ce traitement est exécuté après le déplacement réel du profil dans l'aside. */
+/* Regroupe les actions de profil à gauche des boutons de contact (MP). */
+function relocateProfileActions(aside) {
+    var root = aside && aside.querySelector('#wombat');
+    if (!root || root.dataset.profileActionsMoved === '1') return;
+
+    var contact = root.querySelector('.profile_contact');
+    var actions = root.querySelector('.profile_admin');
+    if (!contact || !actions) return;
+
+    /* Place le bloc d'actions en premier dans la même rangée que MP. */
+    contact.insertBefore(actions, contact.firstChild);
+    root.dataset.profileActionsMoved = '1';
+}
+
 function initProfileHouseImage(aside) {
     var root = aside && aside.querySelector('#wombat');
     if (!root) return;
@@ -257,6 +271,7 @@ new Wombat({
     afterLoad: function(aside, overlay) {
         hideEditIfNotOwn(aside);
         initProfileHouseImage(aside);
+        relocateProfileActions(aside);
         try { customContactField_inProfile(contactFields_list, contactFields_selectorInProfile); }
         catch { console.log("⚠️ Erreur profils Wombat : Il manque le script de personnalisation des champs de contact")};
     }
