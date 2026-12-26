@@ -1785,3 +1785,33 @@ body:has(.wombat-aside.open) .sidebar_bottom {
   transform: none !important;
   filter: brightness(.96) !important;
 }
+
+
+/* CORRECTION HITBOX — les boutons doivent passer au-dessus des couches
+   décoratives/chevauchantes du profil. Le décalage du hover vers le coin
+   inférieur droit indique qu'un élément transparent recouvre leur surface.
+   On remonte donc la rangée entière dans l'empilement, sans modifier
+   dimensions, marges, padding ou typographie des boutons. */
+.wombat-aside #wombat form.profile_contact {
+  position: relative !important;
+  z-index: 10000 !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+
+.wombat-aside #wombat form.profile_contact > .profile_admin,
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) {
+  position: relative !important;
+  z-index: 10001 !important;
+  overflow: visible !important;
+}
+
+.wombat-aside #wombat form.profile_contact > .profile_admin a,
+.wombat-aside #wombat form.profile_contact > .profile_admin button,
+.wombat-aside #wombat form.profile_contact > .profile_admin input,
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) a {
+  position: relative !important;
+  z-index: 10002 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
