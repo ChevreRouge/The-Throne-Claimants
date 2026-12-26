@@ -87,3 +87,86 @@
     justify-content: flex-start;
   }
 }
+
+
+/* Boutons « Profil » et « MP » de la fenêtre Wombat.
+   Les liens de contact Forumactif sont transformés en petits boutons
+   métallisés, dans l'esprit des commandes du profil affiché dans un sujet. */
+.wombat-aside #wombat .profile_contact {
+  gap: 7px;
+  align-items: center;
+}
+
+.wombat-aside #wombat .profile_contact > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wombat-aside #wombat .profile_contact a {
+  box-sizing: border-box;
+  min-width: 34px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, #D8B563 48%, var(--accent2)) !important;
+  border-radius: 5px;
+  background-color: var(--accent2) !important;
+  background-image:
+    linear-gradient(
+      112deg,
+      rgba(255,255,255,.19) 0%,
+      rgba(255,255,255,.055) 24%,
+      rgba(0,0,0,.085) 51%,
+      rgba(255,255,255,.075) 76%,
+      rgba(0,0,0,.10) 100%
+    ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(0,0,0,.18),
+    0 2px 5px rgba(0,0,0,.16) !important;
+  text-decoration: none !important;
+  transition:
+    filter .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
+}
+
+.wombat-aside #wombat .profile_contact a:hover,
+.wombat-aside #wombat .profile_contact a:focus-visible {
+  border-color: #D8B563 !important;
+  filter: brightness(1.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    0 0 0 1px rgba(216,181,99,.20),
+    0 3px 8px rgba(0,0,0,.22) !important;
+  transform: translateY(-1px);
+}
+
+.wombat-aside #wombat .profile_contact a:active {
+  filter: brightness(.96);
+  transform: translateY(0);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.22) !important;
+}
+
+.wombat-aside #wombat .profile_contact a img {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  margin: 0 !important;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.28));
+}
+
+.wombat-aside #wombat .profile_contact a:focus-visible {
+  outline: 2px solid #D8B563 !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wombat-aside #wombat .profile_contact a {
+    transition: none;
+  }
+}
