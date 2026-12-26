@@ -309,12 +309,12 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > .profile
 /* Harmonisation finale : MP et actions Profil partagent strictement le même rendu.
    Le groupe reste aligné à gauche, sans pousser MP à l'autre extrémité. */
 .wombat-aside #wombat .profile_contact {
-  justify-content: flex-start !important;
+  justify-content: flex-end !important;
   gap: 7px !important;
 }
 
 .wombat-aside #wombat .profile_contact > .profile_admin {
-  margin: 0 !important;
+  margin: 0 0 0 auto !important;
 }
 
 .wombat-aside #wombat .profile_contact > div:not(.profile_admin) {
