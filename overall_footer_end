@@ -117,6 +117,23 @@ function relocateProfileActions(aside) {
     var actions = root.querySelector('.profile_admin');
     if (!contact || !actions) return;
 
+    /* Identifie uniquement le lien de messagerie privée, sans toucher aux actions Profil. */
+    var contactLinks = Array.from(contact.querySelectorAll('a')).filter(function(link) {
+        return !link.closest('.profile_admin');
+    });
+    var mpLink = contactLinks.find(function(link) {
+        var href = link.getAttribute('href') || '';
+        var label = [
+            link.getAttribute('title'),
+            link.getAttribute('aria-label'),
+            link.querySelector('img') && link.querySelector('img').getAttribute('alt')
+        ].filter(Boolean).join(' ');
+        return /privmsg|mode=post|folder=inbox/i.test(href) ||
+            /message\\s+prive|private\\s+message|\\bmp\\b/i.test(label);
+    });
+    if (!mpLink && contactLinks.length === 1) mpLink = contactLinks[0];
+    if (mpLink) mpLink.classList.add('wombat-mp-button');
+
     /* Place le bloc d'actions en premier dans la même rangée que MP. */
     contact.insertBefore(actions, contact.firstChild);
     root.dataset.profileActionsMoved = '1';
