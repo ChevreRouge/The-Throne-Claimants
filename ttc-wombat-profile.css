@@ -19,18 +19,37 @@
   background: var(--bg1, #171717) !important;
   color: var(--textColor, #eee) !important;
   box-shadow: 0 12px 36px rgba(0,0,0,.32) !important;
-  transform: translate(-50%, -50%) !important;
+  transform: translate(-50%, -50%) scale(.96) !important;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
-  transition: opacity .22s ease, visibility .22s ease !important;
+  transition:
+    opacity .24s ease,
+    transform .24s ease,
+    visibility .24s ease !important;
   overscroll-behavior: contain;
 }
 .wombat-aside.open {
-  transform: translate(-50%, -50%) !important;
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
+  animation: wombat-profile-flip-in .62s cubic-bezier(.2,.72,.24,1) both;
+}
+@keyframes wombat-profile-flip-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) perspective(1100px) rotateY(-78deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) perspective(1100px) rotateY(7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) perspective(1100px) rotateY(0deg);
+  }
 }
 .wombat-overlay {
   position: fixed !important;
@@ -54,6 +73,16 @@
     width: calc(100vw - 24px) !important;
     max-width: calc(100vw - 24px) !important;
     max-height: calc(100dvh - 24px) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wombat-aside.open {
+    animation: none !important;
+    transform: translate(-50%, -50%) !important;
+    transition: opacity .12s ease, visibility .12s ease !important;
+  }
+  .wombat-overlay {
+    transition: opacity .12s ease, visibility .12s ease !important;
   }
 }
 
