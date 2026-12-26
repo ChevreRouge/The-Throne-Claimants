@@ -28,13 +28,11 @@
                 <div class="wombat-profile-status">{USER_ONLINE}</div>
                 <script>
                 (function () {
-                  /* Le profil est déplacé dans #wombat après le parsing :
-                     on cible donc le statut voisin du script, pas son parent futur. */
-                  var script = document.currentScript;
-                  var status = script && script.previousElementSibling;
-                  if (!status || !status.classList.contains("wombat-profile-status")) return;
+                  /* Wombat peut déplacer ou recréer le badge après le parsing.
+                     On surveille donc le document et on habille le badge réellement affiché. */
+                  function updateStatus(status) {
+                    if (!status || !status.classList.contains("wombat-profile-status")) return;
 
-                  function detectStatus() {
                     var img = status.querySelector("img");
                     var value = [
                       status.textContent,
@@ -46,30 +44,77 @@
                       status.className
                     ].filter(Boolean).join(" ").toLocaleLowerCase("fr");
 
-                    var nextStatus = /hors[\s_-]*ligne|offline|\baway\b/.test(value) ? "offline" : "online";
+                    var nextStatus = /hors[\\s_-]*ligne|offline|\\baway\\b/.test(value) ? "offline" : "online";
                     if (status.getAttribute("data-status") !== nextStatus) {
                       status.setAttribute("data-status", nextStatus);
                     }
 
-                    /* Couleur appliquée directement au badge pour contourner
-                       les règles de fond neutralisées par la feuille du forum. */
                     var badgeColor = nextStatus === "offline" ? "#a63b3b" : "#347b42";
                     var badgeBorder = nextStatus === "offline" ? "#862b2b" : "#286536";
-                    status.style.setProperty("background-color", badgeColor, "important");
-                    status.style.setProperty("border-color", badgeBorder, "important");
+                    var styles = {
+                      "display": "inline-flex",
+                      "align-items": "center",
+                      "justify-content": "center",
+                      "box-sizing": "border-box",
+                      "min-width": "76px",
+                      "min-height": "32px",
+                      "padding": "5px 12px",
+                      "border": "1px solid " + badgeBorder,
+                      "border-radius": "5px",
+                      "background-color": badgeColor,
+                      "color": "#fff",
+                      "font-weight": "700",
+                      "font-size": "11px",
+                      "line-height": "1.15",
+                      "letter-spacing": ".04em",
+                      "text-align": "center",
+                      "text-transform": "uppercase",
+                      "pointer-events": "none",
+                      "cursor": "default",
+                      "user-select": "none"
+                    };
+
+                    Object.keys(styles).forEach(function (property) {
+                      if (status.style.getPropertyValue(property) !== styles[property] ||
+                          status.style.getPropertyPriority(property) !== "important") {
+                        status.style.setProperty(property, styles[property], "important");
+                      }
+                    });
+                    status.setAttribute("data-status-ready", "1");
                   }
 
-                  detectStatus();
-                  if (window.MutationObserver) {
-                    new MutationObserver(detectStatus).observe(status, {
+                  function scanStatuses(root) {
+                    if (!root) return;
+                    if (root.nodeType === 1 && root.matches && root.matches(".wombat-profile-status")) {
+                      updateStatus(root);
+                    }
+                    if (root.querySelectorAll) {
+                      root.querySelectorAll(".wombat-profile-status").forEach(updateStatus);
+                    }
+                  }
+
+                  scanStatuses(document);
+                  if (window.MutationObserver && document.documentElement) {
+                    new MutationObserver(function (mutations) {
+                      mutations.forEach(function (mutation) {
+                        if (mutation.type === "childList") {
+                          mutation.addedNodes.forEach(scanStatuses);
+                        } else if (mutation.type === "characterData") {
+                          scanStatuses(mutation.target.parentElement);
+                        } else if (mutation.type === "attributes") {
+                          scanStatuses(mutation.target);
+                        }
+                      });
+                    }).observe(document.documentElement, {
                       childList: true,
                       subtree: true,
                       characterData: true,
-                      attributes: true
+                      attributes: true,
+                      attributeFilter: ["data-status", "aria-label", "title", "class"]
                     });
                   }
                 })();
-                </script>
+                </script>       </script>
                 <!-- END switch_show_status -->
             </form>
 
