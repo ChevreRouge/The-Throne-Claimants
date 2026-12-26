@@ -1741,3 +1741,47 @@ body:has(.wombat-aside.open) .sidebar_bottom {
   transform: none !important;
   filter: brightness(.96) !important;
 }
+
+
+/* ZONE DE SURVOL — surface intégrale des boutons MP et Modifier le profil.
+   Les images/icônes internes ne capturent pas le pointeur ; aucun mouvement
+   au hover ne peut faire sortir le bouton de sa propre zone active. */
+.wombat-aside #wombat form.profile_contact a,
+.wombat-aside #wombat form.profile_contact button,
+.wombat-aside #wombat form.profile_contact input {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  transform: none !important;
+}
+.wombat-aside #wombat form.profile_contact a *,
+.wombat-aside #wombat form.profile_contact button *,
+.wombat-aside #wombat form.profile_contact a::before,
+.wombat-aside #wombat form.profile_contact a::after,
+.wombat-aside #wombat form.profile_contact button::before,
+.wombat-aside #wombat form.profile_contact button::after {
+  pointer-events: none !important;
+}
+.wombat-aside #wombat form.profile_contact a:hover,
+.wombat-aside #wombat form.profile_contact a:focus-visible,
+.wombat-aside #wombat form.profile_contact button:hover,
+.wombat-aside #wombat form.profile_contact button:focus-visible,
+.wombat-aside #wombat form.profile_contact input:hover,
+.wombat-aside #wombat form.profile_contact input:focus-visible {
+  transform: none !important;
+  filter: brightness(1.09) !important;
+  border-color: #D8B563 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    0 0 0 1px rgba(216,181,99,.24),
+    0 3px 8px rgba(0,0,0,.22) !important;
+}
+.wombat-aside #wombat form.profile_contact a:active,
+.wombat-aside #wombat form.profile_contact button:active,
+.wombat-aside #wombat form.profile_contact input:active {
+  transform: none !important;
+  filter: brightness(.96) !important;
+}
