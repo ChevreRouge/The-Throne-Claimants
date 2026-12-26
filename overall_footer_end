@@ -328,6 +328,25 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 /* Onglets du profil Wombat : même répartition IG / IRL / RPG que dans les sujets. */
+function initWombatProfileStatus(aside) {
+    var root = aside && aside.querySelector('#wombat');
+    if (!root) return;
+    var status = root.querySelector('.wombat-profile-status');
+    if (!status || status.dataset.statusReady === '1') return;
+    var statusText = [status.textContent, status.getAttribute('title'), status.getAttribute('aria-label')]
+        .filter(Boolean).join(' ').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr');
+    var online = /en ligne|online/.test(statusText) || !!status.querySelector('.online, .is-online, [class*="online"]');
+    status.dataset.status = online ? 'online' : 'offline';
+    status.dataset.statusReady = '1';
+    status.setAttribute('aria-label', online ? 'En ligne' : 'Hors ligne');
+    status.setAttribute('aria-disabled', 'true');
+    status.querySelectorAll('a, button').forEach(function(control) {
+        control.removeAttribute('href');
+        control.removeAttribute('onclick');
+        control.setAttribute('tabindex', '-1');
+    });
+}
+
 function initWombatProfileTabs(aside) {
     var root = aside && aside.querySelector('#wombat');
     if (!root || root.dataset.profileTabsReady === '1') return;
@@ -337,6 +356,11 @@ function initWombatProfileTabs(aside) {
     if (!tabs || !source) return;
 
     var fields = Array.from(source.querySelectorAll(':scope > .profile_field'));
+    var lastVisitField = fields.find(function(field) {
+        return field.classList.contains('wombat-last-visit');
+    }) || null;
+    fields = fields.filter(function(field) { return field !== lastVisitField; });
+
     var counts = [10, 8, 5];
     var names = ['ig', 'irl', 'rpg'];
     var index = 0;
@@ -352,6 +376,21 @@ function initWombatProfileTabs(aside) {
     /* Les éventuels champs supplémentaires restent accessibles dans l'onglet RPG. */
     var rpgList = tabs.querySelector('#wombat-profile-content-rpg .wombat-profile-field-list');
     while (index < fields.length && rpgList) rpgList.appendChild(fields[index++]);
+
+    /* Dernière visite et date d'inscription : toujours dans l'onglet IRL. */
+    var irlList = tabs.querySelector('#wombat-profile-content-irl .wombat-profile-field-list');
+    function normalizedProfileLabel(field) {
+        var label = field && field.querySelector('label');
+        return label ? label.textContent.normalize('NFD')
+            .replace(/[\\u0300-\\u036f]/g, '')
+            .toLocaleLowerCase('fr').replace(/\\s+/g, ' ').trim() : '';
+    }
+    if (irlList && lastVisitField) irlList.appendChild(lastVisitField);
+    if (irlList) {
+        var registrationField = Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'))
+            .find(function(field) { return /inscription|inscrit/.test(normalizedProfileLabel(field)); });
+        if (registrationField && registrationField.parentElement !== irlList) irlList.appendChild(registrationField);
+    }
 
     /* Le champ Inventaire de la feuille RPG devient le grand espace dédié,
        comme dans l'onglet RPG du profil affiché dans les sujets. */
@@ -387,6 +426,7 @@ new Wombat({
     excludes: ['.view-full-profile'],
     afterLoad: function(aside, overlay) {
         hideEditIfNotOwn(aside);
+        initWombatProfileStatus(aside);
         initProfileHouseImage(aside);
         relocateProfileActions(aside);
         initWombatProfileTabs(aside);
