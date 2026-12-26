@@ -333,8 +333,10 @@ function initWombatProfileStatus(aside) {
     if (!root) return;
     var status = root.querySelector('.wombat-profile-status');
     if (!status || status.dataset.statusReady === '1') return;
-    var statusText = [status.textContent, status.getAttribute('title'), status.getAttribute('aria-label')]
-        .filter(Boolean).join(' ').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr');
+    var statusImage = status.querySelector('img');
+    var statusText = [status.textContent, status.getAttribute('title'), status.getAttribute('aria-label'),
+        statusImage && statusImage.getAttribute('alt'), statusImage && statusImage.getAttribute('title')]
+        .filter(Boolean).join(' ').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('fr');
     var online = /en ligne|online/.test(statusText) || !!status.querySelector('.online, .is-online, [class*="online"]');
     status.dataset.status = online ? 'online' : 'offline';
     status.dataset.statusReady = '1';
@@ -382,8 +384,8 @@ function initWombatProfileTabs(aside) {
     function normalizedProfileLabel(field) {
         var label = field && field.querySelector('label');
         return label ? label.textContent.normalize('NFD')
-            .replace(/[\\u0300-\\u036f]/g, '')
-            .toLocaleLowerCase('fr').replace(/\\s+/g, ' ').trim() : '';
+            .replace(/\p{M}/gu, '')
+            .toLocaleLowerCase('fr').replace(/\s+/g, ' ').trim() : '';
     }
     if (irlList && lastVisitField) irlList.appendChild(lastVisitField);
     if (irlList) {
