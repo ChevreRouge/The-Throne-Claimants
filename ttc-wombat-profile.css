@@ -1815,3 +1815,96 @@ body:has(.wombat-aside.open) .sidebar_bottom {
   pointer-events: auto !important;
   transform: none !important;
 }
+
+/* =========================================================
+   ONGlets ET LISIBILITÉ DES CHAMPS — thème clair / sombre
+   ========================================================= */
+
+/* Onglets au repos : bronze en clair, or en sombre. */
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-tabs-buttons label {
+  color: #A87945 !important;
+}
+
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-tabs-buttons label {
+  color: #D8B563 !important;
+}
+
+/* Un seul onglet sélectionné à la fois (radio checked) :
+   noir en clair, blanc en sombre. */
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat #wombat-profile-tab-ig:checked ~ .wombat-profile-tabs-buttons label[for="wombat-profile-tab-ig"],
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat #wombat-profile-tab-irl:checked ~ .wombat-profile-tabs-buttons label[for="wombat-profile-tab-irl"],
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat #wombat-profile-tab-rpg:checked ~ .wombat-profile-tabs-buttons label[for="wombat-profile-tab-rpg"] {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+
+html[data-color-scheme="dark"] .wombat-aside #wombat #wombat-profile-tab-ig:checked ~ .wombat-profile-tabs-buttons label[for="wombat-profile-tab-ig"],
+html[data-color-scheme="dark"] .wombat-aside #wombat #wombat-profile-tab-irl:checked ~ .wombat-profile-tabs-buttons label[for="wombat-profile-tab-irl"],
+html[data-color-scheme="dark"] .wombat-aside #wombat #wombat-profile-tab-rpg:checked ~ .wombat-profile-tabs-buttons label[for="wombat-profile-tab-rpg"] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Texte renseigné et indications des champs : contraste adapté au thème.
+   Cela couvre les champs texte, zones de saisie, listes et placeholders. */
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list .profile_field > field,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list .profile_field > field *,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list .profile_field input,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list .profile_field textarea,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list .profile_field select {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list .profile_field input::placeholder,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list .profile_field textarea::placeholder {
+  color: #111111 !important;
+  opacity: 1 !important;
+}
+
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list .profile_field > field,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list .profile_field > field *,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list .profile_field input,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list .profile_field textarea,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list .profile_field select {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list .profile_field input::placeholder,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list .profile_field textarea::placeholder {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* Liens Forumactif du champ « sujets / messages » :
+   bronze puis vert foncé au survol en clair ; or puis bleu clair en sombre. */
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list #opentopics,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list #alltopics,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list #allposts {
+  color: #A87945 !important;
+  -webkit-text-fill-color: #A87945 !important;
+  text-decoration: none !important;
+}
+
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list #opentopics:hover,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list #alltopics:hover,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list #allposts:hover {
+  color: #245B36 !important;
+  -webkit-text-fill-color: #245B36 !important;
+}
+
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list #opentopics,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list #alltopics,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list #allposts {
+  color: #D8B563 !important;
+  -webkit-text-fill-color: #D8B563 !important;
+  text-decoration: none !important;
+}
+
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list #opentopics:hover,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list #alltopics:hover,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list #allposts:hover {
+  color: #8FD5FF !important;
+  -webkit-text-fill-color: #8FD5FF !important;
+}
