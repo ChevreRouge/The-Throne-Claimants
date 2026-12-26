@@ -384,7 +384,7 @@ function initWombatProfileTabs(aside) {
     function normalizedProfileLabel(field) {
         var label = field && field.querySelector('label');
         return label ? label.textContent.normalize('NFD')
-            .replace(/\p{M}/gu, '')
+            .replace(/[\u0300-\u036f]/g, '')
             .toLocaleLowerCase('fr').replace(/\s+/g, ' ').trim() : '';
     }
     if (irlList && lastVisitField) irlList.appendChild(lastVisitField);
