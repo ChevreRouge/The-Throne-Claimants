@@ -45,9 +45,7 @@
                     ].filter(Boolean).join(" ").toLocaleLowerCase("fr");
 
                     /* Synchronise aussi la couleur avec le statut que Wombat expose. */
-                    var declaredStatus = (status.getAttribute("data-status") || "").toLowerCase();
-                    var nextStatus = /hors[\\s_-]*ligne|offline|\\baway\\b/.test(value) ||
-                                     declaredStatus === "offline" ? "offline" : "online";
+                    var nextStatus = /hors[\s_-]*ligne|offline|\baway\b/.test(value) ? "offline" : "online";
                     if (status.getAttribute("data-status") !== nextStatus) {
                       status.setAttribute("data-status", nextStatus);
                     }
