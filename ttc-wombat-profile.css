@@ -921,3 +921,28 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-character-subtitle 
   margin: 0 !important;
   align-self: center !important;
 }
+
+
+/* CORRECTION STATUT WOMBAT — couleurs de fond explicites et prioritaires.
+   Les deux états sont non cliquables et ne changent pas au survol. */
+.wombat-aside #wombat .wombat-profile-status[data-status="online"] {
+  background: #347b42 !important;
+  background-color: #347b42 !important;
+  border-color: #286536 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+.wombat-aside #wombat .wombat-profile-status[data-status="offline"] {
+  background: #a63b3b !important;
+  background-color: #a63b3b !important;
+  border-color: #862b2b !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+.wombat-aside #wombat .wombat-profile-status {
+  pointer-events: none !important;
+  cursor: default !important;
+  text-decoration: none !important;
+}
