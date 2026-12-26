@@ -106,6 +106,148 @@ function hideEditIfNotOwn(scope) {
     });
 }
 
+/* Déplace le champ « Image de Maison » dans le bandeau du profil Wombat.
+   Ce traitement est exécuté après le déplacement réel du profil dans l'aside. */
+function initProfileHouseImage(aside) {
+    var root = aside && aside.querySelector('#wombat');
+    if (!root) return;
+
+    var title = root.querySelector('.page-title');
+    if (!title) return;
+
+    var badge = title.querySelector('.profile-house-badge');
+    if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'profile-house-badge';
+        badge.setAttribute('aria-label', 'Image de Maison');
+        title.appendChild(badge);
+    }
+
+    function normalize(value) {
+        return String(value || '')
+            .replace(/\u00a0/g, ' ')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLocaleLowerCase('fr')
+            .replace(/\s+/g, ' ')
+            .replace(/\s*[:：]\s*$/, '')
+            .replace(/\s*\*$/, '')
+            .trim();
+    }
+
+    function findField() {
+        return Array.from(root.querySelectorAll('.profile_field, .user_field')).find(function(field) {
+            var label = field.querySelector('label, .field_label, .label, dt');
+            return label && normalize(label.textContent) === 'image de maison';
+        }) || null;
+    }
+
+    function absoluteImageUrl(value) {
+        var raw = String(value || '').trim();
+        if (!raw) return '';
+        try {
+            var url = new URL(raw, document.baseURI);
+            return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '';
+        } catch (error) {
+            return '';
+        }
+    }
+
+    function imageSource(field) {
+        var content = field.querySelector('.field_content, .field_uneditable, .field_value, field') || field;
+        var image = content.querySelector('img');
+        if (image) {
+            var candidates = [
+                image.getAttribute('data-src'),
+                image.getAttribute('data-original'),
+                image.getAttribute('data-lazy-src'),
+                image.getAttribute('src'),
+                image.currentSrc
+            ];
+            for (var i = 0; i < candidates.length; i++) {
+                var src = absoluteImageUrl(candidates[i]);
+                if (src) return src;
+            }
+            var srcset = image.getAttribute('data-srcset') || image.getAttribute('srcset');
+            if (srcset) {
+                var candidate = absoluteImageUrl(srcset.split(',')[0].trim().split(/\s+/)[0]);
+                if (candidate) return candidate;
+            }
+        }
+
+        var link = content.querySelector('a[href]');
+        if (link) {
+            var href = absoluteImageUrl(link.getAttribute('href'));
+            if (href && /\.(?:png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(href)) return href;
+        }
+
+        var background = content.querySelector('[style*="background-image"]');
+        if (background) {
+            var style = background.style.backgroundImage || background.getAttribute('style') || '';
+            var matchBackground = style.match(/url\([\s"']*(.*?)[\s"']*\)/i);
+            if (matchBackground) {
+                var backgroundUrl = absoluteImageUrl(matchBackground[1]);
+                if (backgroundUrl) return backgroundUrl;
+            }
+        }
+
+        var text = (content.textContent || '').trim();
+        var match = text.match(/https?:\/\/[^\s"'<>]+/i);
+        return match ? absoluteImageUrl(match[0].replace(/[),.;]+$/, '')) : '';
+    }
+
+    function process() {
+        if (!badge.isConnected || badge.dataset.houseImagePending) return;
+        var field = findField();
+        if (!field) return;
+
+        var src = imageSource(field);
+        if (!src) return;
+
+        if (badge.dataset.houseImageSrc === src && badge.querySelector('img')) {
+            field.remove();
+            return;
+        }
+
+        badge.dataset.houseImagePending = src;
+        var image = new Image();
+        image.alt = 'Image de Maison';
+        image.decoding = 'async';
+
+        image.onload = function() {
+            if (!badge.isConnected) return;
+            badge.replaceChildren(image);
+            badge.dataset.houseImageSrc = src;
+            delete badge.dataset.houseImagePending;
+            if (field.isConnected) field.remove();
+        };
+        image.onerror = function() {
+            delete badge.dataset.houseImagePending;
+            /* En cas d'échec, le champ d'origine reste visible. */
+        };
+        image.src = src;
+
+        if (image.complete) {
+            if (image.naturalWidth > 0) image.onload();
+            else image.onerror();
+        }
+    }
+
+    process();
+
+    if (root.dataset.houseImageObserver !== '1') {
+        root.dataset.houseImageObserver = '1';
+        var content = root.querySelector('.profile_content') || root;
+        new MutationObserver(process).observe(content, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ['src', 'data-src', 'data-original', 'data-lazy-src', 'href', 'style']
+        });
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     hideEditIfNotOwn(document);
 });
@@ -114,6 +256,7 @@ new Wombat({
     excludes: ['.view-full-profile'],
     afterLoad: function(aside, overlay) {
         hideEditIfNotOwn(aside);
+        initProfileHouseImage(aside);
         try { customContactField_inProfile(contactFields_list, contactFields_selectorInProfile); }
         catch { console.log("⚠️ Erreur profils Wombat : Il manque le script de personnalisation des champs de contact")};
     }
