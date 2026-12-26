@@ -338,10 +338,40 @@ function initWombatProfileStatus(aside) {
         statusImage && statusImage.getAttribute('alt'), statusImage && statusImage.getAttribute('title')]
         .filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr');
     var online = /en ligne|online/.test(statusText) || !!status.querySelector('.online, .is-online, [class*="online"]');
-    status.dataset.status = online ? 'online' : 'offline';
+    var state = online ? 'online' : 'offline';
+    var background = online ? '#347b42' : '#a63b3b';
+    var border = online ? '#286536' : '#862b2b';
+
+    status.dataset.status = state;
     status.dataset.statusReady = '1';
     status.setAttribute('aria-label', online ? 'En ligne' : 'Hors ligne');
     status.setAttribute('aria-disabled', 'true');
+
+    /* Couleur appliquée directement au badge après son insertion dans le profil Wombat.
+       Ne dépend ni du CSS chargé dans le thème, ni d'un style initial du template. */
+    status.style.setProperty('display', 'inline-flex', 'important');
+    status.style.setProperty('align-items', 'center', 'important');
+    status.style.setProperty('justify-content', 'center', 'important');
+    status.style.setProperty('box-sizing', 'border-box', 'important');
+    status.style.setProperty('min-width', '76px', 'important');
+    status.style.setProperty('min-height', '32px', 'important');
+    status.style.setProperty('padding', '5px 12px', 'important');
+    status.style.setProperty('border', '1px solid ' + border, 'important');
+    status.style.setProperty('border-radius', '5px', 'important');
+    status.style.setProperty('background', background, 'important');
+    status.style.setProperty('background-color', background, 'important');
+    status.style.setProperty('color', '#fff', 'important');
+    status.style.setProperty('-webkit-text-fill-color', '#fff', 'important');
+    status.style.setProperty('font-weight', '700', 'important');
+    status.style.setProperty('font-size', '11px', 'important');
+    status.style.setProperty('line-height', '1.15', 'important');
+    status.style.setProperty('letter-spacing', '.04em', 'important');
+    status.style.setProperty('text-align', 'center', 'important');
+    status.style.setProperty('text-transform', 'uppercase', 'important');
+    status.style.setProperty('pointer-events', 'none', 'important');
+    status.style.setProperty('cursor', 'default', 'important');
+    status.style.setProperty('user-select', 'none', 'important');
+
     status.querySelectorAll('a, button').forEach(function(control) {
         control.removeAttribute('href');
         control.removeAttribute('onclick');
