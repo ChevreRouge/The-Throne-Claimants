@@ -98,11 +98,14 @@ function hideEditIfNotOwn(scope) {
     var loggedIn = getLoggedInUsername();
     var titleEl = scope.querySelector('.page-title');
     var profileUsername = titleEl ? titleEl.textContent.trim() : null;
+    var isOwnProfile = !!loggedIn && !!profileUsername &&
+        loggedIn.localeCompare(profileUsername, undefined, { sensitivity: 'accent' }) === 0;
+    /* Le marqueur n'existe que dans le bloc Forumactif réservé aux utilisateurs autorisés. */
+    var hasEditPermission = !!scope.querySelector('.wombat-can-edit-profile');
 
     scope.querySelectorAll('.view-full-profile').forEach(function(link) {
-        if (!loggedIn || !profileUsername || loggedIn !== profileUsername) {
-            link.style.display = 'none';
-        }
+        link.hidden = !(isOwnProfile || hasEditPermission);
+        link.setAttribute('aria-hidden', link.hidden ? 'true' : 'false');
     });
 }
 
