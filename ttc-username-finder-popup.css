@@ -167,6 +167,8 @@ html[data-color-scheme="dark"] #simple-wrap {
 }
 
 /* Le conseil de recherche Forumactif est affiché en italique : blanc en thème sombre. */
+html[data-color-scheme="dark"] #simple-wrap .italic,
+html[data-color-scheme="dark"] #simple-wrap .italic *,
 html[data-color-scheme="dark"] #simple-wrap em,
 html[data-color-scheme="dark"] #simple-wrap i {
   color: #FFFFFF !important;
