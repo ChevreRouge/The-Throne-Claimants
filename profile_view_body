@@ -6,6 +6,7 @@
 
     <!-- Username -->
     <h1 class="page-title"><span class="profile-username">{USERNAME}</span><span class="profile-house-badge" aria-label="Image de Maison"></span></h1>
+    <div class="wombat-character-subtitle">{POSTER_RANK}</div>
 
     <!-- Profile contents -->
     <div class="user_profile">
@@ -24,29 +25,10 @@
                 <!-- END contact_field -->
             </form>
 
-            <!-- Rank-->
-            <strong>{POSTER_RANK}</strong><br />
-
-            <!-- Status: online -->
-            <!-- BEGIN switch_show_status -->
-            {USER_ONLINE}
-            <!-- END switch_show_status -->
-
-
-            <br/>
-            <!-- Informations générales conservées au-dessus des onglets. -->
-            <div class="profile-meta">
-                <div class="profile_field">
-                    <label>{L_LAST_VISITED} :</label>
-                    <field>{LAST_VISIT_TIME}</field>
-                </div>
-                <!-- BEGIN switch_dhow_mp -->
-                <div class="profile_field">
-                    <label>{L_PRIVATE_MSG} :</label>
-                    <field>{PRIVATE_MSG}</field>
-                </div>
-                <!-- END switch_dhow_mp -->
-            </div>
+                <!-- Statut non cliquable, affiché à côté des actions du profil. -->
+                <!-- BEGIN switch_show_status -->
+                <div class="wombat-profile-status">{USER_ONLINE}</div>
+                <!-- END switch_show_status -->
 
         </div>
     </div>
@@ -67,6 +49,10 @@
                 </field>
             </div>
             <!-- END profile_field -->
+            <div class="profile_field wombat-last-visit">
+                <label>{L_LAST_VISITED} :</label>
+                <field>{LAST_VISIT_TIME}</field>
+            </div>
         </div>
 
         <div class="wombat-profile-tabs">
