@@ -90,8 +90,8 @@
 /* THE THRONE CLAIMANTS — Ajustements du profil dans la fenêtre Wombat.
    Ciblage exclusif au panneau déplacé par Wombat : le profil normal reste intact. */
 
-/* Avatar Wombat : cadre exact 200 x 320 px.
-   L'image entière est affichée, centrée, sans rognage ni déformation. */
+/* Avatar Wombat : dimensions imposées, sans exception — 200 x 320 px.
+   L'image remplit intégralement le cadre ; si son ratio diffère, elle est recadrée. */
 .wombat-aside #wombat .user_profile {
   grid-template-columns: 200px minmax(0, 1fr) !important;
   align-items: start !important;
@@ -99,7 +99,7 @@
 }
 
 .wombat-aside #wombat .profile_avatar {
-  display: flex !important;
+  display: block !important;
   flex: 0 0 200px !important;
   width: 200px !important;
   min-width: 200px !important;
@@ -110,37 +110,36 @@
   margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
-  align-items: center !important;
-  justify-content: center !important;
   align-self: start !important;
-  overflow: visible !important;
+  overflow: hidden !important;
 }
 
 .wombat-aside #wombat .profile_avatar > a {
-  display: flex !important;
+  display: block !important;
   width: 200px !important;
+  min-width: 200px !important;
+  max-width: 200px !important;
   height: 320px !important;
-  max-width: none !important;
-  align-items: center !important;
-  justify-content: center !important;
+  min-height: 320px !important;
+  max-height: 320px !important;
   margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
+  overflow: hidden !important;
 }
 
 .wombat-aside #wombat .profile_avatar img {
   display: block !important;
-  flex: 0 0 auto !important;
   width: 200px !important;
-  height: 320px !important;
   min-width: 200px !important;
+  max-width: 200px !important;
+  height: 320px !important;
   min-height: 320px !important;
-  max-width: none !important;
-  max-height: none !important;
-  margin: 0 auto !important;
+  max-height: 320px !important;
+  margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
-  object-fit: contain !important;
+  object-fit: cover !important;
   object-position: center center !important;
 }
 
