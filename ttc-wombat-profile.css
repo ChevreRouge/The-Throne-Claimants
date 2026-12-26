@@ -1410,3 +1410,205 @@ body:has(.wombat-aside.open) .sidebar_bottom {
     align-self: start !important;
   }
 }
+
+
+/* =========================================================
+   WOMBAT RPG — reproduction du tableau de la page Sujet
+   Jauges XP identiques ; l'Inventaire laisse le défilement
+   vertical à l'unique scrollbar du panneau d'onglet.
+   ========================================================= */
+.wombat-aside #wombat .ttc-rpg-title {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 9px;
+  padding: 0 2px 7px;
+  border-bottom: 1px solid #290303;
+  color: var(--accent3);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats {
+  display: table !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  table-layout: fixed !important;
+  border: 1px solid #290303 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 0 !important;
+  background: var(--bg2) !important;
+  color: var(--textColor) !important;
+  font-size: 11px;
+  line-height: 1.3;
+  box-sizing: border-box !important;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats tr > :first-child { width: 60% !important; }
+.wombat-aside #wombat table.wombat-rpg-stats tr > :last-child { width: 40% !important; }
+
+.wombat-aside #wombat table.wombat-rpg-stats th,
+.wombat-aside #wombat table.wombat-rpg-stats td {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 6px 5px !important;
+  border: 0 !important;
+  border-right: 1px solid color-mix(in srgb, #290303 82%, transparent) !important;
+  border-bottom: 1px solid color-mix(in srgb, #290303 82%, transparent) !important;
+  color: var(--textColor) !important;
+  text-align: left !important;
+  vertical-align: middle !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats tr > :last-child { border-right: 0 !important; }
+.wombat-aside #wombat table.wombat-rpg-stats tbody tr:last-child > * { border-bottom: 0 !important; }
+
+.wombat-aside #wombat table.wombat-rpg-stats thead th {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--accent2) 68%, #ffffff 32%) 0%,
+    color-mix(in srgb, var(--accent2) 88%, #ffffff 12%) 16%,
+    var(--accent2) 48%,
+    color-mix(in srgb, var(--accent2) 76%, #000000 24%) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -2px 0 rgba(0,0,0,.22) !important;
+  color: var(--textAccent2) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  text-align: center !important;
+  text-transform: uppercase;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats tbody th { background: var(--bg2) !important; font-weight: 600; }
+.wombat-aside #wombat table.wombat-rpg-stats tbody td { background: var(--bg2) !important; }
+.wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-stat-value {
+  font-variant-numeric: tabular-nums;
+  text-align: center !important;
+  font-size: 10.5px;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats tr.ttc-rpg-xp-row > td {
+  width: 100% !important;
+  padding: 4px 8px 8px !important;
+  border-right: 0 !important;
+  background: var(--bg2) !important;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-gauge {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  color: var(--textColor);
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-label { opacity: .8; }
+.wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-meta strong {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-percent {
+  flex: 0 0 auto;
+  color: var(--accent3);
+  font-size: 9px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid #290303;
+  border-radius: 999px;
+  background: var(--bg2);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.22);
+  box-sizing: border-box;
+}
+
+.wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-fill {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent2), var(--accent1));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
+  transition: width .35s ease;
+}
+
+:root[data-color-scheme="dark"] .wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-fill {
+  background: linear-gradient(90deg, var(--accent2), #f04f4f);
+}
+
+/* Même cartouche d'inventaire que sur la page Sujet.
+   Le contenu grandit dans le flux : seul le panneau d'onglet défile. */
+.wombat-aside #wombat .wombat-rpg-inventory {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  max-width: 100%;
+  min-height: 125px;
+  height: auto;
+  margin: 10px auto 0;
+  overflow: visible !important;
+  border: 1px solid #290303;
+  background: var(--bg2);
+  color: var(--textColor);
+  box-sizing: border-box;
+}
+
+.wombat-aside #wombat .wombat-rpg-inventory-title {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 4px 6px;
+  border-bottom: 1px solid #290303;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--accent2) 68%, #ffffff 32%) 0%,
+    color-mix(in srgb, var(--accent2) 88%, #ffffff 12%) 16%,
+    var(--accent2) 48%,
+    color-mix(in srgb, var(--accent2) 76%, #000000 24%) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -2px 0 rgba(0,0,0,.22);
+  color: var(--textAccent2);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.wombat-aside #wombat .wombat-rpg-inventory-content {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 6px;
+  overflow: visible !important;
+  color: var(--textColor);
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-fill { transition: none; }
+}
