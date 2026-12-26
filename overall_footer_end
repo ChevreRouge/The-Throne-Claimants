@@ -182,6 +182,28 @@ function relocateProfileActions(aside) {
     root.dataset.profileActionsMoved = '1';
 }
 
+function initWombatStatus(aside) {
+    var root = aside && aside.querySelector('#wombat');
+    var status = root && root.querySelector('.wombat-status-indicator');
+    if (!status || status.dataset.statusReady === '1') return;
+
+    var source = [
+        status.textContent,
+        status.getAttribute('title'),
+        status.getAttribute('aria-label'),
+        status.className,
+        Array.from(status.querySelectorAll('*')).map(function(el) {
+            return [el.textContent, el.getAttribute('alt'), el.getAttribute('title'), el.className, el.getAttribute('src')].filter(Boolean).join(' ');
+        }).join(' ')
+    ].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr');
+
+    var online = /\ben ligne\b|\bonline\b/.test(source);
+    status.classList.add(online ? 'is-online' : 'is-offline');
+    status.replaceChildren(document.createTextNode(online ? 'En ligne' : 'Hors ligne'));
+    status.setAttribute('aria-label', online ? 'Membre en ligne' : 'Membre hors ligne');
+    status.dataset.statusReady = '1';
+}
+
 function initProfileHouseImage(aside) {
     var root = aside && aside.querySelector('#wombat');
     if (!root) return;
@@ -349,6 +371,21 @@ function initWombatProfileTabs(aside) {
         }
     });
 
+    /* La date d'inscription appartient toujours à l'onglet IRL,
+       même si l'ordre des champs du profil évolue. */
+    var irlList = tabs.querySelector('#wombat-profile-content-irl .wombat-profile-field-list');
+    if (irlList) {
+        var normalizeProfileLabel = function(value) {
+            return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g, ' ').trim();
+        };
+        var registrationField = Array.from(tabs.querySelectorAll('.wombat-profile-field-list .profile_field')).find(function(field) {
+            var label = field.querySelector('label');
+            return label && /^(date d inscription|date inscription|inscrit le)$/.test(normalizeProfileLabel(label.textContent));
+        });
+        if (registrationField) irlList.appendChild(registrationField);
+    }
+
     /* Les éventuels champs supplémentaires restent accessibles dans l'onglet RPG. */
     var rpgList = tabs.querySelector('#wombat-profile-content-rpg .wombat-profile-field-list');
     while (index < fields.length && rpgList) rpgList.appendChild(fields[index++]);
@@ -389,6 +426,7 @@ new Wombat({
         hideEditIfNotOwn(aside);
         initProfileHouseImage(aside);
         relocateProfileActions(aside);
+        initWombatStatus(aside);
         initWombatProfileTabs(aside);
         try { customContactField_inProfile(contactFields_list, contactFields_selectorInProfile); }
         catch { console.log("⚠️ Erreur profils Wombat : Il manque le script de personnalisation des champs de contact")};
