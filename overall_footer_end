@@ -151,14 +151,16 @@ function hideEditIfNotOwn(scope) {
 
 /* Déplace le champ « Image de Maison » dans le bandeau du profil Wombat.
    Ce traitement est exécuté après le déplacement réel du profil dans l'aside. */
-/* Regroupe les actions de profil à gauche des boutons de contact (MP). */
+/* Place MP et le statut sous l'avatar ; les actions de compte restent dans ce groupe. */
 function relocateProfileActions(aside) {
     var root = aside && aside.querySelector('#wombat');
     if (!root || root.dataset.profileActionsMoved === '1') return;
 
+    var profile = root.querySelector('.user_profile');
+    var avatar = profile && profile.querySelector('.profile_avatar');
     var contact = root.querySelector('.profile_contact');
     var actions = root.querySelector('.profile_admin');
-    if (!contact || !actions) return;
+    if (!profile || !avatar || !contact) return;
 
     /* Identifie uniquement le lien de messagerie privée, sans toucher aux actions Profil. */
     var contactLinks = Array.from(contact.querySelectorAll('a')).filter(function(link) {
@@ -177,8 +179,11 @@ function relocateProfileActions(aside) {
     if (!mpLink && contactLinks.length === 1) mpLink = contactLinks[0];
     if (mpLink) mpLink.classList.add('wombat-mp-button');
 
-    /* Place le bloc d'actions en premier dans la même rangée que MP. */
-    contact.insertBefore(actions, contact.firstChild);
+    /* Le formulaire devient le second élément de la colonne avatar. */
+    if (actions && !actions.closest('form.profile_contact')) {
+        contact.insertBefore(actions, contact.firstChild);
+    }
+    avatar.insertAdjacentElement('afterend', contact);
     root.dataset.profileActionsMoved = '1';
 }
 
