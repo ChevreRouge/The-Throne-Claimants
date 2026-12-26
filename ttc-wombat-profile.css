@@ -289,8 +289,8 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > .profile
 }
 
 
-/* Le bouton MP reprend exactement le gabarit et le rendu des actions Profil. */
-.wombat-aside #wombat .profile_contact > div a {
+/* Seul le lien MP reçoit le libellé et le style harmonisé. */
+.wombat-aside #wombat .profile_contact a.wombat-mp-button {
   display: inline-flex !important;
   flex: 0 0 auto !important;
   align-items: center !important;
@@ -330,12 +330,11 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > .profile
     -webkit-text-fill-color .18s ease !important;
 }
 
-/* Le pictogramme Forumactif est remplacé par le même libellé texte que dans les sujets. */
-.wombat-aside #wombat .profile_contact > div a img {
+.wombat-aside #wombat .profile_contact a.wombat-mp-button img {
   display: none !important;
 }
 
-.wombat-aside #wombat .profile_contact > div a::after {
+.wombat-aside #wombat .profile_contact a.wombat-mp-button::after {
   content: "MP";
   display: block;
   color: inherit;
@@ -344,8 +343,8 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > .profile
   line-height: 1;
 }
 
-:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .profile_contact > div a:hover,
-:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .profile_contact > div a:focus-visible {
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .profile_contact a.wombat-mp-button:hover,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .profile_contact a.wombat-mp-button:focus-visible {
   color: #4B294F !important;
   -webkit-text-fill-color: #4B294F !important;
   border-color: #4B294F !important;
@@ -353,8 +352,8 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > .profile
   transform: translateY(-1px);
 }
 
-html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > div a:hover,
-html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > div a:focus-visible {
+html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact a.wombat-mp-button:hover,
+html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact a.wombat-mp-button:focus-visible {
   color: #F08B8B !important;
   -webkit-text-fill-color: #F08B8B !important;
   border-color: #F08B8B !important;
@@ -362,7 +361,7 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > div a:fo
   transform: translateY(-1px);
 }
 
-.wombat-aside #wombat .profile_contact > div a:active {
+.wombat-aside #wombat .profile_contact a.wombat-mp-button:active {
   filter: brightness(.96);
   transform: translateY(0);
 }
