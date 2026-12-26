@@ -45,19 +45,11 @@
 @keyframes wombat-profile-flip-in {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) perspective(700px) rotateY(-88deg) scale(.86) translateX(-24px);
-  }
-  68% {
-    opacity: 1;
-    transform: translate(-50%, -50%) perspective(700px) rotateY(11deg) scale(1.015);
-  }
-  86% {
-    opacity: 1;
-    transform: translate(-50%, -50%) perspective(700px) rotateY(-3deg) scale(.995);
+    transform: translate(-50%, -50%) perspective(700px) rotateY(-88deg);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -50%) perspective(700px) rotateY(0deg) scale(1);
+    transform: translate(-50%, -50%) perspective(700px) rotateY(0deg);
   }
 }
 .wombat-overlay {
