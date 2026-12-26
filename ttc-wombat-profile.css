@@ -19,12 +19,17 @@
   background: var(--bg1, #171717) !important;
   color: var(--textColor, #eee) !important;
   box-shadow: 0 12px 36px rgba(0,0,0,.32) !important;
-  transform: translate(-50%, -50%) scale(.96) !important;
+
+  /* Important : ne surtout pas mettre transform/opacity en !important ici.
+     Une déclaration !important empêcherait les keyframes de les animer. */
+  transform: translate(-50%, -50%) scale(.94);
+  transform-origin: center center;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  opacity: 0 !important;
+  opacity: 0;
   visibility: hidden !important;
   pointer-events: none !important;
+  will-change: transform, opacity;
   transition:
     opacity .24s ease,
     transform .24s ease,
@@ -32,23 +37,27 @@
   overscroll-behavior: contain;
 }
 .wombat-aside.open {
-  opacity: 1 !important;
+  opacity: 1;
   visibility: visible !important;
   pointer-events: auto !important;
-  animation: wombat-profile-flip-in .62s cubic-bezier(.2,.72,.24,1) both;
+  animation: wombat-profile-flip-in .78s cubic-bezier(.18,.78,.22,1) both;
 }
 @keyframes wombat-profile-flip-in {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) perspective(1100px) rotateY(-78deg);
+    transform: translate(-50%, -50%) perspective(700px) rotateY(-88deg) scale(.86) translateX(-24px);
   }
-  65% {
+  68% {
     opacity: 1;
-    transform: translate(-50%, -50%) perspective(1100px) rotateY(7deg);
+    transform: translate(-50%, -50%) perspective(700px) rotateY(11deg) scale(1.015);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(-50%, -50%) perspective(700px) rotateY(-3deg) scale(.995);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -50%) perspective(1100px) rotateY(0deg);
+    transform: translate(-50%, -50%) perspective(700px) rotateY(0deg) scale(1);
   }
 }
 .wombat-overlay {
