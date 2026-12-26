@@ -173,6 +173,7 @@ html[data-color-scheme="dark"] #simple-wrap i {
 }
 
 html[data-color-scheme="dark"] #simple-wrap {
+  color: #E8DCCB !important;
   background: linear-gradient(145deg, #292024 0%, #1B1519 100%) !important;
   border: 1px solid #9A7045 !important;
   box-shadow:
