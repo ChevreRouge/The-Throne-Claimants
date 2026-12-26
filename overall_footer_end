@@ -104,7 +104,7 @@ function hideEditIfNotOwn(scope) {
     var hasEditPermission = !!scope.querySelector('.wombat-can-edit-profile');
 
     scope.querySelectorAll('.profile_admin a').forEach(function(link) {
-        var label = (link.textContent || '').replace(/\\s+/g, ' ').trim().toLocaleLowerCase();
+        var label = (link.textContent || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
         if (label !== 'modifier le profil') return;
 
         link.hidden = !(isOwnProfile || hasEditPermission);
