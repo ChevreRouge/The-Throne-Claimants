@@ -100,14 +100,13 @@ function hideEditIfNotOwn(scope) {
     var profileUsername = titleEl ? titleEl.textContent.trim() : null;
     var isOwnProfile = !!loggedIn && !!profileUsername &&
         loggedIn.localeCompare(profileUsername, undefined, { sensitivity: 'accent' }) === 0;
-    /* Le marqueur n'existe que dans le bloc Forumactif réservé aux utilisateurs autorisés. */
-    var hasEditPermission = !!scope.querySelector('.wombat-can-edit-profile');
-
+    /* Par sécurité, le bouton de modification n'est affiché que sur sa propre fiche.
+       Aucun droit de modération n'est supposé : il faut une autorisation explicite de Forumactif. */
     scope.querySelectorAll('.profile_admin a').forEach(function(link) {
         var label = (link.textContent || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
         if (label !== 'modifier le profil') return;
 
-        link.hidden = !(isOwnProfile || hasEditPermission);
+        link.hidden = !isOwnProfile;
         link.setAttribute('aria-hidden', link.hidden ? 'true' : 'false');
     });
 }
