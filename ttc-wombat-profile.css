@@ -992,3 +992,72 @@ body .wombat-profile-status {
   cursor: default !important;
   text-decoration: none !important;
 }
+
+
+/* =========================================================
+   PROFIL WOMBAT — Avatar à gauche, actions puis onglets à droite
+   ========================================================= */
+.wombat-aside #wombat .user_profile {
+  display: grid !important;
+  grid-template-columns: 200px minmax(0, 1fr) !important;
+  align-items: start !important;
+  column-gap: 18px !important;
+  row-gap: 0 !important;
+}
+.wombat-aside #wombat .profile_avatar {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+}
+.wombat-aside #wombat .profile_infos {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  gap: 12px !important;
+  align-content: start !important;
+}
+.wombat-aside #wombat form.profile_contact {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+}
+.wombat-aside #wombat .wombat-profile-content {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+.wombat-aside #wombat .wombat-profile-tabs-buttons {
+  justify-content: stretch !important;
+}
+.wombat-aside #wombat .wombat-profile-tabs-buttons label {
+  flex: 1 1 0 !important;
+}
+@media (max-width: 640px) {
+  .wombat-aside #wombat .user_profile {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 12px !important;
+  }
+  .wombat-aside #wombat .profile_avatar {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+  }
+  .wombat-aside #wombat .profile_infos {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    gap: 10px !important;
+  }
+  .wombat-aside #wombat form.profile_contact,
+  .wombat-aside #wombat .wombat-profile-content {
+    grid-column: 1 !important;
+  }
+}
