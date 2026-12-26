@@ -25,7 +25,7 @@
                 <!-- END contact_field -->
                 <!-- Statut non cliquable : intégré à la rangée des actions du profil. -->
                 <!-- BEGIN switch_show_status -->
-                <div class="wombat-profile-status" style="display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:76px!important;min-height:32px!important;padding:5px 12px!important;border:1px solid #862b2b!important;border-radius:5px!important;background-color:#a63b3b!important;color:#fff!important;font-weight:700!important;font-size:11px!important;line-height:1.15!important;letter-spacing:.04em!important;text-align:center!important;text-transform:uppercase!important;pointer-events:none!important;cursor:default!important;user-select:none!important;">{USER_ONLINE}</div>
+                <div class="wombat-profile-status" style="display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:76px!important;min-height:32px!important;padding:5px 12px!important;border:1px solid #286536!important;border-radius:5px!important;background-color:#347b42!important;color:#fff!important;font-weight:700!important;font-size:11px!important;line-height:1.15!important;letter-spacing:.04em!important;text-align:center!important;text-transform:uppercase!important;pointer-events:none!important;cursor:default!important;user-select:none!important;">{USER_ONLINE}</div>
                 <script>
                 (function () {
                   /* Wombat peut déplacer ou recréer le badge après le parsing.
