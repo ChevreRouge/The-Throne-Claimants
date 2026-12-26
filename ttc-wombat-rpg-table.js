@@ -184,7 +184,7 @@
     const direct = [
       aside && aside.dataset && aside.dataset.ttcProfileId,
       root && root.dataset && root.dataset.ttcProfileId
-    ].find(value => /^\\d+$/.test(String(value || "")));
+    ].find(value => /^\d+$/.test(String(value || "")));
     if (direct) return String(direct);
 
     const candidates = [];
@@ -197,12 +197,12 @@
     for (const candidate of candidates) {
       try {
         const url = new URL(candidate, window.location.href);
-        const pathMatch = url.pathname.match(/\\/u(\\d+)(?:\\/|$)/i);
+        const pathMatch = url.pathname.match(/\/u(\d+)(?:\/|$)/i);
         if (pathMatch) return pathMatch[1];
 
         for (const key of ["u", "userid", "user_id", "member_id"]) {
           const value = url.searchParams.get(key);
-          if (value && /^\\d+$/.test(value)) return value;
+          if (value && /^\d+$/.test(value)) return value;
         }
       } catch (error) {
         /* Un lien atypique n'empêche pas d'examiner les suivants. */
