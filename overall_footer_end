@@ -336,7 +336,7 @@ function initWombatProfileStatus(aside) {
     var statusImage = status.querySelector('img');
     var statusText = [status.textContent, status.getAttribute('title'), status.getAttribute('aria-label'),
         statusImage && statusImage.getAttribute('alt'), statusImage && statusImage.getAttribute('title')]
-        .filter(Boolean).join(' ').normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('fr');
+        .filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr');
     var online = /en ligne|online/.test(statusText) || !!status.querySelector('.online, .is-online, [class*="online"]');
     status.dataset.status = online ? 'online' : 'offline';
     status.dataset.statusReady = '1';
