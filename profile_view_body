@@ -26,6 +26,25 @@
                 <!-- BEGIN contact_field -->
                 <div id="field_id{contact_field.ID}">{contact_field.CONTENT}</div>
                 <!-- END contact_field -->
+
+                    <!-- Actions du profil : intégrées à la rangée sous l’avatar. -->
+                    <div class="profile_admin">
+                    
+                        <!-- Bouton "suivre le membre" -->
+                        <!-- BEGIN switch_follow_member -->
+                        <button onclick="doFollowAction(this);" data-id="{CUR_USER_ID}" class="followBtn {C_CLASS} ion-android-notifications{C_ICLASS}">
+                            {CUR_FOLLOW_TEXT}
+                        </button>
+                        <!-- END switch_follow_member -->
+                      <a href="{U_PROFILE}" class="view-full-profile">Modifier le profil</a>
+                      &nbsp;
+                      
+                      	<!-- Bouton d'administration du membre --> 
+                        <!-- BEGIN switch_auth_user -->
+                        {ADMINISTRATE_USER}
+                        <!-- END switch_auth_user -->
+                    
+                    </div>
                 <!-- Statut non cliquable : intégré à la rangée des actions du profil. -->
                 <!-- BEGIN switch_show_status -->
                 <div class="wombat-profile-status" aria-disabled="true">{USER_ONLINE}</div>
@@ -104,24 +123,7 @@
         </div>
     </div>
 
-    <!-- Liens de modération -->
-    <div class="profile_admin">
-    
-        <!-- Bouton "suivre le membre" -->
-        <!-- BEGIN switch_follow_member -->
-        <button onclick="doFollowAction(this);" data-id="{CUR_USER_ID}" class="followBtn {C_CLASS} ion-android-notifications{C_ICLASS}">
-            {CUR_FOLLOW_TEXT}
-        </button>
-        <!-- END switch_follow_member -->
-      <a href="{U_PROFILE}" class="view-full-profile">Modifier le profil</a>
-      &nbsp;
-      
-      	<!-- Bouton d'administration du membre --> 
-        <!-- BEGIN switch_auth_user -->
-        {ADMINISTRATE_USER}
-        <!-- END switch_auth_user -->
-    
-    </div>
+
 
 
 </div>
