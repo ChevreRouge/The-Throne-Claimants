@@ -97,27 +97,56 @@ function getLoggedInUsername() {
 function hideEditIfNotOwn(scope) {
     var loggedIn = getLoggedInUsername();
     var profileNameEl = scope.querySelector('.profile-username') || scope.querySelector('.page-title');
-    var profileUsername = profileNameEl ? profileNameEl.textContent.replace(/\\s+/g, ' ').trim() : null;
+    var profileUsername = profileNameEl ? profileNameEl.textContent.replace(/\s+/g, ' ').trim() : null;
     var isOwnProfile = !!loggedIn && !!profileUsername &&
         loggedIn.localeCompare(profileUsername, undefined, { sensitivity: 'accent' }) === 0;
 
-    /* Le lien est masqué avec une règle inline prioritaire : le CSS du thème
-       définit un display sur les liens de .profile_admin et peut neutraliser
-       l'attribut HTML hidden. Seule la fiche du compte connecté le conserve. */
-    scope.querySelectorAll('.profile_admin a').forEach(function(link) {
-        var label = (link.textContent || '').replace(/\\s+/g, ' ').trim().toLocaleLowerCase();
-        if (label !== 'modifier le profil') return;
+    function setVisible(element, visible) {
+        if (!element) return;
+        element.hidden = !visible;
+        element.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        if (visible) element.style.removeProperty('display');
+        else element.style.setProperty('display', 'none', 'important');
+    }
 
-        if (isOwnProfile) {
-            link.style.removeProperty('display');
-            link.hidden = false;
-            link.setAttribute('aria-hidden', 'false');
-        } else {
-            link.hidden = true;
-            link.style.setProperty('display', 'none', 'important');
-            link.setAttribute('aria-hidden', 'true');
-        }
+    /* Dans le bloc d'administration, seul « Modifier le profil » est utile,
+       et uniquement sur la fiche du compte connecté. Tous les autres contrôles
+       (notamment « Profil ») sont masqués. */
+    scope.querySelectorAll('.profile_admin').forEach(function(actions) {
+        actions.querySelectorAll('a, button, input').forEach(function(element) {
+            var label = (element.textContent || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+            setVisible(element, isOwnProfile && label === 'modifier le profil');
+        });
     });
+
+    /* Le MP reste accessible sur les profils des autres membres,
+       mais disparaît sur la fiche du compte connecté. */
+    var contact = scope.querySelector('.profile_contact');
+    if (contact) {
+        var mpLinks = Array.from(contact.querySelectorAll('a')).filter(function(link) {
+            if (link.closest('.profile_admin')) return false;
+            var href = link.getAttribute('href') || '';
+            var label = [
+                link.textContent,
+                link.getAttribute('title'),
+                link.getAttribute('aria-label'),
+                link.querySelector('img') && link.querySelector('img').getAttribute('alt'),
+                link.className
+            ].filter(Boolean).join(' ').toLocaleLowerCase();
+            return /privmsg|mode=post|folder=inbox/i.test(href) ||
+                /message\s*prive|private\s*message|\bmp\b/.test(label);
+        });
+        if (!mpLinks.length) {
+            var contactAnchors = Array.from(contact.querySelectorAll('a')).filter(function(link) {
+                return !link.closest('.profile_admin');
+            });
+            if (contactAnchors.length === 1) mpLinks = contactAnchors;
+        }
+        mpLinks.forEach(function(link) {
+            link.classList.add('wombat-mp-button');
+            setVisible(link, !isOwnProfile);
+        });
+    }
 }
 
 /* Déplace le champ « Image de Maison » dans le bandeau du profil Wombat.
