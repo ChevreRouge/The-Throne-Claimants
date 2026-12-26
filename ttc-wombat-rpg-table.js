@@ -180,6 +180,37 @@
     }
   }
 
+  function getMemberId(aside, root) {
+    const direct = [
+      aside && aside.dataset && aside.dataset.ttcProfileId,
+      root && root.dataset && root.dataset.ttcProfileId
+    ].find(value => /^\\d+$/.test(String(value || "")));
+    if (direct) return String(direct);
+
+    const candidates = [];
+    [root, aside].filter(Boolean).forEach(scope => {
+      scope.querySelectorAll("a[href], form[action]").forEach(element => {
+        candidates.push(element.getAttribute("href") || element.getAttribute("action") || "");
+      });
+    });
+
+    for (const candidate of candidates) {
+      try {
+        const url = new URL(candidate, window.location.href);
+        const pathMatch = url.pathname.match(/\\/u(\\d+)(?:\\/|$)/i);
+        if (pathMatch) return pathMatch[1];
+
+        for (const key of ["u", "userid", "user_id", "member_id"]) {
+          const value = url.searchParams.get(key);
+          if (value && /^\\d+$/.test(value)) return value;
+        }
+      } catch (error) {
+        /* Un lien atypique n'empêche pas d'examiner les suivants. */
+      }
+    }
+    return "";
+  }
+
   window.initWombatRpgTable = function (aside) {
     const root = aside && aside.querySelector("#wombat");
     if (!root) return;
@@ -189,7 +220,11 @@
     prepareTable(table);
 
     const inventory = root.querySelector(".wombat-rpg-inventory-content");
-    const memberId = aside.dataset.ttcProfileId || root.dataset.ttcProfileId || "";
+    const memberId = getMemberId(aside, root);
+    if (!memberId) {
+      console.warn("[TTC Wombat RPG] Identifiant du membre introuvable dans le contenu du profil.");
+    }
+
     readSheet(memberId).then(data => {
       if (!table.isConnected) return;
       const bodyRows = Array.from(table.querySelectorAll("tbody tr"));
