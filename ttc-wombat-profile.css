@@ -947,3 +947,25 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-character-subtitle 
   cursor: default !important;
   text-decoration: none !important;
 }
+
+
+/* TTC STATUS COLORS — selectors independent of the modal wrapper */
+body .wombat-profile-status[data-status="online"] {
+  background: #347b42 !important;
+  background-color: #347b42 !important;
+  border: 1px solid #286536 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+body .wombat-profile-status[data-status="offline"] {
+  background: #a63b3b !important;
+  background-color: #a63b3b !important;
+  border: 1px solid #862b2b !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+body .wombat-profile-status {
+  pointer-events: none !important;
+  cursor: default !important;
+  text-decoration: none !important;
+}
