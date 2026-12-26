@@ -1061,3 +1061,58 @@ body .wombat-profile-status {
     grid-column: 1 !important;
   }
 }
+
+/* PROFIL WOMBAT — corrections demandées : sous-titre, actions, scroll unique. */
+.wombat-aside #wombat > .page-title {
+  display:flex !important; flex-direction:column !important;
+  align-items:center !important; justify-content:center !important;
+  gap:2px !important; padding-block:14px !important;
+}
+.wombat-aside #wombat > .page-title .profile-username {display:block !important;order:1 !important;}
+.wombat-aside #wombat > .page-title .wombat-character-subtitle {
+  display:block !important;order:2 !important;margin:0 !important;padding:0 !important;
+  border:0 !important;border-radius:0 !important;background:transparent !important;
+  box-shadow:none !important;color:inherit !important;font-size:13px !important;
+  font-weight:600 !important;line-height:1.25 !important;text-align:center !important;
+}
+.wombat-aside #wombat > .page-title .profile-house-badge {
+  position:absolute !important;right:22px !important;top:50% !important;
+  transform:translateY(-50%) !important;
+}
+.wombat-aside #wombat form.profile_contact {
+  display:flex !important;justify-content:flex-end !important;align-items:center !important;
+  width:100% !important;margin:0 !important;gap:8px !important;
+}
+.wombat-aside #wombat form.profile_contact > .profile_admin {
+  order:1 !important;flex:0 0 auto !important;margin:0 0 0 auto !important;
+  justify-content:flex-end !important;
+}
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin),
+.wombat-aside #wombat form.profile_contact > .wombat-profile-status {
+  order:2 !important;flex:0 0 auto !important;
+}
+.wombat-aside,.wombat-aside.open {
+  overflow:hidden !important;overscroll-behavior:none !important;
+}
+.wombat-aside #wombat,.wombat-aside #wombat .user_profile,
+.wombat-aside #wombat .profile_infos {
+  max-height:100% !important;min-height:0 !important;overflow:hidden !important;
+}
+.wombat-aside #wombat .wombat-profile-content,
+.wombat-aside #wombat .wombat-profile-tabs {
+  min-height:0 !important;overflow:hidden !important;
+}
+.wombat-aside #wombat .wombat-profile-tabs-content {
+  height:auto !important;min-height:0 !important;
+  max-height:min(410px,calc(100dvh - 270px)) !important;
+  overflow-x:hidden !important;overflow-y:auto !important;
+  overscroll-behavior:contain !important;scrollbar-width:thin !important;
+}
+@media (max-width:640px) {
+  .wombat-aside #wombat .wombat-profile-tabs-content {
+    max-height:calc(100dvh - 300px) !important;
+  }
+}
+body:has(.wombat-aside.open) .sidebar_bottom {
+  visibility:hidden !important;opacity:0 !important;pointer-events:none !important;
+}
