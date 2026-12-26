@@ -182,19 +182,19 @@
 
   function normalize(value) {
     return String(value || "")
-      .replace(/\\u00a0/g, " ")
+      .replace(/\u00a0/g, " ")
       .normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLocaleLowerCase("fr")
-      .replace(/\\s+/g, " ")
-      .replace(/\\s*[:：]\\s*$/, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s*[:：]\s*$/, "")
       .trim();
   }
 
   function findHouseField(root) {
     return Array.from(root.querySelectorAll(".profile_field")).find(function (field) {
       var label = field.querySelector("label");
-      return label && normalize(label.textContent).replace(/\\s*\\*$/, "") === "image de maison";
+      return label && normalize(label.textContent).replace(/\s*\*$/, "") === "image de maison";
     }) || null;
   }
 
@@ -213,7 +213,7 @@
 
     if (!src) {
       var text = (content.textContent || "").trim();
-      var match = text.match(/https?:\\/\\/[^\\s"'<>]+/i);
+      var match = text.match(/https?:\/\/[^\s"'<>]+/i);
       if (match) src = match[0].replace(/[),.;]+$/, "");
     }
     if (!src) return;
