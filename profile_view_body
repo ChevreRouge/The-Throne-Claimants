@@ -5,8 +5,11 @@
 <div class="container" id="wombat">
 
     <!-- Username -->
-    <h1 class="page-title"><span class="profile-username">{USERNAME}</span><span class="profile-house-badge" aria-label="Image de Maison"></span></h1>
-    <div class="wombat-character-subtitle">{POSTER_RANK}</div>
+    <h1 class="page-title">
+        <span class="profile-username">{USERNAME}</span>
+        <span class="wombat-character-subtitle">{POSTER_RANK}</span>
+        <span class="profile-house-badge" aria-label="Image de Maison"></span>
+    </h1>
 
     <!-- Profile contents -->
     <div class="user_profile">
