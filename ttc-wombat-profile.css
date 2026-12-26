@@ -1722,3 +1722,54 @@ body:has(.wombat-aside.open) .sidebar_bottom {
     margin-right: 0 !important;
   }
 }
+
+
+/* FIX ZONE DE SURVOL — boutons MP et Modifier le profil.
+   Pas de déplacement au hover : le bouton ne doit pas sortir de la zone
+   située sous le pointeur pendant l'animation (effet de clignotement). */
+.wombat-aside #wombat form.profile_contact > .profile_admin a.view-full-profile,
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) a {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  isolation: isolate;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  transform: none !important;
+  transition:
+    background-color .18s ease,
+    background-image .18s ease,
+    filter .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease,
+    color .18s ease,
+    -webkit-text-fill-color .18s ease !important;
+}
+
+.wombat-aside #wombat form.profile_contact > .profile_admin a.view-full-profile::before,
+.wombat-aside #wombat form.profile_contact > .profile_admin a.view-full-profile::after,
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) a::before,
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) a::after {
+  pointer-events: none !important;
+}
+
+.wombat-aside #wombat form.profile_contact > .profile_admin a.view-full-profile:hover,
+.wombat-aside #wombat form.profile_contact > .profile_admin a.view-full-profile:focus-visible,
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) a:hover,
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) a:focus-visible {
+  transform: none !important;
+  filter: brightness(1.09) !important;
+  border-color: #D8B563 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    0 0 0 1px rgba(216,181,99,.24),
+    0 3px 8px rgba(0,0,0,.22) !important;
+}
+
+.wombat-aside #wombat form.profile_contact > .profile_admin a.view-full-profile:active,
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) a:active {
+  transform: none !important;
+  filter: brightness(.96) !important;
+}
