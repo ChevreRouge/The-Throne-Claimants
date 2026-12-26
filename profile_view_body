@@ -44,7 +44,7 @@
                       status.className
                     ].filter(Boolean).join(" ").toLocaleLowerCase("fr");
 
-                    var nextStatus = /hors[\\s_-]*ligne|offline|\\baway\\b/.test(value) ? "offline" : "online";
+                    var nextStatus = /hors[\s_-]*ligne|offline|\baway\b/.test(value) ? "offline" : "online";
                     if (status.getAttribute("data-status") !== nextStatus) {
                       status.setAttribute("data-status", nextStatus);
                     }
