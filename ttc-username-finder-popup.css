@@ -164,6 +164,15 @@ html:not([data-color-scheme="dark"]) #simple-wrap .close-window {
 /* Thème sombre : panneau lie-de-vin, saisie anthracite et boutons grenat. */
 html[data-color-scheme="dark"] #simple-wrap {
   color: #E8DCCB !important;
+}
+
+/* Le conseil de recherche Forumactif est affiché en italique : blanc en thème sombre. */
+html[data-color-scheme="dark"] #simple-wrap em,
+html[data-color-scheme="dark"] #simple-wrap i {
+  color: #FFFFFF !important;
+}
+
+html[data-color-scheme="dark"] #simple-wrap {
   background: linear-gradient(145deg, #292024 0%, #1B1519 100%) !important;
   border: 1px solid #9A7045 !important;
   box-shadow:
