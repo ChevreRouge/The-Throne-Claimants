@@ -283,12 +283,70 @@ document.addEventListener('DOMContentLoaded', function() {
     hideEditIfNotOwn(document);
 });
 
+
+/* Onglets du profil Wombat : même répartition IG / IRL / RPG que dans les sujets. */
+function initWombatProfileTabs(aside) {
+    var root = aside && aside.querySelector('#wombat');
+    if (!root || root.dataset.profileTabsReady === '1') return;
+
+    var tabs = root.querySelector('.wombat-profile-tabs');
+    var source = root.querySelector('.wombat-profile-field-source');
+    if (!tabs || !source) return;
+
+    var fields = Array.from(source.querySelectorAll(':scope > .profile_field'));
+    var counts = [10, 8, 5];
+    var names = ['ig', 'irl', 'rpg'];
+    var index = 0;
+
+    names.forEach(function(name, tabIndex) {
+        var panel = tabs.querySelector('#wombat-profile-content-' + name + ' .wombat-profile-field-list');
+        if (!panel) return;
+        for (var i = 0; i < counts[tabIndex] && index < fields.length; i++, index++) {
+            panel.appendChild(fields[index]);
+        }
+    });
+
+    /* Les éventuels champs supplémentaires restent accessibles dans l'onglet RPG. */
+    var rpgList = tabs.querySelector('#wombat-profile-content-rpg .wombat-profile-field-list');
+    while (index < fields.length && rpgList) rpgList.appendChild(fields[index++]);
+
+    /* Le champ Inventaire de la feuille RPG devient le grand espace dédié,
+       comme dans l'onglet RPG du profil affiché dans les sujets. */
+    var inventory = tabs.querySelector('.wombat-rpg-inventory-content');
+    var table = tabs.querySelector('.wombat-rpg-stats');
+    if (table && inventory) {
+        var inventoryRow = Array.from(table.querySelectorAll('tbody tr')).find(function(row) {
+            var heading = row.querySelector('th, td');
+            return heading && heading.textContent
+                .normalize('NFD')
+                .replace(/[\\u0300-\\u036f]/g, '')
+                .toLocaleLowerCase('fr')
+                .replace(/[^a-z0-9]+/g, ' ')
+                .trim() === 'inventaire';
+        });
+        if (inventoryRow) {
+            var valueCell = inventoryRow.querySelector('td:last-child');
+            if (valueCell) {
+                inventory.replaceChildren.apply(inventory, Array.from(valueCell.childNodes));
+                inventoryRow.remove();
+            }
+        }
+        if (!inventory.textContent.trim() && !inventory.children.length) {
+            inventory.textContent = 'Inventaire non renseigné.';
+        }
+        if (!table.querySelector('tbody tr')) table.hidden = true;
+    }
+
+    root.dataset.profileTabsReady = '1';
+}
+
 new Wombat({
     excludes: ['.view-full-profile'],
     afterLoad: function(aside, overlay) {
         hideEditIfNotOwn(aside);
         initProfileHouseImage(aside);
         relocateProfileActions(aside);
+        initWombatProfileTabs(aside);
         try { customContactField_inProfile(contactFields_list, contactFields_selectorInProfile); }
         catch { console.log("⚠️ Erreur profils Wombat : Il manque le script de personnalisation des champs de contact")};
     }
