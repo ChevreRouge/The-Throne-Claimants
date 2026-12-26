@@ -1612,3 +1612,26 @@ body:has(.wombat-aside.open) .sidebar_bottom {
 @media (prefers-reduced-motion: reduce) {
   .wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-fill { transition: none; }
 }
+
+
+/* Palette claire du tableau RPG, alignée sur la version des profils de sujet. */
+:root[data-color-scheme="light"] .wombat-aside #wombat .ttc-rpg-title {
+  border-bottom-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] .wombat-aside #wombat table.wombat-rpg-stats {
+  border-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] .wombat-aside #wombat table.wombat-rpg-stats th,
+:root[data-color-scheme="light"] .wombat-aside #wombat table.wombat-rpg-stats td {
+  border-right-color: rgba(168,121,69,.72) !important;
+  border-bottom-color: rgba(168,121,69,.72) !important;
+}
+:root[data-color-scheme="light"] .wombat-aside #wombat table.wombat-rpg-stats .ttc-rpg-xp-track {
+  border-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] .wombat-aside #wombat .wombat-rpg-inventory {
+  border-color: #A87945 !important;
+}
+:root[data-color-scheme="light"] .wombat-aside #wombat .wombat-rpg-inventory-title {
+  border-bottom-color: #A87945 !important;
+}
