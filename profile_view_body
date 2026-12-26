@@ -6,6 +6,7 @@
 
     <!-- Username -->
     <h1 class="page-title"><span class="profile-username">{USERNAME}</span><span class="profile-house-badge" aria-label="Image de Maison"></span></h1>
+    <div class="wombat-profile-subtitle">{POSTER_RANK}</div>
 
     <!-- Profile contents -->
     <div class="user_profile">
@@ -22,31 +23,11 @@
                 <!-- BEGIN contact_field -->
                 <div id="field_id{contact_field.ID}">{contact_field.CONTENT}</div>
                 <!-- END contact_field -->
+                <!-- Status : badge esthétique, non cliquable. -->
+                <!-- BEGIN switch_show_status -->
+                <span class="wombat-status-indicator">{USER_ONLINE}</span>
+                <!-- END switch_show_status -->
             </form>
-
-            <!-- Rank-->
-            <strong>{POSTER_RANK}</strong><br />
-
-            <!-- Status: online -->
-            <!-- BEGIN switch_show_status -->
-            {USER_ONLINE}
-            <!-- END switch_show_status -->
-
-
-            <br/>
-            <!-- Informations générales conservées au-dessus des onglets. -->
-            <div class="profile-meta">
-                <div class="profile_field">
-                    <label>{L_LAST_VISITED} :</label>
-                    <field>{LAST_VISIT_TIME}</field>
-                </div>
-                <!-- BEGIN switch_dhow_mp -->
-                <div class="profile_field">
-                    <label>{L_PRIVATE_MSG} :</label>
-                    <field>{PRIVATE_MSG}</field>
-                </div>
-                <!-- END switch_dhow_mp -->
-            </div>
 
         </div>
     </div>
@@ -86,6 +67,12 @@
                 </section>
                 <section class="wombat-profile-tab-panel" id="wombat-profile-content-irl">
                     <div class="wombat-profile-field-list"></div>
+                    <div class="wombat-profile-meta-irl">
+                        <div class="profile_field wombat-last-visit">
+                            <label>{L_LAST_VISITED} :</label>
+                            <field>{LAST_VISIT_TIME}</field>
+                        </div>
+                    </div>
                 </section>
                 <section class="wombat-profile-tab-panel" id="wombat-profile-content-rpg">
                     <div class="wombat-profile-field-list"></div>
