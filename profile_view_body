@@ -50,6 +50,13 @@
                     if (status.getAttribute("data-status") !== nextStatus) {
                       status.setAttribute("data-status", nextStatus);
                     }
+
+                    /* Couleur appliquée directement au badge pour contourner
+                       les règles de fond neutralisées par la feuille du forum. */
+                    var badgeColor = nextStatus === "offline" ? "#a63b3b" : "#347b42";
+                    var badgeBorder = nextStatus === "offline" ? "#862b2b" : "#286536";
+                    status.style.setProperty("background-color", badgeColor, "important");
+                    status.style.setProperty("border-color", badgeBorder, "important");
                   }
 
                   detectStatus();
