@@ -103,7 +103,10 @@ function hideEditIfNotOwn(scope) {
     /* Le marqueur n'existe que dans le bloc Forumactif réservé aux utilisateurs autorisés. */
     var hasEditPermission = !!scope.querySelector('.wombat-can-edit-profile');
 
-    scope.querySelectorAll('.view-full-profile').forEach(function(link) {
+    scope.querySelectorAll('.profile_admin a').forEach(function(link) {
+        var label = (link.textContent || '').replace(/\\s+/g, ' ').trim().toLocaleLowerCase();
+        if (label !== 'modifier le profil') return;
+
         link.hidden = !(isOwnProfile || hasEditPermission);
         link.setAttribute('aria-hidden', link.hidden ? 'true' : 'false');
     });
