@@ -885,6 +885,7 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-character-subtitle 
   border: 1px solid rgba(0,0,0,.2);
   border-radius: 5px;
   color: #fff !important;
+  background-color: #347b42 !important; /* fallback visible : état en ligne */
   font: 700 11px/1.15 var(--font, "Crimson Text"), serif;
   letter-spacing: .04em;
   text-align: center;
