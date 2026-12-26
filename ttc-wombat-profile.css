@@ -1386,3 +1386,27 @@ body:has(.wombat-aside.open) .sidebar_bottom {
     overflow: visible !important;
   }
 }
+
+
+/* FINITION — dégager le bas de la fenêtre sans rogner les commandes.
+   Les onglets gardent leur hauteur utile (364px) et leur scrollbar unique ;
+   14px de respiration sont ajoutés sous la grille, dans le cadre modal. */
+@media (min-width: 641px) {
+  .wombat-aside #wombat .user_profile {
+    box-sizing: border-box !important;
+    height: 378px !important;
+    min-height: 378px !important;
+    max-height: 378px !important;
+    padding-bottom: 14px !important;
+    grid-template-rows: 320px 36px !important;
+    row-gap: 8px !important;
+  }
+
+  .wombat-aside #wombat .profile_infos {
+    height: 364px !important;
+    min-height: 364px !important;
+    max-height: 364px !important;
+    grid-row: 1 / 3 !important;
+    align-self: start !important;
+  }
+}
