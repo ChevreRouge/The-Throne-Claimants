@@ -1676,8 +1676,8 @@ body:has(.wombat-aside.open) .sidebar_bottom {
     width: auto !important;
     min-width: max-content !important;
     max-width: none !important;
-    padding: revert !important;
-    font-size: revert !important;
+    padding: 5px 10px !important;
+    font: 600 12px/1.15 var(--font, "Crimson Text"), serif !important;
     letter-spacing: normal !important;
     white-space: nowrap !important;
   }
@@ -1686,8 +1686,8 @@ body:has(.wombat-aside.open) .sidebar_bottom {
     flex: 0 0 auto !important;
     width: auto !important;
     min-width: max-content !important;
-    padding: revert !important;
-    font-size: revert !important;
+    padding: 5px 10px !important;
+    font: 600 12px/1.15 var(--font, "Crimson Text"), serif !important;
   }
 }
 
