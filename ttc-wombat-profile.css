@@ -1116,3 +1116,142 @@ body .wombat-profile-status {
 body:has(.wombat-aside.open) .sidebar_bottom {
   visibility:hidden !important;opacity:0 !important;pointer-events:none !important;
 }
+
+/* =========================================================
+   PROFIL WOMBAT — disposition finale selon la nouvelle capture
+   Avatar + commandes à gauche ; onglets pleine hauteur à droite.
+   ========================================================= */
+.wombat-aside #wombat .user_profile {
+  display: grid !important;
+  grid-template-columns: 200px minmax(0, 1fr) !important;
+  grid-template-rows: 320px auto !important;
+  align-items: stretch !important;
+  column-gap: 18px !important;
+  row-gap: 8px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+.wombat-aside #wombat .profile_avatar {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: start !important;
+}
+.wombat-aside #wombat form.profile_contact {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  display: flex !important;
+  width: 200px !important;
+  max-width: 200px !important;
+  min-width: 200px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  align-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+}
+.wombat-aside #wombat form.profile_contact > .profile_admin,
+.wombat-aside #wombat form.profile_contact > div,
+.wombat-aside #wombat form.profile_contact > .wombat-profile-status {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+.wombat-aside #wombat form.profile_contact > .profile_admin {
+  order: 1 !important;
+}
+.wombat-aside #wombat form.profile_contact > div:not(.profile_admin) {
+  order: 2 !important;
+}
+.wombat-aside #wombat form.profile_contact > .wombat-profile-status {
+  order: 3 !important;
+}
+.wombat-aside #wombat .profile_infos {
+  grid-column: 2 !important;
+  grid-row: 1 / 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.wombat-aside #wombat .wombat-profile-content {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.wombat-aside #wombat .wombat-profile-tabs {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.wombat-aside #wombat .wombat-profile-tabs-buttons {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+}
+.wombat-aside #wombat .wombat-profile-tabs-content {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: thin !important;
+}
+.wombat-aside,
+.wombat-aside.open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+.wombat-aside #wombat {
+  max-height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+@media (max-width: 640px) {
+  .wombat-aside #wombat .user_profile {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    row-gap: 12px !important;
+  }
+  .wombat-aside #wombat .profile_avatar {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+  }
+  .wombat-aside #wombat form.profile_contact {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: center !important;
+  }
+  .wombat-aside #wombat .profile_infos {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    height: min(52vh, 420px) !important;
+  }
+  .wombat-aside #wombat .wombat-profile-content,
+  .wombat-aside #wombat .wombat-profile-tabs {
+    height: 100% !important;
+  }
+}
