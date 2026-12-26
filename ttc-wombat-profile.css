@@ -1908,3 +1908,17 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list 
   color: #8FD5FF !important;
   -webkit-text-fill-color: #8FD5FF !important;
 }
+
+
+/* Libellés des champs du profil : noir en thème clair, blanc en thème sombre. */
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .profile-meta .profile_field > label,
+:root:not([data-color-scheme="dark"]) .wombat-aside #wombat .wombat-profile-field-list .profile_field > label {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+
+html[data-color-scheme="dark"] .wombat-aside #wombat .profile-meta .profile_field > label,
+html[data-color-scheme="dark"] .wombat-aside #wombat .wombat-profile-field-list .profile_field > label {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
