@@ -26,6 +26,21 @@
                 <!-- Statut non cliquable : intégré à la rangée des actions du profil. -->
                 <!-- BEGIN switch_show_status -->
                 <div class="wombat-profile-status">{USER_ONLINE}</div>
+                <script>
+                (function () {
+                  var status = document.querySelector("#wombat .wombat-profile-status");
+                  if (!status) return;
+                  var img = status.querySelector("img");
+                  var value = [
+                    status.textContent,
+                    status.getAttribute("title"),
+                    status.getAttribute("aria-label"),
+                    img && img.getAttribute("alt"),
+                    img && img.getAttribute("title")
+                  ].filter(Boolean).join(" ").toLocaleLowerCase("fr");
+                  status.setAttribute("data-status", /hors\s*ligne|offline/.test(value) ? "offline" : "online");
+                })();
+                </script>
                 <!-- END switch_show_status -->
             </form>
 
