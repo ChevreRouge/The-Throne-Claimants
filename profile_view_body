@@ -131,8 +131,7 @@
       
       	<!-- Bouton d'administration du membre --> 
         <!-- BEGIN switch_auth_user -->
-        <span class="wombat-can-edit-profile" hidden></span>
-        {ADMINISTRATE_USER}{BAN_USER}
+        {ADMINISTRATE_USER}
         <!-- END switch_auth_user -->
     
     </div>
