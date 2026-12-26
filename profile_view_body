@@ -34,62 +34,87 @@
 
 
             <br/>
-            <!-- PROFILE FIELDS -->
-            <div class="profile_content">
-
-                <!-- "Last visited" field -->
+            <!-- Informations générales conservées au-dessus des onglets. -->
+            <div class="profile-meta">
                 <div class="profile_field">
                     <label>{L_LAST_VISITED} :</label>
                     <field>{LAST_VISIT_TIME}</field>
                 </div>
-
-               <!-- "Private messages" field -->
                 <!-- BEGIN switch_dhow_mp -->
                 <div class="profile_field">
                     <label>{L_PRIVATE_MSG} :</label>
                     <field>{PRIVATE_MSG}</field>
                 </div>
                 <!-- END switch_dhow_mp -->
-
-                <!-- Other fields -->
-                <!-- BEGIN profile_field -->
-                <div class="profile_field" id="field_id{profile_field.ID}">
-                    <label>{profile_field.LABEL}</label>
-                    <field>{profile_field.CONTENT}
-
-                        <!-- "Message" field contents -->
-                        <!-- BEGIN profil_type_user_posts -->
-                        <a rel="nofollow" href="/st/{PUSERNAME}" id="opentopics">{L_SEARCH_USER_POSTS} :</a><!-- topics opened by -->
-
-                        <br />
-                        <a rel="nofollow" href="/sta/{PUSERNAME}" id="alltopics">{L_TOPICS}</a> <!-- all topics -->
-                      		&nbsp;-&nbsp;
-                        <a rel="nofollow" href="/spa/{PUSERNAME}" id="allposts">{L_POSTS}</a> <!-- all posts -->
-                        <!-- END profil_type_user_posts -->
-                    </field>
-                </div>
-                <!-- END profile_field -->
-
-              
-              	<!-- Character sheet -->
-                <!-- BEGIN switch_rpg -->
-                <!-- BEGIN rpg_fields -->
-                <div class="profile_field">
-                    <label>{switch_rpg.rpg_fields.F_NAME} :</label>
-                    <field>{switch_rpg.rpg_fields.F_VALUE_NEW}</field>
-                </div>
-                <!-- END rpg_fields -->
-
-                <fieldset class="submit-buttons">{U_ADMIN_RPG_NEW}</fieldset>
-                <!-- END switch_rpg -->
-
-
             </div>
-            <!-- End of profile fields -->
 
         </div>
+    </div>
 
+    <!-- Champs redistribués dans les onglets, selon le même ordre que le profil des sujets. -->
+    <div class="profile_content wombat-profile-content">
+        <div class="wombat-profile-field-source" hidden>
+            <!-- BEGIN profile_field -->
+            <div class="profile_field" id="field_id{profile_field.ID}">
+                <label>{profile_field.LABEL}</label>
+                <field>{profile_field.CONTENT}
+                    <!-- BEGIN profil_type_user_posts -->
+                    <a rel="nofollow" href="/st/{PUSERNAME}" id="opentopics">{L_SEARCH_USER_POSTS} :</a>
+                    <br />
+                    <a rel="nofollow" href="/sta/{PUSERNAME}" id="alltopics">{L_TOPICS}</a> &nbsp;-&nbsp;
+                    <a rel="nofollow" href="/spa/{PUSERNAME}" id="allposts">{L_POSTS}</a>
+                    <!-- END profil_type_user_posts -->
+                </field>
+            </div>
+            <!-- END profile_field -->
+        </div>
 
+        <div class="wombat-profile-tabs">
+            <input type="radio" name="wombat-profile-tabs" id="wombat-profile-tab-ig" checked>
+            <input type="radio" name="wombat-profile-tabs" id="wombat-profile-tab-irl">
+            <input type="radio" name="wombat-profile-tabs" id="wombat-profile-tab-rpg">
+
+            <div class="wombat-profile-tabs-buttons" role="tablist" aria-label="Catégories du profil">
+                <label for="wombat-profile-tab-ig" role="tab">IG</label>
+                <label for="wombat-profile-tab-irl" role="tab">IRL</label>
+                <label for="wombat-profile-tab-rpg" role="tab">RPG</label>
+            </div>
+
+            <div class="wombat-profile-tabs-content">
+                <section class="wombat-profile-tab-panel" id="wombat-profile-content-ig">
+                    <div class="wombat-profile-field-list"></div>
+                </section>
+                <section class="wombat-profile-tab-panel" id="wombat-profile-content-irl">
+                    <div class="wombat-profile-field-list"></div>
+                </section>
+                <section class="wombat-profile-tab-panel" id="wombat-profile-content-rpg">
+                    <div class="wombat-profile-field-list"></div>
+
+                    <!-- Feuille RPG au format tableau, sur toute la largeur disponible. -->
+                    <!-- BEGIN switch_rpg -->
+                    <table class="wombat-rpg-stats" aria-label="Feuille de personnage">
+                        <thead>
+                            <tr><th>Caractéristique</th><th>Valeur</th></tr>
+                        </thead>
+                        <tbody>
+                            <!-- BEGIN rpg_fields -->
+                            <tr>
+                                <th scope="row">{switch_rpg.rpg_fields.F_NAME}</th>
+                                <td>{switch_rpg.rpg_fields.F_VALUE_NEW}</td>
+                            </tr>
+                            <!-- END rpg_fields -->
+                        </tbody>
+                    </table>
+
+                    <section class="wombat-rpg-inventory" aria-label="Inventaire du personnage">
+                        <h3 class="wombat-rpg-inventory-title">Inventaire</h3>
+                        <div class="wombat-rpg-inventory-content">Inventaire non renseigné.</div>
+                    </section>
+                    <fieldset class="submit-buttons">{U_ADMIN_RPG_NEW}</fieldset>
+                    <!-- END switch_rpg -->
+                </section>
+            </div>
+        </div>
     </div>
 
     <!-- Liens de modération -->
