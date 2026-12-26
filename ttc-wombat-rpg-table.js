@@ -140,6 +140,33 @@
     return row;
   }
 
+  function flattenNestedStatsTable(table) {
+    if (!table || table.dataset.ttcWombatRpgFlattened === "1") return table;
+
+    /* Le profil Wombat entoure la véritable feuille Forumactif d'un tableau
+       à deux cellules : « Les Niveaux » à gauche et toute la feuille à droite.
+       On conserve l'en-tête Wombat, mais on remonte les lignes du tableau natif
+       directement dans son tbody pour retrouver les deux colonnes pleine largeur. */
+    const nested = table.querySelector("table#rpg-les-niveaux, table.ttc-topic-rpg-stats");
+    if (!nested || nested === table) {
+      table.dataset.ttcWombatRpgFlattened = "1";
+      return table;
+    }
+
+    const sourceBody = nested.tBodies && nested.tBodies[0];
+    const sourceRows = sourceBody
+      ? Array.from(sourceBody.rows)
+      : Array.from(nested.querySelectorAll("tr")).filter(row => !row.closest("thead"));
+
+    if (!sourceRows.length) return table;
+
+    let targetBody = table.tBodies && table.tBodies[0];
+    if (!targetBody) targetBody = table.createTBody();
+    targetBody.replaceChildren(...sourceRows.map(row => row.cloneNode(true)));
+    table.dataset.ttcWombatRpgFlattened = "1";
+    return table;
+  }
+
   function prepareTable(table) {
     if (table.dataset.ttcWombatRpgPrepared === "1") return;
     const head = table.querySelector("thead tr");
@@ -217,6 +244,7 @@
     const table = root.querySelector(".wombat-rpg-stats");
     if (!table || table.dataset.ttcWombatRpgStarted === "1") return;
     table.dataset.ttcWombatRpgStarted = "1";
+    flattenNestedStatsTable(table);
     prepareTable(table);
 
     const inventory = root.querySelector(".wombat-rpg-inventory-content");
