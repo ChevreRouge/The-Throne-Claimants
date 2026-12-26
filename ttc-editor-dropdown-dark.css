@@ -1,0 +1,53 @@
+/* TTC — Lisibilité des menus SCEditor dans tous les éditeurs.
+   Les fenêtres SCEditor sont souvent ajoutées directement sous <body>,
+   et non à l'intérieur de #postingbox ou de .quickreply. */
+
+html[data-color-scheme="dark"] body .sceditor-dropdown {
+  color: #FFFFFF !important;
+  background: linear-gradient(180deg, #260606 0%, #1A0000 100%) !important;
+  background-color: #1A0000 !important;
+  border: 1px solid #6B2020 !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,150,150,.08) !important;
+}
+
+/* Texte des choix : polices, tailles, couleurs et autres listes. */
+html[data-color-scheme="dark"] body .sceditor-dropdown,
+html[data-color-scheme="dark"] body .sceditor-dropdown *,
+html[data-color-scheme="dark"] body .sceditor-dropdown a,
+html[data-color-scheme="dark"] body .sceditor-dropdown label,
+html[data-color-scheme="dark"] body .sceditor-dropdown p,
+html[data-color-scheme="dark"] body .sceditor-dropdown span,
+html[data-color-scheme="dark"] body .sceditor-dropdown div {
+  color: #FFFFFF !important;
+}
+
+/* Les champs intégrés aux menus gardent un fond sombre et un texte clair. */
+html[data-color-scheme="dark"] body .sceditor-dropdown input,
+html[data-color-scheme="dark"] body .sceditor-dropdown select,
+html[data-color-scheme="dark"] body .sceditor-dropdown textarea,
+html[data-color-scheme="dark"] body .sceditor-dropdown option {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: #260606 !important;
+  background-color: #260606 !important;
+  border: 1px solid #6B2020 !important;
+}
+
+/* Contraste au survol et au clavier, sans modifier la palette du thème clair. */
+html[data-color-scheme="dark"] body .sceditor-dropdown a:hover,
+html[data-color-scheme="dark"] body .sceditor-dropdown a:focus,
+html[data-color-scheme="dark"] body .sceditor-dropdown a:active,
+html[data-color-scheme="dark"] body .sceditor-dropdown .hover {
+  color: #FFFFFF !important;
+  background: linear-gradient(180deg, #7B292D 0%, #5A171B 55%, #3A090C 100%) !important;
+  outline: 1px solid rgba(216,181,99,.42) !important;
+}
+
+/* Les libellés de polices conservent leur typographie d'aperçu,
+   mais ne peuvent plus hériter d'une couleur sombre illisible. */
+html[data-color-scheme="dark"] body .sceditor-dropdown .sceditor-font,
+html[data-color-scheme="dark"] body .sceditor-dropdown .sceditor-font *,
+html[data-color-scheme="dark"] body .sceditor-dropdown .sceditor-fontsize,
+html[data-color-scheme="dark"] body .sceditor-dropdown .sceditor-fontsize * {
+  color: #FFFFFF !important;
+}
