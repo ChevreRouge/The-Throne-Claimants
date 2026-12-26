@@ -24,6 +24,30 @@
                 <!-- END contact_field -->
             </form>
 
+            <!-- Rank-->
+            <strong>{POSTER_RANK}</strong><br />
+
+            <!-- Status: online -->
+            <!-- BEGIN switch_show_status -->
+            {USER_ONLINE}
+            <!-- END switch_show_status -->
+
+
+            <br/>
+            <!-- Informations générales conservées au-dessus des onglets. -->
+            <div class="profile-meta">
+                <div class="profile_field">
+                    <label>{L_LAST_VISITED} :</label>
+                    <field>{LAST_VISIT_TIME}</field>
+                </div>
+                <!-- BEGIN switch_dhow_mp -->
+                <div class="profile_field">
+                    <label>{L_PRIVATE_MSG} :</label>
+                    <field>{PRIVATE_MSG}</field>
+                </div>
+                <!-- END switch_dhow_mp -->
+            </div>
+
         </div>
     </div>
 
