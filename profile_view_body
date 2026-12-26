@@ -33,25 +33,23 @@
                   function updateStatus(status) {
                     if (!status || !status.classList.contains("wombat-profile-status")) return;
 
-                    var img = status.querySelector("img");
-                    var value = [
-                      status.textContent,
-                      status.getAttribute("title"),
-                      status.getAttribute("aria-label"),
-                      img && img.getAttribute("alt"),
-                      img && img.getAttribute("title"),
-                      img && img.getAttribute("src"),
-                      status.className
-                    ].filter(Boolean).join(" ").toLocaleLowerCase("fr");
+                    /* Deux règles simples : "Hors ligne" = rouge, sinon = vert. */
+                    var label = (status.textContent || "").trim().toLocaleLowerCase("fr");
+                    var isOffline = label.indexOf("hors ligne") !== -1;
 
-                    /* Synchronise aussi la couleur avec le statut que Wombat expose. */
-                    var nextStatus = /hors[\s_-]*ligne|offline|\baway\b/.test(value) ? "offline" : "online";
-                    if (status.getAttribute("data-status") !== nextStatus) {
-                      status.setAttribute("data-status", nextStatus);
+                    var badgeColor;
+                    var badgeBorder;
+
+                    if (isOffline) {
+                      badgeColor = "#a63b3b";
+                      badgeBorder = "#862b2b";
+                      status.setAttribute("data-status", "offline");
+                    } else {
+                      badgeColor = "#347b42";
+                      badgeBorder = "#286536";
+                      status.setAttribute("data-status", "online");
                     }
 
-                    var badgeColor = nextStatus === "offline" ? "#a63b3b" : "#347b42";
-                    var badgeBorder = nextStatus === "offline" ? "#862b2b" : "#286536";
                     var styles = {
                       "display": "inline-flex",
                       "align-items": "center",
