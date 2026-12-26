@@ -5,7 +5,7 @@
 <div class="container" id="wombat">
 
     <!-- Username -->
-    <h1 class="page-title">{USERNAME}</h1>
+    <h1 class="page-title">{USERNAME}<span class="profile-house-badge" aria-label="Image de Maison"></span></h1>
 
     <!-- Profile contents -->
     <div class="user_profile">
@@ -174,5 +174,91 @@
     });
     //]]>
 </script>
-            
+
+<script type="text/javascript">
+//<![CDATA[
+(function () {
+  "use strict";
+
+  function normalize(value) {
+    return String(value || "")
+      .replace(/\\u00a0/g, " ")
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .toLocaleLowerCase("fr")
+      .replace(/\\s+/g, " ")
+      .replace(/\\s*[:：]\\s*$/, "")
+      .trim();
+  }
+
+  function findHouseField(root) {
+    return Array.from(root.querySelectorAll(".profile_field")).find(function (field) {
+      var label = field.querySelector("label");
+      return label && normalize(label.textContent).replace(/\\s*\\*$/, "") === "image de maison";
+    }) || null;
+  }
+
+  function placeHouseImage(root) {
+    var badge = root.querySelector(".profile-house-badge");
+    if (!badge || badge.dataset.loaded === "1") return;
+
+    var field = findHouseField(root);
+    if (!field) return;
+
+    var content = field.querySelector("field") || field;
+    var sourceImage = content.querySelector("img");
+    var src = sourceImage
+      ? (sourceImage.currentSrc || sourceImage.getAttribute("src") || sourceImage.getAttribute("data-src") || "")
+      : "";
+
+    if (!src) {
+      var text = (content.textContent || "").trim();
+      var match = text.match(/https?:\\/\\/[^\\s"'<>]+/i);
+      if (match) src = match[0].replace(/[),.;]+$/, "");
+    }
+    if (!src) return;
+
+    var image = new Image();
+    image.alt = "Image de Maison";
+    image.onload = function () {
+      if (!badge.isConnected) return;
+      badge.replaceChildren(image);
+      badge.dataset.loaded = "1";
+      field.remove();
+    };
+    image.onerror = function () {
+      image.remove();
+    };
+    image.src = src;
+
+    if (image.complete && image.naturalWidth > 0) image.onload();
+  }
+
+  function init() {
+    var root = document.getElementById("wombat");
+    if (!root || root.dataset.houseBadgeObserver === "1") return;
+    root.dataset.houseBadgeObserver = "1";
+    placeHouseImage(root);
+
+    var content = root.querySelector(".profile_content");
+    if (content) {
+      new MutationObserver(function () {
+        placeHouseImage(root);
+      }).observe(content, { childList: true, subtree: true, characterData: true });
+    }
+
+    /* Le profil peut être déplacé/chargé dans la fenêtre Wombat après son rendu. */
+    new MutationObserver(function () {
+      placeHouseImage(root);
+    }).observe(root, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+//]]>
+</script>
             
