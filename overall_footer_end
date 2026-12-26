@@ -459,26 +459,6 @@ function initWombatProfileTabs(aside) {
     root.dataset.profileTabsReady = '1';
 }
 
-/* Wombat intercepte les liens /uNNN : mémoriser le membre ciblé avant son gestionnaire. */
-document.addEventListener('click', function(event) {
-    var anchor = null;
-    if (typeof event.composedPath === 'function') {
-        anchor = event.composedPath().find(function(node) {
-            return node && node.tagName === 'A' && node.getAttribute('href');
-        }) || null;
-    }
-    if (!anchor && event.target && event.target.closest) {
-        anchor = event.target.closest('a[href]');
-    }
-    if (!anchor) return;
-    try {
-        var url = new URL(anchor.getAttribute('href'), window.location.href);
-        if (url.origin !== window.location.origin) return;
-        var match = url.pathname.match(/^\/u\/?(\d+)/i);
-        if (match) window.__ttcWombatTargetProfileId = match[1];
-    } catch (error) {}
-}, true);
-
 new Wombat({
     excludes: [],
     afterLoad: function(aside, overlay) {
@@ -487,8 +467,6 @@ new Wombat({
         initProfileHouseImage(aside);
         relocateProfileActions(aside);
         initWombatProfileTabs(aside);
-        if (window.__ttcWombatTargetProfileId) aside.dataset.ttcProfileId = window.__ttcWombatTargetProfileId;
-        if (window.initWombatRpgTable) window.initWombatRpgTable(aside);
         try { customContactField_inProfile(contactFields_list, contactFields_selectorInProfile); }
         catch { console.log("⚠️ Erreur profils Wombat : Il manque le script de personnalisation des champs de contact")};
     }
