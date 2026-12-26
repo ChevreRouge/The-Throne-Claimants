@@ -90,34 +90,58 @@
 /* THE THRONE CLAIMANTS — Ajustements du profil dans la fenêtre Wombat.
    Ciblage exclusif au panneau déplacé par Wombat : le profil normal reste intact. */
 
-/* Avatar : rester dans la colonne de gauche sans déborder sur les informations.
-   L'image entière est conservée (pas de rognage ni de déformation). */
+/* Avatar Wombat : cadre exact 200 x 320 px.
+   L'image entière est affichée, centrée, sans rognage ni déformation. */
 .wombat-aside #wombat .user_profile {
-  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: 200px minmax(0, 1fr) !important;
+  align-items: start !important;
+  column-gap: 18px;
 }
 
 .wombat-aside #wombat .profile_avatar {
-  width: 100%;
-  max-width: 200px;
-  min-width: 0;
-  overflow: hidden;
-  align-self: start;
+  display: flex !important;
+  flex: 0 0 200px !important;
+  width: 200px !important;
+  min-width: 200px !important;
+  max-width: 200px !important;
+  height: 320px !important;
+  min-height: 320px !important;
+  max-height: 320px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: start !important;
+  overflow: visible !important;
 }
 
 .wombat-aside #wombat .profile_avatar > a {
-  display: block;
-  max-width: 100%;
+  display: flex !important;
+  width: 200px !important;
+  height: 320px !important;
+  max-width: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
 }
 
 .wombat-aside #wombat .profile_avatar img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  max-height: 265px;
-  height: auto;
-  object-fit: contain;
-  object-position: top left;
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 200px !important;
+  height: 320px !important;
+  min-width: 200px !important;
+  min-height: 320px !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  object-fit: contain !important;
+  object-position: center center !important;
 }
 
 /* Icônes de contact : conserver leur taille, les espacer et autoriser
