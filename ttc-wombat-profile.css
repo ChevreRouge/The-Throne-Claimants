@@ -442,3 +442,317 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .profile_contact > .profile
 .wombat-aside #wombat form.profile_contact > div:not(.profile_admin) {
   order: 2 !important;
 }
+
+
+/* =========================================================
+   PROFIL WOMBAT — Onglets IG / IRL / RPG
+   Présentation élargie inspirée des onglets du profil dans les sujets.
+   ========================================================= */
+
+.wombat-aside #wombat .user_profile {
+  margin-bottom: 14px !important;
+}
+
+.wombat-aside #wombat .profile-meta {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.wombat-aside #wombat .profile-meta .profile_field {
+  display: grid;
+  grid-template-columns: minmax(115px, 30%) minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 !important;
+  padding: 3px 0;
+  color: var(--textColor);
+}
+
+.wombat-aside #wombat .profile-meta .profile_field > label {
+  color: var(--accent3);
+  font-weight: 700;
+}
+
+.wombat-aside #wombat .wombat-profile-content {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 14px 0 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.wombat-aside #wombat .wombat-profile-field-source {
+  display: none !important;
+}
+
+.wombat-aside #wombat .wombat-profile-tabs {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.wombat-aside #wombat .wombat-profile-tabs > input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.wombat-aside #wombat .wombat-profile-tabs-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--accent3) 65%, transparent);
+  border-bottom: 0;
+  background: var(--bg1);
+  box-sizing: border-box;
+}
+
+.wombat-aside #wombat .wombat-profile-tabs-buttons label {
+  display: inline-flex;
+  flex: 1 1 110px;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, #D8B563 48%, var(--accent2));
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent2) 68%, #fff 32%) 0%,
+    color-mix(in srgb, var(--accent2) 88%, #fff 12%) 16%,
+    var(--accent2) 48%,
+    color-mix(in srgb, var(--accent2) 76%, #000 24%) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -2px 0 rgba(0,0,0,.2);
+  color: #D8B563;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter .18s ease, color .18s ease, transform .18s ease;
+}
+
+.wombat-aside #wombat .wombat-profile-tabs-buttons label:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.wombat-aside #wombat #wombat-profile-tab-ig:checked ~ .wombat-profile-tabs-buttons label[for="wombat-profile-tab-ig"],
+.wombat-aside #wombat #wombat-profile-tab-irl:checked ~ .wombat-profile-tabs-buttons label[for="wombat-profile-tab-irl"],
+.wombat-aside #wombat #wombat-profile-tab-rpg:checked ~ .wombat-profile-tabs-buttons label[for="wombat-profile-tab-rpg"] {
+  border-color: var(--accent3);
+  color: #fff;
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.36), 0 0 0 1px color-mix(in srgb, var(--accent3) 35%, transparent);
+}
+
+.wombat-aside #wombat .wombat-profile-tabs-content {
+  width: 100%;
+  min-width: 0;
+  max-height: 410px;
+  min-height: 220px;
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, var(--accent3) 65%, transparent);
+  background: var(--bg1);
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent3) var(--bg1);
+}
+
+.wombat-aside #wombat .wombat-profile-tab-panel {
+  display: none;
+  min-width: 0;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+.wombat-aside #wombat #wombat-profile-tab-ig:checked ~ .wombat-profile-tabs-content #wombat-profile-content-ig,
+.wombat-aside #wombat #wombat-profile-tab-irl:checked ~ .wombat-profile-tabs-content #wombat-profile-content-irl,
+.wombat-aside #wombat #wombat-profile-tab-rpg:checked ~ .wombat-profile-tabs-content #wombat-profile-content-rpg {
+  display: block;
+}
+
+.wombat-aside #wombat .wombat-profile-field-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.wombat-aside #wombat .wombat-profile-field-list .profile_field {
+  display: grid;
+  grid-template-columns: minmax(150px, 28%) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 9px 7px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent3) 35%, transparent);
+  color: var(--textColor);
+  box-sizing: border-box;
+}
+
+.wombat-aside #wombat .wombat-profile-field-list .profile_field:last-child {
+  border-bottom: 0;
+}
+
+.wombat-aside #wombat .wombat-profile-field-list .profile_field > label {
+  color: var(--accent3);
+  font-weight: 700;
+}
+
+.wombat-aside #wombat .wombat-profile-field-list .profile_field > field {
+  display: block;
+  min-width: 0;
+  color: var(--textColor);
+  overflow-wrap: anywhere;
+}
+
+.wombat-aside #wombat .wombat-profile-field-list img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.wombat-aside #wombat .wombat-rpg-stats {
+  display: table !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  border: 1px solid #290303 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  table-layout: fixed !important;
+  background: var(--bg2) !important;
+  color: var(--textColor) !important;
+  font-size: 13px;
+  line-height: 1.35;
+  box-sizing: border-box !important;
+}
+
+.wombat-aside #wombat .wombat-rpg-stats th,
+.wombat-aside #wombat .wombat-rpg-stats td {
+  width: 50%;
+  min-width: 0;
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-right: 1px solid color-mix(in srgb, #290303 82%, transparent) !important;
+  border-bottom: 1px solid color-mix(in srgb, #290303 82%, transparent) !important;
+  color: var(--textColor) !important;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  box-sizing: border-box !important;
+}
+
+.wombat-aside #wombat .wombat-rpg-stats tr > :last-child {
+  border-right: 0 !important;
+}
+
+.wombat-aside #wombat .wombat-rpg-stats tbody tr:last-child > * {
+  border-bottom: 0 !important;
+}
+
+.wombat-aside #wombat .wombat-rpg-stats thead th {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent2) 68%, #fff 32%) 0%,
+    color-mix(in srgb, var(--accent2) 88%, #fff 12%) 16%,
+    var(--accent2) 48%,
+    color-mix(in srgb, var(--accent2) 76%, #000 24%) 100%
+  ) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -2px 0 rgba(0,0,0,.22) !important;
+  color: var(--textAccent2) !important;
+  font-size: 12px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.wombat-aside #wombat .wombat-rpg-stats tbody th {
+  background: var(--bg2);
+  font-weight: 700;
+}
+
+.wombat-aside #wombat .wombat-rpg-stats tbody td {
+  background: var(--bg2);
+}
+
+.wombat-aside #wombat .wombat-rpg-inventory {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 175px;
+  min-height: 175px;
+  margin: 14px 0 0;
+  overflow: hidden;
+  border: 1px solid #290303;
+  background: var(--bg2);
+  color: var(--textColor);
+  box-sizing: border-box;
+}
+
+.wombat-aside #wombat .wombat-rpg-inventory-title {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 7px 10px;
+  border-bottom: 1px solid #290303;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent2) 68%, #fff 32%) 0%,
+    color-mix(in srgb, var(--accent2) 88%, #fff 12%) 16%,
+    var(--accent2) 48%,
+    color-mix(in srgb, var(--accent2) 76%, #000 24%) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -2px 0 rgba(0,0,0,.22);
+  color: var(--textAccent2);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.wombat-aside #wombat .wombat-rpg-inventory-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 10px;
+  overflow: auto;
+  color: var(--textColor);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: #290303 var(--bg1);
+}
+
+@media (max-width: 640px) {
+  .wombat-aside #wombat .wombat-profile-tabs-content {
+    max-height: 340px;
+  }
+
+  .wombat-aside #wombat .wombat-profile-field-list .profile_field,
+  .wombat-aside #wombat .profile-meta .profile_field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .wombat-aside #wombat .wombat-rpg-stats th,
+  .wombat-aside #wombat .wombat-rpg-stats td {
+    padding: 7px 6px !important;
+  }
+}
