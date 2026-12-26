@@ -29,11 +29,8 @@
                 <!-- END switch_show_status -->
             </form>
 
-        </div>
-    </div>
-
-    <!-- Champs redistribués dans les onglets, selon le même ordre que le profil des sujets. -->
-    <div class="profile_content wombat-profile-content">
+            <!-- Onglets dans la colonne de droite, directement sous les actions. -->
+            <div class="profile_content wombat-profile-content">
         <div class="wombat-profile-field-source" hidden>
             <!-- BEGIN profile_field -->
             <div class="profile_field" id="field_id{profile_field.ID}">
@@ -99,6 +96,8 @@
                     <!-- END switch_rpg -->
                 </section>
             </div>
+            </div>
+
         </div>
     </div>
 
