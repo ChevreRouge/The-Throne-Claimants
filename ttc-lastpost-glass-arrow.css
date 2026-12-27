@@ -1,6 +1,8 @@
 /* TTC — Bouton vitré d'accès au dernier message dans les cartes de forum.
    L'image native est remplacée sans toucher à l'ancre ni à sa destination. */
-body .category.ttc-forum-card .lastpost_info img {
+body .category.ttc-forum-card .lastpost_info img,
+body:has(form[action="/search?search_id=watchsearch"]) #cp-main form[action="/search?search_id=watchsearch"] table tr td:last-child img,
+body:has(form[action="/search?search_id=favouritesearch"]) #cp-main form[action="/search?search_id=favouritesearch"] table tr td:last-child img {
   content: url("https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@520ee6b48014a00616ee6bb1d81bc1ba893cdf3e/assets/ttc-lastpost-glass-arrow.svg") !important;
   display: block !important;
   width: 100px !important;
@@ -12,7 +14,9 @@ body .category.ttc-forum-card .lastpost_info img {
 }
 
 @media (max-width: 700px) {
-  body .category.ttc-forum-card .lastpost_info img {
+  body .category.ttc-forum-card .lastpost_info img,
+  body:has(form[action="/search?search_id=watchsearch"]) #cp-main form[action="/search?search_id=watchsearch"] table tr td:last-child img,
+  body:has(form[action="/search?search_id=favouritesearch"]) #cp-main form[action="/search?search_id=favouritesearch"] table tr td:last-child img {
     width: 88px !important;
     height: 25px !important;
   }
