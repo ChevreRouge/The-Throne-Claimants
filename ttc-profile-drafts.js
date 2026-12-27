@@ -179,8 +179,12 @@
     title.className = "page-title ttc-drafts-title";
     title.textContent = "Brouillons";
 
+    var scroll = document.createElement("div");
+    scroll.className = "ttc-drafts-scroll";
+
     var loading = makeMessage("ttc-drafts-loading", "Chargement de tes brouillons…");
-    page.replaceChildren(title, loading);
+    scroll.appendChild(loading);
+    page.replaceChildren(title, scroll);
 
     Promise.all([
       fetchDraftPage(DRAFT_MESSAGE_URL, "messages"),
