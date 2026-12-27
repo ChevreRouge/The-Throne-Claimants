@@ -740,6 +740,19 @@ html:root body .ttc-drafts-page .ttc-drafts-post-card-edit:focus-visible {
 html:root body .ttc-drafts-page .ttc-drafts-post-card-edit:active {
   background:color-mix(in srgb,var(--accent2) 48%,var(--bg2)) !important;
 }
+
+/* En thème sombre, conserver une vraie surface bleu marine, sans mélange avec le fond rouge. */
+html[data-color-scheme="dark"] body .ttc-drafts-page .ttc-drafts-post-card-edit {
+  background:var(--accent2) !important;
+  border-color:var(--accent3) !important;
+}
+html[data-color-scheme="dark"] body .ttc-drafts-page .ttc-drafts-post-card-edit:hover {
+  background:var(--mutedDark) !important;
+  border-color:var(--accent3) !important;
+}
+html[data-color-scheme="dark"] body .ttc-drafts-page .ttc-drafts-post-card-edit:active {
+  background:color-mix(in srgb,var(--accent2) 82%,#000000 18%) !important;
+}
 html:root body .ttc-drafts-page .ttc-drafts-post-card-delete {
   display:inline-flex !important;
   align-items:center !important;
