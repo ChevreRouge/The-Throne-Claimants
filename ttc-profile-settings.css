@@ -647,6 +647,13 @@ html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main
 body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) {
   margin: 0 auto 14px !important;
   padding: 14px 18px !important;
+  background: #98C189 !important;
+  border: 1px solid #66875C !important;
+  border-radius: 8px !important;
+}
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) {
+  background: #315B78 !important;
+  border-color: #6386A0 !important;
 }
 body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) > .inner {
   margin: 0 !important;
@@ -682,7 +689,9 @@ body:has(#parent_editor_simple) #parent_editor_simple .sceditor-container {
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
-body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
+/* Le panneau natif qui porte les boutons reçoit la couleur d'accent ;
+   les boutons eux-mêmes ne sont volontairement pas ciblés. */
+body:has(#parent_editor_simple) #cp-main.ucp-main .panel.row2.sig {
   margin: 14px 0 2px !important;
   padding: 10px 12px !important;
   background: #98C189 !important;
@@ -691,9 +700,14 @@ body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
   box-shadow: var(--shadowBox) !important;
   text-align: center !important;
 }
-html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main .panel.row2.sig {
   background: #315B78 !important;
   border-color: #6386A0 !important;
+}
+body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
+  margin: 14px 0 2px !important;
+  padding: 10px 12px !important;
+  text-align: center !important;
 }
 @media (max-width: 700px) {
   body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) {
