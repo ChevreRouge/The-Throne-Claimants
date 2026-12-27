@@ -1677,12 +1677,13 @@ html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favourite
 html:root body #main-content .ttc-drafts-page > .ttc-drafts-scroll {
   display:block !important;
   padding:0 !important;
-  overflow-x:hidden !important;
-  overflow-y:auto !important;
+  overflow:hidden !important;
 }
 html:root body .ttc-drafts-page .ttc-drafts-workspace {
   display:grid !important;
   grid-template-columns:220px minmax(0,1fr) !important;
+  grid-template-rows:minmax(0,1fr) !important;
+  height:100% !important;
   align-items:stretch !important;
   gap:0 !important;
   width:100% !important;
@@ -1696,6 +1697,8 @@ html:root body .ttc-drafts-page .ttc-drafts-sidebar {
   align-items:stretch !important;
   gap:12px !important;
   min-width:0 !important;
+  min-height:0 !important;
+  overflow:hidden !important;
   box-sizing:border-box !important;
   padding:18px 12px !important;
   background:color-mix(in srgb,var(--bg2) 88%,var(--accent2)) !important;
@@ -1802,6 +1805,12 @@ html:root body .ttc-drafts-page .ttc-drafts-sidebar-summary {
 html:root body .ttc-drafts-page .ttc-drafts-main {
   display:block !important;
   min-width:0 !important;
+  min-height:0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  scrollbar-width:thin !important;
+  scrollbar-color:var(--accent3) color-mix(in srgb,var(--mutedDark) 70%,transparent) !important;
   box-sizing:border-box !important;
   padding:18px 20px 20px !important;
   background:color-mix(in srgb,var(--bg1) 88%,var(--bg2)) !important;
@@ -1876,9 +1885,20 @@ html:root body .ttc-drafts-page .ttc-drafts-loading {
   padding:28px 18px !important;
   text-align:center !important;
 }
+html:root body .ttc-drafts-page .ttc-drafts-main::-webkit-scrollbar { width:9px; }
+html:root body .ttc-drafts-page .ttc-drafts-main::-webkit-scrollbar-track {
+  background:color-mix(in srgb,var(--mutedDark) 72%,transparent);
+  border-radius:8px;
+}
+html:root body .ttc-drafts-page .ttc-drafts-main::-webkit-scrollbar-thumb {
+  background:var(--accent3);
+  border:2px solid var(--bg1);
+  border-radius:8px;
+}
 @media (max-width:760px) {
   html:root body .ttc-drafts-page .ttc-drafts-workspace {
     grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto minmax(0,1fr) !important;
   }
   html:root body .ttc-drafts-page .ttc-drafts-sidebar {
     gap:9px !important;
