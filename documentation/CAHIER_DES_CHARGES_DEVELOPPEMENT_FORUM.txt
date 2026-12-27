@@ -1024,9 +1024,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les fonds rouges du tableau et de ses lignes row1/row2, les cellules TH, la typographie et les cases à cocher ne sont pas modifiés par cette correction.
 - overall_header est repointé vers le commit CSS exact. Aucun changement de template natif, JavaScript, CSS principal ou autre onglet.
 
-12.1. FINITION MÉTALLIQUE DES BANDEAUX DE L’ONGLET NOTIFICATIONS
+112. ONGLET NOTIFICATIONS — CIBLAGE DU TITRE ET FINITION MÉTALLIQUE
 - Les bandeaux « Options » et « Type de notification » reprennent le reflet acier déjà validé sur les bandeaux de catégories : dégradé translucide en diagonale et ombres internes fines.
 - Le texte « Options » reste pleinement opaque, isolé de tout effet de transparence, de filtre ou de fusion du fond.
+- Le titre h1.page-title « Options » est ciblé directement depuis body:has(table#checkboxes), sans supposer qu'il est enfant direct de #cp-main. Les cellules TH de table#checkboxes forment l'en-tête du tableau.
 - Le traitement est limité aux deux bandeaux de l’onglet Notifications ; les lignes rouges du tableau, les cases à cocher et les autres onglets ne sont pas modifiés.
 - Les teintes de base restent vert pâle en thème clair (#DCE8D8) et bleu-gris en thème sombre (#2D4052).
 
