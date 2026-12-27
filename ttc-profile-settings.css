@@ -2,8 +2,11 @@
    Styles volontairement limités aux pages contenant le formulaire #ucp. */
 
 body:has(#ucp) #tabs {
-  margin: 0 auto 22px;
+  width: 100%;
   max-width: 1100px;
+  box-sizing: border-box;
+  margin: 0 auto 22px;
+  overflow: hidden;
 }
 
 body:has(#ucp) #tabs ul {
@@ -11,7 +14,9 @@ body:has(#ucp) #tabs ul {
   flex-wrap: nowrap;
   justify-content: flex-start;
   align-items: stretch;
-  gap: 4px;
+  gap: 3px;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0;
   padding: 0 0 10px;
   list-style: none;
@@ -21,7 +26,10 @@ body:has(#ucp) #tabs ul {
 
 body:has(#ucp) #tabs li {
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
+  justify-content: center;
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: 1px solid var(--muted);
@@ -32,10 +40,10 @@ body:has(#ucp) #tabs li {
 
 body:has(#ucp) #tabs li a {
   display: block;
-  padding: 7px 9px;
+  padding: 6px 5px;
   color: var(--textColor) !important;
   font-family: var(--font);
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
@@ -214,18 +222,22 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel fieldset dd input:is([
 
 @media (max-width: 700px) {
   body:has(#ucp) #tabs {
-    overflow-x: auto;
+    overflow: hidden;
   }
 
   body:has(#ucp) #tabs ul {
-    gap: 4px;
-    width: max-content;
-    min-width: 100%;
+    gap: 2px;
+    width: 100%;
+  }
+
+  body:has(#ucp) #tabs li {
+    flex: 1 1 0;
   }
 
   body:has(#ucp) #tabs li a {
-    padding: 7px 9px;
-    font-size: 13px;
+    padding: 6px 3px;
+    font-size: 10px;
+    letter-spacing: -0.15px;
   }
 
   body:has(#ucp) #ucp .panel {
