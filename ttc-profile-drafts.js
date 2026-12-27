@@ -304,6 +304,58 @@
     return section;
   }
 
+  function attachMessageBulkActions(result, sidebar) {
+    if (!result || result.nodeType !== 1 || !result.matches("form")) return null;
+
+    var cards = result.querySelector(".ttc-drafts-post-cards");
+    if (!cards) return null;
+
+    var bulkLinks = cards.querySelector(":scope > p.right-box");
+    var submitFieldset = result.querySelector(":scope > fieldset.submit-buttons");
+    if (!bulkLinks && !submitFieldset) return null;
+
+    var actionGroup = document.createElement("div");
+    actionGroup.className = "ttc-drafts-sidebar-actions";
+    actionGroup.setAttribute("aria-label", "Actions sur les brouillons");
+
+    var divider = document.createElement("div");
+    divider.className = "ttc-drafts-sidebar-divider";
+    divider.setAttribute("role", "separator");
+    sidebar.appendChild(divider);
+
+    if (bulkLinks) {
+      var links = Array.prototype.slice.call(bulkLinks.querySelectorAll("a[href]"));
+      links.forEach(function(link) {
+        var label = (link.textContent || "").normalize("NFD")
+          .replace(/[\\u0300-\\u036f]/g, "")
+          .toLocaleLowerCase("fr")
+          .replace(/\\s+/g, " ")
+          .trim();
+        link.classList.add("ttc-drafts-bulk-action");
+        if (label.indexOf("tout selectionner") !== -1) {
+          link.classList.add("ttc-drafts-bulk-action--select");
+        } else if (label.indexOf("tout deselectionner") !== -1) {
+          link.classList.add("ttc-drafts-bulk-action--deselect");
+        }
+      });
+      bulkLinks.classList.add("ttc-drafts-sidebar-links");
+      bulkLinks.replaceChildren.apply(bulkLinks, links);
+      actionGroup.appendChild(bulkLinks);
+    }
+
+    if (submitFieldset) {
+      if (!result.id) result.id = "ttc-drafts-message-form";
+      submitFieldset.classList.add("ttc-drafts-sidebar-submit");
+      submitFieldset.querySelectorAll('input[type="submit"], button[type="submit"]').forEach(function(control) {
+        control.setAttribute("form", result.id);
+      });
+      actionGroup.appendChild(submitFieldset);
+    }
+
+    sidebar.appendChild(actionGroup);
+    return actionGroup;
+  }
+
   function makeManager(results) {
     var workspace = document.createElement("div");
     workspace.className = "ttc-drafts-workspace";
@@ -376,10 +428,13 @@
         main.querySelectorAll(".ttc-drafts-section").forEach(function(item) {
           item.hidden = item !== section;
         });
+        if (messageActions) messageActions.hidden = category.kind !== "messages";
       });
     });
 
     sidebar.appendChild(nav);
+
+    var messageActions = attachMessageBulkActions(results[0], sidebar);
 
     var summary = document.createElement("p");
     summary.className = "ttc-drafts-sidebar-summary";
