@@ -985,19 +985,19 @@ body:has(table#checkboxes) table#checkboxes input[type="checkbox"] {
   accent-color: var(--accent2);
 }
 
-/* Actions globales du tableau Notifications : deux commandes présentées
-   comme de vrais boutons, sans modifier leurs URL ni leur comportement natif. */
-body:has(table#checkboxes) a[href*="page_profil=notifications"][href*="updated=1"] {
+/* Actions globales Notifications : classes posées sur les deux liens natifs
+   après identification de leur libellé visible par ttc-info-confirmation.js. */
+body:has(table#checkboxes) a.ttc-notification-bulk-action {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-height: 34px !important;
+  min-height: 36px !important;
   box-sizing: border-box !important;
-  margin: 5px 6px !important;
-  padding: 6px 14px !important;
+  margin: 6px 7px !important;
+  padding: 7px 16px !important;
   border: 1px solid #879B78 !important;
-  border-radius: 5px !important;
-  background: linear-gradient(180deg, #F5F5E9 0%, #DCE8D8 52%, #C8D8C0 100%) !important;
+  border-radius: 6px !important;
+  background: linear-gradient(180deg, #F8F8EF 0%, #E3EBDD 48%, #C8D8C0 100%) !important;
   color: #342B28 !important;
   -webkit-text-fill-color: #342B28 !important;
   font-family: var(--font) !important;
@@ -1006,40 +1006,39 @@ body:has(table#checkboxes) a[href*="page_profil=notifications"][href*="updated=1
   line-height: 1.2 !important;
   letter-spacing: .15px !important;
   text-decoration: none !important;
-  text-shadow: 0 1px 0 rgba(255,255,255,.55) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.78), 0 2px 4px rgba(31,43,26,.18) !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 5px rgba(31,43,26,.2) !important;
   transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease !important;
 }
-body:has(table#checkboxes) a[href*="page_profil=notifications"][href*="updated=1"]:hover,
-body:has(table#checkboxes) a[href*="page_profil=notifications"][href*="updated=1"]:focus-visible {
+body:has(table#checkboxes) a.ttc-notification-bulk-action:hover,
+body:has(table#checkboxes) a.ttc-notification-bulk-action:focus-visible {
   border-color: #647D58 !important;
-  background: linear-gradient(180deg, #FFFFFF 0%, #E8F0E2 52%, #D5E4CC 100%) !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #EDF3E8 48%, #D5E4CC 100%) !important;
   color: #211A18 !important;
   -webkit-text-fill-color: #211A18 !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 3px 7px rgba(31,43,26,.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 3px 8px rgba(31,43,26,.26) !important;
   transform: translateY(-1px);
 }
-body:has(table#checkboxes) a[href*="page_profil=notifications"][href*="updated=1"]:active {
+body:has(table#checkboxes) a.ttc-notification-bulk-action:active {
   transform: translateY(0);
   box-shadow: inset 0 2px 4px rgba(31,43,26,.2) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) a[href*="page_profil=notifications"][href*="updated=1"] {
+html[data-color-scheme="dark"] body:has(table#checkboxes) a.ttc-notification-bulk-action {
   border-color: #A58A50 !important;
-  background: linear-gradient(180deg, #526B7D 0%, #344E63 52%, #263D52 100%) !important;
-  color: #F7F0DF !important;
-  -webkit-text-fill-color: #F7F0DF !important;
-  text-shadow: 0 1px 1px rgba(0,0,0,.55) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 2px 5px rgba(0,0,0,.32) !important;
+  background: linear-gradient(180deg, #637D8F 0%, #405B70 50%, #293F53 100%) !important;
+  color: #FFF7E6 !important;
+  -webkit-text-fill-color: #FFF7E6 !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.62) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 2px 6px rgba(0,0,0,.38) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) a[href*="page_profil=notifications"][href*="updated=1"]:hover,
-html[data-color-scheme="dark"] body:has(table#checkboxes) a[href*="page_profil=notifications"][href*="updated=1"]:focus-visible {
+html[data-color-scheme="dark"] body:has(table#checkboxes) a.ttc-notification-bulk-action:hover,
+html[data-color-scheme="dark"] body:has(table#checkboxes) a.ttc-notification-bulk-action:focus-visible {
   border-color: #D0B36F !important;
-  background: linear-gradient(180deg, #637E91 0%, #405D73 52%, #304A60 100%) !important;
+  background: linear-gradient(180deg, #7892A2 0%, #506D82 50%, #344E64 100%) !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 3px 8px rgba(0,0,0,.4) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 3px 9px rgba(0,0,0,.44) !important;
 }
-
 @media (max-width: 700px) {
   body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
     padding: 16px !important;
