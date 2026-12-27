@@ -24,18 +24,26 @@
     var topicLink = links.find(function (link) {
       return /search_id=topicdraftsearch/.test(link.href);
     });
+    var currentSearchId = getSearchId();
+    var isDraftPage = DRAFT_PATHS.indexOf(currentSearchId) !== -1;
 
     if (messageLink) {
       var label = messageLink.querySelector("span") || messageLink;
       label.textContent = "Brouillons";
       messageLink.href = DRAFT_MESSAGE_URL;
       messageLink.setAttribute("aria-label", "Brouillons");
-      var messageItem = messageLink.closest("li");
-      if (messageItem) {
+
+      /* L'onglet Brouillons n'est actif que sur l'une des deux pages de brouillons.
+         Sur les autres onglets, on laisse Forumactif gérer l'onglet sélectionné. */
+      if (isDraftPage) {
         tabs.querySelectorAll("li").forEach(function (item) {
           item.classList.remove("activetab");
         });
-        messageItem.classList.add("activetab");
+        var messageItem = messageLink.closest("li");
+        if (messageItem) messageItem.classList.add("activetab");
+      } else {
+        var messageItem = messageLink.closest("li");
+        if (messageItem) messageItem.classList.remove("activetab");
       }
     }
 
