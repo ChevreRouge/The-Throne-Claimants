@@ -956,3 +956,14 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Reprendre les propriétés du profil Wombat : width/height fixes 200 × 320px, box-sizing border-box, padding 0, object-fit: cover et object-position: center center. L'image remplit la surface ; si son ratio source diffère, elle est recadrée au centre plutôt que réduite avec des bandes vides.
 - Conserver la bordure et le rayon du cadre de l'aperçu de gestion ; ne pas modifier le cadrage des avatars dans les messages, profils ou autres pages.
 - Les règles restent limitées à l'aperçu Avatar dans #ucp ; aucun autre champ, template, thème, onglet ou CSS principal n'est modifié. overall_header pointe vers le commit CSS exact.
+
+
+
+104. ONGLET NOTIFICATIONS — HARMONISATION DU CENTRE NATIF
+- Identifier la page par le formulaire natif form[name="notif_list"] et le bloc de préférences #checkboxes, sans cibler la toolbar masquée, le panneau Notiffi personnalisé (#notiffi_panel, .all_notifications) ni les styles des notifications instantanées.
+- Harmoniser le titre, le panneau du formulaire et le tableau natif table.table1 avec la densité et les surfaces de l'onglet Informations : largeur maîtrisée, marges/paddings compacts, contraste du texte, en-têtes et lignes lisibles.
+- Les lignes du tableau reçoivent des séparateurs visibles en thème sombre, dans la teinte rouge éclaircie déjà utilisée pour les autres onglets. En thème clair, les séparateurs restent discrets.
+- Les cases à cocher gardent leur fonctionnement natif ; seul leur accent visuel suit le thème.
+- Sur mobile, le formulaire reste contenu dans la largeur disponible et le tableau peut défiler horizontalement plutôt que déformer ses colonnes.
+- Les règles sont isolées dans ttc-profile-settings.css et limitées à la présence du formulaire notif_list sous #cp-main.ucp-main. overall_header charge la feuille avec une URL CDN épinglée sur le commit CSS exact.
+- Aucun template, JavaScript, CSS principal, autre onglet, toolbar, panneau Notiffi ou fonction native de notification n'est modifié.
