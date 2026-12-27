@@ -439,3 +439,17 @@ body:has(#tabs) #profile-advanced-details > .inner {
   position: relative;
   z-index: 1;
 }
+
+/* Le panneau masque directement la base des onglets sans changer sa géométrie. */
+body:has(#tabs) #profile-advanced-details::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -12px;
+  right: 0;
+  left: 0;
+  height: 12px;
+  border-radius: 8px 8px 0 0;
+  background: var(--bg1);
+  pointer-events: none;
+}
