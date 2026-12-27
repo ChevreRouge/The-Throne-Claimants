@@ -226,14 +226,30 @@ html:root body #main-content .ttc-drafts-page::-webkit-scrollbar-thumb {
 }
 
 
-/* Si ModernBB rend la page dans #cp-main plutôt que dans .container,
-   le panneau natif parent est neutralisé et #cp-main porte le panneau TTC. */
-html:root body #main-content .panel.row3:has(> #cp-main.ttc-drafts-page) {
+/* ModernBB place réellement #cp-main dans .panel.row3 > .inner.
+   Neutraliser ce panneau natif à son niveau réel pour ne garder qu'un seul cadre TTC. */
+html:root body #main-content > .panel.row3:has(> .inner > #cp-main.ttc-drafts-page) {
+  margin:0 !important;
+  padding:0 !important;
+  background:transparent !important;
+  background-color:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+}
+html:root body #main-content > .panel.row3:has(> .inner > #cp-main.ttc-drafts-page) > .inner {
+  width:100% !important;
   margin:0 !important;
   padding:0 !important;
   background:transparent !important;
   border:0 !important;
   box-shadow:none !important;
+}
+html:root body #main-content > .panel.row3:has(> .inner > #cp-main.ttc-drafts-page) > .inner > .corners-top,
+html:root body #main-content > .panel.row3:has(> .inner > #cp-main.ttc-drafts-page) > .inner > .corners-bottom {
+  display:none !important;
 }
 
 /* Bandeau fixe : le h2 conserve directement la typographie et l'effet métallique
@@ -499,7 +515,8 @@ html:root body .ttc-drafts-page .ttc-drafts-native-form .topicslist-lastpost {
 html:root body .ttc-drafts-page .ttc-drafts-native-form table,
 html:root body .ttc-drafts-page .ttc-drafts-native-content table {
   width:100% !important;
-  min-width:560px !important;
+  min-width:0 !important;
+  table-layout:fixed !important;
   margin:0 0 8px !important;
   border-collapse:separate !important;
   border-spacing:0 5px !important;
@@ -580,7 +597,238 @@ html:root body .ttc-drafts-page .ttc-drafts-empty {
   }
   html:root body .ttc-drafts-page .ttc-drafts-native-form table,
   html:root body .ttc-drafts-page .ttc-drafts-native-content table {
-    min-width:520px !important;
+    min-width:0 !important;
+  }
+}
+
+
+/* Brouillons ModernBB natifs : cartes compactes reconstruites depuis les cellules
+   du tableau, tout en conservant le formulaire, les cases et les actions Forumactif. */
+html:root body .ttc-drafts-page .ttc-drafts-count {
+  margin:0 0 8px !important;
+  padding:0 2px 6px !important;
+  color:var(--textColor) !important;
+  font-family:var(--font) !important;
+  font-size:12px !important;
+  line-height:1.2 !important;
+  text-align:right !important;
+  border-bottom:1px solid color-mix(in srgb,var(--muted) 65%,transparent) !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-cards {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:7px !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:10px 12px !important;
+  color:var(--textColor) !important;
+  background:var(--mutedDark) !important;
+  border:1px solid color-mix(in srgb,var(--muted) 78%,transparent) !important;
+  border-radius:6px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 5px rgba(0,0,0,.10) !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-header,
+html:root body .ttc-drafts-page .ttc-drafts-post-card-footer {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:10px !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-title {
+  display:block !important;
+  min-width:0 !important;
+  color:var(--accent3) !important;
+  -webkit-text-fill-color:var(--accent3) !important;
+  font-family:var(--font) !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1.25 !important;
+  overflow-wrap:anywhere !important;
+  text-decoration:none !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-title:hover {
+  text-decoration:underline !important;
+  text-underline-offset:2px !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-date {
+  flex:0 0 auto !important;
+  color:var(--textColor) !important;
+  font-family:var(--font) !important;
+  font-size:11px !important;
+  line-height:1.2 !important;
+  opacity:.82 !important;
+  text-align:right !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-preview {
+  display:-webkit-box !important;
+  min-width:0 !important;
+  max-height:3.9em !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  color:var(--textColor) !important;
+  font-family:var(--font) !important;
+  font-size:12px !important;
+  line-height:1.3 !important;
+  overflow-wrap:anywhere !important;
+  -webkit-box-orient:vertical !important;
+  -webkit-line-clamp:3 !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-forum {
+  min-width:0 !important;
+  color:var(--textColor) !important;
+  font-family:var(--font) !important;
+  font-size:11px !important;
+  line-height:1.25 !important;
+  overflow-wrap:anywhere !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-forum a {
+  color:var(--accent3) !important;
+  -webkit-text-fill-color:var(--accent3) !important;
+  text-decoration:none !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-forum a:hover {
+  text-decoration:underline !important;
+  text-underline-offset:2px !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-actions {
+  display:flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:9px !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-edit {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:28px !important;
+  box-sizing:border-box !important;
+  padding:4px 11px !important;
+  color:var(--textColor) !important;
+  -webkit-text-fill-color:var(--textColor) !important;
+  background:color-mix(in srgb,var(--accent2) 32%,var(--bg2)) !important;
+  border:1px solid var(--muted) !important;
+  border-radius:4px !important;
+  font-family:var(--font) !important;
+  font-size:11px !important;
+  font-weight:700 !important;
+  line-height:1.15 !important;
+  text-decoration:none !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-edit:hover,
+html:root body .ttc-drafts-page .ttc-drafts-post-card-edit:focus-visible {
+  border-color:var(--accent3) !important;
+  background:var(--accent2) !important;
+  outline:2px solid color-mix(in srgb,var(--accent3) 55%,transparent) !important;
+  outline-offset:2px !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-delete {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:5px !important;
+  color:var(--textColor) !important;
+  font-family:var(--font) !important;
+  font-size:11px !important;
+  line-height:1.2 !important;
+  white-space:nowrap !important;
+  cursor:pointer !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-post-card-delete input {
+  margin:0 !important;
+  accent-color:var(--accent3) !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-native-form .ttc-drafts-post-cards > .right-box {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  justify-content:flex-end !important;
+  gap:5px 10px !important;
+  margin:2px 0 0 !important;
+  padding:0 !important;
+  color:var(--textColor) !important;
+  font-size:11px !important;
+  text-align:right !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-native-form .ttc-drafts-post-cards > .right-box a {
+  color:var(--accent3) !important;
+  -webkit-text-fill-color:var(--accent3) !important;
+  text-decoration:none !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-native-form .ttc-drafts-post-cards > .right-box a:hover {
+  text-decoration:underline !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-native-form > fieldset.submit-buttons {
+  margin:8px 0 0 !important;
+  padding:8px 0 0 !important;
+  text-align:right !important;
+  border:0 !important;
+  border-top:1px solid color-mix(in srgb,var(--muted) 65%,transparent) !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-native-form > fieldset.submit-buttons input[type="submit"] {
+  min-height:32px !important;
+  padding:6px 13px !important;
+  color:var(--textColor) !important;
+  background:var(--accent2) !important;
+  border:1px solid var(--muted) !important;
+  border-radius:5px !important;
+  font-family:var(--font) !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  cursor:pointer !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-native-form > fieldset.submit-buttons input[type="submit"]:hover,
+html:root body .ttc-drafts-page .ttc-drafts-native-form > fieldset.submit-buttons input[type="submit"]:focus-visible {
+  filter:brightness(1.12) !important;
+  outline:2px solid color-mix(in srgb,var(--accent3) 55%,transparent) !important;
+  outline-offset:2px !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-native-form table {
+  width:100% !important;
+  min-width:0 !important;
+  table-layout:fixed !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-native-form table th,
+html:root body .ttc-drafts-page .ttc-drafts-native-form table td {
+  min-width:0 !important;
+  overflow-wrap:anywhere !important;
+}
+html:root body .ttc-drafts-page .ttc-drafts-native-form table th:nth-child(1),
+html:root body .ttc-drafts-page .ttc-drafts-native-form table td:nth-child(1) { width:38% !important; }
+html:root body .ttc-drafts-page .ttc-drafts-native-form table th:nth-child(2),
+html:root body .ttc-drafts-page .ttc-drafts-native-form table td:nth-child(2) { width:23% !important; }
+html:root body .ttc-drafts-page .ttc-drafts-native-form table th:nth-child(3),
+html:root body .ttc-drafts-page .ttc-drafts-native-form table td:nth-child(3) { width:19% !important; }
+html:root body .ttc-drafts-page .ttc-drafts-native-form table th:nth-child(n+4),
+html:root body .ttc-drafts-page .ttc-drafts-native-form table td:nth-child(n+4) { width:10% !important; }
+
+@media (max-width:700px) {
+  html:root body .ttc-drafts-page .ttc-drafts-post-card-header,
+  html:root body .ttc-drafts-page .ttc-drafts-post-card-footer {
+    align-items:flex-start !important;
+    flex-direction:column !important;
+    gap:6px !important;
+  }
+  html:root body .ttc-drafts-page .ttc-drafts-post-card-date {
+    text-align:left !important;
+  }
+  html:root body .ttc-drafts-page .ttc-drafts-post-card-actions {
+    width:100% !important;
+    justify-content:flex-start !important;
+  }
+  html:root body .ttc-drafts-page .ttc-drafts-native-form table th,
+  html:root body .ttc-drafts-page .ttc-drafts-native-form table td {
+    padding:6px 5px !important;
+    font-size:11px !important;
   }
 }
 
