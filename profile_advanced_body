@@ -290,30 +290,35 @@
 							<!-- END switch_awards_tab -->
 
 							<!-- BEGIN switch_rpg -->
-							<p style="text-align: center;">{RPG_IMAGE}</p>
-							<hr />
+							<div class="ttc-profile-rpg-sheet">
+								<div class="ttc-profile-rpg-sheet-portrait">
+									{RPG_IMAGE}
+								</div>
 
-							<!-- BEGIN rpg_fields_left -->
-							<div class="column1">
-								<dl class="details">
-									<dt>{switch_rpg.rpg_fields_left.F_NAME} :</dt>
-									<dd>{switch_rpg.rpg_fields_left.F_VALUE_NEW}</dd>
-								</dl>
-							</div>
-							<!-- END rpg_fields_left -->
+								<div class="ttc-profile-rpg-fields">
+									<!-- BEGIN rpg_fields_left -->
+									<div class="column1 ttc-profile-rpg-field">
+										<dl class="details">
+											<dt>{switch_rpg.rpg_fields_left.F_NAME} :</dt>
+											<dd>{switch_rpg.rpg_fields_left.F_VALUE_NEW}</dd>
+										</dl>
+									</div>
+									<!-- END rpg_fields_left -->
 
-							<!-- BEGIN rpg_fields -->
-							<div class="column2">
-								<dl class="details">
-									<dt>{switch_rpg.rpg_fields.F_NAME} :</dt>
-									<dd>{switch_rpg.rpg_fields.F_VALUE_NEW}</dd>
-								</dl>
+									<!-- BEGIN rpg_fields -->
+									<div class="column2 ttc-profile-rpg-field">
+										<dl class="details">
+											<dt>{switch_rpg.rpg_fields.F_NAME} :</dt>
+											<dd>{switch_rpg.rpg_fields.F_VALUE_NEW}</dd>
+										</dl>
+									</div>
+									<!-- END rpg_fields -->
+								</div>
+
+								<fieldset class="submit-buttons ttc-profile-rpg-admin">
+									{U_ADMIN_RPG_NEW}
+								</fieldset>
 							</div>
-							<!-- END rpg_fields -->
-							<div class="clear"></div>
-							<fieldset class="submit-buttons">
-								{U_ADMIN_RPG_NEW}
-							</fieldset>
 							<!-- END switch_rpg -->
 
 							<!-- BEGIN switch_attachments -->
