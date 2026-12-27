@@ -889,8 +889,13 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title::before 
    Lui appliquer directement la finition typographique partagée des autres h2,
    sans transformer son éventuel conteneur ni son fond en bandeau. */
 body:has(table#checkboxes) h2 {
-  background-color: transparent !important;
-  background-image: var(--ttc-title-gold-gradient) !important;
+  /* Le titre ne doit pas étirer son dégradé sur toute la largeur du panneau. */
+  display: table !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  background: var(--ttc-title-gold-gradient) !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   color: transparent !important;
