@@ -24,8 +24,7 @@
     var topicLink = links.find(function (link) {
       return /search_id=topicdraftsearch/.test(link.href);
     });
-    var currentSearchId = getSearchId();
-    var isDraftPage = DRAFT_PATHS.indexOf(currentSearchId) !== -1;
+    var isDraftPage = DRAFT_PATHS.indexOf(getSearchId()) !== -1;
 
     if (messageLink) {
       var label = messageLink.querySelector("span") || messageLink;
@@ -33,8 +32,6 @@
       messageLink.href = DRAFT_MESSAGE_URL;
       messageLink.setAttribute("aria-label", "Brouillons");
 
-      /* L'onglet Brouillons n'est actif que sur l'une des deux pages de brouillons.
-         Sur les autres onglets, on laisse Forumactif gérer l'onglet sélectionné. */
       if (isDraftPage) {
         tabs.querySelectorAll("li").forEach(function (item) {
           item.classList.remove("activetab");
@@ -42,8 +39,8 @@
         var messageItem = messageLink.closest("li");
         if (messageItem) messageItem.classList.add("activetab");
       } else {
-        var messageItem = messageLink.closest("li");
-        if (messageItem) messageItem.classList.remove("activetab");
+        var inactiveItem = messageLink.closest("li");
+        if (inactiveItem) inactiveItem.classList.remove("activetab");
       }
     }
 
@@ -53,7 +50,78 @@
     }
   }
 
-  function makeSection(title, panel) {
+  function getResultsRoot(doc) {
+    return doc.querySelector("#main-content .container") ||
+      doc.querySelector(".container") ||
+      doc.body;
+  }
+
+  function appendPagination(root, target) {
+    var pagination = root.querySelector(".pagination");
+    if (pagination && pagination.textContent.trim()) {
+      target.appendChild(pagination.cloneNode(true));
+    }
+  }
+
+  function extractDraftContent(doc) {
+    var root = getResultsRoot(doc);
+    if (!root) return null;
+
+    var postCards = Array.prototype.slice.call(root.querySelectorAll(".post_search"));
+    if (postCards.length) {
+      var posts = document.createElement("div");
+      posts.className = "ttc-drafts-list ttc-drafts-list--posts";
+      postCards.forEach(function (card) {
+        posts.appendChild(card.cloneNode(true));
+      });
+      appendPagination(root, posts);
+      return posts;
+    }
+
+    if (root.querySelector(".topicslist_row")) {
+      var nativeForm = root.querySelector("form");
+      if (nativeForm) {
+        var formClone = nativeForm.cloneNode(true);
+        formClone.classList.add("ttc-drafts-native-form");
+        return formClone;
+      }
+
+      var topics = document.createElement("div");
+      topics.className = "ttc-drafts-native-content";
+      Array.prototype.slice.call(root.querySelectorAll(".topicslist_row")).forEach(function (row) {
+        topics.appendChild(row.cloneNode(true));
+      });
+      appendPagination(root, topics);
+      return topics;
+    }
+
+    var table = root.querySelector("table.table1");
+    if (table) {
+      var tableForm = table.closest("form");
+      var tableClone = tableForm ? tableForm.cloneNode(true) : table.cloneNode(true);
+      tableClone.classList.add("ttc-drafts-native-form");
+      return tableClone;
+    }
+
+    var fallback = document.createElement("div");
+    fallback.className = "ttc-drafts-native-content";
+    Array.prototype.slice.call(root.children).forEach(function (child) {
+      if (child.matches(".page-title, .pagination, script, style")) return;
+      fallback.appendChild(child.cloneNode(true));
+    });
+
+    if (fallback.childElementCount) return fallback;
+    return { empty: true };
+  }
+
+  function makeMessage(className, message) {
+    var panel = document.createElement("div");
+    panel.className = className;
+    panel.textContent = message;
+    return panel;
+  }
+
+  function makeSection(title, result) {
     var section = document.createElement("section");
     section.className = "ttc-drafts-section";
 
@@ -62,83 +130,62 @@
     heading.textContent = title;
     section.appendChild(heading);
 
-    if (panel) {
-      section.appendChild(panel);
+    if (result && result.nodeType === 1) {
+      section.appendChild(result);
+    } else if (result && result.empty) {
+      section.appendChild(makeMessage("ttc-drafts-empty", "Aucun brouillon enregistré dans cette catégorie."));
     } else {
-      var emptyPanel = document.createElement("div");
-      emptyPanel.className = "panel";
-      var inner = document.createElement("div");
-      inner.className = "inner";
-      var message = document.createElement("p");
-      message.className = "ttc-drafts-error";
-      message.textContent = "Impossible de charger cette liste de brouillons. Recharge la page pour réessayer.";
-      inner.appendChild(message);
-      emptyPanel.appendChild(inner);
-      section.appendChild(emptyPanel);
+      section.appendChild(makeMessage("ttc-drafts-error", "Impossible de charger cette liste de brouillons. Recharge la page pour réessayer."));
     }
 
     return section;
   }
 
-  function extractPanel(doc) {
-    var table = doc.querySelector("#main-content table.table1, #cp-main table.table1, table.table1");
-    if (!table) return null;
-
-    var panel = table.closest(".panel");
-    if (!panel) {
-      panel = document.createElement("div");
-      panel.className = "panel";
-      panel.appendChild(table.cloneNode(true));
-      return panel;
-    }
-    return panel.cloneNode(true);
+  function fetchDraftPage(url) {
+    return fetch(url, { credentials: "same-origin" })
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        return response.text();
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        return extractDraftContent(doc);
+      })
+      .catch(function (error) {
+        console.error("[TTC Brouillons] Chargement impossible :", url, error);
+        return null;
+      });
   }
 
   function loadDrafts() {
     var main = document.querySelector("#main-content");
     if (!main || DRAFT_PATHS.indexOf(getSearchId()) === -1) return;
 
-    var title = main.querySelector(".page-title");
-    var currentPanel = main.querySelector(".panel");
-    if (!currentPanel) return;
-
-    var originalTitle = title ? title.textContent.trim() : "";
-    if (main.dataset.ttcDraftsReady === "1") return;
+    var page = main.querySelector(":scope > .container") || main.querySelector(".container");
+    if (!page || main.dataset.ttcDraftsReady === "1") return;
     main.dataset.ttcDraftsReady = "1";
+    page.classList.add("ttc-drafts-page");
 
-    var loading = document.createElement("p");
-    loading.className = "ttc-drafts-loading";
-    loading.textContent = "Chargement des brouillons…";
+    var title = document.createElement("h1");
+    title.className = "page-title ttc-drafts-title";
+    title.textContent = "Brouillons";
 
-    if (title) title.remove();
-    currentPanel.replaceWith(loading);
+    var loading = makeMessage("ttc-drafts-loading", "Chargement de tes brouillons…");
+    page.replaceChildren(title, loading);
 
     Promise.all([
-      fetch(DRAFT_MESSAGE_URL, { credentials: "same-origin" }).then(function (response) {
-        if (!response.ok) throw new Error("messages " + response.status);
-        return response.text();
-      }),
-      fetch(DRAFT_TOPIC_URL, { credentials: "same-origin" }).then(function (response) {
-        if (!response.ok) throw new Error("sujets " + response.status);
-        return response.text();
-      })
-    ]).then(function (htmlPages) {
-      var docs = htmlPages.map(function (html) {
-        return new DOMParser().parseFromString(html, "text/html");
-      });
-
-      var messagesPanel = extractPanel(docs[0]);
-      var topicsPanel = extractPanel(docs[1]);
+      fetchDraftPage(DRAFT_MESSAGE_URL),
+      fetchDraftPage(DRAFT_TOPIC_URL)
+    ]).then(function (results) {
       var wrapper = document.createElement("div");
       wrapper.className = "ttc-drafts-wrapper";
-      wrapper.appendChild(makeSection("Brouillons de messages", messagesPanel));
-      wrapper.appendChild(makeSection("Brouillons de sujets", topicsPanel));
-
+      wrapper.appendChild(makeSection("Brouillons de messages", results[0]));
+      wrapper.appendChild(makeSection("Brouillons de sujets", results[1]));
       loading.replaceWith(wrapper);
     }).catch(function (error) {
-      console.error("[TTC Brouillons] Chargement impossible :", error);
-      loading.textContent = "Les brouillons n'ont pas pu être chargés. Recharge la page pour réessayer.";
-      loading.classList.add("ttc-drafts-error");
+      console.error("[TTC Brouillons] Erreur de préparation :", error);
+      loading.className = "ttc-drafts-error";
+      loading.textContent = "Les brouillons n'ont pas pu être affichés. Recharge la page pour réessayer.";
     });
   }
 
@@ -148,7 +195,7 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {
     init();
   }
