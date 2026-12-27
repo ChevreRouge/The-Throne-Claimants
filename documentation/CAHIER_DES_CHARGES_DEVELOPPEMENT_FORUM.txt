@@ -942,3 +942,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Sur écran de 700px ou moins, le panneau reprend le padding compact d'Informations et les lignes passent sur une seule colonne ; l'aperçu reste limité à la largeur disponible.
 - Conserver sans altération les champs natifs d'envoi local, d'URL distante, de lien distant, la galerie, la suppression d'avatar et les boutons Enregistrer/Réinitialiser. Aucun changement de template, JavaScript, CSS principal, autre onglet ou éditeur.
 - Les règles sont isolées dans ttc-profile-settings.css ; overall_header charge cette feuille via une URL CDN épinglée sur le commit CSS livré.
+
+
+102. ONGLET AVATAR — JUSTIFICATION DE L'EXPLICATION ET APERÇU AU FORMAT RÉEL
+- Dans le premier dl du panneau .profil_editavatar, le texte explicatif contenu dans dt > span sous « Image actuelle » est justifié (text-align: justify), sans modifier le titre ni les textes des autres champs.
+- L'image d'aperçu à droite conserve son ratio et utilise une boîte d'affichage de 200 × 320px, correspondant au format réel d'avatar demandé. Utiliser object-fit: contain et object-position: center afin de ne pas recadrer ni déformer une image dont le ratio source diffère.
+- Sur mobile, la largeur peut se réduire à la largeur disponible, sans dépasser 200px ; la hauteur cible reste 320px. Aucun autre champ, contrôle, thème, onglet ou template n'est modifié.
+- Les règles restent isolées dans ttc-profile-settings.css et overall_header doit pointer vers le commit CSS exact.
