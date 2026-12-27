@@ -437,7 +437,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@19e4db0fc7759245bab9b74c9f13ef944e00fbe8/ttc-profile-awards.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b5bab35b8e75104989981d3aa2de948666f9b025/ttc-topic-banner.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@13c499fbd87608d8e06480d58bc140d186aa85f2/ttc-subforum-tabs.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@8e51ad2d373a878ffcd18dccdeed5f78b91c0385/ttc-lastpost-glass-arrow.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@037f34782f4d8279e16235c0585d4114892a378e/ttc-lastpost-glass-arrow.css">
 <script>
 /* TTC — Dupliquer les illustrations : fusion Luminosité en base,
    couche couleur révélée en fondu au survol. */
