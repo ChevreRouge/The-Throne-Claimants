@@ -949,3 +949,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - L'image d'aperçu à droite conserve son ratio et utilise une boîte d'affichage de 200 × 320px, correspondant au format réel d'avatar demandé. Utiliser object-fit: contain et object-position: center afin de ne pas recadrer ni déformer une image dont le ratio source diffère.
 - Sur mobile, la largeur peut se réduire à la largeur disponible, sans dépasser 200px ; la hauteur cible reste 320px. Aucun autre champ, contrôle, thème, onglet ou template n'est modifié.
 - Les règles restent isolées dans ttc-profile-settings.css et overall_header doit pointer vers le commit CSS exact.
+
+
+103. ONGLET AVATAR — APERÇU PLEIN CADRE COMME DANS LES PROFILS
+- L'image d'aperçu du premier dl de .profil_editavatar remplit intégralement le cadre de 200 × 320px, comme l'avatar affiché dans le profil Wombat du membre.
+- Reprendre les propriétés du profil Wombat : width/height fixes 200 × 320px, box-sizing border-box, padding 0, object-fit: cover et object-position: center center. L'image remplit la surface ; si son ratio source diffère, elle est recadrée au centre plutôt que réduite avec des bandes vides.
+- Conserver la bordure et le rayon du cadre de l'aperçu de gestion ; ne pas modifier le cadrage des avatars dans les messages, profils ou autres pages.
+- Les règles restent limitées à l'aperçu Avatar dans #ucp ; aucun autre champ, template, thème, onglet ou CSS principal n'est modifié. overall_header pointe vers le commit CSS exact.
