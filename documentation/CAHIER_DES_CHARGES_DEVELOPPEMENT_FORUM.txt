@@ -862,8 +862,15 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 91. ONGLET SIGNATURE — HARMONISATION VISUELLE
 - Le template profile_edit_signature conserve intégralement le contenu natif {SIGNATURE_EDIT} et sa structure fonctionnelle. Aucun remplacement du formulaire ni du moteur SCEditor.
-- Dans ttc-profile-settings.css, le panneau extérieur de la signature est rapproché et compacté, avec les mêmes surfaces, bordures et ombres que l'onglet Informations.
-- L'éditeur natif est contenu à 100 % de largeur, avec bordure et arrondis cohérents, barre d'outils séparée visuellement, zone d'édition aux couleurs de la palette et boutons d'action regroupés par un séparateur.
-- Les règles sont ciblées par #parent_editor_simple pour ne pas modifier l'éditeur de rédaction des sujets ni la réponse rapide. Adaptation mobile incluse ; la zone smileys passe sous l'éditeur sur petit écran.
-- Les séparateurs d'action sont éclaircis en thème sombre uniquement. Les variables de palette assurent les couleurs du thème clair et sombre.
-- La feuille CSS est épinglée dans overall_header sur le commit livré. Aucun autre onglet, template, script ou CSS principal n'est modifié.
+- Le template profile_edit_signature conserve intégralement le contenu natif {SIGNATURE_EDIT} et sa structure fonctionnelle. Aucun remplacement du formulaire ni du moteur SCEditor.
+- Le bloc de titre « Éditer la signature » et le bloc des boutons d'action utilisent les surfaces d'accent vert en thème clair et bleu-gris en thème sombre ; le reste de la page et les couleurs natives de l'éditeur sont préservés.
+- La disposition native est conservée sur ordinateur : #smiley-box flotte dans la colonne gauche et #message-box reste décalé par la marge native de 240px. Sur mobile, les smileys passent au-dessus de l'éditeur.
+- Les règles restent strictement ciblées par #parent_editor_simple pour ne pas modifier l'éditeur des sujets ni la réponse rapide. La feuille CSS est épinglée dans overall_header sur le commit livré ; aucun autre onglet, template, script ou CSS principal n'est modifié.
+
+
+92. CORRECTION DE L'ONGLET SIGNATURE — SURFACES ET COLONNE DES SMILEYS
+- Conserver les couleurs générales qui existaient avant la première harmonisation de l'onglet Signature ; ne pas recolorer le panneau principal, la barre d'outils, la zone de saisie ni les autres éléments de l'éditeur.
+- Appliquer le vert de la palette claire (#98C189) uniquement au bandeau portant le titre « Éditer la signature » et au bloc de fond des boutons d'action. En thème sombre, appliquer le bleu-gris (#315B78) à ces deux surfaces uniquement.
+- Restaurer la disposition native de l'éditeur classique sur ordinateur : #smiley-box reste dans la colonne gauche en flottant, tandis que #message-box conserve sa marge gauche native de 240px. Ne pas imposer width:100% à #message-box, ce qui ferait disparaître la colonne des smileys.
+- Sur petit écran uniquement, les smileys peuvent se placer au-dessus de l'éditeur et la marge gauche de #message-box est neutralisée.
+- Toutes les règles restent limitées à l'onglet Signature via #parent_editor_simple. Ne pas toucher aux autres onglets, à l'éditeur des sujets, à la réponse rapide, au template natif ni au CSS principal.
