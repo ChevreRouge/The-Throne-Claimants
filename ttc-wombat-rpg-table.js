@@ -22,6 +22,23 @@
       .trim();
   }
 
+  function isUnwantedRpgText(value) {
+    const text = normalize(value);
+    if (!text) return false;
+
+    const unwantedLabels = [
+      "commentaires",
+      "mes biens",
+      "mes liens",
+      "la course au cadeau"
+    ];
+    if (unwantedLabels.some(label => text === label || text.includes(label))) return true;
+
+    /* Les cinq compteurs de la Course au Cadeau peuvent être rendus
+       dans des lignes distinctes, sans reprendre le titre de la rubrique. */
+    return /(?:^|\\s)(?:\\d+\\s*)?(?:rose|coupe de vin|oeuf de dragon|ecaille de dragon|une piece d or)(?:\\s|$)/.test(text);
+  }
+
   function parseRatio(container) {
     if (!container) return null;
     for (const image of Array.from(container.querySelectorAll("img[alt]"))) {
@@ -171,16 +188,14 @@
     const panel = root.querySelector("#wombat-profile-content-rpg");
     if (!panel) return;
 
-    const unwanted = [
-      "commentaires",
-      "mes biens",
-      "mes liens",
-      "la course au cadeau"
-    ];
-
-    panel.querySelectorAll(".wombat-profile-field-list .profile_field").forEach(field => {
-      const label = normalize(field.querySelector("label")?.textContent || "");
-      if (unwanted.some(name => label === name || label.startsWith(name + " "))) {
+    panel.querySelectorAll(".wombat-profile-field-list .profile_field, .wombat-profile-field-list .user_field").forEach(field => {
+      const label = field.querySelector("label, .field_label, .field-label, .label, dt");
+      const labelText = label ? label.textContent : "";
+      if (
+        field.classList.contains("field-la-course-au-cadeau") ||
+        isUnwantedRpgText(labelText) ||
+        isUnwantedRpgText(field.textContent)
+      ) {
         field.remove();
       }
     });
@@ -198,9 +213,9 @@
     table.setAttribute("aria-label", "Feuille de personnage — statistiques");
 
     Array.from(table.querySelectorAll("tbody tr")).forEach(row => {
-      const name = normalize(row.cells[0] ? row.cells[0].textContent : "");
-      const unwanted = ["commentaires", "mes biens", "mes liens", "la course au cadeau"];
-      if (unwanted.some(label => name === label || name.startsWith(label + " "))) {
+      /* Examiner toute la ligne : certaines rubriques et les compteurs
+         sont rendus dans la cellule de valeur, pas dans la cellule du titre. */
+      if (isUnwantedRpgText(row.textContent)) {
         row.remove();
         return;
       }
