@@ -358,10 +358,6 @@ body:has(#tabs) #tabs ul {
   align-items: stretch;
 }
 
-body:has(#tabs) #tabs {
-  margin-bottom: -6px;
-}
-
 body:has(#tabs) #tabs li {
   flex: 1 1 0;
   width: 0;
@@ -405,10 +401,6 @@ html[data-color-scheme="dark"] body:has(#tabs) #tabs li:nth-child(9) a::before {
 }
 
 @media (max-width: 700px) {
-  body:has(#tabs) #tabs {
-    margin-bottom: -6px;
-  }
-
   body:has(#tabs) #tabs li {
     height: 48px;
     min-height: 48px;
@@ -427,13 +419,15 @@ html[data-color-scheme="dark"] body:has(#tabs) #tabs li:nth-child(9) a::before {
 }
 
 
-/* Empilement des onglets : leur débord inférieur passe derrière le panneau bleu. */
+/* Le panneau bleu remonte sur la base des onglets et les masque derrière lui.
+   Les deux éléments sont frères dans #profile-advanced-left. */
 body:has(#tabs) #new-message {
   position: relative;
-  z-index: 1;
+  z-index: 0;
 }
 
 body:has(#tabs) #profile-advanced-details {
   position: relative;
-  z-index: 2;
+  z-index: 1;
+  margin-top: -6px;
 }
