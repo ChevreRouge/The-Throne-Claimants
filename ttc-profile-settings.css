@@ -167,6 +167,27 @@ body:has(#tabs) #tabs li {
   }
 }
 
+/* Raccord des sept autres pages au même bandeau d'onglets que les pages UCP validées.
+   Les pages n'utilisent pas toutes le même wrapper :
+   - signature / tags : panneau de gestion contenant #cp-main ;
+   - notifications : panneau extérieur contenant table#checkboxes ;
+   - sujets suivis / favoris / brouillons : .container des résultats de recherche.
+   On raccorde uniquement leur premier panneau de contenu au bandeau commun.
+   Les trois pages de référence (#ucp) restent strictement hors de ce correctif. */
+body:has(#tabs):not(:has(#ucp)) #main-content > .panel.row3:has(#cp-main),
+body:has(#tabs):not(:has(#ucp)) #main-content > .panel.row3:has(table#checkboxes),
+body:has(#tabs):not(:has(#ucp)) #main-content > .container {
+  position: relative;
+  z-index: 2;
+  margin-top: -1px !important;
+}
+
+/* Les templates de résultats de recherche commencent par un <br> natif
+   avant leur .container ; il crée un jour supplémentaire sous les onglets. */
+body:has(#tabs):not(:has(#ucp)) #main-content > br:has(+ .container) {
+  display: none !important;
+}
+
 /* Présentation des deux listes réunies dans l'onglet Brouillons. */
 body .ttc-drafts-wrapper {
   display: flex;
