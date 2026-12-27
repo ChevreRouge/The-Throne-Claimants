@@ -87,15 +87,15 @@ body:has(#tabs) #tabs li.activetab a {
 }
 
 /* Le dernier onglet long est volontairement composé sur deux lignes. */
-body:has(#tabs) #tabs li:nth-child(10) a {
+body:has(#tabs) #tabs li:nth-child(9) a {
   flex-direction: column;
   white-space: normal;
   text-align: center;
 }
-body:has(#tabs) #tabs li:nth-child(10) a span {
+body:has(#tabs) #tabs li:nth-child(9) a span {
   font-size: 0;
 }
-body:has(#tabs) #tabs li:nth-child(10) a span::before {
+body:has(#tabs) #tabs li:nth-child(9) a span::before {
   content: "Feuille de\\A personnage";
   display: block;
   white-space: pre-line;
