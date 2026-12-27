@@ -911,8 +911,6 @@ body:has(table#checkboxes) table#checkboxes tr > td {
 }
 body:has(table#checkboxes) table#checkboxes tr:first-child > th,
 body:has(table#checkboxes) table#checkboxes tr:first-child > td {
-  background: #DCE8D8 !important;
-  color: #312B36 !important;
   font-size: 14px !important;
   font-weight: 600 !important;
   text-align: center !important;
@@ -929,16 +927,30 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr > 
   color: #F1F3F5 !important;
   border-bottom-color: rgba(224, 122, 122, .58) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr:first-child > th,
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr:first-child > td {
-  background: #2D4052 !important;
-  color: #FFFFFF !important;
-}
+
 body:has(table#checkboxes) table#checkboxes input[type="checkbox"] {
   accent-color: var(--accent2);
 }
 body:has(table#checkboxes) #cp-main:has(table#checkboxes) .page-title {
   margin-bottom: 10px !important;
+}
+
+/* Le bandeau du titre de page (et non la première ligne du tableau). */
+body:has(table#checkboxes) h1.page-title {
+  display: block !important;
+  box-sizing: border-box !important;
+  padding: 10px 16px !important;
+  background: #DCE8D8 !important;
+  background-color: #DCE8D8 !important;
+  color: #312B36 !important;
+  border: 1px solid #98A98F !important;
+  border-radius: 6px !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title {
+  background: #2D4052 !important;
+  background-color: #2D4052 !important;
+  color: #FFFFFF !important;
+  border-color: rgba(224, 122, 122, .58) !important;
 }
 @media (max-width: 700px) {
   body:has(table#checkboxes) table#checkboxes {
