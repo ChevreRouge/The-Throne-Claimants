@@ -127,6 +127,13 @@ body:has(#tabs) #profile-advanced-details {
   overflow: hidden;
   background-color: var(--bg1) !important;
 }
+
+/* UCP : le conteneur natif ajoute 10px de padding supérieur.
+   Ce padding crée l'espace visible entre les onglets et le premier panneau.
+   On le neutralise uniquement sur le conteneur qui enveloppe le formulaire #ucp. */
+body:has(#ucp) .container:has(> #cp-main > form#ucp) {
+  padding-top: 0 !important;
+}
 body:has(#ucp) #tabs {
   z-index: 1;
 }
