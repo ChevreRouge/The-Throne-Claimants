@@ -1,5 +1,4 @@
-/* Sujets surveillés — panneau compact, isolé par #tabs + la structure topicslist_row.
-   Pas de classe activetab supposée : elle n'existe pas dans le système de profil. */
+/* Sujets surveillés — panneau compact, activé par la route watchsearch et sa liste native. */
 html.ttc-watchlist-page body .container:has(.topicslist_row) {
   display:flex !important; flex-direction:column !important;
   width:100%; max-width:1100px; height:min(660px,calc(100dvh - 190px));
