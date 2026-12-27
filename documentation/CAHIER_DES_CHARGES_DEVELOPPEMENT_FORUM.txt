@@ -1015,3 +1015,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Remplacement des sélecteurs tr:first-child > th/td par table#checkboxes th uniquement. Les trois TH d'en-tête reçoivent le fond bleu-gris #2D4052 en sombre et #DCE8D8 en clair ; les TD des notifications ne reçoivent plus cette couleur.
 - Les tailles typographiques, les fonds rouges row1/row2, les séparateurs et les contrôles natifs restent autrement inchangés.
 - overall_header est repointé vers le commit CSS exact. Aucun changement de JavaScript, CSS principal, template natif, autre onglet ou fonctionnalité.
+
+
+111. ONGLET NOTIFICATIONS — FOND DU BLOC PRINCIPAL
+- Le relevé DOM fourni identifie la chaîne d'ancêtres du tableau : TABLE#checkboxes > FIELDSET > DIV.inner > DIV.panel > FORM > DIV#cp-main.ucp-main > DIV.inner > DIV#main-content .panel.row3.
+- Le fond noir observé (rgb(23, 23, 23)) est porté par le conteneur DIV.panel.row3 sous #main-content, et non par le fieldset, le formulaire ou #cp-main (transparents).
+- Ajout d'un ciblage limité à body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes). Thème clair : vert #98C189, bordure #66875C. Thème sombre : bleu-gris #315B78, bordure #6386A0. Couleurs reprises du panneau principal de l'éditeur de signature déjà validé.
+- Les fonds rouges du tableau et de ses lignes row1/row2, les cellules TH, la typographie et les cases à cocher ne sont pas modifiés par cette correction.
+- overall_header est repointé vers le commit CSS exact. Aucun changement de template natif, JavaScript, CSS principal ou autre onglet.
