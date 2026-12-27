@@ -669,8 +669,9 @@ body:has(#parent_editor_simple) #cp-main.ucp-main {
 }
 body:has(#parent_editor_simple) #parent_editor_simple {
   display: flex !important;
-  flex-direction: row !important;
+  flex-flow: row nowrap !important;
   align-items: stretch !important;
+  justify-content: flex-start !important;
   gap: 15px !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -683,6 +684,7 @@ body:has(#parent_editor_simple) #parent_editor_simple {
 body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
   align-self: stretch !important;
   float: none !important;
+  display: block !important;
   flex: 0 0 220px !important;
   width: 220px !important;
   max-width: 220px !important;
@@ -701,6 +703,7 @@ body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 4px rgba(73,43,91,.10) !important;
 }
 body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
+  display: block !important;
   flex: 1 1 0 !important;
   width: auto !important;
   min-width: 0 !important;
@@ -708,16 +711,40 @@ body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
   box-sizing: border-box !important;
 }
 html[data-color-scheme="dark"] body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
-  background: #1A0000 !important;
+  background: linear-gradient(180deg, #260606 0%, #1A0000 100%) !important;
   background-color: #1A0000 !important;
   color: #E8DADA !important;
   border-color: #6B2020 !important;
   box-shadow: inset 0 1px 0 rgba(255,150,150,.08), 0 1px 4px rgba(0,0,0,.28) !important;
 }
+/* Reprendre l'organisation du panneau smileys de l'éditeur classique :
+   une grille compacte et régulière, sans modifier la taille des images. */
 body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box #smileyContainer {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-content: start !important;
+  justify-items: center !important;
+  align-items: center !important;
+  gap: 7px 5px !important;
+  width: 100% !important;
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
   background: transparent !important;
   background-color: transparent !important;
   color: inherit !important;
+}
+body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box #smileyContainer a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 2px !important;
+}
+body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box #smileyContainer img {
+  display: block !important;
+  max-width: 100% !important;
+  height: auto !important;
 }
 html[data-color-scheme="dark"] body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box #smileyContainer {
   background: transparent !important;
@@ -760,7 +787,7 @@ body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
     margin-bottom: 11px !important;
   }
   body:has(#parent_editor_simple) #parent_editor_simple {
-    flex-direction: column !important;
+    flex-flow: column nowrap !important;
   }
   body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box,
   body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
