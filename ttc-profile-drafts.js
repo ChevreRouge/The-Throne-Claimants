@@ -50,10 +50,18 @@
     }
   }
 
-  function getResultsRoot(doc) {
-    return doc.querySelector("#main-content .container") ||
-      doc.querySelector(".container") ||
-      doc.body;
+  function getResultsRoot(doc, type) {
+    var selector = type === "messages"
+      ? ".post_search, form table.table1, table.table1"
+      : ".topicslist_row, form table.table1, table.table1";
+    var containers = Array.prototype.slice.call(
+      doc.querySelectorAll("#main-content .container, .container")
+    );
+    return containers.find(function (container) {
+      return container.querySelector(selector);
+    }) || containers.find(function (container) {
+      return container.querySelector(".page-title");
+    }) || containers[0] || doc.body;
   }
 
   function appendPagination(root, target) {
@@ -63,22 +71,24 @@
     }
   }
 
-  function extractDraftContent(doc) {
-    var root = getResultsRoot(doc);
-    if (!root) return null;
+  function extractDraftContent(doc, type) {
+    var root = getResultsRoot(doc, type);
+    if (!root) return { empty: true };
 
-    var postCards = Array.prototype.slice.call(root.querySelectorAll(".post_search"));
-    if (postCards.length) {
-      var posts = document.createElement("div");
-      posts.className = "ttc-drafts-list ttc-drafts-list--posts";
-      postCards.forEach(function (card) {
-        posts.appendChild(card.cloneNode(true));
-      });
-      appendPagination(root, posts);
-      return posts;
+    if (type === "messages") {
+      var postCards = Array.prototype.slice.call(root.querySelectorAll(".post_search"));
+      if (postCards.length) {
+        var posts = document.createElement("div");
+        posts.className = "ttc-drafts-list ttc-drafts-list--posts";
+        postCards.forEach(function (card) {
+          posts.appendChild(card.cloneNode(true));
+        });
+        appendPagination(root, posts);
+        return posts;
+      }
     }
 
-    if (root.querySelector(".topicslist_row")) {
+    if (type === "topics" && root.querySelector(".topicslist_row")) {
       var nativeForm = root.querySelector("form");
       if (nativeForm) {
         var formClone = nativeForm.cloneNode(true);
@@ -95,7 +105,10 @@
       return topics;
     }
 
-    var table = root.querySelector("table.table1");
+    /* Les deux routes peuvent employer un tableau natif selon le rendu Forumactif.
+       On ne réutilise jamais les cartes .post_search dans la section des sujets,
+       ni les .topicslist_row dans celle des messages. */
+    var table = root.querySelector("form table.table1, table.table1");
     if (table) {
       var tableForm = table.closest("form");
       var tableClone = tableForm ? tableForm.cloneNode(true) : table.cloneNode(true);
@@ -103,14 +116,6 @@
       return tableClone;
     }
 
-    var fallback = document.createElement("div");
-    fallback.className = "ttc-drafts-native-content";
-    Array.prototype.slice.call(root.children).forEach(function (child) {
-      if (child.matches(".page-title, .pagination, script, style")) return;
-      fallback.appendChild(child.cloneNode(true));
-    });
-
-    if (fallback.childElementCount) return fallback;
     return { empty: true };
   }
 
@@ -121,12 +126,14 @@
     return panel;
   }
 
-  function makeSection(title, result) {
+  function makeSection(title, result, kind) {
     var section = document.createElement("section");
-    section.className = "ttc-drafts-section";
+    section.className = "ttc-drafts-section ttc-drafts-section--" + kind;
 
     var heading = document.createElement("h2");
     heading.className = "ttc-drafts-heading";
+    heading.id = "ttc-drafts-heading-" + kind;
+    section.setAttribute("aria-labelledby", heading.id);
     heading.textContent = title;
     section.appendChild(heading);
 
@@ -141,7 +148,7 @@
     return section;
   }
 
-  function fetchDraftPage(url) {
+  function fetchDraftPage(url, type) {
     return fetch(url, { credentials: "same-origin" })
       .then(function (response) {
         if (!response.ok) throw new Error(response.status);
@@ -149,7 +156,7 @@
       })
       .then(function (html) {
         var doc = new DOMParser().parseFromString(html, "text/html");
-        return extractDraftContent(doc);
+        return extractDraftContent(doc, type);
       })
       .catch(function (error) {
         console.error("[TTC Brouillons] Chargement impossible :", url, error);
@@ -174,13 +181,13 @@
     page.replaceChildren(title, loading);
 
     Promise.all([
-      fetchDraftPage(DRAFT_MESSAGE_URL),
-      fetchDraftPage(DRAFT_TOPIC_URL)
+      fetchDraftPage(DRAFT_MESSAGE_URL, "messages"),
+      fetchDraftPage(DRAFT_TOPIC_URL, "topics")
     ]).then(function (results) {
       var wrapper = document.createElement("div");
       wrapper.className = "ttc-drafts-wrapper";
-      wrapper.appendChild(makeSection("Brouillons de messages", results[0]));
-      wrapper.appendChild(makeSection("Brouillons de sujets", results[1]));
+      wrapper.appendChild(makeSection("Brouillons de messages", results[0], "messages"));
+      wrapper.appendChild(makeSection("Brouillons de sujets", results[1], "topics"));
       loading.replaceWith(wrapper);
     }).catch(function (error) {
       console.error("[TTC Brouillons] Erreur de préparation :", error);
