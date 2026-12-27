@@ -8,6 +8,27 @@
     return (value || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("fr");
   }
 
+  function wrapMetallicTitle(element, className) {
+    if (!element) return;
+    element.classList.add(className);
+    if (element.querySelector(":scope > .ttc-metallic-title-text")) return;
+
+    var text = document.createElement("span");
+    text.className = "ttc-metallic-title-text";
+    while (element.firstChild) text.appendChild(element.firstChild);
+    element.appendChild(text);
+  }
+
+  function decorateNotificationsTitle() {
+    if (!document.querySelector("table#checkboxes")) return;
+    var candidates = Array.from(document.querySelectorAll("h1.page-title, h2"));
+    var title = candidates.find(function (element) {
+      return normalize(element.textContent) === "options";
+    });
+    if (!title) return;
+    wrapMetallicTitle(title, "ttc-notifications-title");
+  }
+
   function decorateConfirmationPage() {
     var links = Array.from(document.querySelectorAll("a"));
     var viewLink = links.find(function (link) {
@@ -63,6 +84,7 @@
     document.body.classList.add("ttc-info-confirmation-page");
     card.classList.add("ttc-info-confirmation-card");
     title.classList.add("ttc-info-confirmation-title");
+    wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
     if (status) status.classList.add("ttc-info-confirmation-status");
 
     if (hasMessageLinks) {
@@ -73,9 +95,14 @@
     card.setAttribute("role", "status");
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", decorateConfirmationPage, { once: true });
-  } else {
+  function init() {
+    decorateNotificationsTitle();
     decorateConfirmationPage();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
   }
 })();
