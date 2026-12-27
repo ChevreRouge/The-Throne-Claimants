@@ -358,11 +358,15 @@ body:has(#tabs) #tabs ul {
   align-items: stretch;
 }
 
+body:has(#tabs) #tabs {
+  margin-bottom: -6px;
+}
+
 body:has(#tabs) #tabs li {
   flex: 1 1 0;
   width: 0;
-  height: 46px;
-  min-height: 46px;
+  height: 52px;
+  min-height: 52px;
   box-sizing: border-box;
 }
 
@@ -401,9 +405,13 @@ html[data-color-scheme="dark"] body:has(#tabs) #tabs li:nth-child(9) a::before {
 }
 
 @media (max-width: 700px) {
+  body:has(#tabs) #tabs {
+    margin-bottom: -6px;
+  }
+
   body:has(#tabs) #tabs li {
-    height: 42px;
-    min-height: 42px;
+    height: 48px;
+    min-height: 48px;
   }
 
   body:has(#tabs) #tabs li a,
