@@ -1474,3 +1474,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le thème clair, les trois commandes, leurs états hover/focus/actif, la structure, les dimensions, le JavaScript et les comportements natifs restent inchangés.
 - Fichiers modifiés : ttc-profile-settings.css et overall_header uniquement. La feuille externe reste chargée par overall_header avec une URL CDN épinglée sur le commit exact ; aucun ajout au CSS principal.
 - Contrôles attendus : règle dark ciblée et valeur var(--accent3) ; absence de l'ancien #91A8B9 dans le bloc du séparateur ; accolades CSS équilibrées ; pin CDN unique et exact. La teinte effective dépend de la valeur de --accent3 active sur le forum ; le rendu réel reste à confirmer.
+
+
+159. ONGLET « BROUILLONS » — SURVOL SOBRE DES BOUTONS « MODIFIER »
+- Retour utilisateur : l'effet de survol des boutons « Modifier » présents sur les cartes de brouillons ne correspondait pas à la finition attendue.
+- Cause identifiée : la règle dédiée regroupait :hover et :focus-visible. Le survol souris déclenchait donc un contour extérieur de 2px, tandis que le fond basculait directement vers var(--accent2), ce qui rendait le changement trop marqué.
+- Correction CSS : le survol est désormais distinct du focus clavier. Au survol, seule la surface varie légèrement (de 32% à 42% de var(--accent2) mélangé à var(--bg2)) et la bordure se teinte discrètement avec var(--accent3). Aucun contour décoratif, halo, ombre supplémentaire, déplacement ou filtre n'est ajouté. Une transition courte porte uniquement sur le fond et la bordure.
+- Accessibilité et interaction : :focus-visible conserve un contour d'accent net réservé au clavier. L'état :active assombrit légèrement la surface sans déplacement. Le lien « Modifier », son href, son texte, sa taille et son comportement natif restent inchangés.
+- Périmètre strict : uniquement .ttc-drafts-post-card-edit dans ttc-profile-settings.css et le pin de cette feuille dans overall_header. Aucun changement JavaScript, formulaire, lien, bouton de sélection/suppression, séparateur, autre onglet, CSS principal ou palette.
+- Contrôles : vérifier le bloc hover/focus/active séparé, l'absence de transform/filter/outline décoratif dans :hover, les accolades CSS, le pin CDN unique et exact, ainsi que l'absence de modification des autres règles des cartes. Le rendu réel clair/sombre et responsive reste à confirmer sur le forum après intégration.
