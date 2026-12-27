@@ -432,6 +432,7 @@ body:has(#tabs) #profile-advanced-details {
   position: relative;
   z-index: 20;
   margin-top: -6px;
+  background-color: var(--bg1) !important;
 }
 
 body:has(#tabs) #profile-advanced-details > .inner {
