@@ -1,5 +1,5 @@
 <br />
-<div class="container">
+<div class="container ttc-watchlist-page">
     <h1 class="page-title">{L_SEARCH_MATCHES}</h1>
 
     <form action="{S_ACTION}" method="post" name="post" onsubmit="return verify_select();">
