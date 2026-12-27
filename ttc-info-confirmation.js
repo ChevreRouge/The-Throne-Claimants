@@ -32,52 +32,21 @@
     });
   }
 
-  function decorateSearchBulkActions() {
+  function decorateSearchNativeBulkActions() {
     var searchForms = [
       'form[action="/search?search_id=watchsearch"]',
       'form[action="/search?search_id=favouritesearch"]'
     ];
+    if (!searchForms.some(function (selector) {
+      return document.querySelector(selector);
+    })) return;
 
-    searchForms.forEach(function (selector) {
-      var form = document.querySelector(selector);
-      if (!form || form.querySelector(".ttc-search-bulk-actions")) return;
-
-      var checkboxes = Array.from(form.querySelectorAll('input[type="checkbox"]'))
-        .filter(function (input) {
-          var row = input.closest("tr");
-          return !input.disabled && row && row.querySelector("a.topictitle");
-        });
-      if (!checkboxes.length) return;
-
-      var actions = document.createElement("div");
-      actions.className = "ttc-search-bulk-actions";
-      actions.setAttribute("role", "group");
-      actions.setAttribute("aria-label", "Sélection des sujets");
-
-      function makeAction(label, checked) {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.className = "ttc-search-bulk-action";
-        button.textContent = label;
-        button.addEventListener("click", function () {
-          checkboxes.forEach(function (input) {
-            if (input.checked !== checked) {
-              input.checked = checked;
-              input.dispatchEvent(new Event("change", { bubbles: true }));
-            }
-          });
-        });
-        return button;
-      }
-
-      actions.appendChild(makeAction("Tout sélectionner", true));
-      actions.appendChild(makeAction("Tout désélectionner", false));
-
-      var table = form.querySelector("table");
-      if (table && table.parentNode) {
-        table.parentNode.insertBefore(actions, table);
-      } else {
-        form.insertBefore(actions, form.firstChild);
+    Array.from(document.querySelectorAll("#cp-main a")).forEach(function (link) {
+      var label = normalize(link.textContent).replace(/[.!:]+$/g, "");
+      if (label === "tout sélectionner" || label === "tout selectionner") {
+        link.classList.add("ttc-notification-bulk-action", "ttc-notification-bulk-action--select");
+      } else if (label === "tout désélectionner" || label === "tout deselectionner") {
+        link.classList.add("ttc-notification-bulk-action", "ttc-notification-bulk-action--deselect");
       }
     });
   }
@@ -169,7 +138,7 @@
 
   function init() {
     decorateNotificationBulkActions();
-    decorateSearchBulkActions();
+    decorateSearchNativeBulkActions();
     decorateNotificationsTitle();
     decorateConfirmationPage();
   }
