@@ -619,10 +619,9 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_preferences fie
 }
 
 
-/* TTC — Onglet Signature : surfaces d'accent et disposition native des smileys.
-   Le moteur Forumactif génère #smiley-box et #message-box dans son éditeur.
-   On conserve le flux natif (float à gauche + marge éditeur), sans flex/grid
-   qui contraindraient ou redistribueraient les éléments internes des smileys. */
+/* TTC — Onglet Signature : surfaces d'accent et éditeur aligné comme l'éditeur de message.
+   Le wrapper reprend le flex horizontal de .message-edition ; le contenu natif
+   de #smileyContainer (iframe Forumactif) n'est ni redistribué ni redimensionné. */
 body:has(#parent_editor_simple) #cp-main.ucp-main > .page-title {
   position: relative !important;
   isolation: isolate !important;
@@ -668,21 +667,27 @@ body:has(#parent_editor_simple) #cp-main.ucp-main {
   min-width: 0 !important;
   margin: 0 auto !important;
 }
-/* Réinitialisation explicite des essais flex/grid précédents :
-   la zone des smileys garde son flux et son organisation natifs. */
+
+/* Même mécanique que .message-edition dans posting_body :
+   smileys à gauche, éditeur flexible à droite, avec 15px entre les deux. */
 body:has(#parent_editor_simple) #parent_editor_simple {
-  display: block !important;
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 15px !important;
   width: 100% !important;
   min-width: 0 !important;
   margin: 0 !important;
   color: var(--textColor) !important;
 }
-body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
+body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
   display: block !important;
-  float: left !important;
+  float: none !important;
+  flex: 0 0 220px !important;
   width: 220px !important;
   max-width: 220px !important;
-  min-width: 0 !important;
+  min-width: 220px !important;
   margin: 0 !important;
   box-sizing: border-box !important;
   font-size: 12px !important;
@@ -691,42 +696,41 @@ body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
   border: 1px solid #A87945 !important;
   border-radius: 8px !important;
   background: #E8D5F0 !important;
-  background-color: #E8D5F0 !important;
-  background-image: none !important;
   color: #312B36 !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 4px rgba(73,43,91,.10) !important;
 }
-body:has(#parent_editor_simple) #parent_editor_simple #message-box {
+body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
   display: block !important;
+  float: none !important;
+  flex: 1 1 0 !important;
   width: auto !important;
+  max-width: none !important;
   min-width: 0 !important;
-  margin: 0 0 0 240px !important;
+  margin: 0 !important;
   box-sizing: border-box !important;
 }
-html[data-color-scheme="dark"] body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
-  background: linear-gradient(180deg, #260606 0%, #1A0000 100%) !important;
-  background-color: #1A0000 !important;
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
+  background: #1A0000 !important;
   color: #E8DADA !important;
   border-color: #6B2020 !important;
   box-shadow: inset 0 1px 0 rgba(255,150,150,.08), 0 1px 4px rgba(0,0,0,.28) !important;
 }
-/* Le contenu des smileys reprend son rendu natif : aucune grille forcée,
-   aucune largeur ni dimension imposée aux liens et images. */
+
+/* Le conteneur et l'iframe restent natifs : aucun display:grid, ni règle sur
+   les smiley-element ou leurs images. Le script partagé applique le rendu
+   exact de l'éditeur de message à l'iframe de Signature également. */
 body:has(#parent_editor_simple) #parent_editor_simple #smileyContainer {
   background: transparent !important;
   background-color: transparent !important;
   color: inherit !important;
 }
-body:has(#parent_editor_simple) #parent_editor_simple #message-box > #textarea_content {
+body:has(#parent_editor_simple) #parent_editor_simple #message-box > #textarea_content,
+body:has(#parent_editor_simple) #parent_editor_simple #message-box .sceditor-container {
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
-body:has(#parent_editor_simple) #parent_editor_simple .sceditor-container {
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
+
 /* Le panneau natif qui porte les boutons reçoit la couleur d'accent ;
    les boutons eux-mêmes ne sont volontairement pas ciblés. */
 body:has(#parent_editor_simple) #cp-main.ucp-main .panel.row2.sig {
@@ -752,13 +756,19 @@ body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
     padding: 12px 14px !important;
     margin-bottom: 11px !important;
   }
-  body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
-    float: none !important;
+  body:has(#parent_editor_simple) #parent_editor_simple {
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+  }
+  body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
+    flex: 0 0 auto !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin: 0 0 12px !important;
+    min-width: 0 !important;
   }
-  body:has(#parent_editor_simple) #parent_editor_simple #message-box {
+  body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
+    flex: 1 1 auto !important;
     width: 100% !important;
     margin: 0 !important;
   }
