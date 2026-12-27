@@ -549,3 +549,71 @@ html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .ttc-profile-infor
   color: #704522 !important;
   -webkit-text-fill-color: #704522 !important;
 }
+
+
+/* TTC — Onglet Préférences : même densité et même lisibilité que Informations.
+   Ciblage limité au panneau .profil_preferences du formulaire UCP. */
+body:has(#ucp) #ucp h1.page-title:has(+ .profil_preferences) {
+  margin: 14px 0 8px !important;
+}
+
+body:has(#ucp) #ucp .panel.profil_preferences {
+  margin: 0 0 14px !important;
+  padding: 14px 18px !important;
+}
+
+body:has(#ucp) #ucp .panel.profil_preferences fieldset dl {
+  display: grid !important;
+  grid-template-columns: minmax(210px, 27%) minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 18px !important;
+  row-gap: 3px !important;
+  padding: 8px 0 !important;
+}
+
+body:has(#ucp) #ucp .panel.profil_preferences fieldset dt {
+  width: auto !important;
+  max-width: none !important;
+  line-height: 1.25 !important;
+}
+
+body:has(#ucp) #ucp .panel.profil_preferences fieldset dd {
+  line-height: 1.3 !important;
+}
+
+body:has(#ucp) #ucp .panel.profil_preferences fieldset dd > br {
+  display: none !important;
+}
+
+body:has(#ucp) #ucp .panel.profil_preferences .italic {
+  display: block !important;
+  margin: 3px 0 0 !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+}
+
+body:has(#ucp) #ucp .panel.profil_preferences fieldset dd label {
+  margin: 2px 12px 2px 0 !important;
+  line-height: 1.35 !important;
+}
+
+html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_preferences fieldset dl {
+  border-bottom-color: rgba(224, 122, 122, .58) !important;
+}
+
+@media (max-width: 700px) {
+  body:has(#ucp) #ucp .panel.profil_preferences {
+    padding: 12px 14px !important;
+    margin-bottom: 11px !important;
+  }
+
+  body:has(#ucp) #ucp .panel.profil_preferences fieldset dl {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 4px !important;
+    padding: 8px 0 !important;
+  }
+
+  body:has(#ucp) #ucp .panel.profil_preferences fieldset dd label {
+    margin-right: 10px !important;
+  }
+}
