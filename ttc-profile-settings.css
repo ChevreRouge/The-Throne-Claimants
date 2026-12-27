@@ -887,6 +887,20 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_editavatar fiel
 
 
 
+
+/* Fond du bloc principal natif : #main-content > .panel.row3.
+   Couleurs reprises du panneau de l'éditeur de signature validé. */
+body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
+  background: #98C189 !important;
+  background-color: #98C189 !important;
+  border-color: #66875C !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
+  background: #315B78 !important;
+  background-color: #315B78 !important;
+  border-color: #6386A0 !important;
+}
+
 /* TTC — Onglet Notifications : préférences natives Forumactif.
    Typographie resserrée et bandeau de colonnes explicitement coloré dans les deux thèmes. */
 body:has(table#checkboxes) table#checkboxes {
