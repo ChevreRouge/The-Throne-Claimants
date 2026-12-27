@@ -30,6 +30,13 @@
       label.textContent = "Brouillons";
       messageLink.href = DRAFT_MESSAGE_URL;
       messageLink.setAttribute("aria-label", "Brouillons");
+      var messageItem = messageLink.closest("li");
+      if (messageItem) {
+        tabs.querySelectorAll("li").forEach(function (item) {
+          item.classList.remove("activetab");
+        });
+        messageItem.classList.add("activetab");
+      }
     }
 
     if (topicLink) {
