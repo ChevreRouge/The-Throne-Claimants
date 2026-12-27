@@ -806,3 +806,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - L'en-tête « Sujet / Expéditeur / Date » reste fixe au-dessus de la zone défilante. Les boutons « Tout sélectionner » et « Tout désélectionner » restent fixes sous celle-ci et continuent d'agir sur toutes les cases du formulaire, y compris les messages hors champ.
 - Le message d'état vide, les couleurs des deux thèmes, les bordures, les colonnes, les dimensions des lignes, les liens, les cases à cocher, les macros et les actions natives Forumactif restent inchangés.
 - La règle s'applique à la liste des messages privés sur ordinateur et mobile ; ne pas modifier la liste des sujets des forums ni les autres pages.
+
+83. SUPERPOSITION DES ONGLETS ET LISIBILITÉ DES LIBELLÉS — ESPACE PROFIL
+- Dans toutes les pages de gestion du profil qui affichent la navigation native #tabs, les onglets restent visuellement derrière le bloc de contenu, y compris l'onglet actif et quel que soit l'onglet sélectionné. Le panneau de contenu doit recouvrir la base des onglets sans empêcher leur utilisation.
+- Appliquer la superposition aussi bien aux formulaires UCP (#ucp, notamment Informations, Préférences, Signature, Avatar, Notifications, Sujets surveillés, Favoris, Brouillons et autres onglets disponibles) qu'au profil avancé Forumactif. Ne pas modifier le comportement natif de navigation ni les destinations des onglets.
+- Dans les formulaires UCP, tous les libellés de champs (dt, labels des contrôles et légendes de fieldset) sont blancs (#FFFFFF) en thème sombre et noirs (#000000) en thème clair. Les couleurs doivent être explicites et ne pas dépendre de la variable générique --textColor.
+- Isoler ces règles dans ttc-profile-settings.css, déjà chargé depuis overall_header. Épingler l'URL CDN sur le commit exact de la feuille CSS. Ne pas ajouter de nouvelles règles au CSS principal et ne pas modifier les scripts d'onglets.
+- Préserver les couleurs des valeurs saisies, des liens, des boutons, les surfaces, la typographie, les espacements, le responsive et les autres pages du forum.
