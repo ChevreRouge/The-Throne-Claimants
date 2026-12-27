@@ -915,3 +915,13 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver uniquement le padding intérieur du bloc smileys, sa typographie compacte et les fonds/bordures propres aux deux thèmes. Le conteneur #smileyContainer reste transparent.
 - Sur mobile, le flottement est neutralisé, le bloc smileys passe au-dessus de l’éditeur et les marges latérales sont supprimées.
 - Le titre, les surfaces du panneau principal et du panneau des boutons conservent leurs couleurs validées. Aucun template, script, éditeur classique de publication, autre onglet ou CSS principal n'est modifié.
+
+
+99. ONGLET SIGNATURE — ALIGNEMENT IDENTIQUE À L’ÉDITEUR DE MESSAGE
+- Sur ordinateur, #parent_editor_simple reprend le mécanisme de .message-edition dans posting_body : flex horizontal, smileys à gauche, éditeur à droite, avec un écart de 15px.
+- #smiley-box conserve une colonne fixe de 220px ; #message-box occupe l'espace restant sans marge native de 240px. Le flottement natif est neutralisé uniquement dans l'onglet Signature.
+- Le contenu de #smileyContainer et les éléments internes générés par Forumactif restent natifs : aucune grille CSS, aucune redistribution des images et aucune modification de leurs dimensions.
+- Le script de coloration et de mise en rangées des smileys, auparavant limité à l'iframe de l'éditeur de message (#postingbox), s'applique également à l'iframe de Signature (#parent_editor_simple). Les mêmes couleurs, le sélecteur de catégories, les espacements et la disposition en rangées sont ainsi réutilisés.
+- Sur mobile (700px et moins), le panneau smileys passe au-dessus de l'éditeur dans une disposition verticale ; les deux blocs occupent la largeur disponible.
+- Conserver les couleurs, bordures, padding, typographie, titres, panneaux et boutons déjà validés pour Signature. Ne modifier ni posting_body, ni ttc-post-editor.css, ni le CSS principal, ni les autres onglets ou éditeurs.
+- La feuille ttc-profile-settings.css reste chargée depuis overall_header avec une URL CDN épinglée sur le commit CSS exact. Le script partagé de overall_header est étendu au seul iframe de Signature en plus de celui de l'éditeur de message.
