@@ -327,15 +327,7 @@ body:has(#ucp) #ucp .submit-buttons input {
   border-radius: 6px;
 }
 
-/* Thème sombre : contraste net et accent doré, sans modifier la palette globale. */
-html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab {
-  border-color: var(--accent3);
-  box-shadow: inset 0 -3px 0 var(--accent3);
-}
-
-html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover {
-  border-color: var(--accent3);
-}
+/* Les états sombres des onglets sont définis dans le bloc de navigation unique. */
 
 html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel fieldset dd > input:focus,
 html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel fieldset dd > select:focus,
@@ -348,27 +340,6 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel fieldset dd input:is([
 }
 
 @media (max-width: 700px) {
-  body:has(#tabs) #tabs {
-    overflow: visible;
-    margin-bottom: 0;
-  }
-
-  body:has(#tabs) #tabs ul {
-    gap: 2px;
-    width: 100%;
-  }
-
-  body:has(#tabs) #tabs li {
-    flex: 1 1 0;
-  }
-
-  body:has(#tabs) #tabs li a {
-    min-height: 38px;
-    padding: 6px 2px;
-    font-size: 10px;
-    letter-spacing: -0.15px;
-  }
-
   body:has(#ucp) #ucp .panel {
     padding: 16px;
   }
