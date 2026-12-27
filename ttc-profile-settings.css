@@ -425,3 +425,15 @@ html[data-color-scheme="dark"] body:has(#tabs) #tabs li:nth-child(9) a::before {
     font-size: 10px;
   }
 }
+
+
+/* Empilement des onglets : leur débord inférieur passe derrière le panneau bleu. */
+body:has(#tabs) #new-message {
+  position: relative;
+  z-index: 1;
+}
+
+body:has(#tabs) #profile-advanced-details {
+  position: relative;
+  z-index: 2;
+}
