@@ -2,7 +2,7 @@
 <!-- ACTIVATE SIMPLE PROFILE: Users & Groups › Profiles › General options › Activate advanced profile: no -->
 
 <br/>
-<div class="container" id="wombat">
+<div class="container" id="wombat" data-ttc-profile-id="{CUR_USER_ID}">
 
     <!-- Username -->
     <h1 class="page-title">
