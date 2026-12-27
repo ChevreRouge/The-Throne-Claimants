@@ -886,3 +886,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Sur écran large, la grille comporte une colonne gauche de 220px pour #smiley-box et une colonne droite flexible pour #message-box. Les deux commencent sur la même ligne et en haut ; la barre d'outils et la zone de saisie du SCEditor restent ensemble dans la colonne droite.
 - Annuler le float et la marge native dans le seul formulaire Signature. Les largeurs de #textarea_content et .sceditor-container restent limitées à la largeur disponible de la colonne éditeur.
 - Sous 700px, passer à une seule colonne : smileys en premier, éditeur en dessous. Aucun changement de couleur, de style interne SCEditor, de bouton, de template, de script, de CSS principal ou d'autre éditeur.
+
+
+95. ONGLET SIGNATURE — COMPACTION DES INDICATIONS ET HAUTEUR DU BLOC SMILEYS
+- Réduire la typographie du bloc #smiley-box à 12px avec interligne 1.2 afin de compacter les lignes « Le HTML est activé », « Le BBCode est activé » et « Les smileys sont activés », sans réduire la taille des icônes de smileys.
+- Étendre verticalement #smiley-box sur la hauteur de la ligne de grille afin que son bord inférieur s'aligne avec celui de la zone éditeur #message-box.
+- Conserver la largeur de colonne, l'ordre des deux colonnes, les couleurs des panneaux, les boutons et les règles mobiles existantes. Ciblage exclusif à l'onglet Signature.
