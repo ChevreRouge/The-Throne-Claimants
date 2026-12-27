@@ -999,3 +999,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - La règle est limitée aux pages contenant table#checkboxes ; aucun autre titre du forum ni autre tableau n'est touché.
 - La taille de 14px des libellés, les séparateurs, les cases à cocher et leur fonctionnement restent inchangés.
 - overall_header est repointé vers le commit CSS exact. Aucun changement de template de page, JavaScript, CSS principal ou autre onglet.
+
+
+109. ONGLET NOTIFICATIONS — COULEUR DU VÉRITABLE EN-TÊTE DES COLONNES
+- La capture montre que le bandeau « Options » (h1.page-title) et l'en-tête du tableau des préférences sont deux éléments distincts. La demande de bleu-gris concerne l'en-tête de colonnes « Types de notifications / Par email / Par Push et Toolbar ».
+- Appliquer le fond #2D4052 et le texte blanc aux cellules de la première ligne de table#checkboxes en thème sombre ; en thème clair, fond #DCE8D8 et texte #312B36.
+- Les lignes de notifications conservent leur fond rouge et leurs séparateurs existants. La taille des libellés reste à 14px.
+- Le bandeau h1.page-title « Options » reste tel que précédemment stylé ; aucun autre titre, tableau ou onglet n'est ciblé.
+- overall_header est repointé vers le commit CSS exact. Aucun changement de template de page, JavaScript, CSS principal ou fonctionnalité native.
