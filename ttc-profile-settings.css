@@ -619,9 +619,10 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_preferences fie
 }
 
 
-/* TTC — Onglet Signature : surfaces d'accent et disposition en colonnes.
-   Une grille aligne le bloc smileys et l'éditeur complet sur la même ligne.
-   Les couleurs internes de l'éditeur restent celles du forum. */
+/* TTC — Onglet Signature : surfaces d'accent et disposition native des smileys.
+   Le moteur Forumactif génère #smiley-box et #message-box dans son éditeur.
+   On conserve le flux natif (float à gauche + marge éditeur), sans flex/grid
+   qui contraindraient ou redistribueraient les éléments internes des smileys. */
 body:has(#parent_editor_simple) #cp-main.ucp-main > .page-title {
   position: relative !important;
   isolation: isolate !important;
@@ -667,25 +668,18 @@ body:has(#parent_editor_simple) #cp-main.ucp-main {
   min-width: 0 !important;
   margin: 0 auto !important;
 }
+/* Réinitialisation explicite des essais flex/grid précédents :
+   la zone des smileys garde son flux et son organisation natifs. */
 body:has(#parent_editor_simple) #parent_editor_simple {
-  display: flex !important;
-  flex-flow: row nowrap !important;
-  align-items: stretch !important;
-  justify-content: flex-start !important;
-  gap: 15px !important;
+  display: block !important;
   width: 100% !important;
   min-width: 0 !important;
   margin: 0 !important;
   color: var(--textColor) !important;
 }
-/* Les deux zones deviennent des colonnes explicites : le flottement et la
-   marge native de 240px ne doivent plus décaler séparément la barre d'outils
-   et la zone de saisie du SCEditor. */
-body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
-  align-self: stretch !important;
-  float: none !important;
+body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
   display: block !important;
-  flex: 0 0 220px !important;
+  float: left !important;
   width: 220px !important;
   max-width: 220px !important;
   min-width: 0 !important;
@@ -702,51 +696,23 @@ body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
   color: #312B36 !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 1px 4px rgba(73,43,91,.10) !important;
 }
-body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
+body:has(#parent_editor_simple) #parent_editor_simple #message-box {
   display: block !important;
-  flex: 1 1 0 !important;
   width: auto !important;
   min-width: 0 !important;
-  margin: 0 !important;
+  margin: 0 0 0 240px !important;
   box-sizing: border-box !important;
 }
-html[data-color-scheme="dark"] body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
   background: linear-gradient(180deg, #260606 0%, #1A0000 100%) !important;
   background-color: #1A0000 !important;
   color: #E8DADA !important;
   border-color: #6B2020 !important;
   box-shadow: inset 0 1px 0 rgba(255,150,150,.08), 0 1px 4px rgba(0,0,0,.28) !important;
 }
-/* Reprendre l'organisation du panneau smileys de l'éditeur classique :
-   une grille compacte et régulière, sans modifier la taille des images. */
-body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box #smileyContainer {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  align-content: start !important;
-  justify-items: center !important;
-  align-items: center !important;
-  gap: 7px 5px !important;
-  width: 100% !important;
-  margin: 8px 0 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-  background-color: transparent !important;
-  color: inherit !important;
-}
-body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box #smileyContainer a {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 2px !important;
-}
-body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box #smileyContainer img {
-  display: block !important;
-  max-width: 100% !important;
-  height: auto !important;
-}
-html[data-color-scheme="dark"] body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box #smileyContainer {
+/* Le contenu des smileys reprend son rendu natif : aucune grille forcée,
+   aucune largeur ni dimension imposée aux liens et images. */
+body:has(#parent_editor_simple) #parent_editor_simple #smileyContainer {
   background: transparent !important;
   background-color: transparent !important;
   color: inherit !important;
@@ -786,20 +752,14 @@ body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
     padding: 12px 14px !important;
     margin-bottom: 11px !important;
   }
-  body:has(#parent_editor_simple) #parent_editor_simple {
-    flex-flow: column nowrap !important;
-  }
-  body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box,
-  body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
-    flex: 0 0 auto !important;
+  body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
+    float: none !important;
     width: 100% !important;
     max-width: 100% !important;
+    margin: 0 0 12px !important;
+  }
+  body:has(#parent_editor_simple) #parent_editor_simple #message-box {
+    width: 100% !important;
     margin: 0 !important;
-  }
-  body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
-    order: 1 !important;
-  }
-  body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
-    order: 2 !important;
   }
 }
