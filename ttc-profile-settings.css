@@ -88,7 +88,7 @@ body:has(#tabs) #tabs li:nth-child(9) a {
   font-size: 0;
 }
 body:has(#tabs) #tabs li:nth-child(9) a::before {
-  content: "Feuille de\\A personnage";
+  content: "Feuille de\A personnage";
   display: block;
   white-space: pre-line;
   font-size: 12px;
