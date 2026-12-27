@@ -900,3 +900,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Reprendre les fonds du bloc smileys de l'éditeur classique : #E8D5F0 en thème clair et #1A0000 en thème sombre. Reprendre également les couleurs de texte, bordures et ombres associées : texte #312B36 / #E8DADA, bordure #A87945 / #6B2020.
 - Le conteneur interne #smileyContainer reste transparent pour laisser apparaître le fond du bloc parent sans double surface.
 - Sur mobile, la disposition flex devient verticale, smileys en premier. Ciblage exclusif à l'onglet Signature ; ne pas modifier posting_body, ttc-post-editor.css ni le CSS principal.
+
+
+97. ONGLET SIGNATURE — REPRISE EFFECTIVE DU PANNEAU SMILEYS DE L'ÉDITEUR CLASSIQUE
+- Le conteneur #parent_editor_simple est explicitement en flex row nowrap, avec #smiley-box en colonne fixe à gauche et #message-box flexible à droite, sur le modèle de .message-edition (15px de gap). Les deux enfants sont déclarés display:block pour éviter que leur rendu natif ou float perturbe les flex items.
+- Le contenu #smileyContainer est organisé en grille régulière de quatre colonnes, avec centrage des liens et espacement homogène. Les images gardent leurs dimensions intrinsèques, limitées uniquement à la largeur disponible.
+- Le fond clair du bloc smileys reprend #E8D5F0 ; le fond sombre reprend le dégradé classique linear-gradient(180deg, #260606 0%, #1A0000 100%), avec fond de repli #1A0000. Les bordures, ombres et couleurs de texte validées restent en place.
+- Le padding 8px 12px du panneau est conservé. En mobile, le flex devient vertical. Aucun changement de posting_body, ttc-post-editor.css, CSS principal, template ou autre onglet.
