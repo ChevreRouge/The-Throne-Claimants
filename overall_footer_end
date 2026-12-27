@@ -603,7 +603,7 @@ document.addEventListener('change', function(e) {
 
 
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5ebdc73c2bbc46c5350217e7048611040092a634/Javascript-de-la-PA.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3fb68e0101af88887390a5b95675e1afa0c93020/ttc-info-confirmation.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@65e286b1856afc22579d2e9f007a4b8735fab9d8/ttc-info-confirmation.js" defer></script>
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e4edb795fbd58404e6a498a916fc1f9365f84c76/ttc-profile-drafts.js"></script>
 </body>
 </html>
