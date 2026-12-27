@@ -1049,3 +1049,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Neutraliser uniquement padding-top sur .container:has(> #cp-main > form#ucp), sans modifier les autres conteneurs ni les marges latérales/basses.
 - Préserver les styles et destinations des onglets, les panneaux des pages UCP validées, les thèmes clair/sombre et le profil avancé. Ne modifier ni le CSS principal, ni le template, ni le JavaScript des onglets.
 - Mettre à jour le pin jsDelivr dans overall_header vers le commit exact de ttc-profile-settings.css.
+
+
+113. POSITION ET RACCORDEMENT COMMUNS DES SEPT AUTRES ONGLETS DU PROFIL
+- Les onglets Informations, Préférences et Avatar constituent les références visuelles validées. Les sept autres destinations doivent conserver exactement la même barre #tabs : largeur maximale de 1100px, centrage, marge supérieure de 24px, hauteur des onglets, espacement, alignement et responsive définis dans ttc-profile-settings.css.
+- Les pages restantes n'utilisent pas toutes le même wrapper de contenu : profile_edit_signature place un panneau .panel.row3 après {UCP_TABS} ; profile_advanced_body utilise #profile-advanced-details ; les résultats de recherche (sujets suivis, favoris et brouillons) utilisent .container ; la page Notifications expose un panneau .panel.row3 contenant table#checkboxes ; les pages de tags utilisent #cp-main.
+- Le raccord doit donc être assuré sur les panneaux de contenu correspondants, en les plaçant au-dessus de la base des onglets avec un chevauchement d'un pixel, sans déplacer ni restyler les trois pages de référence qui contiennent #ucp.
+- Sur les templates de résultats de recherche, supprimer uniquement le saut de ligne <br> placé immédiatement avant le .container de résultats lorsqu'une barre #tabs est présente ; ce saut crée un espace vertical supplémentaire sous les onglets.
+- Les règles sont isolées dans ttc-profile-settings.css et chargées après le CSS principal depuis overall_header, avec un pin jsDelivr sur le commit CSS exact. Ne modifier aucun template natif, JavaScript, CSS principal, libellé, destination ou comportement des onglets.
+- Vérifier les sélecteurs sur les structures disponibles des templates profile_edit_signature, profile_advanced_body, search_results_topics, search_results_posts et sur les blocs Notifications/Tags. Le rendu visuel final reste à confirmer sur le forum après intégration.
