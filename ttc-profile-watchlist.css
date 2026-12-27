@@ -1,9 +1,9 @@
 /* TTC — Sujets surveillés ModernBB.
-   Sur cette version, la liste est rendue nativement dans un tableau du formulaire
-   /search?search_id=watchsearch : search_results_topics n'est pas le template utilisé.
-   Le parent réel est #cp-main ; le formulaire devient la zone de défilement. */
+   Le HTML natif place le formulaire watchsearch dans #cp-main.
+   Le cadre visuel appartient au panneau extérieur qui contient #cp-main :
+   #cp-main reste un simple gestionnaire flex, sans second fond ni bordure. */
 
-#cp-main:has(> form[action*="search_id=watchsearch"]) {
+#main-content > :has(#cp-main > form[action="/search?search_id=watchsearch"]) {
   display:flex !important;
   flex-direction:column !important;
   width:100% !important;
@@ -23,9 +23,29 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox) !important;
 }
 
-/* Le formulaire natif contient le titre, les contrôles et les 84 lignes.
-   Il est le seul élément qui défile : la page entière reste à hauteur stable. */
-#cp-main:has(> form[action*="search_id=watchsearch"]) > form[action*="search_id=watchsearch"] {
+/* #cp-main ne doit pas créer un deuxième panneau à l'intérieur du cadre. */
+#main-content > :has(#cp-main > form[action="/search?search_id=watchsearch"]) #cp-main {
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-direction:column !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:100% !important;
+  max-height:100% !important;
+  box-sizing:border-box !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  color:var(--textColor) !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+
+/* Le formulaire natif est l'unique zone qui défile. */
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) > form[action="/search?search_id=watchsearch"] {
   display:block !important;
   flex:1 1 auto !important;
   width:100% !important;
@@ -41,40 +61,37 @@
   scrollbar-width:thin !important;
   scrollbar-color:var(--accent3) color-mix(in srgb,var(--mutedDark) 70%,transparent) !important;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) > form[action*="search_id=watchsearch"]::-webkit-scrollbar {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) > form[action="/search?search_id=watchsearch"]::-webkit-scrollbar {
   width:9px;
   height:9px;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) > form[action*="search_id=watchsearch"]::-webkit-scrollbar-track {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) > form[action="/search?search_id=watchsearch"]::-webkit-scrollbar-track {
   background:color-mix(in srgb,var(--mutedDark) 72%,transparent);
   border-radius:8px;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) > form[action*="search_id=watchsearch"]::-webkit-scrollbar-thumb {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) > form[action="/search?search_id=watchsearch"]::-webkit-scrollbar-thumb {
   background:var(--accent3);
   border:2px solid var(--mutedDark);
   border-radius:8px;
 }
 
-/* Le titre reste visible pendant le défilement, qu'il soit rendu dans le formulaire
-   ou juste avant le tableau par le moteur ModernBB. */
-#cp-main:has(> form[action*="search_id=watchsearch"]) .page-title {
-  position:sticky !important;
-  top:0 !important;
-  z-index:4 !important;
+/* Le titre reste dans la partie fixe du panneau, au-dessus du formulaire. */
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) > .page-title {
+  position:relative !important;
+  z-index:1 !important;
   display:table !important;
   width:max-content !important;
   max-width:100% !important;
   margin:0 auto 12px !important;
   padding:5px 12px !important;
-  background-color:var(--accent2) !important;
+  background-color:transparent !important;
   background-image:var(--titleGradient) !important;
   background-clip:text !important;
   -webkit-background-clip:text !important;
 }
 
-/* Le tableau natif est conservé : mêmes cellules, liens et actions Forumactif.
-   On remplace seulement ses surfaces et espacements pour retrouver la DA du forum. */
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] table {
+/* Le tableau natif est conservé : seules ses surfaces et ses espacements changent. */
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] table {
   width:100% !important;
   min-width:680px !important;
   margin:0 auto 8px !important;
@@ -84,8 +101,8 @@
   border:0 !important;
   color:var(--textColor) !important;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] thead th,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr:first-child th {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] thead th,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr:first-child th {
   position:sticky !important;
   top:0 !important;
   z-index:3 !important;
@@ -100,9 +117,9 @@
   border-top:1px solid var(--muted) !important;
   border-bottom:1px solid var(--muted) !important;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tbody td,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row1 td,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row2 td {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tbody td,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row1 td,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row2 td {
   padding:9px 10px !important;
   color:var(--textColor) !important;
   background-color:var(--mutedDark) !important;
@@ -113,21 +130,21 @@
   font-size:12px !important;
   line-height:1.35 !important;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tbody tr td:first-child,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row1 td:first-child,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row2 td:first-child {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tbody tr td:first-child,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row1 td:first-child,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row2 td:first-child {
   border-left:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
   border-radius:5px 0 0 5px !important;
   text-align:left !important;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tbody tr td:last-child,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row1 td:last-child,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row2 td:last-child {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tbody tr td:last-child,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row1 td:last-child,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row2 td:last-child {
   border-right:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
   border-radius:0 5px 5px 0 !important;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] a.topictitle,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] a.topictitle:visited {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] a.topictitle,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] a.topictitle:visited {
   display:inline !important;
   max-width:none !important;
   color:var(--accent3) !important;
@@ -140,38 +157,38 @@
   overflow-wrap:anywhere !important;
   text-decoration:none !important;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] a.topictitle:hover,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] a.topictitle:focus-visible {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] a.topictitle:hover,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] a.topictitle:focus-visible {
   text-decoration:underline !important;
   text-underline-offset:2px !important;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] td.posts,
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] td.views {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] td.posts,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] td.views {
   text-align:center !important;
   white-space:nowrap !important;
 }
-#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] .mobile-visible {
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] .mobile-visible {
   display:none !important;
 }
 
 @media (max-width:850px) {
-  #cp-main:has(> form[action*="search_id=watchsearch"]) {
+  #main-content > :has(#cp-main > form[action="/search?search_id=watchsearch"]) {
     height:min(620px,calc(100dvh - 170px)) !important;
     max-height:calc(100dvh - 170px) !important;
     padding:14px 14px 12px !important;
   }
-  #cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] table {
+  #cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] table {
     min-width:620px !important;
   }
 }
 @media (max-width:560px) {
-  #cp-main:has(> form[action*="search_id=watchsearch"]) {
+  #main-content > :has(#cp-main > form[action="/search?search_id=watchsearch"]) {
     height:min(560px,calc(100dvh - 145px)) !important;
     min-height:250px !important;
     max-height:calc(100dvh - 145px) !important;
     padding:12px 10px 10px !important;
   }
-  #cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] table {
+  #cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] table {
     min-width:580px !important;
   }
 }
