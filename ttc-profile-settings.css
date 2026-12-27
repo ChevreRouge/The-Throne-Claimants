@@ -1,130 +1,163 @@
 /* TTC — Interface de gestion du profil (onglet Profil de la navigation)
    Styles volontairement limités aux pages contenant le formulaire #ucp. */
 
-/* Navigation du profil : véritables onglets reliés au panneau de contenu. */
+/* Navigation du profil : onglets raccordés au panneau de contenu.
+   Un seul système de superposition pour les formulaires UCP et le profil avancé. */
 body:has(#tabs) #tabs {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1100px;
   box-sizing: border-box;
-  margin: 24px auto 0;
-  position: relative;
-  top: 6px;
+  margin: 24px auto -1px;
+  top: 0;
   overflow: visible;
 }
-
 body:has(#tabs) #tabs ul {
   display: flex;
   flex-wrap: nowrap;
-  align-items: flex-end;
+  align-items: stretch;
   justify-content: stretch;
   gap: 5px;
   width: 100%;
   box-sizing: border-box;
   margin: 0;
-  padding: 0 0 0;
+  padding: 0;
   list-style: none;
-  border-bottom: 0;
+  border: 0;
   white-space: nowrap;
 }
-
 body:has(#tabs) #tabs li {
   display: flex;
   flex: 1 1 0;
   align-items: stretch;
   justify-content: center;
-  min-width: 0;
   position: relative;
-  z-index: 1;
+  z-index: 0;
+  min-width: 0;
+  width: 0;
+  height: 52px;
+  min-height: 52px;
   margin: 0;
   padding: 0;
   overflow: hidden;
+  box-sizing: border-box;
   border: 1px solid var(--muted);
   border-bottom-color: transparent;
   border-radius: 7px 7px 0 0;
   background: color-mix(in srgb, var(--bg2) 72%, var(--bg1));
   transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
-
-body:has(#tabs) #tabs li a {
+body:has(#tabs) #tabs li a,
+body:has(#tabs) #tabs li:hover a,
+body:has(#tabs) #tabs li.activetab a,
+body:has(#tabs) #tabs li a:visited {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 42px;
+  height: 100%;
+  min-height: 0;
   box-sizing: border-box;
-  padding: 8px 7px;
-  color: var(--textColor) !important;
+  padding: 4px 5px;
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
   font-family: var(--font);
   font-size: 12px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   text-align: center;
   white-space: normal;
   text-wrap: balance;
   text-decoration: none;
 }
-
 body:has(#tabs) #tabs li:hover {
   background: var(--bg1);
   border-color: var(--accent2);
-  border-bottom-color: var(--accent2);
 }
-
-body:has(#tabs) #tabs li:hover a {
-  color: var(--textColor) !important;
-}
-
 body:has(#tabs) #tabs li.activetab {
-  position: relative;
-  z-index: 2;
+  z-index: 0;
   background: var(--bg1);
   border-color: var(--accent2);
   border-bottom-color: transparent;
   box-shadow: inset 0 3px 0 var(--accent2);
 }
-
-body:has(#tabs) #tabs li.activetab a {
-  color: var(--textColor) !important;
-  font-weight: 800;
-}
-
-/* Le libellé de l'onglet RPG est forcé sur deux lignes, sans dépendre
-   de la structure interne du texte généré par Forumactif. */
 body:has(#tabs) #tabs li:nth-child(9) a {
   flex-direction: column;
-  white-space: pre-line;
   font-size: 0;
-  text-align: center;
 }
 body:has(#tabs) #tabs li:nth-child(9) a::before {
-  content: "Feuille de\A personnage";
+  content: "Feuille de\\A personnage";
   display: block;
   white-space: pre-line;
   font-size: 12px;
   line-height: 1.15;
   text-align: center;
 }
-
-/* Le vrai panneau bleu recouvre la base des onglets et vient la toucher. */
-body:has(#tabs) #profile-advanced-details {
-  position: relative;
-  z-index: 2;
-  margin-top: -1px;
-}
-
-/* Thème sombre : onglet actif doré, clairement raccordé au contenu. */
-html[data-color-scheme="dark"] body:has(#tabs) #tabs ul {
-  border-bottom: 0;
-}
-
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover,
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab {
   border-color: var(--accent3);
 }
-
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab {
   border-bottom-color: transparent;
   box-shadow: inset 0 3px 0 var(--accent3);
+}
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li a,
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover a,
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab a,
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li a:visited,
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li:nth-child(9) a::before {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+/* Le panneau vient recouvrir d'un pixel la base des onglets : leurs liens
+   restent cliquables et l'onglet actif paraît soudé au contenu. */
+body:has(#tabs) #profile-advanced-left,
+body:has(#tabs) .container:has(#ucp) {
+  position: relative;
+  isolation: isolate;
+}
+body:has(#tabs) #profile-advanced-details,
+body:has(#tabs) #main-content > .panel.row3:has(#ucp) {
+  position: relative;
+  z-index: 2;
+  margin-top: -1px;
+}
+body:has(#tabs) #profile-advanced-details {
+  overflow: hidden;
+  background-color: var(--bg1) !important;
+}
+body:has(#ucp) #tabs {
+  z-index: 1;
+}
+body:has(#ucp) .container:has(#ucp) {
+  z-index: 2;
+}
+body:has(#tabs) #tabs li {
+  z-index: 0;
+}
+@media (max-width: 700px) {
+  body:has(#tabs) #tabs {
+    margin-bottom: -1px;
+  }
+  body:has(#tabs) #tabs ul {
+    gap: 2px;
+  }
+  body:has(#tabs) #tabs li {
+    height: 48px;
+    min-height: 48px;
+  }
+  body:has(#tabs) #tabs li a,
+  body:has(#tabs) #tabs li:hover a,
+  body:has(#tabs) #tabs li.activetab a,
+  body:has(#tabs) #tabs li a:visited {
+    padding: 4px 2px;
+    font-size: 10px;
+    letter-spacing: -0.15px;
+  }
+  body:has(#tabs) #tabs li:nth-child(9) a::before {
+    font-size: 10px;
+  }
 }
 
 /* Présentation des deux listes réunies dans l'onglet Brouillons. */
@@ -354,109 +387,6 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel fieldset dd input:is([
   }
 }
 
-
-/* Harmonisation finale des onglets : dimensions et couleurs identiques. */
-body:has(#tabs) #tabs ul {
-  align-items: stretch;
-}
-
-body:has(#tabs) #tabs li {
-  flex: 1 1 0;
-  width: 0;
-  height: 52px;
-  min-height: 52px;
-  box-sizing: border-box;
-}
-
-body:has(#tabs) #tabs li a,
-body:has(#tabs) #tabs li:hover a,
-body:has(#tabs) #tabs li.activetab a,
-body:has(#tabs) #tabs li a:visited {
-  height: 100%;
-  min-height: 0;
-  padding: 4px 5px;
-  box-sizing: border-box;
-  color: #000 !important;
-  -webkit-text-fill-color: #000 !important;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-body:has(#tabs) #tabs li.activetab a {
-  font-weight: 600;
-}
-
-body:has(#tabs) #tabs li:nth-child(9) a::before {
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-html[data-color-scheme="dark"] body:has(#tabs) #tabs li a,
-html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover a,
-html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab a,
-html[data-color-scheme="dark"] body:has(#tabs) #tabs li a:visited,
-html[data-color-scheme="dark"] body:has(#tabs) #tabs li:nth-child(9) a::before {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-
-@media (max-width: 700px) {
-  body:has(#tabs) #tabs li {
-    height: 48px;
-    min-height: 48px;
-  }
-
-  body:has(#tabs) #tabs li a,
-  body:has(#tabs) #tabs li:hover a,
-  body:has(#tabs) #tabs li.activetab a,
-  body:has(#tabs) #tabs li a:visited {
-    font-size: 10px;
-  }
-
-  body:has(#tabs) #tabs li:nth-child(9) a::before {
-    font-size: 10px;
-  }
-}
-
-
-/* Superposition des onglets et du panneau dans un même contexte d'empilement.
-   Le panneau remonte sur la base des onglets et son fond masque leur bord inférieur. */
-body:has(#tabs) #profile-advanced-left {
-  position: relative;
-  isolation: isolate;
-}
-
-body:has(#tabs) #new-message {
-  position: relative;
-  z-index: 1;
-}
-
-body:has(#tabs) #profile-advanced-details {
-  position: relative;
-  z-index: 2;
-  margin-top: -12px;
-  overflow: hidden;
-  background-color: var(--bg1) !important;
-}
-
-/* TTC — Les panneaux de contenu passent toujours devant les onglets du profil.
-   Couvre les formulaires UCP (#ucp) et le profil avancé Forumactif. */
-body:has(#ucp) #tabs {
-  position: relative;
-  z-index: 1;
-}
-
-body:has(#ucp) .container:has(#ucp) {
-  position: relative;
-  z-index: 2;
-}
-
-body:has(#tabs) #tabs li,
-body:has(#tabs) #tabs li.activetab {
-  z-index: 0;
-}
 
 /* Libellés de champs : contraste explicite, indépendant des variables de palette. */
 html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel fieldset :is(dt, dt *, dd label, legend) {
@@ -888,21 +818,60 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_editavatar fiel
 
 
 
-/* Fond du bloc principal natif : #main-content > .panel.row3.
-   Couleurs reprises du panneau de l'éditeur de signature validé. */
+/* TTC — Onglet Notifications : panneau, tableau et bandeaux.
+   Style compact et hiérarchie visuelle cohérente avec les autres onglets UCP. */
 body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
   background: #98C189 !important;
   background-color: #98C189 !important;
-  border-color: #66875C !important;
+  border: 1px solid #66875C !important;
+  border-radius: 8px !important;
+  padding: 22px 24px !important;
+  box-shadow: var(--shadowBox) !important;
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
   background: #315B78 !important;
   background-color: #315B78 !important;
   border-color: #6386A0 !important;
 }
-
-/* TTC — Onglet Notifications : préférences natives Forumactif.
-   Typographie resserrée et bandeau de colonnes explicitement coloré dans les deux thèmes. */
+body:has(table#checkboxes) h1.page-title {
+  display: block !important;
+  box-sizing: border-box !important;
+  margin: 0 0 14px !important;
+  padding: 10px 16px !important;
+  color: #312B36 !important;
+  -webkit-text-fill-color: #312B36 !important;
+  background-color: #DCE8D8 !important;
+  background-image: linear-gradient(115deg,
+    rgba(255,255,255,.30) 0%,
+    rgba(255,255,255,.08) 18%,
+    rgba(75,95,72,.10) 38%,
+    rgba(255,255,255,.24) 52%,
+    rgba(75,95,72,.12) 72%,
+    rgba(255,255,255,.18) 100%) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  border: 1px solid #98A98F !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(45,65,43,.22) !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background-color: #2D4052 !important;
+  background-image: linear-gradient(115deg,
+    rgba(255,255,255,.24) 0%,
+    rgba(255,255,255,.08) 18%,
+    rgba(0,0,0,.13) 38%,
+    rgba(255,255,255,.20) 52%,
+    rgba(0,0,0,.16) 72%,
+    rgba(255,255,255,.13) 100%) !important;
+  border-color: #6386A0 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.34) !important;
+}
 body:has(table#checkboxes) table#checkboxes {
   width: 100% !important;
   max-width: 1100px !important;
@@ -911,132 +880,73 @@ body:has(table#checkboxes) table#checkboxes {
   border-spacing: 0 !important;
   background: var(--bg1) !important;
   border: 1px solid var(--muted) !important;
+  border-radius: 6px !important;
+  overflow: hidden;
   color: var(--textColor) !important;
 }
-body:has(table#checkboxes) table#checkboxes tr > th,
-body:has(table#checkboxes) table#checkboxes tr > td {
-  padding: 9px 12px !important;
-  font-size: 14px !important;
+body:has(table#checkboxes) table#checkboxes th,
+body:has(table#checkboxes) table#checkboxes td {
+  padding: 8px 12px !important;
+  font-size: 13px !important;
   line-height: 1.35 !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 65%, transparent) !important;
+}
+body:has(table#checkboxes) table#checkboxes th {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  color: #312B36 !important;
+  background-color: #DCE8D8 !important;
+  background-image: linear-gradient(115deg,
+    rgba(255,255,255,.30) 0%,
+    rgba(255,255,255,.08) 18%,
+    rgba(75,95,72,.10) 38%,
+    rgba(255,255,255,.24) 52%,
+    rgba(75,95,72,.12) 72%,
+    rgba(255,255,255,.18) 100%) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(45,65,43,.22) !important;
+}
+body:has(table#checkboxes) table#checkboxes td {
   color: #312B36 !important;
   background: var(--bg2) !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--muted) 65%, transparent) !important;
-  vertical-align: middle !important;
-}
-body:has(table#checkboxes) table#checkboxes th {
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  text-align: center !important;
-}
-
-/* En-tête des colonnes du tableau de préférences : bleu-gris, distinct des lignes rouges. */
-/* Seules les cellules TH de l'en-tête sont colorées : jamais les TD de la première ligne du tbody. */
-body:has(table#checkboxes) table#checkboxes th {
-  background: #DCE8D8 !important;
-  background-color: #DCE8D8 !important;
-  color: #312B36 !important;
-}
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
-  background: #2D4052 !important;
-  background-color: #2D4052 !important;
-  color: #FFFFFF !important;
 }
 body:has(table#checkboxes) table#checkboxes tr > td:first-child {
   text-align: left !important;
 }
 body:has(table#checkboxes) table#checkboxes tr > td:not(:first-child) {
-  text-align: center !important;
   width: 11% !important;
+  text-align: center !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr > th,
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr > td {
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
+  color: #FFFFFF !important;
+  background-color: #2D4052 !important;
+  background-image: linear-gradient(115deg,
+    rgba(255,255,255,.24) 0%,
+    rgba(255,255,255,.08) 18%,
+    rgba(0,0,0,.13) 38%,
+    rgba(255,255,255,.20) 52%,
+    rgba(0,0,0,.16) 72%,
+    rgba(255,255,255,.13) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.34) !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes td {
   color: #F1F3F5 !important;
-  border-bottom-color: rgba(224, 122, 122, .58) !important;
+  border-bottom-color: rgba(224,122,122,.58) !important;
 }
-
 body:has(table#checkboxes) table#checkboxes input[type="checkbox"] {
   accent-color: var(--accent2);
 }
-body:has(table#checkboxes) #cp-main:has(table#checkboxes) .page-title {
-  margin-bottom: 10px !important;
-}
-
-/* Le bandeau du titre de page (et non la première ligne du tableau). */
-body:has(table#checkboxes) h1.page-title {
-  display: block !important;
-  box-sizing: border-box !important;
-  padding: 10px 16px !important;
-  background: #DCE8D8 !important;
-  background-color: #DCE8D8 !important;
-  color: #312B36 !important;
-  border: 1px solid #98A98F !important;
-  border-radius: 6px !important;
-}
-html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title {
-  background: #2D4052 !important;
-  background-color: #2D4052 !important;
-  color: #FFFFFF !important;
-  border-color: rgba(224, 122, 122, .58) !important;
-}
 @media (max-width: 700px) {
+  body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
+    padding: 16px !important;
+  }
   body:has(table#checkboxes) table#checkboxes {
     min-width: 560px !important;
   }
   body:has(table#checkboxes) #cp-main:has(table#checkboxes) {
     overflow-x: auto !important;
   }
-}
-
-/* TTC — Notifications : finition métallique des deux bandeaux natifs.
-   Le h1.page-title « Options » est hors du chemin direct supposé précédemment :
-   cibler le véritable titre de page sans supposer son parent immédiat.
-   Les cellules TH forment l'en-tête « Types de notifications / Email / Push ». */
-body:has(table#checkboxes) h1.page-title,
-body:has(table#checkboxes) table#checkboxes th {
-  background-color: #DCE8D8 !important;
-  background-image: linear-gradient(
-    115deg,
-    rgba(255,255,255,.32) 0%,
-    rgba(255,255,255,.12) 14%,
-    rgba(85,105,82,.10) 31%,
-    rgba(255,255,255,.28) 48%,
-    rgba(85,105,82,.16) 68%,
-    rgba(255,255,255,.20) 84%,
-    rgba(45,65,43,.12) 100%
-  ) !important;
-  background-repeat: no-repeat !important;
-  background-size: 100% 100% !important;
-  background-clip: border-box !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.55),
-    inset 0 -1px 0 rgba(45,65,43,.28) !important;
-}
-body:has(table#checkboxes) h1.page-title {
-  opacity: 1 !important;
-  filter: none !important;
-  mix-blend-mode: normal !important;
-  color: #312B36 !important;
-  -webkit-text-fill-color: #312B36 !important;
-  text-shadow: none !important;
-}
-html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title,
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
-  background-color: #2D4052 !important;
-  background-image: linear-gradient(
-    115deg,
-    rgba(255,255,255,.26) 0%,
-    rgba(255,255,255,.10) 14%,
-    rgba(0,0,0,.14) 31%,
-    rgba(255,255,255,.22) 48%,
-    rgba(0,0,0,.18) 68%,
-    rgba(255,255,255,.15) 84%,
-    rgba(0,0,0,.22) 100%
-  ) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.35),
-    inset 0 -1px 0 rgba(0,0,0,.38) !important;
-}
-html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title {
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
 }
