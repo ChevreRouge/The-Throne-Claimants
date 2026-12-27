@@ -8,9 +8,9 @@ body:has(#tabs) #tabs {
   width: 100%;
   max-width: 1100px;
   box-sizing: border-box;
-  /* Les 16 derniers pixels passent derrière le panneau suivant : les libellés
+  /* Les 12 derniers pixels passent derrière le panneau suivant : les libellés
      restent visibles, tandis que la base des onglets paraît encastrée. */
-  margin: 24px auto -16px;
+  margin: 24px auto -12px;
   top: 0;
   overflow: visible;
 }
@@ -146,7 +146,7 @@ body:has(#tabs) #tabs li {
 }
 @media (max-width: 700px) {
   body:has(#tabs) #tabs {
-    margin-bottom: -16px;
+    margin-bottom: -12px;
   }
   body:has(#tabs) #tabs ul {
     gap: 2px;
