@@ -619,9 +619,9 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_preferences fie
 }
 
 
-/* TTC — Onglet Signature : surfaces d'accent et disposition native de l'éditeur.
-   Les smileys restent dans leur colonne gauche (float + marge native de 240px).
-   Les couleurs de l'éditeur sont laissées aux styles généraux du forum. */
+/* TTC — Onglet Signature : surfaces d'accent et disposition en colonnes.
+   Une grille aligne le bloc smileys et l'éditeur complet sur la même ligne.
+   Les couleurs internes de l'éditeur restent celles du forum. */
 body:has(#parent_editor_simple) #cp-main.ucp-main > .page-title {
   position: relative !important;
   isolation: isolate !important;
@@ -668,15 +668,35 @@ body:has(#parent_editor_simple) #cp-main.ucp-main {
   margin: 0 auto !important;
 }
 body:has(#parent_editor_simple) #parent_editor_simple {
+  display: grid !important;
+  grid-template-columns: 220px minmax(0, 1fr) !important;
+  align-items: start !important;
+  column-gap: 16px !important;
+  row-gap: 10px !important;
   width: 100% !important;
   min-width: 0 !important;
   margin: 0 !important;
   color: var(--textColor) !important;
 }
-/* Ne pas élargir #message-box : le CSS natif lui réserve la colonne située
-   à droite du bloc smileys (#smiley-box). */
-body:has(#parent_editor_simple) #parent_editor_simple #message-box {
+/* Les deux zones deviennent des colonnes explicites : le flottement et la
+   marge native de 240px ne doivent plus décaler séparément la barre d'outils
+   et la zone de saisie du SCEditor. */
+body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 220px !important;
   min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
   box-sizing: border-box !important;
 }
 body:has(#parent_editor_simple) #parent_editor_simple #message-box > #textarea_content {
@@ -714,12 +734,20 @@ body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
     padding: 12px 14px !important;
     margin-bottom: 11px !important;
   }
-  body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
-    float: none !important;
-    max-width: 100% !important;
-    margin: 0 0 10px !important;
+  body:has(#parent_editor_simple) #parent_editor_simple {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
-  body:has(#parent_editor_simple) #parent_editor_simple #message-box {
-    margin-left: 0 !important;
+  body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box,
+  body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
+    grid-column: 1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
+    grid-row: 1 !important;
+  }
+  body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
+    grid-row: 2 !important;
   }
 }
