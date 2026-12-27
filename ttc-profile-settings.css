@@ -986,3 +986,46 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title {
     overflow-x: auto !important;
   }
 }
+
+/* TTC — Notifications : finition métallique des deux bandeaux natifs.
+   Le titre « Options » et l'en-tête « Type de notification » reprennent
+   exactement le reflet acier déjà validé sur les bandeaux de catégories.
+   Le texte du titre est isolé du fond et reste pleinement opaque. */
+body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title,
+body:has(table#checkboxes) table#checkboxes > thead th,
+body:has(table#checkboxes) table#checkboxes > tbody:first-child > tr:first-child > th {
+  background-color: #DCE8D8 !important;
+  background-image: linear-gradient(
+    112deg,
+    rgba(255,255,255,.22) 0%,
+    rgba(255,255,255,.07) 18%,
+    rgba(0,0,0,.075) 43%,
+    rgba(255,255,255,.10) 66%,
+    rgba(0,0,0,.11) 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -1px 0 rgba(0,0,0,.22) !important;
+}
+body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title {
+  position: relative !important;
+  isolation: isolate !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  color: #312B36 !important;
+  -webkit-text-fill-color: #312B36 !important;
+  text-shadow: none !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title,
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes > thead th,
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes > tbody:first-child > tr:first-child > th {
+  background-color: #2D4052 !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
