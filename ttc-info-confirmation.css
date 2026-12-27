@@ -29,7 +29,7 @@ body.ttc-info-confirmation-page .ttc-info-confirmation-title {
   font-size: clamp(25px, 3vw, 34px) !important;
   line-height: 1.25 !important;
   text-align: center !important;
-  background-image: var(--ttc-title-gold-gradient) !important;
+  background: var(--ttc-title-gold-gradient) center / 230px 100% no-repeat !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   color: transparent !important;
@@ -123,7 +123,9 @@ html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-c
 }
 
 html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-title {
-  background-image: var(--ttc-title-gold-gradient) !important;
+  background: var(--ttc-title-gold-gradient) center / 230px 100% no-repeat !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
   text-shadow:
     0 1px 0 rgba(68, 42, 24, .38),
     0 -1px 0 rgba(255, 244, 225, .42),
