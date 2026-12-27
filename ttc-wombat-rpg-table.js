@@ -36,7 +36,7 @@
 
     /* Les cinq compteurs de la Course au Cadeau peuvent être rendus
        dans des lignes distinctes, sans reprendre le titre de la rubrique. */
-    return /(?:^|\\s)(?:\\d+\\s*)?(?:rose|coupe de vin|oeuf de dragon|ecaille de dragon|une piece d or)(?:\\s|$)/.test(text);
+    return /(?:^|\s)(?:\d+\s*)?(?:rose|coupe de vin|oeuf de dragon|ecaille de dragon|une piece d or)(?:\s|$)/.test(text);
   }
 
   function parseRatio(container) {
