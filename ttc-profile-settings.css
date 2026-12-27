@@ -504,7 +504,7 @@ body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd {
   line-height: 1.3 !important;
 }
 
-body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd > br {
+body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dl:has(.italic) dd > br {
   display: none !important;
 }
 
