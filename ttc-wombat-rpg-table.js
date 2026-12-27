@@ -167,6 +167,25 @@
     return table;
   }
 
+  function removeUnwantedRpgFields(root) {
+    const panel = root.querySelector("#wombat-profile-content-rpg");
+    if (!panel) return;
+
+    const unwanted = [
+      "commentaires",
+      "mes biens",
+      "mes liens",
+      "la course au cadeau"
+    ];
+
+    panel.querySelectorAll(".wombat-profile-field-list .profile_field").forEach(field => {
+      const label = normalize(field.querySelector("label")?.textContent || "");
+      if (unwanted.some(name => label === name || label.startsWith(name + " "))) {
+        field.remove();
+      }
+    });
+  }
+
   function prepareTable(table) {
     if (table.dataset.ttcWombatRpgPrepared === "1") return;
     const head = table.querySelector("thead tr");
@@ -244,6 +263,7 @@
     const table = root.querySelector(".wombat-rpg-stats");
     if (!table || table.dataset.ttcWombatRpgStarted === "1") return;
     table.dataset.ttcWombatRpgStarted = "1";
+    removeUnwantedRpgFields(root);
     flattenNestedStatsTable(table);
     prepareTable(table);
 
