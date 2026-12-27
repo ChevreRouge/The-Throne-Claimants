@@ -988,29 +988,30 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title {
 }
 
 /* TTC — Notifications : finition métallique des deux bandeaux natifs.
-   Le titre « Options » et l'en-tête « Type de notification » reprennent
-   exactement le reflet acier déjà validé sur les bandeaux de catégories.
-   Le texte du titre est isolé du fond et reste pleinement opaque. */
-body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title,
+   Le h1.page-title « Options » est hors du chemin direct supposé précédemment :
+   cibler le véritable titre de page sans supposer son parent immédiat.
+   Les cellules TH forment l'en-tête « Types de notifications / Email / Push ». */
+body:has(table#checkboxes) h1.page-title,
 body:has(table#checkboxes) table#checkboxes th {
   background-color: #DCE8D8 !important;
   background-image: linear-gradient(
-    112deg,
-    rgba(255,255,255,.22) 0%,
-    rgba(255,255,255,.07) 18%,
-    rgba(0,0,0,.075) 43%,
-    rgba(255,255,255,.10) 66%,
-    rgba(0,0,0,.11) 100%
+    115deg,
+    rgba(255,255,255,.32) 0%,
+    rgba(255,255,255,.12) 14%,
+    rgba(85,105,82,.10) 31%,
+    rgba(255,255,255,.28) 48%,
+    rgba(85,105,82,.16) 68%,
+    rgba(255,255,255,.20) 84%,
+    rgba(45,65,43,.12) 100%
   ) !important;
   background-repeat: no-repeat !important;
-  background-clip: padding-box !important;
+  background-size: 100% 100% !important;
+  background-clip: border-box !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.28),
-    inset 0 -1px 0 rgba(0,0,0,.22) !important;
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(45,65,43,.28) !important;
 }
-body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title {
-  position: relative !important;
-  isolation: isolate !important;
+body:has(table#checkboxes) h1.page-title {
   opacity: 1 !important;
   filter: none !important;
   mix-blend-mode: normal !important;
@@ -1018,12 +1019,24 @@ body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title {
   -webkit-text-fill-color: #312B36 !important;
   text-shadow: none !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title,
+html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title,
 html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
   background-color: #2D4052 !important;
+  background-image: linear-gradient(
+    115deg,
+    rgba(255,255,255,.26) 0%,
+    rgba(255,255,255,.10) 14%,
+    rgba(0,0,0,.14) 31%,
+    rgba(255,255,255,.22) 48%,
+    rgba(0,0,0,.18) 68%,
+    rgba(255,255,255,.15) 84%,
+    rgba(0,0,0,.22) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -1px 0 rgba(0,0,0,.38) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title {
+html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
-
