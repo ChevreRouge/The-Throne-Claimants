@@ -617,3 +617,92 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_preferences fie
     margin-right: 10px !important;
   }
 }
+
+
+/* TTC — Onglet Signature : finition du panneau et de l'éditeur natif.
+   Ciblage limité à l'éditeur de signature via #parent_editor_simple. */
+body:has(#parent_editor_simple) #cp-main.ucp-main > .page-title {
+  margin: 14px 0 8px !important;
+  text-align: center !important;
+}
+body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) {
+  margin: 0 auto 14px !important;
+  padding: 14px 18px !important;
+  background: var(--bg1) !important;
+  color: var(--textColor) !important;
+  border: 1px solid var(--muted) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadowBox) !important;
+}
+body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) > .inner {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+body:has(#parent_editor_simple) #cp-main.ucp-main {
+  width: 100% !important;
+  max-width: 1100px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+}
+body:has(#parent_editor_simple) #parent_editor_simple {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: var(--textColor) !important;
+}
+body:has(#parent_editor_simple) #parent_editor_simple #message-box,
+body:has(#parent_editor_simple) #parent_editor_simple #message-box > #textarea_content {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+body:has(#parent_editor_simple) #parent_editor_simple .sceditor-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--muted) !important;
+  border-radius: 8px !important;
+  background: var(--bg2) !important;
+  box-shadow: var(--shadowBox) !important;
+  overflow: hidden !important;
+}
+body:has(#parent_editor_simple) #parent_editor_simple .sceditor-toolbar {
+  border-bottom: 1px solid var(--muted) !important;
+}
+body:has(#parent_editor_simple) #parent_editor_simple .sceditor-container iframe,
+body:has(#parent_editor_simple) #parent_editor_simple .sceditor-container textarea {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: var(--bg2) !important;
+  color: var(--textColor) !important;
+}
+body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
+  margin: 0 0 10px !important;
+}
+body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
+  margin: 14px 0 2px !important;
+  padding: 10px 0 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--muted) 65%, transparent) !important;
+  text-align: center !important;
+}
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
+  border-top-color: rgba(224, 122, 122, .58) !important;
+}
+@media (max-width: 700px) {
+  body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) {
+    padding: 12px 14px !important;
+    margin-bottom: 11px !important;
+  }
+  body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
+    float: none !important;
+    max-width: 100% !important;
+  }
+  body:has(#parent_editor_simple) #parent_editor_simple .sceditor-toolbar {
+    height: auto !important;
+    white-space: normal !important;
+  }
+}
