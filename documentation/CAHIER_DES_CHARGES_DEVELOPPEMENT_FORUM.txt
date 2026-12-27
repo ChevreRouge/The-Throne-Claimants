@@ -837,3 +837,8 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Dans le seul wrapper .ttc-profile-information, éclaircir les traits séparateurs entre les lignes/champs en thème sombre pour rendre le rouge plus visible sur le fond sombre.
 - Utiliser une teinte rouge claire cohérente avec la palette rouge du thème sombre (rgba(224, 122, 122, .58) pour le trait) et conserver la teinte existante du thème clair sans changement.
 - Ne pas modifier les bordures des panneaux, les autres onglets, ni les séparateurs d'autres pages. La règle est isolée dans ttc-profile-settings.css et chargée par overall_header avec une URL CDN épinglée sur le commit CSS livré.
+
+88. CONTRASTE DU BOUTON D’EXPORT DES DONNÉES — THÈME CLAIR
+- Dans l’onglet Profil > Informations, afficher le texte du lien/bouton natif d’export des données en bronze foncé (#704522) en thème clair, à la place du jaune peu lisible.
+- Limiter strictement la règle au lien a.button1 du bloc d’export situé dans .ttc-profile-information ; couvrir les états lien, visité, survol, focus et actif sans modifier le fond, les dimensions, le comportement ni la destination du bouton.
+- Ne modifier aucun élément en thème sombre ni les autres boutons du formulaire ou du forum. Isoler la règle dans ttc-profile-settings.css, déjà chargée depuis overall_header, et épingler son URL CDN sur le commit exact de la feuille CSS livrée.
