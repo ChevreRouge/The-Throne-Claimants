@@ -879,3 +879,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - La surface de fond du panneau principal .panel.row3 contenant #cp-main et l'éditeur doit être verte en thème clair (#98C189) et bleu-gris en thème sombre (#315B78). Cette couleur englobe la zone des smileys et l'éditeur, sans modifier leurs couleurs internes.
 - Le panneau natif inférieur .panel.row2.sig qui entoure les commandes Prévisualiser et Enregistrer reçoit la même couleur d'accent. Les boutons eux-mêmes ne sont pas ciblés et conservent leurs couleurs et leur apparence.
 - Le ciblage est limité au formulaire Signature via body:has(#parent_editor_simple). Aucun autre panneau du forum ni autre onglet ne doit être affecté.
+
+
+94. ONGLET SIGNATURE — ALIGNEMENT DE L'ÉDITEUR ET DES SMILEYS
+- Remplacer le mélange du flottement natif de #smiley-box et de la marge fixe de 240px de #message-box par une grille CSS dédiée sur #parent_editor_simple.
+- Sur écran large, la grille comporte une colonne gauche de 220px pour #smiley-box et une colonne droite flexible pour #message-box. Les deux commencent sur la même ligne et en haut ; la barre d'outils et la zone de saisie du SCEditor restent ensemble dans la colonne droite.
+- Annuler le float et la marge native dans le seul formulaire Signature. Les largeurs de #textarea_content et .sceditor-container restent limitées à la largeur disponible de la colonne éditeur.
+- Sous 700px, passer à une seule colonne : smileys en premier, éditeur en dessous. Aucun changement de couleur, de style interne SCEditor, de bouton, de template, de script, de CSS principal ou d'autre éditeur.
