@@ -1,11 +1,11 @@
-/* THE THRONE CLAIMANTS — Page de confirmation Forumactif.
-   Repère uniquement la page native de confirmation d'envoi et lui applique
-   une présentation dédiée, sans modifier les liens ni le flux Forumactif. */
+/* THE THRONE CLAIMANTS — Pages de confirmation Forumactif.
+   Gère les confirmations de message et les confirmations de mise à jour du profil,
+   sans modifier les liens ni le flux natif Forumactif. */
 (function () {
   "use strict";
 
   function normalize(value) {
-    return (value || "").replace(/\\s+/g, " ").trim().toLocaleLowerCase("fr");
+    return (value || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("fr");
   }
 
   function decorateConfirmationPage() {
@@ -17,17 +17,45 @@
       return normalize(link.textContent).indexOf("cliquez ici pour retourner au forum") === 0;
     });
 
-    if (!viewLink || !forumLink) return;
-
     var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
       .find(function (element) {
         return normalize(element.textContent) === "informations";
       });
     if (!title) return;
 
-    var card = viewLink.parentElement;
+    var successPhrases = [
+      "message enregistré avec succès",
+      "votre profil a été mis à jour",
+      "vos préférences ont été mises à jour",
+      "vos paramètres ont été mis à jour"
+    ];
+    var status = Array.from(document.querySelectorAll("p, div, span"))
+      .filter(function (element) {
+        var content = normalize(element.textContent);
+        var matches = successPhrases.some(function (phrase) {
+          return content.indexOf(phrase) !== -1;
+        });
+        var childAlreadyMatches = Array.from(element.children).some(function (child) {
+          var childContent = normalize(child.textContent);
+          return successPhrases.some(function (phrase) {
+            return childContent.indexOf(phrase) !== -1;
+          });
+        });
+        return matches && !childAlreadyMatches;
+      })[0];
+
+    var hasMessageLinks = !!(viewLink && forumLink);
+    var hasProfileUpdate = !!(status &&
+      (normalize(status.textContent).indexOf("profil a été mis à jour") !== -1 ||
+       normalize(status.textContent).indexOf("préférences ont été mises à jour") !== -1 ||
+       normalize(status.textContent).indexOf("paramètres ont été mis à jour") !== -1));
+    if (!hasMessageLinks && !hasProfileUpdate) return;
+
+    var card = hasMessageLinks ? viewLink.parentElement : title.parentElement;
     while (card && card !== document.body &&
-      (!card.contains(forumLink) || !card.contains(title))) {
+      (!card.contains(title) ||
+       (hasMessageLinks && !card.contains(forumLink)) ||
+       (status && !card.contains(status)))) {
       card = card.parentElement;
     }
     if (!card || card === document.body || card === document.documentElement) return;
@@ -35,17 +63,12 @@
     document.body.classList.add("ttc-info-confirmation-page");
     card.classList.add("ttc-info-confirmation-card");
     title.classList.add("ttc-info-confirmation-title");
-    viewLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
-    forumLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
-
-    var status = Array.from(card.querySelectorAll("p, div, span"))
-      .filter(function (element) {
-        return normalize(element.textContent).indexOf("message enregistré avec succès") !== -1 &&
-          !Array.from(element.children).some(function (child) {
-            return normalize(child.textContent).indexOf("message enregistré avec succès") !== -1;
-          });
-      })[0];
     if (status) status.classList.add("ttc-info-confirmation-status");
+
+    if (hasMessageLinks) {
+      viewLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
+      forumLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
+    }
 
     card.setAttribute("role", "status");
   }
