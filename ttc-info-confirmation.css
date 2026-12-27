@@ -163,3 +163,69 @@ html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-c
   color: #8A5A2F !important;
   -webkit-text-fill-color: #8A5A2F !important;
 }
+
+
+/* Confirmation d'enregistrement d'un brouillon : lien de liste intégré au texte. */
+body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link,
+body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link:link,
+body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link:visited {
+  color: #E8C994 !important;
+  -webkit-text-fill-color: #E8C994 !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(232, 201, 148, .72) !important;
+  text-underline-offset: 3px !important;
+  text-decoration-thickness: 1px !important;
+  transition: color .18s ease, text-decoration-color .18s ease !important;
+}
+
+body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link:hover,
+body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link:focus-visible {
+  color: #FFF0CF !important;
+  -webkit-text-fill-color: #FFF0CF !important;
+  text-decoration-color: currentColor !important;
+}
+
+/* Le retour au forum est le troisième niveau d'action, avec une finition bronze. */
+body.ttc-info-confirmation-page .ttc-info-confirmation-action--tertiary {
+  background: linear-gradient(180deg, #916B45 0%, #654426 100%) !important;
+  border-color: #B18A5A !important;
+  color: #FFF3DF !important;
+  -webkit-text-fill-color: #FFF3DF !important;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 194, .24), 0 3px 8px rgba(0, 0, 0, .24) !important;
+}
+
+body.ttc-info-confirmation-page .ttc-info-confirmation-action--tertiary:hover,
+body.ttc-info-confirmation-page .ttc-info-confirmation-action--tertiary:focus-visible {
+  background: linear-gradient(180deg, #B18A5A 0%, #805A36 100%) !important;
+  border-color: #D0AD79 !important;
+}
+
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link,
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link:link,
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link:visited {
+  color: #704522 !important;
+  -webkit-text-fill-color: #704522 !important;
+  text-decoration-color: rgba(112, 69, 34, .58) !important;
+}
+
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link:hover,
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-inline-link:focus-visible {
+  color: #4B285D !important;
+  -webkit-text-fill-color: #4B285D !important;
+  text-decoration-color: currentColor !important;
+}
+
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-action--tertiary {
+  background: linear-gradient(180deg, #E5D2B0 0%, #C8A77A 100%) !important;
+  border-color: #A87945 !important;
+  color: #49331F !important;
+  -webkit-text-fill-color: #49331F !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .66), 0 2px 6px rgba(73, 43, 91, .14) !important;
+}
+
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-action--tertiary:hover,
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-action--tertiary:focus-visible {
+  background: linear-gradient(180deg, #F0E2C8 0%, #D8BD94 100%) !important;
+  border-color: #8F653B !important;
+}
