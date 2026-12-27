@@ -832,3 +832,8 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Supprimer les éventuelles petites icônes/images ou liens décoratifs contenus dans ces deux libellés, en remplaçant le contenu du seul <dt> correspondant par le libellé texte. Ne pas toucher aux champs de saisie ni à leurs valeurs.
 - Le traitement est limité au wrapper .ttc-profile-information de profile_add_body, et doit aussi être réappliqué si Forumactif reconstruit dynamiquement le contenu de #ucp.
 - Ne pas confondre ces libellés du formulaire d'édition avec les liens de contact du profil public ou les boutons de contact des messages, qui restent gérés séparément par le script « Champs de contact (javascript) ».
+
+87. CONTRASTE DES SÉPARATEURS — ONGLET INFORMATIONS EN THÈME SOMBRE
+- Dans le seul wrapper .ttc-profile-information, éclaircir les traits séparateurs entre les lignes/champs en thème sombre pour rendre le rouge plus visible sur le fond sombre.
+- Utiliser une teinte rouge claire cohérente avec la palette rouge du thème sombre (rgba(224, 122, 122, .58) pour le trait) et conserver la teinte existante du thème clair sans changement.
+- Ne pas modifier les bordures des panneaux, les autres onglets, ni les séparateurs d'autres pages. La règle est isolée dans ttc-profile-settings.css et chargée par overall_header avec une URL CDN épinglée sur le commit CSS livré.
