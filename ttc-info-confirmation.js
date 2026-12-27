@@ -19,6 +19,19 @@
     element.appendChild(text);
   }
 
+  function decorateNotificationBulkActions() {
+    if (!document.querySelector("table#checkboxes")) return;
+
+    Array.from(document.querySelectorAll("a")).forEach(function (link) {
+      var label = normalize(link.textContent).replace(/[.!:]+$/g, "");
+      if (label === "tout sélectionner" || label === "tout selectionner") {
+        link.classList.add("ttc-notification-bulk-action", "ttc-notification-bulk-action--select");
+      } else if (label === "tout désélectionner" || label === "tout deselectionner") {
+        link.classList.add("ttc-notification-bulk-action", "ttc-notification-bulk-action--deselect");
+      }
+    });
+  }
+
   function decorateNotificationsTitle() {
     if (!document.querySelector("table#checkboxes")) return;
     var candidates = Array.from(document.querySelectorAll("h1.page-title, h2"));
@@ -96,6 +109,7 @@
   }
 
   function init() {
+    decorateNotificationBulkActions();
     decorateNotificationsTitle();
     decorateConfirmationPage();
   }
