@@ -538,3 +538,14 @@ body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd > textarea {
 html[data-color-scheme="dark"] body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dl {
   border-bottom-color: rgba(224, 122, 122, .58) !important;
 }
+
+/* Export des données — texte bronze foncé, uniquement en thème clair. */
+html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd > a.button1,
+html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd > a.button1:link,
+html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd > a.button1:visited,
+html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd > a.button1:hover,
+html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd > a.button1:focus-visible,
+html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd > a.button1:active {
+  color: #704522 !important;
+  -webkit-text-fill-color: #704522 !important;
+}
