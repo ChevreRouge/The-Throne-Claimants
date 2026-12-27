@@ -55,7 +55,7 @@
       ? ".post_search, form table.table1, table.table1"
       : ".topicslist_row, form table.table1, table.table1";
     var containers = Array.prototype.slice.call(
-      doc.querySelectorAll("#main-content .container, .container")
+      doc.querySelectorAll("#main-content .container, #main-content #cp-main, .container, #cp-main")
     );
     return containers.find(function (container) {
       return container.querySelector(selector);
@@ -168,7 +168,9 @@
     var main = document.querySelector("#main-content");
     if (!main || DRAFT_PATHS.indexOf(getSearchId()) === -1) return;
 
-    var page = main.querySelector(":scope > .container") || main.querySelector(".container");
+    var page = main.querySelector(":scope > .container") ||
+      main.querySelector(".container") ||
+      main.querySelector("#cp-main");
     if (!page || main.dataset.ttcDraftsReady === "1") return;
     main.dataset.ttcDraftsReady = "1";
     page.classList.add("ttc-drafts-page");
