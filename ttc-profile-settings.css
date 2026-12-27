@@ -215,6 +215,18 @@ body .ttc-drafts-heading {
   font-weight: 700;
 }
 
+/* Les h2 des deux sections héritent sinon du dégradé typographique global.
+   On conserve ici le bandeau de section prévu et un texte lisible dans les deux thèmes. */
+html:root body h2.ttc-drafts-heading {
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+  background: var(--bg2) !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
+
 body .ttc-drafts-section .panel {
   margin: 0;
 }
