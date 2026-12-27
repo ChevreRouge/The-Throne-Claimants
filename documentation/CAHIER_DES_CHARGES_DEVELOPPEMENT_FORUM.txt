@@ -967,3 +967,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Sur mobile, le formulaire reste contenu dans la largeur disponible et le tableau peut défiler horizontalement plutôt que déformer ses colonnes.
 - Les règles sont isolées dans ttc-profile-settings.css et limitées à la présence du formulaire notif_list sous #cp-main.ucp-main. overall_header charge la feuille avec une URL CDN épinglée sur le commit CSS exact.
 - Aucun template, JavaScript, CSS principal, autre onglet, toolbar, panneau Notiffi ou fonction native de notification n'est modifié.
+
+
+105. ONGLET NOTIFICATIONS — CORRECTION DU CIBLAGE CSS
+- Le premier ciblage dépendait à tort de la présence de #cp-main.ucp-main autour du formulaire, et cherchait le titre à l'extérieur de celui-ci. Ces hypothèses de structure pouvaient empêcher toutes les règles de s'appliquer.
+- Les sélecteurs sont désormais ancrés directement sur body:has(form[name="notif_list"]) form[name="notif_list"], sans dépendance au wrapper #cp-main.ucp-main. Le titre h1.page-title est ciblé à l'intérieur du formulaire.
+- Les styles du panneau, du bloc #checkboxes, du tableau table.table1, des séparateurs en thème sombre et du comportement mobile sont conservés ; seuls leurs chemins de ciblage sont corrigés.
+- Aucun changement de template, JavaScript, CSS principal, autre onglet, toolbar, panneau Notiffi ou fonctionnalité native de notification.
+- overall_header charge ttc-profile-settings.css via une URL CDN épinglée sur le commit CSS exact.
