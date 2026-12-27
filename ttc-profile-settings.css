@@ -1,5 +1,4 @@
-/* TTC — Interface de gestion du profil (onglet Profil de la navigation)
-   Styles volontairement limités aux pages contenant le formulaire #ucp. */
+/* TTC — Interface de gestion du profil et raccordement commun des onglets. */
 
 /* Navigation du profil : onglets raccordés au panneau de contenu.
    Un seul système de superposition pour les formulaires UCP et le profil avancé. */
@@ -9,7 +8,9 @@ body:has(#tabs) #tabs {
   width: 100%;
   max-width: 1100px;
   box-sizing: border-box;
-  margin: 24px auto -1px;
+  /* Les 16 derniers pixels passent derrière le panneau suivant : les libellés
+     restent visibles, tandis que la base des onglets paraît encastrée. */
+  margin: 24px auto -16px;
   top: 0;
   overflow: visible;
 }
@@ -110,8 +111,8 @@ html[data-color-scheme="dark"] body:has(#tabs) #tabs li:nth-child(9) a::before {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
-/* Le panneau vient recouvrir d'un pixel la base des onglets : leurs liens
-   restent cliquables et l'onglet actif paraît soudé au contenu. */
+/* Les panneaux de contenu passent au-dessus de la base des onglets.
+   Le chevauchement est porté par la marge négative commune de #tabs. */
 body:has(#tabs) #profile-advanced-left,
 body:has(#tabs) .container:has(#ucp) {
   position: relative;
@@ -121,7 +122,7 @@ body:has(#tabs) #profile-advanced-details,
 body:has(#tabs) #main-content > .panel.row3:has(#ucp) {
   position: relative;
   z-index: 2;
-  margin-top: -1px;
+  margin-top: 0;
 }
 body:has(#tabs) #profile-advanced-details {
   overflow: hidden;
@@ -145,7 +146,7 @@ body:has(#tabs) #tabs li {
 }
 @media (max-width: 700px) {
   body:has(#tabs) #tabs {
-    margin-bottom: -1px;
+    margin-bottom: -16px;
   }
   body:has(#tabs) #tabs ul {
     gap: 2px;
@@ -179,7 +180,7 @@ body:has(#tabs):not(:has(#ucp)) #main-content > .panel.row3:has(table#checkboxes
 body:has(#tabs):not(:has(#ucp)) #main-content > .container {
   position: relative;
   z-index: 2;
-  margin-top: -1px !important;
+  margin-top: 0 !important;
 }
 
 /* Les templates de résultats de recherche commencent par un <br> natif
