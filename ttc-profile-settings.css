@@ -1953,8 +1953,12 @@ html:root body .ttc-drafts-page .ttc-drafts-sidebar-divider {
   height:0 !important;
   margin:5px auto 0 !important;
   border:0 !important;
-  border-top:1px solid color-mix(in srgb,var(--muted) 82%,transparent) !important;
-  box-shadow:0 -1px 0 rgba(255,255,255,.045) !important;
+  border-top:1px solid color-mix(in srgb,var(--muted) 55%,var(--textColor)) !important;
+  box-shadow:0 -1px 0 rgba(255,255,255,.07) !important;
+}
+html[data-color-scheme="dark"] body .ttc-drafts-page .ttc-drafts-sidebar-divider {
+  border-top-color:#91A8B9 !important;
+  box-shadow:0 -1px 0 rgba(255,255,255,.12) !important;
 }
 html:root body .ttc-drafts-page .ttc-drafts-sidebar-actions {
   display:flex !important;
@@ -2000,20 +2004,26 @@ html:root body .ttc-drafts-page .ttc-drafts-bulk-action {
   line-height:1.2 !important;
   text-align:center !important;
   text-decoration:none !important;
-  transition:filter .16s ease,box-shadow .16s ease,transform .16s ease !important;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease !important;
 }
-html:root body .ttc-drafts-page .ttc-drafts-bulk-action:hover,
+html:root body .ttc-drafts-page .ttc-drafts-bulk-action:hover {
+  background:color-mix(in srgb,var(--accent2) 88%,var(--accent3) 12%) !important;
+  border-color:var(--accent3) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important;
+  filter:none !important;
+  transform:none !important;
+  outline:0 !important;
+}
 html:root body .ttc-drafts-page .ttc-drafts-bulk-action:focus-visible {
-  filter:brightness(1.13) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 5px rgba(0,0,0,.18) !important;
-  transform:translateY(-1px) !important;
-  outline:2px solid color-mix(in srgb,var(--accent3) 58%,transparent) !important;
+  outline:2px solid var(--accent3) !important;
   outline-offset:2px !important;
+  box-shadow:none !important;
 }
 html:root body .ttc-drafts-page .ttc-drafts-bulk-action:active {
-  filter:brightness(.98) !important;
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.22) !important;
-  transform:translateY(0) !important;
+  background:color-mix(in srgb,var(--accent2) 82%,var(--accent3) 18%) !important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.14) !important;
+  filter:none !important;
+  transform:none !important;
 }
 html:root body .ttc-drafts-page fieldset.ttc-drafts-sidebar-submit {
   display:block !important;
@@ -2035,18 +2045,23 @@ html:root body .ttc-drafts-page .ttc-drafts-sidebar-submit input[type="submit"] 
   background:var(--accent2) !important;
   border:1px solid var(--muted) !important;
   border-radius:5px !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.14) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important;
   font-family:var(--font) !important;
   font-size:11px !important;
   font-weight:700 !important;
   line-height:1.25 !important;
   white-space:normal !important;
   cursor:pointer !important;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease !important;
 }
-html:root body .ttc-drafts-page .ttc-drafts-sidebar-submit input[type="submit"]:hover,
+html:root body .ttc-drafts-page .ttc-drafts-sidebar-submit input[type="submit"]:hover {
+  background:color-mix(in srgb,var(--accent2) 88%,var(--accent3) 12%) !important;
+  border-color:var(--accent3) !important;
+  filter:none !important;
+  outline:0 !important;
+}
 html:root body .ttc-drafts-page .ttc-drafts-sidebar-submit input[type="submit"]:focus-visible {
-  filter:brightness(1.13) !important;
-  outline:2px solid color-mix(in srgb,var(--accent3) 58%,transparent) !important;
+  outline:2px solid var(--accent3) !important;
   outline-offset:2px !important;
 }
 @media (max-width:760px) {
@@ -2062,11 +2077,8 @@ html:root body .ttc-drafts-page .ttc-drafts-sidebar-submit input[type="submit"]:
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  html:root body .ttc-drafts-page .ttc-drafts-bulk-action {
+  html:root body .ttc-drafts-page .ttc-drafts-bulk-action,
+  html:root body .ttc-drafts-page .ttc-drafts-sidebar-submit input[type="submit"] {
     transition:none !important;
-  }
-  html:root body .ttc-drafts-page .ttc-drafts-bulk-action:hover,
-  html:root body .ttc-drafts-page .ttc-drafts-bulk-action:focus-visible {
-    transform:none !important;
   }
 }
