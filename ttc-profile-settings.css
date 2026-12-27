@@ -533,3 +533,8 @@ body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dd > textarea {
     padding: 8px 0 !important;
   }
 }
+
+/* TTC — Séparateurs de l’onglet Informations : rouge éclairci en thème sombre uniquement. */
+html[data-color-scheme="dark"] body:has(#ucp) #ucp .ttc-profile-information .panel fieldset dl {
+  border-bottom-color: rgba(224, 122, 122, .58) !important;
+}
