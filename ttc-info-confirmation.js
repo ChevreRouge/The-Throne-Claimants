@@ -61,7 +61,77 @@
     wrapMetallicTitle(title, "ttc-notifications-title");
   }
 
+  function decorateDraftConfirmation() {
+    var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
+      .find(function (element) {
+        return normalize(element.textContent) === "informations";
+      });
+
+    var draftPhrases = [
+      "votre message vient d'être enregistré en tant que brouillon",
+      "votre message vient d’etre enregistré en tant que brouillon",
+      "votre message vient d'etre enregistre en tant que brouillon",
+      "votre message vient d’etre enregistre en tant que brouillon"
+    ];
+    var status = Array.from(document.querySelectorAll("p, div, span"))
+      .filter(function (element) {
+        var content = normalize(element.textContent);
+        var matches = draftPhrases.some(function (phrase) {
+          return content.indexOf(phrase) !== -1;
+        });
+        var childAlreadyMatches = Array.from(element.children).some(function (child) {
+          var childContent = normalize(child.textContent);
+          return draftPhrases.some(function (phrase) {
+            return childContent.indexOf(phrase) !== -1;
+          });
+        });
+        return matches && !childAlreadyMatches;
+      })[0];
+
+    if (!title || !status) return false;
+
+    var links = Array.from(document.querySelectorAll("a"));
+    var draftListLink = links.find(function (link) {
+      var label = normalize(link.textContent);
+      var href = link.getAttribute("href") || "";
+      return label.indexOf("liste de vos brouillons") !== -1 ||
+        /search_id=draftsearch(?:[&#]|$)/i.test(href);
+    });
+    var subjectLink = links.find(function (link) {
+      return normalize(link.textContent).indexOf("cliquez ici pour retourner au sujet de discussion") === 0;
+    });
+    var forumLink = links.find(function (link) {
+      return normalize(link.textContent).indexOf("cliquez ici pour retourner au forum") === 0;
+    });
+
+    if (!draftListLink || !subjectLink || !forumLink) return false;
+
+    var card = status;
+    while (card && card !== document.body &&
+      (!card.contains(title) ||
+       !card.contains(draftListLink) ||
+       !card.contains(subjectLink) ||
+       !card.contains(forumLink))) {
+      card = card.parentElement;
+    }
+    if (!card || card === document.body || card === document.documentElement) return false;
+
+    document.body.classList.add("ttc-info-confirmation-page");
+    card.classList.add("ttc-info-confirmation-card");
+    title.classList.add("ttc-info-confirmation-title");
+    wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
+    status.classList.add("ttc-info-confirmation-status");
+
+    draftListLink.classList.add("ttc-info-confirmation-inline-link");
+    subjectLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
+    forumLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--tertiary");
+
+    card.setAttribute("role", "status");
+    return true;
+  }
+
   function decorateConfirmationPage() {
+    if (decorateDraftConfirmation()) return;
     var links = Array.from(document.querySelectorAll("a"));
     var primaryLink = links.find(function (link) {
       var label = normalize(link.textContent);
