@@ -1,83 +1,177 @@
-/* Sujets surveillés — panneau compact, activé par la route watchsearch et sa liste native. */
-.container.ttc-watchlist-page {
-  display:flex !important; flex-direction:column !important;
-  width:100%; max-width:1100px; height:min(660px,calc(100dvh - 190px));
-  min-height:300px; max-height:calc(100dvh - 190px); box-sizing:border-box;
-  margin:0 auto !important; padding:18px 20px 16px !important; overflow:hidden !important;
-  color:var(--textColor); background-color:var(--accent2) !important;
-  background-image:linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
-  border:1px solid var(--muted); border-radius:8px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox);
-}
-.container.ttc-watchlist-page > .page-title {
-  flex:0 0 auto; display:table; width:max-content; max-width:100%;
-  margin:0 auto 12px !important; background-size:100% 100% !important;
-  background-position:center !important; background-repeat:no-repeat !important;
-}
-.container.ttc-watchlist-page > form {
-  display:block !important; flex:1 1 auto !important; min-height:0 !important;
-  height:auto !important; margin:0 !important; padding:2px 8px 2px 2px !important;
-  overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain;
-  scrollbar-width:thin; scrollbar-color:var(--accent3) color-mix(in srgb,var(--mutedDark) 70%,transparent);
-}
-.container.ttc-watchlist-page > form::-webkit-scrollbar { width:9px; }
-.container.ttc-watchlist-page > form::-webkit-scrollbar-track { background:color-mix(in srgb,var(--mutedDark) 72%,transparent); border-radius:8px; }
-.container.ttc-watchlist-page > form::-webkit-scrollbar-thumb { background:var(--accent3); border:2px solid var(--mutedDark); border-radius:8px; }
+/* TTC — Sujets surveillés ModernBB.
+   Sur cette version, la liste est rendue nativement dans un tableau du formulaire
+   /search?search_id=watchsearch : search_results_topics n'est pas le template utilisé.
+   Le parent réel est #cp-main ; le formulaire devient la zone de défilement. */
 
-.container.ttc-watchlist-page .topicslist_row {
-  display:grid !important; grid-template-columns:38px minmax(0,1fr) 82px 164px;
-  align-items:center; gap:7px 12px; width:100%; min-height:0; box-sizing:border-box;
-  margin:0 0 7px !important; padding:7px 10px !important; color:var(--textColor);
+#cp-main:has(> form[action*="search_id=watchsearch"]) {
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  max-width:1100px !important;
+  height:min(660px,calc(100dvh - 190px)) !important;
+  min-height:300px !important;
+  max-height:calc(100dvh - 190px) !important;
+  box-sizing:border-box !important;
+  margin:0 auto 14px !important;
+  padding:18px 20px 16px !important;
+  overflow:hidden !important;
+  color:var(--textColor) !important;
+  background-color:var(--accent2) !important;
+  background-image:linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
+  border:1px solid var(--muted) !important;
+  border-radius:8px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox) !important;
+}
+
+/* Le formulaire natif contient le titre, les contrôles et les 84 lignes.
+   Il est le seul élément qui défile : la page entière reste à hauteur stable. */
+#cp-main:has(> form[action*="search_id=watchsearch"]) > form[action*="search_id=watchsearch"] {
+  display:block !important;
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:2px 8px 2px 2px !important;
+  overflow-x:auto !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  scrollbar-width:thin !important;
+  scrollbar-color:var(--accent3) color-mix(in srgb,var(--mutedDark) 70%,transparent) !important;
+}
+#cp-main:has(> form[action*="search_id=watchsearch"]) > form[action*="search_id=watchsearch"]::-webkit-scrollbar {
+  width:9px;
+  height:9px;
+}
+#cp-main:has(> form[action*="search_id=watchsearch"]) > form[action*="search_id=watchsearch"]::-webkit-scrollbar-track {
+  background:color-mix(in srgb,var(--mutedDark) 72%,transparent);
+  border-radius:8px;
+}
+#cp-main:has(> form[action*="search_id=watchsearch"]) > form[action*="search_id=watchsearch"]::-webkit-scrollbar-thumb {
+  background:var(--accent3);
+  border:2px solid var(--mutedDark);
+  border-radius:8px;
+}
+
+/* Le titre reste visible pendant le défilement, qu'il soit rendu dans le formulaire
+   ou juste avant le tableau par le moteur ModernBB. */
+#cp-main:has(> form[action*="search_id=watchsearch"]) .page-title {
+  position:sticky !important;
+  top:0 !important;
+  z-index:4 !important;
+  display:table !important;
+  width:max-content !important;
+  max-width:100% !important;
+  margin:0 auto 12px !important;
+  padding:5px 12px !important;
+  background-color:var(--accent2) !important;
+  background-image:var(--titleGradient) !important;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+}
+
+/* Le tableau natif est conservé : mêmes cellules, liens et actions Forumactif.
+   On remplace seulement ses surfaces et espacements pour retrouver la DA du forum. */
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] table {
+  width:100% !important;
+  min-width:680px !important;
+  margin:0 auto 8px !important;
+  border-collapse:separate !important;
+  border-spacing:0 6px !important;
+  background:transparent !important;
+  border:0 !important;
+  color:var(--textColor) !important;
+}
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] thead th,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr:first-child th {
+  position:sticky !important;
+  top:0 !important;
+  z-index:3 !important;
+  padding:9px 10px !important;
+  background-color:var(--mutedDark) !important;
+  background-image:linear-gradient(112deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 25%,rgba(0,0,0,.12) 52%,rgba(255,255,255,.07) 78%,rgba(0,0,0,.10)) !important;
+  color:var(--textColor) !important;
+  font-family:var(--font) !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  text-align:center !important;
+  border-top:1px solid var(--muted) !important;
+  border-bottom:1px solid var(--muted) !important;
+}
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tbody td,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row1 td,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row2 td {
+  padding:9px 10px !important;
+  color:var(--textColor) !important;
   background-color:var(--mutedDark) !important;
   background-image:linear-gradient(112deg,rgba(255,255,255,.095),rgba(255,255,255,.018) 25%,rgba(0,0,0,.075) 52%,rgba(255,255,255,.035) 78%,rgba(0,0,0,.065)) !important;
-  border:1px solid color-mix(in srgb,var(--muted) 72%,transparent); border-radius:5px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.16);
+  border-top:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
+  border-bottom:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
+  vertical-align:middle !important;
+  font-size:12px !important;
+  line-height:1.35 !important;
 }
-.container.ttc-watchlist-page .topicslist_row:last-of-type { margin-bottom:0 !important; }
-.container.ttc-watchlist-page .topicslist-img, .container.ttc-watchlist-page .topicslist-img img {
-  display:block; width:38px; height:38px; box-sizing:border-box;
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tbody tr td:first-child,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row1 td:first-child,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row2 td:first-child {
+  border-left:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
+  border-radius:5px 0 0 5px !important;
+  text-align:left !important;
 }
-.container.ttc-watchlist-page .topicslist-img img { object-fit:cover; object-position:center; border:1px solid var(--muted); border-radius:4px; }
-.container.ttc-watchlist-page .topicslist_infos { min-width:0; flex-grow:0; overflow-wrap:anywhere; font-size:12px; line-height:1.3; }
-.container.ttc-watchlist-page .topic_msgicon { margin-right:3px; }
-.container.ttc-watchlist-page .topic-type { margin-right:4px; color:var(--textColor); font-size:10px; font-weight:700; }
-.container.ttc-watchlist-page .topictitle, .container.ttc-watchlist-page .topictitle:visited {
-  display:inline; max-width:none; overflow:visible; white-space:normal; overflow-wrap:anywhere;
-  color:var(--accent3) !important; -webkit-text-fill-color:var(--accent3) !important;
-  font-size:14px !important; font-weight:700 !important; text-decoration:none;
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tbody tr td:last-child,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row1 td:last-child,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] tr.row2 td:last-child {
+  border-right:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
+  border-radius:0 5px 5px 0 !important;
 }
-.container.ttc-watchlist-page .topictitle:hover, .container.ttc-watchlist-page .topictitle:focus-visible { text-decoration:underline; text-underline-offset:2px; }
-.container.ttc-watchlist-page .topic-author, .container.ttc-watchlist-page .topicslist-pagination { color:var(--textColor); font-size:11px; line-height:1.25; }
-.container.ttc-watchlist-page .topic-author a, .container.ttc-watchlist-page .topicslist-pagination a, .container.ttc-watchlist-page .topicslist-lastpost a { color:var(--accent3); text-decoration:none; }
-.container.ttc-watchlist-page .topic-author a:hover, .container.ttc-watchlist-page .topicslist-pagination a:hover, .container.ttc-watchlist-page .topicslist-lastpost a:hover { text-decoration:underline; text-underline-offset:2px; }
-.container.ttc-watchlist-page .topicslist-stats {
-  align-self:stretch; display:block; padding:3px 8px; border-left:1px solid var(--muted);
-  color:var(--textColor); font-size:11px; line-height:1.4; text-align:center; white-space:nowrap;
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] a.topictitle,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] a.topictitle:visited {
+  display:inline !important;
+  max-width:none !important;
+  color:var(--accent3) !important;
+  -webkit-text-fill-color:var(--accent3) !important;
+  font-family:var(--font) !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1.3 !important;
+  white-space:normal !important;
+  overflow-wrap:anywhere !important;
+  text-decoration:none !important;
 }
-.container.ttc-watchlist-page .topicslist-lastpost {
-  width:auto; min-width:0; align-self:stretch; display:block; padding:3px 0 3px 10px;
-  border-left:1px solid var(--muted); color:var(--textColor); font-size:11px; line-height:1.3; overflow-wrap:anywhere;
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] a.topictitle:hover,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] a.topictitle:focus-visible {
+  text-decoration:underline !important;
+  text-underline-offset:2px !important;
 }
-.container.ttc-watchlist-page .pagination {
-  margin:10px 0 2px !important; padding:6px 0 2px; text-align:center;
-  border-top:1px solid color-mix(in srgb,var(--muted) 70%,transparent);
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] td.posts,
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] td.views {
+  text-align:center !important;
+  white-space:nowrap !important;
 }
-.container.ttc-watchlist-page .pagination a, .container.ttc-watchlist-page .pagination span {
-  display:inline-block; margin:2px; padding:4px 8px; border:1px solid var(--muted);
-  border-radius:4px; background:var(--bg1); color:var(--textColor); font-size:11px;
+#cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] .mobile-visible {
+  display:none !important;
 }
+
 @media (max-width:850px) {
-  .container.ttc-watchlist-page { height:min(620px,calc(100dvh - 170px)); max-height:calc(100dvh - 170px); padding:14px 14px 12px !important; }
-  .container.ttc-watchlist-page .topicslist_row { grid-template-columns:36px minmax(0,1fr) 72px; gap:6px 9px; padding:7px 8px !important; }
-  .container.ttc-watchlist-page .topicslist-img, .container.ttc-watchlist-page .topicslist-img img { width:36px; height:36px; }
-  .container.ttc-watchlist-page .topicslist-lastpost { grid-column:2 / -1; padding:5px 0 0; border-left:0; border-top:1px solid var(--muted); }
+  #cp-main:has(> form[action*="search_id=watchsearch"]) {
+    height:min(620px,calc(100dvh - 170px)) !important;
+    max-height:calc(100dvh - 170px) !important;
+    padding:14px 14px 12px !important;
+  }
+  #cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] table {
+    min-width:620px !important;
+  }
 }
 @media (max-width:560px) {
-  .container.ttc-watchlist-page { height:min(560px,calc(100dvh - 145px)); min-height:250px; max-height:calc(100dvh - 145px); padding:12px 10px 10px !important; }
-  .container.ttc-watchlist-page > .page-title { margin-bottom:8px !important; }
-  .container.ttc-watchlist-page .topicslist_row { grid-template-columns:32px minmax(0,1fr); gap:5px 8px; padding:6px 7px !important; }
-  .container.ttc-watchlist-page .topicslist-img, .container.ttc-watchlist-page .topicslist-img img { width:32px; height:32px; }
-  .container.ttc-watchlist-page .topicslist-stats, .container.ttc-watchlist-page .topicslist-lastpost {
-    grid-column:2; border-left:0; padding:5px 0 0; border-top:1px solid var(--muted); text-align:left;
+  #cp-main:has(> form[action*="search_id=watchsearch"]) {
+    height:min(560px,calc(100dvh - 145px)) !important;
+    min-height:250px !important;
+    max-height:calc(100dvh - 145px) !important;
+    padding:12px 10px 10px !important;
+  }
+  #cp-main:has(> form[action*="search_id=watchsearch"]) form[action*="search_id=watchsearch"] table {
+    min-width:580px !important;
   }
 }
