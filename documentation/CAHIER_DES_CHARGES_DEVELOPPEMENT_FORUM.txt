@@ -842,3 +842,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Dans l’onglet Profil > Informations, afficher le texte du lien/bouton natif d’export des données en bronze foncé (#704522) en thème clair, à la place du jaune peu lisible.
 - Limiter strictement la règle au lien a.button1 du bloc d’export situé dans .ttc-profile-information ; couvrir les états lien, visité, survol, focus et actif sans modifier le fond, les dimensions, le comportement ni la destination du bouton.
 - Ne modifier aucun élément en thème sombre ni les autres boutons du formulaire ou du forum. Isoler la règle dans ttc-profile-settings.css, déjà chargée depuis overall_header, et épingler son URL CDN sur le commit exact de la feuille CSS livrée.
+
+
+89. FINITION DES ONGLETS DU PROFIL — TRAITEMENT UNITAIRE
+- Les onglets du profil sont désormais traités un par un, dans l'ordre choisi avec l'utilisateur. Ne modifier aucun autre onglet que celui explicitement en cours ; attendre sa validation avant de passer au suivant.
+- L'onglet « Informations » constitue la référence de densité, d'alignement, de lisibilité et de finition pour les autres onglets.
+- Pour chaque onglet, préserver les fonctions natives Forumactif, limiter les sélecteurs à sa structure réelle et traiter explicitement les thèmes clair et sombre.
+- Ne pas exiger de captures si le dépôt permet d'établir la structure et une correction fiable ; distinguer systématiquement la vérification du code de la validation visuelle sur le forum.
+- Première tâche de cette série : « Préférences », structure .profil_preferences dans le template profile_add_body, styles externes dans ttc-profile-settings.css.
