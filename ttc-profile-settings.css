@@ -1957,8 +1957,8 @@ html:root body .ttc-drafts-page .ttc-drafts-sidebar-divider {
   box-shadow:0 -1px 0 rgba(255,255,255,.07) !important;
 }
 html[data-color-scheme="dark"] body .ttc-drafts-page .ttc-drafts-sidebar-divider {
-  border-top-color:#91A8B9 !important;
-  box-shadow:0 -1px 0 rgba(255,255,255,.12) !important;
+  border-top-color:var(--accent3) !important;
+  box-shadow:0 -1px 0 color-mix(in srgb,var(--accent3) 38%,transparent) !important;
 }
 html:root body .ttc-drafts-page .ttc-drafts-sidebar-actions {
   display:flex !important;
