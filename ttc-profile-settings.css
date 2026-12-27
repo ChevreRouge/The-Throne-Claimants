@@ -1665,7 +1665,7 @@ html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favourite
     padding: 16px !important;
   }
   body:has(table#checkboxes) table#checkboxes {
-    min-width:0 !important;
+    min-width: 560px !important;
   }
   body:has(table#checkboxes) #cp-main:has(table#checkboxes) {
     overflow-x: auto !important;
