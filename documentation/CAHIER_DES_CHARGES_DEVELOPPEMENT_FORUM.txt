@@ -826,3 +826,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Remplacer le contenu du lien correspondant à l'image lien.png par « lien du journal ».
 - Retirer les petites icônes en remplaçant le contenu interne de chaque ancre par le libellé texte. Préserver les ancres natives, leurs href/destinations, leur comportement et l'ordre des champs.
 - Ne pas modifier les libellés des boutons de contact dans les messages/sujets, ni le bouton MP, ni les autres champs de contact. La personnalisation est portée par le script « Champs de contact (javascript) ».
+
+86. CORRECTION DES LIBELLÉS DANS LE FORMULAIRE PROFIL > INFORMATIONS
+- Les libellés « Ma Présentation » et « Ma fiche de Liens » affichés dans les <dt> des champs personnalisés du formulaire UCP doivent être remplacés respectivement par « Lien de la fiche de présentation » et « lien du journal ».
+- Supprimer les éventuelles petites icônes/images ou liens décoratifs contenus dans ces deux libellés, en remplaçant le contenu du seul <dt> correspondant par le libellé texte. Ne pas toucher aux champs de saisie ni à leurs valeurs.
+- Le traitement est limité au wrapper .ttc-profile-information de profile_add_body, et doit aussi être réappliqué si Forumactif reconstruit dynamiquement le contenu de #ucp.
+- Ne pas confondre ces libellés du formulaire d'édition avec les liens de contact du profil public ou les boutons de contact des messages, qui restent gérés séparément par le script « Champs de contact (javascript) ».
