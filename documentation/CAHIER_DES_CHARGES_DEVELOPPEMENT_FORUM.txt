@@ -991,3 +991,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les cellules de contenu reçoivent aussi une couleur de texte explicite par thème pour éviter l'héritage noir illisible constaté en mode sombre.
 - Les séparateurs rouges du thème sombre, l'alignement des colonnes et le responsive sont conservés.
 - Modifications limitées à la section table#checkboxes de ttc-profile-settings.css. overall_header est uniquement repointé vers le commit CSS exact. Aucun changement de template de page, JavaScript, CSS principal, fonctionnement des préférences ou autre onglet.
+
+
+108. ONGLET NOTIFICATIONS — CORRECTION DU BANDEAU DU TITRE
+- Correction d'une erreur de ciblage : la couleur bleu-gris/verte avait été appliquée à la première ligne du tableau table#checkboxes, qui n'est pas le bloc de titre demandé. Les fonds spécifiques ajoutés à cette première ligne sont retirés ; elle retrouve le fond hérité du tableau.
+- Le bandeau visé est le véritable h1.page-title de la page des préférences de notifications. Son fond est désormais explicitement défini : #2D4052 en thème sombre et #DCE8D8 en thème clair, avec texte contrasté et bordure adaptée.
+- La règle est limitée aux pages contenant table#checkboxes ; aucun autre titre du forum ni autre tableau n'est touché.
+- La taille de 14px des libellés, les séparateurs, les cases à cocher et leur fonctionnement restent inchangés.
+- overall_header est repointé vers le commit CSS exact. Aucun changement de template de page, JavaScript, CSS principal ou autre onglet.
