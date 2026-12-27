@@ -175,7 +175,7 @@
     main.dataset.ttcDraftsReady = "1";
     page.classList.add("ttc-drafts-page");
 
-    var title = document.createElement("h1");
+    var title = document.createElement("h2");
     title.className = "page-title ttc-drafts-title";
     title.textContent = "Brouillons";
 
