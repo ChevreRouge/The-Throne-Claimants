@@ -177,10 +177,7 @@
 
     var title = document.createElement("h2");
     title.className = "page-title ttc-drafts-title";
-    var titleText = document.createElement("span");
-    titleText.className = "ttc-drafts-title-text";
-    titleText.textContent = "Brouillons";
-    title.appendChild(titleText);
+    title.textContent = "Brouillons";
 
     var scroll = document.createElement("div");
     scroll.className = "ttc-drafts-scroll";
