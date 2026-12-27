@@ -421,8 +421,8 @@ html[data-color-scheme="dark"] body:has(#tabs) #tabs li:nth-child(9) a::before {
 }
 
 
-/* Le panneau bleu remonte sur la base des onglets et les masque derrière lui.
-   Les deux éléments sont frères dans #profile-advanced-left. */
+/* Empilement explicite des deux blocs frères :
+   le panneau de contenu passe devant toute la pile des onglets. */
 body:has(#tabs) #new-message {
   position: relative;
   z-index: 0;
@@ -430,6 +430,11 @@ body:has(#tabs) #new-message {
 
 body:has(#tabs) #profile-advanced-details {
   position: relative;
-  z-index: 1;
+  z-index: 20;
   margin-top: -6px;
+}
+
+body:has(#tabs) #profile-advanced-details > .inner {
+  position: relative;
+  z-index: 1;
 }
