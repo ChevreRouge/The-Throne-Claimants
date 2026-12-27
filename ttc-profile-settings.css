@@ -915,6 +915,20 @@ body:has(table#checkboxes) table#checkboxes tr:first-child > td {
   font-weight: 600 !important;
   text-align: center !important;
 }
+
+/* En-tête des colonnes du tableau de préférences : bleu-gris, distinct des lignes rouges. */
+body:has(table#checkboxes) table#checkboxes tr:first-child > th,
+body:has(table#checkboxes) table#checkboxes tr:first-child > td {
+  background: #DCE8D8 !important;
+  background-color: #DCE8D8 !important;
+  color: #312B36 !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr:first-child > th,
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr:first-child > td {
+  background: #2D4052 !important;
+  background-color: #2D4052 !important;
+  color: #FFFFFF !important;
+}
 body:has(table#checkboxes) table#checkboxes tr > td:first-child {
   text-align: left !important;
 }
