@@ -21,12 +21,13 @@ const contactFields_list = [
   {
     text: "MP", // Texte du lien pour envoyer un MP
   },
-
-  /* Pour chaque champ de contact à personnaliser, dupliquez le code suivant */
   {
-    urlImg: "image.png", // Nom de l'image du champ de contact (voir documentation)
-    text: "Nom du champ", // Texte du champ de contact
-    info: "Information du lien en infobulle", // Infobulle au survol du lien
+    urlImg: "fiche.png", // Icône native du champ « Ma Présentation »
+    text: "Lien de la fiche de présentation",
+  },
+  {
+    urlImg: "lien.png", // Icône native du champ « Ma fiche de Liens »
+    text: "lien du journal",
   },
 ];
 
