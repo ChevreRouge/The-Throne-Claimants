@@ -858,3 +858,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les séparateurs sont éclaircis en thème sombre uniquement. Les libellés conservent le contraste déjà défini globalement (noir en thème clair, blanc en thème sombre).
 - Les règles sont isolées dans ttc-profile-settings.css, limitées au panneau .profil_preferences, et la feuille est chargée depuis overall_header avec une URL jsDelivr épinglée sur le commit livré.
 - Aucun template, script, autre onglet, réglage natif ni CSS principal n'est modifié.
+
+
+91. ONGLET SIGNATURE — HARMONISATION VISUELLE
+- Le template profile_edit_signature conserve intégralement le contenu natif {SIGNATURE_EDIT} et sa structure fonctionnelle. Aucun remplacement du formulaire ni du moteur SCEditor.
+- Dans ttc-profile-settings.css, le panneau extérieur de la signature est rapproché et compacté, avec les mêmes surfaces, bordures et ombres que l'onglet Informations.
+- L'éditeur natif est contenu à 100 % de largeur, avec bordure et arrondis cohérents, barre d'outils séparée visuellement, zone d'édition aux couleurs de la palette et boutons d'action regroupés par un séparateur.
+- Les règles sont ciblées par #parent_editor_simple pour ne pas modifier l'éditeur de rédaction des sujets ni la réponse rapide. Adaptation mobile incluse ; la zone smileys passe sous l'éditeur sur petit écran.
+- Les séparateurs d'action sont éclaircis en thème sombre uniquement. Les variables de palette assurent les couleurs du thème clair et sombre.
+- La feuille CSS est épinglée dans overall_header sur le commit livré. Aucun autre onglet, template, script ou CSS principal n'est modifié.
