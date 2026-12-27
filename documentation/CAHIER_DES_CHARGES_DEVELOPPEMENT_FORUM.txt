@@ -850,3 +850,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Pour chaque onglet, préserver les fonctions natives Forumactif, limiter les sélecteurs à sa structure réelle et traiter explicitement les thèmes clair et sombre.
 - Ne pas exiger de captures si le dépôt permet d'établir la structure et une correction fiable ; distinguer systématiquement la vérification du code de la validation visuelle sur le forum.
 - Première tâche de cette série : « Préférences », structure .profil_preferences dans le template profile_add_body, styles externes dans ttc-profile-settings.css.
+
+
+90. ONGLET PRÉFÉRENCES — PREMIÈRE HARMONISATION
+- Le panneau .profil_preferences dans profile_add_body est harmonisé avec la densité de l'onglet Informations : titre rapproché, panneau moins haut, lignes compactes, colonnes libellé/contrôle, espaces maîtrisés entre les options et descriptions.
+- Les retours à la ligne avant les descriptions en italique sont neutralisés uniquement dans .profil_preferences ; les descriptions deviennent des blocs lisibles sans grand espace vertical.
+- Les séparateurs sont éclaircis en thème sombre uniquement. Les libellés conservent le contraste déjà défini globalement (noir en thème clair, blanc en thème sombre).
+- Les règles sont isolées dans ttc-profile-settings.css, limitées au panneau .profil_preferences, et la feuille est chargée depuis overall_header avec une URL jsDelivr épinglée sur le commit livré.
+- Aucun template, script, autre onglet, réglage natif ni CSS principal n'est modifié.
