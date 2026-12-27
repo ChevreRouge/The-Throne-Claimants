@@ -351,3 +351,69 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel fieldset dd input:is([
     max-width: none;
   }
 }
+
+
+/* Harmonisation finale des onglets : dimensions et couleurs identiques. */
+body:has(#tabs) #tabs ul {
+  align-items: stretch;
+}
+
+body:has(#tabs) #tabs li {
+  flex: 1 1 0;
+  width: 0;
+  height: 46px;
+  min-height: 46px;
+  box-sizing: border-box;
+}
+
+body:has(#tabs) #tabs li a,
+body:has(#tabs) #tabs li:hover a,
+body:has(#tabs) #tabs li.activetab a,
+body:has(#tabs) #tabs li a:visited {
+  height: 100%;
+  min-height: 0;
+  padding: 4px 5px;
+  box-sizing: border-box;
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+body:has(#tabs) #tabs li.activetab a {
+  font-weight: 600;
+}
+
+body:has(#tabs) #tabs li:nth-child(9) a::before {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li a,
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover a,
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab a,
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li a:visited,
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li:nth-child(9) a::before {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+@media (max-width: 700px) {
+  body:has(#tabs) #tabs li {
+    height: 42px;
+    min-height: 42px;
+  }
+
+  body:has(#tabs) #tabs li a,
+  body:has(#tabs) #tabs li:hover a,
+  body:has(#tabs) #tabs li.activetab a,
+  body:has(#tabs) #tabs li a:visited {
+    font-size: 10px;
+  }
+
+  body:has(#tabs) #tabs li:nth-child(9) a::before {
+    font-size: 10px;
+  }
+}
