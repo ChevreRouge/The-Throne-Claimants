@@ -1075,3 +1075,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver le titre de page et son bandeau séparé, ainsi que les lignes de données, les séparateurs, les cases à cocher, les largeurs de colonnes et le comportement responsive.
 - Limiter les règles à table#checkboxes dans l'onglet Notifications. Aucun template, JavaScript, CSS principal, autre onglet ou composant de notification n'est modifié. overall_header charge ttc-profile-settings.css depuis le commit exact.
 - Contrôler le CSS, le pin CDN et le diff ; le rendu visuel réel reste à confirmer sur le forum après intégration.
+
+116. ONGLET NOTIFICATIONS — TITRE « OPTIONS » EN MÉTALLIQUE TYPOGRAPHIQUE
+- Le texte du titre natif h1.page-title « Options » reprend exactement le traitement typographique partagé des autres titres h1/h2 : dégradé or métallique en thème sombre et bronze poli en thème clair, via la variable commune --ttc-title-gold-gradient et les ombres propres à chaque thème.
+- Le bandeau rectangulaire acier/vert en thème clair ou bleu-gris en thème sombre reste présent derrière le titre, mais son fond est séparé du texte par un pseudo-élément afin que le dégradé typographique soit visible sur les lettres.
+- Conserver les dimensions, le centrage, les marges et le bandeau métallique existant. Limiter cette modification au titre de l'onglet Notifications ; ne pas modifier les titres h1/h2 des autres pages, le tableau, les trois en-têtes, les onglets ou les contrôles natifs.
+- Les règles restent dans ttc-profile-settings.css, chargé après les feuilles partagées de titres métalliques et de palette claire. overall_header référence le commit exact de la feuille CSS. Le rendu visuel réel reste à confirmer sur le forum après intégration.
