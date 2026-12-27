@@ -163,9 +163,44 @@ function customContactField(customFields, allFields) {
 }
 
 /**
+ * Renomme les deux libellés de liens dans le formulaire Profil > Informations.
+ * Ce sont des champs personnalisés Forumactif rendus dans les <dt> du formulaire,
+ * distincts des liens du profil public et des boutons de contact des messages.
+ */
+function customizeUcpContactLabels(root = document) {
+  const information = root.querySelector(".ttc-profile-information");
+  if (!information) return;
+
+  information.querySelectorAll("dt").forEach((label) => {
+    const current = label.textContent
+      .replace(/\s+/g, " ")
+      .replace(/\s*:\s*$/, "")
+      .trim()
+      .toLocaleLowerCase("fr");
+
+    if (current.includes("ma présentation".toLocaleLowerCase("fr"))) {
+      label.replaceChildren(document.createTextNode("Lien de la fiche de présentation"));
+    } else if (current.includes("ma fiche de liens".toLocaleLowerCase("fr"))) {
+      label.replaceChildren(document.createTextNode("lien du journal"));
+    }
+  });
+}
+
+/**
  * Script exécuté après le chargement de la page
  */
 const initializeContactFields = () => {
+  /* Les libellés de l'onglet Informations sont des <dt> du formulaire UCP. */
+  customizeUcpContactLabels();
+
+  /* Repasser si Forumactif injecte ou reconstruit le contenu du formulaire. */
+  const ucp = document.querySelector("#ucp");
+  if (ucp && ucp.dataset.ttcContactLabelsObserver !== "1") {
+    ucp.dataset.ttcContactLabelsObserver = "1";
+    const labelsObserver = new MutationObserver(() => customizeUcpContactLabels(document));
+    labelsObserver.observe(ucp, { childList: true, subtree: true });
+  }
+
   if (document.URL.includes("/u")) {
     customContactField_inProfile(contactFields_list, contactFields_selectorInProfile);
   } else if (document.URL.includes("/t")) {
