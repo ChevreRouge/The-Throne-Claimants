@@ -1051,7 +1051,7 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Mettre à jour le pin jsDelivr dans overall_header vers le commit exact de ttc-profile-settings.css.
 
 
-113. POSITION ET RACCORDEMENT COMMUNS DES SEPT AUTRES ONGLETS DU PROFIL
+113. POSITION ET RACCORDEMENT COMMUNS DES AUTRES ONGLETS DU PROFIL
 - Les onglets Informations, Préférences et Avatar constituent les références visuelles validées. Les sept autres destinations doivent conserver exactement la même barre #tabs : largeur maximale de 1100px, centrage, marge supérieure de 24px, hauteur des onglets, espacement, alignement et responsive définis dans ttc-profile-settings.css.
 - Les pages restantes n'utilisent pas toutes le même wrapper de contenu : profile_edit_signature place un panneau .panel.row3 après {UCP_TABS} ; profile_advanced_body utilise #profile-advanced-details ; les résultats de recherche (sujets suivis, favoris et brouillons) utilisent .container ; la page Notifications expose un panneau .panel.row3 contenant table#checkboxes ; les pages de tags utilisent #cp-main.
 - Le raccord doit être visuellement identique sur les neuf onglets : le bloc principal qui suit la barre recouvre environ 16px de la base des onglets. La hauteur supérieure contenant le libellé reste entièrement visible. Le chevauchement est commun aux pages UCP, à Signature, Notifications, Tags, aux résultats de recherche et au profil avancé ; il ne doit pas être limité aux sept onglets secondaires.
@@ -1060,10 +1060,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Vérifier les sélecteurs sur les structures disponibles des templates profile_edit_signature, profile_advanced_body, search_results_topics, search_results_posts et sur les blocs Notifications/Tags. Le rendu visuel final reste à confirmer sur le forum après intégration.
 
 
-114. CHEVAUCHEMENT VISIBLE ET UNIFORME DES NEUF ONGLETS DU PROFIL
+114. CHEVAUCHEMENT VISIBLE ET UNIFORME DES ONGLETS DU PROFIL
 - L'objectif visuel est que chaque onglet paraisse partiellement glissé derrière le bloc principal de contenu qui le suit. Le panneau masque la partie inférieure de l'onglet, tandis que toute la zone supérieure contenant le libellé reste visible et lisible.
-- La superposition commune est de 16px sur la hauteur desktop de 52px et sur la hauteur mobile de 48px. Le contenu doit passer au-dessus des onglets dans l'ordre de superposition ; les liens des onglets restent utilisables.
-- Appliquer le même mécanisme aux neuf destinations, y compris Informations, Préférences et Avatar qui servent de référence, ainsi qu'aux pages Signature, Notifications, Sujets surveillés, Favoris, Brouillons, Feuille de personnage et Tags.
+- La superposition commune est de 12px sur la hauteur desktop de 52px et sur la hauteur mobile de 48px, afin de préserver intégralement les libellés, y compris celui sur deux lignes de « Feuille de personnage ». Le contenu doit passer au-dessus des onglets dans l'ordre de superposition ; les liens des onglets restent utilisables.
+- Appliquer le même mécanisme à toutes les destinations du profil, y compris Informations, Préférences et Avatar qui servent de référence, ainsi qu'aux pages Signature, Notifications, Sujets surveillés, Favoris, Brouillons, Feuille de personnage et Tags.
 - La marge négative de la barre #tabs porte le chevauchement ; les wrappers de contenu associés sont positionnés au-dessus sans ajouter un second décalage vertical. Les sauts de ligne natifs précédant les résultats de recherche restent neutralisés uniquement en présence de #tabs.
 - Préserver les dimensions, le texte, les destinations, les couleurs des deux thèmes, les contrôles natifs et les comportements responsive. Ne modifier aucun template, JavaScript, CSS principal ni autre composant.
 - La règle est isolée dans ttc-profile-settings.css ; overall_header doit charger le commit exact de cette feuille. Le rendu visuel final reste à confirmer sur le forum après intégration.
