@@ -892,3 +892,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Réduire la typographie du bloc #smiley-box à 12px avec interligne 1.2 afin de compacter les lignes « Le HTML est activé », « Le BBCode est activé » et « Les smileys sont activés », sans réduire la taille des icônes de smileys.
 - Étendre verticalement #smiley-box sur la hauteur de la ligne de grille afin que son bord inférieur s'aligne avec celui de la zone éditeur #message-box.
 - Conserver la largeur de colonne, l'ordre des deux colonnes, les couleurs des panneaux, les boutons et les règles mobiles existantes. Ciblage exclusif à l'onglet Signature.
+
+
+96. ONGLET SIGNATURE — REPRISE DE LA DISPOSITION ET DES FONDS DE L'ÉDITEUR CLASSIQUE
+- Reprendre le principe de .message-edition de l'éditeur de messages : disposition horizontale flex, smileys à gauche, éditeur à droite, avec un espacement de 15px. Le bloc smileys garde une largeur fixe de 220px et le bloc éditeur occupe le reste.
+- Ajouter un padding intérieur de 8px 12px au bloc smileys pour que le texte ne touche pas son bord gauche.
+- Reprendre les fonds du bloc smileys de l'éditeur classique : #E8D5F0 en thème clair et #1A0000 en thème sombre. Reprendre également les couleurs de texte, bordures et ombres associées : texte #312B36 / #E8DADA, bordure #A87945 / #6B2020.
+- Le conteneur interne #smileyContainer reste transparent pour laisser apparaître le fond du bloc parent sans double surface.
+- Sur mobile, la disposition flex devient verticale, smileys en premier. Ciblage exclusif à l'onglet Signature ; ne pas modifier posting_body, ttc-post-editor.css ni le CSS principal.
