@@ -87,7 +87,7 @@ $(document).ready(function() {
   
 <!-- WOMBAT plugin : https://blankthemerpg.forumactif.com/t74-wombat -->
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e92c76667ca411e8c682110cc049346fcf1d0d9b/wombat.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5f224055d290ff7afee06235fdec6f2edf1e3808/ttc-wombat-rpg-table.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5f224055d290ff7afee06235fdec6f2edf1e3808/ttc-wombat-rpg-table.js?8825ccdfc71a9ffaf16b0f8f56275a109b140451"></script>
 
 <script>
 function getLoggedInUsername() {
