@@ -909,22 +909,20 @@ body:has(table#checkboxes) table#checkboxes tr > td {
   border-bottom: 1px solid color-mix(in srgb, var(--muted) 65%, transparent) !important;
   vertical-align: middle !important;
 }
-body:has(table#checkboxes) table#checkboxes tr:first-child > th,
-body:has(table#checkboxes) table#checkboxes tr:first-child > td {
+body:has(table#checkboxes) table#checkboxes th {
   font-size: 14px !important;
   font-weight: 600 !important;
   text-align: center !important;
 }
 
 /* En-tête des colonnes du tableau de préférences : bleu-gris, distinct des lignes rouges. */
-body:has(table#checkboxes) table#checkboxes tr:first-child > th,
-body:has(table#checkboxes) table#checkboxes tr:first-child > td {
+/* Seules les cellules TH de l'en-tête sont colorées : jamais les TD de la première ligne du tbody. */
+body:has(table#checkboxes) table#checkboxes th {
   background: #DCE8D8 !important;
   background-color: #DCE8D8 !important;
   color: #312B36 !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr:first-child > th,
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr:first-child > td {
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
   background: #2D4052 !important;
   background-color: #2D4052 !important;
   color: #FFFFFF !important;
