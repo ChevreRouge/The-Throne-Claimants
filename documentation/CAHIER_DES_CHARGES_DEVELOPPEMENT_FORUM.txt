@@ -1041,3 +1041,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Réunifier les règles des onglets #tabs : marge inférieure de raccord, base des onglets recouverte par le panneau de contenu, liens utilisables, superposition commune aux formulaires UCP et au profil avancé. Supprimer les anciennes règles contradictoires qui remettaient les onglets sous le conteneur ou réintroduisaient des marges.
 - Préserver les deux thèmes, les dimensions et libellés des onglets, les neuf destinations, les pages UCP déjà validées, les contrôles natifs et le responsive. Aucun script, template natif, CSS principal ou autre page n'est modifié.
 - overall_header est repointé vers le commit exact de ttc-profile-settings.css.
+
+
+105. RACCORDEMENT DES ONGLETS UCP AU PANNEAU DE CONTENU
+- La structure de profile_add_body place {UCP_TABS} avant le conteneur .container, lequel enveloppe #cp-main > form#ucp.
+- Le style global .container applique 10px de padding sur les quatre côtés ; ce padding supérieur crée le jour visible entre la rangée d'onglets et le premier panneau de la page.
+- Neutraliser uniquement padding-top sur .container:has(> #cp-main > form#ucp), sans modifier les autres conteneurs ni les marges latérales/basses.
+- Préserver les styles et destinations des onglets, les panneaux des pages UCP validées, les thèmes clair/sombre et le profil avancé. Ne modifier ni le CSS principal, ni le template, ni le JavaScript des onglets.
+- Mettre à jour le pin jsDelivr dans overall_header vers le commit exact de ttc-profile-settings.css.
