@@ -925,3 +925,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Sur mobile (700px et moins), le panneau smileys passe au-dessus de l'éditeur dans une disposition verticale ; les deux blocs occupent la largeur disponible.
 - Conserver les couleurs, bordures, padding, typographie, titres, panneaux et boutons déjà validés pour Signature. Ne modifier ni posting_body, ni ttc-post-editor.css, ni le CSS principal, ni les autres onglets ou éditeurs.
 - La feuille ttc-profile-settings.css reste chargée depuis overall_header avec une URL CDN épinglée sur le commit CSS exact. Le script partagé de overall_header est étendu au seul iframe de Signature en plus de celui de l'éditeur de message.
+
+
+100. ONGLET SIGNATURE — HAUTEUR DU PANNEAU SMILEYS ET DÉCALAGE DES INDICATIONS
+- Dans le seul onglet Signature, augmenter la hauteur de l'iframe #smileyContainer de 350px à 370px afin d'afficher davantage de smileys sans scrollbar.
+- Décaler vers le bas de 20px le contenu supérieur du panneau #smiley-box, qui contient les indications natives « Le HTML est activé », « Le BBCode est activé » et « Les smileys sont activés », en portant le padding supérieur de 8px à 28px. Conserver le padding horizontal de 12px et le padding inférieur de 8px.
+- Conserver les couleurs, la largeur de colonne, le positionnement horizontal, les dimensions des images et le comportement de l'éditeur. Ne modifier aucun autre onglet ni l'éditeur classique des messages.
+- Épingler overall_header sur le commit exact de ttc-profile-settings.css.
