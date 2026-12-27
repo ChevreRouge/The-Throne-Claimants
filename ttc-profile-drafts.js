@@ -327,9 +327,9 @@
       var links = Array.prototype.slice.call(bulkLinks.querySelectorAll("a[href]"));
       links.forEach(function(link) {
         var label = (link.textContent || "").normalize("NFD")
-          .replace(/[\\u0300-\\u036f]/g, "")
+          .replace(/[\u0300-\u036f]/g, "")
           .toLocaleLowerCase("fr")
-          .replace(/\\s+/g, " ")
+          .replace(/\s+/g, " ")
           .trim();
         link.classList.add("ttc-drafts-bulk-action");
         if (label.indexOf("tout selectionner") !== -1) {
