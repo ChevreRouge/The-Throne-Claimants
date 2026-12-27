@@ -14,7 +14,11 @@
   box-sizing:border-box !important;
   margin:0 auto 14px !important;
   padding:18px 20px 16px !important;
-  overflow:hidden !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  scrollbar-width:thin !important;
+  scrollbar-color:var(--accent3) color-mix(in srgb,var(--mutedDark) 70%,transparent) !important;
   color:var(--textColor) !important;
   background-color:var(--accent2) !important;
   background-image:linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
@@ -25,14 +29,13 @@
 
 /* #cp-main ne doit pas créer un deuxième panneau à l'intérieur du cadre. */
 #main-content > :has(#cp-main > form[action="/search?search_id=watchsearch"]) #cp-main {
-  display:flex !important;
-  flex:1 1 auto !important;
-  flex-direction:column !important;
+  display:block !important;
+  flex:0 0 auto !important;
   width:100% !important;
   min-width:0 !important;
   min-height:0 !important;
-  height:100% !important;
-  max-height:100% !important;
+  height:auto !important;
+  max-height:none !important;
   box-sizing:border-box !important;
   margin:0 !important;
   padding:0 !important;
@@ -47,38 +50,35 @@
 /* Le formulaire natif est l'unique zone qui défile. */
 #cp-main:has(> form[action="/search?search_id=watchsearch"]) > form[action="/search?search_id=watchsearch"] {
   display:block !important;
-  flex:1 1 auto !important;
+  flex:0 0 auto !important;
   width:100% !important;
   min-width:0 !important;
   min-height:0 !important;
   height:auto !important;
   max-height:none !important;
   margin:0 !important;
-  padding:2px 8px 2px 2px !important;
-  overflow-x:auto !important;
-  overflow-y:auto !important;
-  overscroll-behavior:contain !important;
-  scrollbar-width:thin !important;
-  scrollbar-color:var(--accent3) color-mix(in srgb,var(--mutedDark) 70%,transparent) !important;
+  padding:2px 2px 2px 2px !important;
+  overflow:visible !important;
 }
-#cp-main:has(> form[action="/search?search_id=watchsearch"]) > form[action="/search?search_id=watchsearch"]::-webkit-scrollbar {
-  width:9px;
-  height:9px;
+#main-content > :has(#cp-main > form[action="/search?search_id=watchsearch"])::-webkit-scrollbar {
+  width:10px;
+  height:10px;
 }
-#cp-main:has(> form[action="/search?search_id=watchsearch"]) > form[action="/search?search_id=watchsearch"]::-webkit-scrollbar-track {
+#main-content > :has(#cp-main > form[action="/search?search_id=watchsearch"])::-webkit-scrollbar-track {
   background:color-mix(in srgb,var(--mutedDark) 72%,transparent);
   border-radius:8px;
 }
-#cp-main:has(> form[action="/search?search_id=watchsearch"]) > form[action="/search?search_id=watchsearch"]::-webkit-scrollbar-thumb {
+#main-content > :has(#cp-main > form[action="/search?search_id=watchsearch"])::-webkit-scrollbar-thumb {
   background:var(--accent3);
-  border:2px solid var(--mutedDark);
+  border:2px solid var(--accent2);
   border-radius:8px;
 }
 
-/* Le titre reste dans la partie fixe du panneau, au-dessus du formulaire. */
+/* Le titre reste visible au bord supérieur pendant le défilement du panneau bleu. */
 #cp-main:has(> form[action="/search?search_id=watchsearch"]) > .page-title {
-  position:relative !important;
-  z-index:1 !important;
+  position:sticky !important;
+  top:0 !important;
+  z-index:4 !important;
   display:table !important;
   width:max-content !important;
   max-width:100% !important;
@@ -101,14 +101,17 @@
   border:0 !important;
   color:var(--textColor) !important;
 }
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr:first-child {
+  background-color:var(--mutedDark) !important;
+  background-image:linear-gradient(112deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 25%,rgba(0,0,0,.12) 52%,rgba(255,255,255,.07) 78%,rgba(0,0,0,.10)) !important;
+}
 #cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] thead th,
 #cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr:first-child th {
   position:sticky !important;
   top:0 !important;
   z-index:3 !important;
   padding:9px 10px !important;
-  background-color:var(--mutedDark) !important;
-  background-image:linear-gradient(112deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 25%,rgba(0,0,0,.12) 52%,rgba(255,255,255,.07) 78%,rgba(0,0,0,.10)) !important;
+  background:transparent !important;
   color:var(--textColor) !important;
   font-family:var(--font) !important;
   font-size:12px !important;
@@ -117,13 +120,18 @@
   border-top:1px solid var(--muted) !important;
   border-bottom:1px solid var(--muted) !important;
 }
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tbody tr,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row1,
+#cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row2 {
+  background-color:var(--mutedDark) !important;
+  background-image:linear-gradient(112deg,rgba(255,255,255,.095),rgba(255,255,255,.018) 25%,rgba(0,0,0,.075) 52%,rgba(255,255,255,.035) 78%,rgba(0,0,0,.065)) !important;
+}
 #cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tbody td,
 #cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row1 td,
 #cp-main:has(> form[action="/search?search_id=watchsearch"]) form[action="/search?search_id=watchsearch"] tr.row2 td {
   padding:9px 10px !important;
   color:var(--textColor) !important;
-  background-color:var(--mutedDark) !important;
-  background-image:linear-gradient(112deg,rgba(255,255,255,.095),rgba(255,255,255,.018) 25%,rgba(0,0,0,.075) 52%,rgba(255,255,255,.035) 78%,rgba(0,0,0,.065)) !important;
+  background:transparent !important;
   border-top:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
   border-bottom:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
   vertical-align:middle !important;
