@@ -887,82 +887,54 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_editavatar fiel
 
 
 
-/* TTC — Onglet Notifications : harmonisation du centre natif Forumactif.
-   Ciblage autonome du formulaire natif ; ne dépend pas du wrapper #cp-main. */
-body:has(form[name="notif_list"]) form[name="notif_list"] h1.page-title,
-body:has(form[name="notif_list"]) form[name="notif_list"] > .page-title {
-  margin: 14px 0 8px !important;
-}
-body:has(form[name="notif_list"]) form[name="notif_list"] {
-  display: block !important;
+/* TTC — Onglet Notifications : préférences natives Forumactif.
+   La page de préférences utilise table#checkboxes, et non form[name="notif_list"]. */
+body:has(table#checkboxes) table#checkboxes {
   width: 100% !important;
   max-width: 1100px !important;
   margin: 0 auto 14px !important;
-  padding: 14px 18px !important;
-  box-sizing: border-box !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
   background: var(--bg1) !important;
   border: 1px solid var(--muted) !important;
-  border-radius: 8px !important;
   color: var(--textColor) !important;
 }
-body:has(form[name="notif_list"]) form[name="notif_list"] #checkboxes {
-  margin: 0 0 14px !important;
-  padding: 0 !important;
-  color: var(--textColor) !important;
-}
-body:has(form[name="notif_list"]) form[name="notif_list"] #checkboxes label {
-  color: var(--textColor) !important;
-  line-height: 1.4 !important;
-}
-body:has(form[name="notif_list"]) form[name="notif_list"] table.table1 {
-  width: 100% !important;
-  margin: 10px 0 0 !important;
-  border-collapse: separate !important;
-  border-spacing: 0 5px !important;
-  color: var(--textColor) !important;
-}
-body:has(form[name="notif_list"]) form[name="notif_list"] table.table1 thead th {
+body:has(table#checkboxes) table#checkboxes tr > th,
+body:has(table#checkboxes) table#checkboxes tr > td {
   padding: 10px 12px !important;
   color: var(--textColor) !important;
   background: var(--bg2) !important;
-  border-bottom: 1px solid var(--muted) !important;
-  text-align: left !important;
-}
-body:has(form[name="notif_list"]) form[name="notif_list"] table.table1 tbody td {
-  padding: 10px 12px !important;
-  color: var(--textColor) !important;
-  background: var(--bg2) !important;
-  border-top: 1px solid color-mix(in srgb, var(--muted) 55%, transparent) !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--muted) 55%, transparent) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 65%, transparent) !important;
   vertical-align: middle !important;
 }
-body:has(form[name="notif_list"]) form[name="notif_list"] table.table1 tbody td:first-child {
-  border-left: 1px solid color-mix(in srgb, var(--muted) 55%, transparent) !important;
-  border-radius: 6px 0 0 6px !important;
+body:has(table#checkboxes) table#checkboxes tr:first-child > th,
+body:has(table#checkboxes) table#checkboxes tr:first-child > td {
+  background: color-mix(in srgb, var(--bg2) 70%, var(--bg1)) !important;
+  font-weight: 600 !important;
+  text-align: center !important;
 }
-body:has(form[name="notif_list"]) form[name="notif_list"] table.table1 tbody td:last-child {
-  border-right: 1px solid color-mix(in srgb, var(--muted) 55%, transparent) !important;
-  border-radius: 0 6px 6px 0 !important;
+body:has(table#checkboxes) table#checkboxes tr > td:first-child {
+  text-align: left !important;
 }
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]) form[name="notif_list"] table.table1 tbody td {
-  border-top-color: rgba(224, 122, 122, .58) !important;
+body:has(table#checkboxes) table#checkboxes tr > td:not(:first-child) {
+  text-align: center !important;
+  width: 11% !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr > th,
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr > td {
   border-bottom-color: rgba(224, 122, 122, .58) !important;
 }
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]) form[name="notif_list"] table.table1 tbody td:first-child {
-  border-left-color: rgba(224, 122, 122, .58) !important;
-}
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]) form[name="notif_list"] table.table1 tbody td:last-child {
-  border-right-color: rgba(224, 122, 122, .58) !important;
-}
-body:has(form[name="notif_list"]) form[name="notif_list"] input[type="checkbox"] {
+body:has(table#checkboxes) table#checkboxes input[type="checkbox"] {
   accent-color: var(--accent2);
 }
+body:has(table#checkboxes) #cp-main:has(table#checkboxes) .page-title {
+  margin-bottom: 10px !important;
+}
 @media (max-width: 700px) {
-  body:has(form[name="notif_list"]) form[name="notif_list"] {
-    padding: 12px 14px !important;
-    overflow-x: auto !important;
-  }
-  body:has(form[name="notif_list"]) form[name="notif_list"] table.table1 {
+  body:has(table#checkboxes) table#checkboxes {
     min-width: 560px !important;
+  }
+  body:has(table#checkboxes) #cp-main:has(table#checkboxes) {
+    overflow-x: auto !important;
   }
 }
