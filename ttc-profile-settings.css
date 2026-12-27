@@ -619,20 +619,34 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_preferences fie
 }
 
 
-/* TTC — Onglet Signature : finition du panneau et de l'éditeur natif.
-   Ciblage limité à l'éditeur de signature via #parent_editor_simple. */
+/* TTC — Onglet Signature : surfaces d'accent et disposition native de l'éditeur.
+   Les smileys restent dans leur colonne gauche (float + marge native de 240px).
+   Les couleurs de l'éditeur sont laissées aux styles généraux du forum. */
 body:has(#parent_editor_simple) #cp-main.ucp-main > .page-title {
+  position: relative !important;
+  isolation: isolate !important;
+  display: block !important;
   margin: 14px 0 8px !important;
+  padding: 10px 14px !important;
   text-align: center !important;
+}
+body:has(#parent_editor_simple) #cp-main.ucp-main > .page-title::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background: #98C189 !important;
+  border: 1px solid #66875C !important;
+  border-radius: 7px !important;
+  box-shadow: var(--shadowBox) !important;
+}
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main > .page-title::before {
+  background: #315B78 !important;
+  border-color: #6386A0 !important;
 }
 body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) {
   margin: 0 auto 14px !important;
   padding: 14px 18px !important;
-  background: var(--bg1) !important;
-  color: var(--textColor) !important;
-  border: 1px solid var(--muted) !important;
-  border-radius: 8px !important;
-  box-shadow: var(--shadowBox) !important;
 }
 body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) > .inner {
   margin: 0 !important;
@@ -652,10 +666,14 @@ body:has(#parent_editor_simple) #parent_editor_simple {
   margin: 0 !important;
   color: var(--textColor) !important;
 }
-body:has(#parent_editor_simple) #parent_editor_simple #message-box,
+/* Ne pas élargir #message-box : le CSS natif lui réserve la colonne située
+   à droite du bloc smileys (#smiley-box). */
+body:has(#parent_editor_simple) #parent_editor_simple #message-box {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
 body:has(#parent_editor_simple) #parent_editor_simple #message-box > #textarea_content {
   width: 100% !important;
-  min-width: 0 !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
@@ -663,34 +681,19 @@ body:has(#parent_editor_simple) #parent_editor_simple .sceditor-container {
   width: 100% !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
-  border: 1px solid var(--muted) !important;
-  border-radius: 8px !important;
-  background: var(--bg2) !important;
-  box-shadow: var(--shadowBox) !important;
-  overflow: hidden !important;
-}
-body:has(#parent_editor_simple) #parent_editor_simple .sceditor-toolbar {
-  border-bottom: 1px solid var(--muted) !important;
-}
-body:has(#parent_editor_simple) #parent_editor_simple .sceditor-container iframe,
-body:has(#parent_editor_simple) #parent_editor_simple .sceditor-container textarea {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  background: var(--bg2) !important;
-  color: var(--textColor) !important;
-}
-body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
-  margin: 0 0 10px !important;
 }
 body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
   margin: 14px 0 2px !important;
-  padding: 10px 0 0 !important;
-  border-top: 1px solid color-mix(in srgb, var(--muted) 65%, transparent) !important;
+  padding: 10px 12px !important;
+  background: #98C189 !important;
+  border: 1px solid #66875C !important;
+  border-radius: 7px !important;
+  box-shadow: var(--shadowBox) !important;
   text-align: center !important;
 }
 html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main .submit-buttons {
-  border-top-color: rgba(224, 122, 122, .58) !important;
+  background: #315B78 !important;
+  border-color: #6386A0 !important;
 }
 @media (max-width: 700px) {
   body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) {
@@ -700,9 +703,9 @@ html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main
   body:has(#parent_editor_simple) #parent_editor_simple #smiley-box {
     float: none !important;
     max-width: 100% !important;
+    margin: 0 0 10px !important;
   }
-  body:has(#parent_editor_simple) #parent_editor_simple .sceditor-toolbar {
-    height: auto !important;
-    white-space: normal !important;
+  body:has(#parent_editor_simple) #parent_editor_simple #message-box {
+    margin-left: 0 !important;
   }
 }
