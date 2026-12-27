@@ -892,11 +892,8 @@ body:has(table#checkboxes) table#checkboxes td {
   vertical-align: middle !important;
   border-bottom: 1px solid color-mix(in srgb, var(--muted) 65%, transparent) !important;
 }
-body:has(table#checkboxes) table#checkboxes th {
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  text-align: center !important;
-  color: #312B36 !important;
+/* Un seul bandeau métallique continu sur toute la ligne des trois en-têtes. */
+body:has(table#checkboxes) table#checkboxes tr:first-child {
   background-color: #DCE8D8 !important;
   background-image: linear-gradient(115deg,
     rgba(255,255,255,.30) 0%,
@@ -909,6 +906,14 @@ body:has(table#checkboxes) table#checkboxes th {
   background-size: 100% 100% !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(45,65,43,.22) !important;
 }
+body:has(table#checkboxes) table#checkboxes th {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  color: #312B36 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
 body:has(table#checkboxes) table#checkboxes td {
   color: #312B36 !important;
   background: var(--bg2) !important;
@@ -920,8 +925,7 @@ body:has(table#checkboxes) table#checkboxes tr > td:not(:first-child) {
   width: 11% !important;
   text-align: center !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
-  color: #FFFFFF !important;
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr:first-child {
   background-color: #2D4052 !important;
   background-image: linear-gradient(115deg,
     rgba(255,255,255,.24) 0%,
@@ -931,6 +935,9 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
     rgba(0,0,0,.16) 72%,
     rgba(255,255,255,.13) 100%) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.34) !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
+  color: #FFFFFF !important;
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes td {
   color: #F1F3F5 !important;
