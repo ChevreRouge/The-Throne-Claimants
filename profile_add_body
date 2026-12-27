@@ -16,6 +16,7 @@
             <!----------------------------->
             <!-- Cadre enregistrement des informations d'utilisateur -->
             <!-- BEGIN switch_informations_menu -->
+            <div class="ttc-profile-information">
             <h1 class="page-title">{L_REGISTRATION_INFO}</h1>
             <div class="panel">
 
@@ -153,6 +154,7 @@
                 </fieldset>
             </div>
             <!-- END rgpd_await_export -->
+            </div>
             <!-- END switch_informations_menu -->
           
 
