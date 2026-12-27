@@ -983,3 +983,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les styles ciblent désormais table#checkboxes et ses cellules : contraste du texte, surfaces, en-tête, alignement des colonnes, séparateurs rouge clair en thème sombre et cases à cocher natives. Le conteneur #cp-main n'est ciblé que pour le titre et le débordement mobile, avec :has(table#checkboxes).
 - Aucune modification du fonctionnement des préférences, des cases, du bouton Enregistrer, de la toolbar, de Notiffi, des templates de profil ou du JavaScript.
 - overall_header charge ttc-profile-settings.css avec une URL CDN épinglée sur le commit CSS exact.
+
+
+107. ONGLET NOTIFICATIONS — TAILLE DES LIBELLÉS ET BANDEAU D'EN-TÊTE
+- Réduire la typographie du tableau natif table#checkboxes à 14px, avec une interligne de 1.35 et un padding vertical légèrement resserré. Les contrôles natifs et leur fonctionnement restent inchangés.
+- Le bandeau de la première ligne reçoit une couleur explicite au lieu d'un mélange de variables de surface : thème clair #DCE8D8 avec texte #312B36 ; thème sombre bleu-gris #2D4052 avec texte blanc.
+- Les cellules de contenu reçoivent aussi une couleur de texte explicite par thème pour éviter l'héritage noir illisible constaté en mode sombre.
+- Les séparateurs rouges du thème sombre, l'alignement des colonnes et le responsive sont conservés.
+- Modifications limitées à la section table#checkboxes de ttc-profile-settings.css. overall_header est uniquement repointé vers le commit CSS exact. Aucun changement de template de page, JavaScript, CSS principal, fonctionnement des préférences ou autre onglet.
