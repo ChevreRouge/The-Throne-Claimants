@@ -847,6 +847,11 @@ body:has(table#checkboxes) h1.page-title {
   background-clip: text !important;
   -webkit-background-clip: text !important;
   background-repeat: no-repeat !important;
+  /* Le titre occupe toute la largeur du bandeau : contraindre le dégradé
+     à la largeur du mot pour éviter son étirement sur toute la ligne. */
+  background-size: 230px 100% !important;
+  background-position: center center !important;
+  background-color: transparent !important;
   border: 1px solid transparent !important;
   border-radius: 6px !important;
   opacity: 1 !important;
@@ -895,7 +900,8 @@ body:has(table#checkboxes) h2 {
   max-width: 100% !important;
   margin-left: auto !important;
   margin-right: auto !important;
-  background: var(--ttc-title-gold-gradient) !important;
+  background: var(--ttc-title-gold-gradient) center / 100% 100% no-repeat !important;
+  background-color: transparent !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   color: transparent !important;
