@@ -1,0 +1,173 @@
+/* TTC — Feuille de personnage du profil avancé ModernBB.
+   Les règles sont limitées au wrapper présent uniquement dans switch_rpg. */
+
+#profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) {
+  margin:0 !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+
+#profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) > .inner {
+  margin:0 !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+
+#profile-advanced-details .ttc-profile-rpg-sheet {
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  width:100%;
+  max-width:1000px;
+  min-width:0;
+  margin:0 auto;
+  color:var(--textColor);
+  box-sizing:border-box;
+}
+
+#profile-advanced-details .ttc-profile-rpg-sheet-portrait {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  padding:12px;
+  box-sizing:border-box;
+  background:var(--accent2);
+  background-image:linear-gradient(112deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 25%,rgba(0,0,0,.10) 52%,rgba(255,255,255,.045) 78%,rgba(0,0,0,.08));
+  border:1px solid var(--muted);
+  border-radius:7px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.18),var(--shadowBox);
+}
+
+#profile-advanced-details .ttc-profile-rpg-sheet-portrait:not(:has(img)) {
+  display:none;
+}
+
+#profile-advanced-details .ttc-profile-rpg-sheet-portrait img {
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:auto;
+  max-height:360px;
+  object-fit:contain;
+  border-radius:3px;
+  box-shadow:0 2px 8px rgba(0,0,0,.22);
+}
+
+#profile-advanced-details .ttc-profile-rpg-fields {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+  width:100%;
+  min-width:0;
+}
+
+#profile-advanced-details .ttc-profile-rpg-field {
+  display:block !important;
+  float:none !important;
+  width:auto !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+
+#profile-advanced-details .ttc-profile-rpg-field > dl.details {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:7px;
+  width:100%;
+  height:100%;
+  min-width:0;
+  margin:0 !important;
+  padding:12px 14px !important;
+  box-sizing:border-box;
+  color:var(--textColor);
+  background:var(--mutedDark);
+  border:1px solid var(--muted);
+  border-radius:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 3px rgba(0,0,0,.08);
+}
+
+#profile-advanced-details .ttc-profile-rpg-field > dl.details > dt {
+  display:block;
+  width:100%;
+  margin:0 !important;
+  padding:0 0 6px;
+  color:var(--accent3) !important;
+  border-bottom:1px solid color-mix(in srgb,var(--accent3) 38%,transparent);
+  font-family:var(--font);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:.025em;
+}
+
+#profile-advanced-details .ttc-profile-rpg-field > dl.details > dd {
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0 !important;
+  padding:0;
+  color:var(--textColor) !important;
+  font-family:var(--font);
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+
+#profile-advanced-details .ttc-profile-rpg-field > dl.details > dd img {
+  max-width:100%;
+  height:auto;
+}
+
+#profile-advanced-details .ttc-profile-rpg-field > dl.details > dd a {
+  color:var(--accent3);
+  overflow-wrap:anywhere;
+}
+
+#profile-advanced-details .ttc-profile-rpg-admin {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  margin:2px 0 0 !important;
+  padding:12px 0 0 !important;
+  border:0;
+  border-top:1px solid color-mix(in srgb,var(--muted) 78%,transparent);
+  text-align:center;
+}
+
+#profile-advanced-details .ttc-profile-rpg-admin a,
+#profile-advanced-details .ttc-profile-rpg-admin input,
+#profile-advanced-details .ttc-profile-rpg-admin button {
+  max-width:100%;
+}
+
+@media (max-width:700px) {
+  #profile-advanced-details .ttc-profile-rpg-sheet {
+    gap:12px;
+  }
+
+  #profile-advanced-details .ttc-profile-rpg-sheet-portrait {
+    padding:8px;
+  }
+
+  #profile-advanced-details .ttc-profile-rpg-fields {
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+  }
+
+  #profile-advanced-details .ttc-profile-rpg-field > dl.details {
+    padding:10px 12px !important;
+  }
+}
