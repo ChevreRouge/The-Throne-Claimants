@@ -1007,3 +1007,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les lignes de notifications conservent leur fond rouge et leurs séparateurs existants. La taille des libellés reste à 14px.
 - Le bandeau h1.page-title « Options » reste tel que précédemment stylé ; aucun autre titre, tableau ou onglet n'est ciblé.
 - overall_header est repointé vers le commit CSS exact. Aucun changement de template de page, JavaScript, CSS principal ou fonctionnalité native.
+
+
+110. ONGLET NOTIFICATIONS — CIBLAGE CORRIGÉ À PARTIR DU DOM FOURNI
+- Inspection DOM transmise par l'utilisateur : le tableau #checkboxes contient une première ligne de trois TH (« Types de notifications », « Par email », « Par Push et Toolbar »), suivie de 13 lignes de TD portant les classes row1/row2.
+- Cause exacte : le sélecteur tr:first-child > td ne sélectionnait pas uniquement la première ligne globale du tableau. Le premier tr du tbody est lui aussi :first-child ; la règle colorait donc le premier rang de notifications en bleu-gris.
+- Remplacement des sélecteurs tr:first-child > th/td par table#checkboxes th uniquement. Les trois TH d'en-tête reçoivent le fond bleu-gris #2D4052 en sombre et #DCE8D8 en clair ; les TD des notifications ne reçoivent plus cette couleur.
+- Les tailles typographiques, les fonds rouges row1/row2, les séparateurs et les contrôles natifs restent autrement inchangés.
+- overall_header est repointé vers le commit CSS exact. Aucun changement de JavaScript, CSS principal, template natif, autre onglet ou fonctionnalité.
