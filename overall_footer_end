@@ -604,7 +604,7 @@ document.addEventListener('change', function(e) {
 
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5ebdc73c2bbc46c5350217e7048611040092a634/Javascript-de-la-PA.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@edbf71319fafd4dd8fb304ba69e52190b354d04b/ttc-info-confirmation.js" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@2ac996928de9ec91b1a4603cb0e02e0c84e310b0/ttc-profile-drafts.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d9bf256833d5e8f7596f344e13814f9838aed5db/ttc-profile-drafts.js"></script>
 
 </body>
 </html>
