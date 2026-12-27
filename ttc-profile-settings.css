@@ -6,7 +6,7 @@ body:has(#tabs) #tabs {
   width: 100%;
   max-width: 1100px;
   box-sizing: border-box;
-  margin: 0 auto 18px;
+  margin: 0 auto 0;
   overflow: visible;
 }
 
@@ -86,17 +86,16 @@ body:has(#tabs) #tabs li.activetab a {
   font-weight: 800;
 }
 
-/* Le dernier onglet long est volontairement composé sur deux lignes. */
+/* Le libellé de l'onglet RPG est forcé sur deux lignes, sans dépendre
+   de la structure interne du texte généré par Forumactif. */
 body:has(#tabs) #tabs li:nth-child(9) a {
   flex-direction: column;
-  white-space: normal;
+  white-space: pre-line;
+  font-size: 0;
   text-align: center;
 }
-body:has(#tabs) #tabs li:nth-child(9) a span {
-  font-size: 0;
-}
-body:has(#tabs) #tabs li:nth-child(9) a span::before {
-  content: "Feuille de\\A personnage";
+body:has(#tabs) #tabs li:nth-child(9) a::before {
+  content: "Feuille de\A personnage";
   display: block;
   white-space: pre-line;
   font-size: 12px;
@@ -104,8 +103,8 @@ body:has(#tabs) #tabs li:nth-child(9) a span::before {
   text-align: center;
 }
 
-/* Le panneau passe devant la base des onglets pour masquer leur bord inférieur. */
-body:has(#tabs) #cp-main {
+/* Le vrai panneau bleu recouvre la base des onglets et vient la toucher. */
+body:has(#tabs) #profile-advanced-details {
   position: relative;
   z-index: 2;
   margin-top: -1px;
@@ -316,7 +315,7 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel fieldset dd input:is([
 @media (max-width: 700px) {
   body:has(#tabs) #tabs {
     overflow: visible;
-    margin-bottom: 14px;
+    margin-bottom: 0;
   }
 
   body:has(#tabs) #tabs ul {
