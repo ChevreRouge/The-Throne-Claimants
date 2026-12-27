@@ -873,3 +873,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Restaurer la disposition native de l'éditeur classique sur ordinateur : #smiley-box reste dans la colonne gauche en flottant, tandis que #message-box conserve sa marge gauche native de 240px. Ne pas imposer width:100% à #message-box, ce qui ferait disparaître la colonne des smileys.
 - Sur petit écran uniquement, les smileys peuvent se placer au-dessus de l'éditeur et la marge gauche de #message-box est neutralisée.
 - Toutes les règles restent limitées à l'onglet Signature via #parent_editor_simple. Ne pas toucher aux autres onglets, à l'éditeur des sujets, à la réponse rapide, au template natif ni au CSS principal.
+
+
+93. SURFACES DE FOND DE L'ONGLET SIGNATURE — CORRECTION APRÈS CAPTURE
+- La surface de fond du panneau principal .panel.row3 contenant #cp-main et l'éditeur doit être verte en thème clair (#98C189) et bleu-gris en thème sombre (#315B78). Cette couleur englobe la zone des smileys et l'éditeur, sans modifier leurs couleurs internes.
+- Le panneau natif inférieur .panel.row2.sig qui entoure les commandes Prévisualiser et Enregistrer reçoit la même couleur d'accent. Les boutons eux-mêmes ne sont pas ciblés et conservent leurs couleurs et leur apparence.
+- Le ciblage est limité au formulaire Signature via body:has(#parent_editor_simple). Aucun autre panneau du forum ni autre onglet ne doit être affecté.
