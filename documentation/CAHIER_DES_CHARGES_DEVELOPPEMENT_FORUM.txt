@@ -862,7 +862,6 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 
 91. ONGLET SIGNATURE — HARMONISATION VISUELLE
 - Le template profile_edit_signature conserve intégralement le contenu natif {SIGNATURE_EDIT} et sa structure fonctionnelle. Aucun remplacement du formulaire ni du moteur SCEditor.
-- Le template profile_edit_signature conserve intégralement le contenu natif {SIGNATURE_EDIT} et sa structure fonctionnelle. Aucun remplacement du formulaire ni du moteur SCEditor.
 - Le bloc de titre « Éditer la signature » et le bloc des boutons d'action utilisent les surfaces d'accent vert en thème clair et bleu-gris en thème sombre ; le reste de la page et les couleurs natives de l'éditeur sont préservés.
 - La disposition native est conservée sur ordinateur : #smiley-box flotte dans la colonne gauche et #message-box reste décalé par la marge native de 240px. Sur mobile, les smileys passent au-dessus de l'éditeur.
 - Les règles restent strictement ciblées par #parent_editor_simple pour ne pas modifier l'éditeur des sujets ni la réponse rapide. La feuille CSS est épinglée dans overall_header sur le commit livré ; aucun autre onglet, template, script ou CSS principal n'est modifié.
