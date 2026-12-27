@@ -44,16 +44,22 @@
 
   function decorateConfirmationPage() {
     var links = Array.from(document.querySelectorAll("a"));
-    var viewLink = links.find(function (link) {
-      return normalize(link.textContent).indexOf("cliquez ici pour voir votre message") === 0;
+    var primaryLink = links.find(function (link) {
+      var label = normalize(link.textContent);
+      return label.indexOf("cliquez ici pour voir votre message") === 0 ||
+        label.indexOf("cliquez ici pour retourner à la liste de vos favoris") === 0 ||
+        label.indexOf("cliquez ici pour retourner a la liste de vos favoris") === 0;
     });
-    var forumLink = links.find(function (link) {
-      return normalize(link.textContent).indexOf("cliquez ici pour retourner au forum") === 0;
+    var secondaryLink = links.find(function (link) {
+      var label = normalize(link.textContent);
+      return label.indexOf("cliquez ici pour retourner au forum") === 0 ||
+        label.indexOf("cliquez ici pour retourner au sujet de discussion") === 0;
     });
 
     var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
       .find(function (element) {
-        return normalize(element.textContent) === "informations";
+        var label = normalize(element.textContent);
+        return label === "informations" || label === "favoris";
       });
     if (!title) return;
 
@@ -61,7 +67,10 @@
       "message enregistré avec succès",
       "votre profil a été mis à jour",
       "vos préférences ont été mises à jour",
-      "vos paramètres ont été mis à jour"
+      "vos paramètres ont été mis à jour",
+      "vient d'être ajouté à vos favoris",
+      "vient d’etre ajouté à vos favoris",
+      "vient d'etre ajoute a vos favoris"
     ];
     var status = Array.from(document.querySelectorAll("p, div, span"))
       .filter(function (element) {
@@ -78,17 +87,17 @@
         return matches && !childAlreadyMatches;
       })[0];
 
-    var hasMessageLinks = !!(viewLink && forumLink);
+    var hasActionLinks = !!(primaryLink && secondaryLink);
     var hasProfileUpdate = !!(status &&
       (normalize(status.textContent).indexOf("profil a été mis à jour") !== -1 ||
        normalize(status.textContent).indexOf("préférences ont été mises à jour") !== -1 ||
        normalize(status.textContent).indexOf("paramètres ont été mis à jour") !== -1));
-    if (!hasMessageLinks && !hasProfileUpdate) return;
+    if (!hasActionLinks && !hasProfileUpdate) return;
 
-    var card = hasMessageLinks ? viewLink.parentElement : title.parentElement;
+    var card = hasActionLinks ? primaryLink.parentElement : title.parentElement;
     while (card && card !== document.body &&
       (!card.contains(title) ||
-       (hasMessageLinks && !card.contains(forumLink)) ||
+       (hasActionLinks && !card.contains(secondaryLink)) ||
        (status && !card.contains(status)))) {
       card = card.parentElement;
     }
@@ -100,9 +109,9 @@
     wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
     if (status) status.classList.add("ttc-info-confirmation-status");
 
-    if (hasMessageLinks) {
-      viewLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
-      forumLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
+    if (hasActionLinks) {
+      primaryLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
+      secondaryLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
     }
 
     card.setAttribute("role", "status");
