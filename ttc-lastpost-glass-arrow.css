@@ -53,3 +53,13 @@ body form[action="/search?search_id=favouritesearch"] tr:has(a.topictitle) > td:
     height:25px !important;
   }
 }
+
+/* Sujets surveillés : aligner le contenu de la septième colonne sur son en-tête.
+   La date et le pseudo héritent du centrage de la cellule ; l'image native reste
+   dans son lien et devient centrée sans modifier sa destination ni ses dimensions. */
+body form[action="/search?search_id=watchsearch"] tr:has(a.topictitle) > td:nth-child(7) {
+  text-align:center !important;
+}
+body form[action="/search?search_id=watchsearch"] tr:has(a.topictitle) > td:nth-child(7) img {
+  margin-inline:auto !important;
+}
