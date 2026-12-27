@@ -907,3 +907,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Le contenu #smileyContainer est organisé en grille régulière de quatre colonnes, avec centrage des liens et espacement homogène. Les images gardent leurs dimensions intrinsèques, limitées uniquement à la largeur disponible.
 - Le fond clair du bloc smileys reprend #E8D5F0 ; le fond sombre reprend le dégradé classique linear-gradient(180deg, #260606 0%, #1A0000 100%), avec fond de repli #1A0000. Les bordures, ombres et couleurs de texte validées restent en place.
 - Le padding 8px 12px du panneau est conservé. En mobile, le flex devient vertical. Aucun changement de posting_body, ttc-post-editor.css, CSS principal, template ou autre onglet.
+
+
+98. ONGLET SIGNATURE — RESTAURATION DE L’ESPACE NATIF DES SMILEYS
+- Supprimer les contraintes flex/grid ajoutées sur #parent_editor_simple et #smileyContainer : elles remplaçaient le flux natif Forumactif et pouvaient comprimer ou redistribuer l’espace des smileys.
+- Restaurer le fonctionnement classique sur ordinateur : #smiley-box flotte à gauche, avec sa largeur de 220px, et #message-box conserve un décalage gauche de 240px. Ne pas imposer de grille aux liens ou images des smileys ; leurs dimensions et leur organisation restent celles générées par Forumactif.
+- Conserver uniquement le padding intérieur du bloc smileys, sa typographie compacte et les fonds/bordures propres aux deux thèmes. Le conteneur #smileyContainer reste transparent.
+- Sur mobile, le flottement est neutralisé, le bloc smileys passe au-dessus de l’éditeur et les marges latérales sont supprimées.
+- Le titre, les surfaces du panneau principal et du panneau des boutons conservent leurs couleurs validées. Aucun template, script, éditeur classique de publication, autre onglet ou CSS principal n'est modifié.
