@@ -820,3 +820,9 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Conserver une présentation en deux colonnes sur ordinateur, avec une colonne de libellés suffisamment large pour éviter les retours à la ligne excessifs ; sur mobile, repasser en une seule colonne.
 - Dans les champs de profil accompagnés d'une description, supprimer le saut de ligne superflu et afficher la description sous le contrôle avec un faible espacement.
 - Ne pas modifier les données, noms de champs, contrôles, macros, liens, traitements Forumactif, couleurs des thèmes ni les autres onglets. Les règles dédiées sont dans ttc-profile-settings.css, chargé depuis overall_header avec une URL CDN épinglée sur le commit CSS exact.
+
+85. RENOMMAGE DES DEUX CHAMPS DE CONTACT DU PROFIL
+- Dans les champs de contact du profil public et dans les profils affichés par la fenêtre Wombat, remplacer le contenu du lien correspondant à l'image fiche.png par « Lien de la fiche de présentation ».
+- Remplacer le contenu du lien correspondant à l'image lien.png par « lien du journal ».
+- Retirer les petites icônes en remplaçant le contenu interne de chaque ancre par le libellé texte. Préserver les ancres natives, leurs href/destinations, leur comportement et l'ordre des champs.
+- Ne pas modifier les libellés des boutons de contact dans les messages/sujets, ni le bouton MP, ni les autres champs de contact. La personnalisation est portée par le script « Champs de contact (javascript) ».
