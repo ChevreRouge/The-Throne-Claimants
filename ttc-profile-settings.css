@@ -21,7 +21,7 @@ body:has(#tabs) #tabs ul {
   margin: 0;
   padding: 0 0 0;
   list-style: none;
-  border-bottom: 2px solid var(--accent2);
+  border-bottom: 0;
   white-space: nowrap;
 }
 
@@ -31,11 +31,13 @@ body:has(#tabs) #tabs li {
   align-items: stretch;
   justify-content: center;
   min-width: 0;
-  margin: 0 0 -2px;
+  position: relative;
+  z-index: 1;
+  margin: 0;
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
+  border-bottom-color: transparent;
   border-radius: 7px 7px 0 0;
   background: color-mix(in srgb, var(--bg2) 72%, var(--bg1));
   transition: background-color .18s ease, border-color .18s ease, color .18s ease;
@@ -75,7 +77,7 @@ body:has(#tabs) #tabs li.activetab {
   z-index: 2;
   background: var(--bg1);
   border-color: var(--accent2);
-  border-bottom-color: var(--bg1);
+  border-bottom-color: transparent;
   box-shadow: inset 0 3px 0 var(--accent2);
 }
 
@@ -84,9 +86,34 @@ body:has(#tabs) #tabs li.activetab a {
   font-weight: 800;
 }
 
+/* Le dernier onglet long est volontairement composé sur deux lignes. */
+body:has(#tabs) #tabs li:nth-child(10) a {
+  flex-direction: column;
+  white-space: normal;
+  text-align: center;
+}
+body:has(#tabs) #tabs li:nth-child(10) a span {
+  font-size: 0;
+}
+body:has(#tabs) #tabs li:nth-child(10) a span::before {
+  content: "Feuille de\\A personnage";
+  display: block;
+  white-space: pre-line;
+  font-size: 12px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* Le panneau passe devant la base des onglets pour masquer leur bord inférieur. */
+body:has(#tabs) #cp-main {
+  position: relative;
+  z-index: 2;
+  margin-top: -1px;
+}
+
 /* Thème sombre : onglet actif doré, clairement raccordé au contenu. */
 html[data-color-scheme="dark"] body:has(#tabs) #tabs ul {
-  border-bottom-color: var(--accent3);
+  border-bottom: 0;
 }
 
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover,
@@ -95,7 +122,7 @@ html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab {
 }
 
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab {
-  border-bottom-color: var(--bg1);
+  border-bottom-color: transparent;
   box-shadow: inset 0 3px 0 var(--accent3);
 }
 
