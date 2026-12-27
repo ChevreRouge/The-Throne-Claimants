@@ -932,3 +932,13 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Décaler vers le bas de 20px le contenu supérieur du panneau #smiley-box, qui contient les indications natives « Le HTML est activé », « Le BBCode est activé » et « Les smileys sont activés », en portant le padding supérieur de 8px à 28px. Conserver le padding horizontal de 12px et le padding inférieur de 8px.
 - Conserver les couleurs, la largeur de colonne, le positionnement horizontal, les dimensions des images et le comportement de l'éditeur. Ne modifier aucun autre onglet ni l'éditeur classique des messages.
 - Épingler overall_header sur le commit exact de ttc-profile-settings.css.
+
+
+101. ONGLET AVATAR — HARMONISATION AVEC INFORMATIONS, DEUX THÈMES
+- Le panneau .profil_editavatar de profile_add_body est harmonisé avec la densité de l'onglet Informations : titre rapproché, marges et padding compacts, colonnes libellé/contrôle en 27% / reste disponible, écart de 18px et lignes resserrées.
+- L'aperçu de l'avatar est limité à 180px de largeur et de hauteur, sans déformation (dimensions automatiques, object-fit: contain), avec une surface de présentation discrète basée sur les variables de thème. La case de suppression reste native et proche de l'aperçu.
+- Les descriptions en italique sont affichées en bloc, rapprochées de leur champ ; les retours à la ligne natifs avant ces descriptions sont neutralisés uniquement dans ce panneau.
+- Les séparateurs sont éclaircis en thème sombre avec rgba(224, 122, 122, .58) ; en thème clair, ils utilisent la teinte discrète dérivée de --muted.
+- Sur écran de 700px ou moins, le panneau reprend le padding compact d'Informations et les lignes passent sur une seule colonne ; l'aperçu reste limité à la largeur disponible.
+- Conserver sans altération les champs natifs d'envoi local, d'URL distante, de lien distant, la galerie, la suppression d'avatar et les boutons Enregistrer/Réinitialiser. Aucun changement de template, JavaScript, CSS principal, autre onglet ou éditeur.
+- Les règles sont isolées dans ttc-profile-settings.css ; overall_header charge cette feuille via une URL CDN épinglée sur le commit CSS livré.
