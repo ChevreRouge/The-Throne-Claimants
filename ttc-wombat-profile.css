@@ -1567,11 +1567,12 @@ body:has(.wombat-aside.open) .sidebar_bottom {
 .wombat-aside #wombat .wombat-rpg-inventory {
   display: flex;
   flex-direction: column;
-  width: 200px;
+  width: 100%;
   max-width: 100%;
+  min-width: 0;
   min-height: 125px;
   height: auto;
-  margin: 10px auto 0;
+  margin: 10px 0 0;
   overflow: visible !important;
   border: 1px solid #290303;
   background: var(--bg2);
