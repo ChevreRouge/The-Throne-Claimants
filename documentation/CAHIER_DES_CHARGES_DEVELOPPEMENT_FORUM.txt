@@ -1067,3 +1067,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - La marge négative de la barre #tabs porte le chevauchement ; les wrappers de contenu associés sont positionnés au-dessus sans ajouter un second décalage vertical. Les sauts de ligne natifs précédant les résultats de recherche restent neutralisés uniquement en présence de #tabs.
 - Préserver les dimensions, le texte, les destinations, les couleurs des deux thèmes, les contrôles natifs et les comportements responsive. Ne modifier aucun template, JavaScript, CSS principal ni autre composant.
 - La règle est isolée dans ttc-profile-settings.css ; overall_header doit charger le commit exact de cette feuille. Le rendu visuel final reste à confirmer sur le forum après intégration.
+
+
+115. ONGLET NOTIFICATIONS — BANDEAU MÉTALLIQUE UNIQUE DES TROIS EN-TÊTES
+- Dans le tableau natif #checkboxes, la première ligne contient les trois en-têtes « Types de notifications », « Par email » et « Par Push et Toolbar ». Ils doivent former visuellement un seul bandeau métallique continu, et non trois cellules ayant chacune leur propre dégradé.
+- Porter le dégradé métallique clair ou sombre sur la ligne entière (tr:first-child), selon le thème actif. Les cellules th restent transparentes et conservent leur texte, leur alignement et leur largeur ; elles ne doivent ajouter ni fond ni ombre individuelle.
+- Conserver le titre de page et son bandeau séparé, ainsi que les lignes de données, les séparateurs, les cases à cocher, les largeurs de colonnes et le comportement responsive.
+- Limiter les règles à table#checkboxes dans l'onglet Notifications. Aucun template, JavaScript, CSS principal, autre onglet ou composant de notification n'est modifié. overall_header charge ttc-profile-settings.css depuis le commit exact.
+- Contrôler le CSS, le pin CDN et le diff ; le rendu visuel réel reste à confirmer sur le forum après intégration.
