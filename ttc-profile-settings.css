@@ -992,8 +992,7 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title {
    exactement le reflet acier déjà validé sur les bandeaux de catégories.
    Le texte du titre est isolé du fond et reste pleinement opaque. */
 body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title,
-body:has(table#checkboxes) table#checkboxes > thead th,
-body:has(table#checkboxes) table#checkboxes > tbody:first-child > tr:first-child > th {
+body:has(table#checkboxes) table#checkboxes th {
   background-color: #DCE8D8 !important;
   background-image: linear-gradient(
     112deg,
@@ -1020,8 +1019,7 @@ body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title {
   text-shadow: none !important;
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title,
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes > thead th,
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes > tbody:first-child > tr:first-child > th {
+html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
   background-color: #2D4052 !important;
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes) #cp-main:has(table#checkboxes) > h1.page-title {
