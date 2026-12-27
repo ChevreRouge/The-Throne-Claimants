@@ -199,7 +199,8 @@
 
     Array.from(table.querySelectorAll("tbody tr")).forEach(row => {
       const name = normalize(row.cells[0] ? row.cells[0].textContent : "");
-      if (name.startsWith("la course au cadeau")) {
+      const unwanted = ["commentaires", "mes biens", "mes liens", "la course au cadeau"];
+      if (unwanted.some(label => name === label || name.startsWith(label + " "))) {
         row.remove();
         return;
       }
