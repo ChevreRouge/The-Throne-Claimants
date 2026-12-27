@@ -133,6 +133,7 @@ body:has(#tabs) #profile-advanced-details {
    Ce padding crée l'espace visible entre les onglets et le premier panneau.
    On le neutralise uniquement sur le conteneur qui enveloppe le formulaire #ucp. */
 body:has(#ucp) .container:has(> #cp-main > form#ucp) {
+  display: flow-root;
   padding-top: 0 !important;
 }
 body:has(#ucp) #tabs {
