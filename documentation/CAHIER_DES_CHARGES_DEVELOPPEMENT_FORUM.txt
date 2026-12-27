@@ -813,3 +813,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Dans les formulaires UCP, tous les libellés de champs (dt, labels des contrôles et légendes de fieldset) sont blancs (#FFFFFF) en thème sombre et noirs (#000000) en thème clair. Les couleurs doivent être explicites et ne pas dépendre de la variable générique --textColor.
 - Isoler ces règles dans ttc-profile-settings.css, déjà chargé depuis overall_header. Épingler l'URL CDN sur le commit exact de la feuille CSS. Ne pas ajouter de nouvelles règles au CSS principal et ne pas modifier les scripts d'onglets.
 - Préserver les couleurs des valeurs saisies, des liens, des boutons, les surfaces, la typographie, les espacements, le responsive et les autres pages du forum.
+
+84. DENSIFICATION VISUELLE DE L’ONGLET INFORMATIONS DU PROFIL
+- Isoler le contenu de switch_informations_menu dans profile_add_body avec le wrapper .ttc-profile-information. Les autres onglets de gestion du profil ne doivent pas être affectés.
+- Réduire les espacements verticaux entre les champs et les blocs : panneaux plus compacts, marges de titres et panneaux réduites, lignes dl moins hautes, contrôles légèrement moins hauts.
+- Conserver une présentation en deux colonnes sur ordinateur, avec une colonne de libellés suffisamment large pour éviter les retours à la ligne excessifs ; sur mobile, repasser en une seule colonne.
+- Dans les champs de profil accompagnés d'une description, supprimer le saut de ligne superflu et afficher la description sous le contrôle avec un faible espacement.
+- Ne pas modifier les données, noms de champs, contrôles, macros, liens, traitements Forumactif, couleurs des thèmes ni les autres onglets. Les règles dédiées sont dans ttc-profile-settings.css, chargé depuis overall_header avec une URL CDN épinglée sur le commit CSS exact.
