@@ -90,6 +90,15 @@
   -webkit-background-clip:text !important;
 }
 
+/* Thème clair : les six libellés de colonnes doivent être en noir pur.
+   Le ciblage couvre le texte des cellules d'en-tête et leurs liens natifs,
+   sans toucher aux lignes de sujets ni au thème sombre. */
+html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] :is(thead th, tr:first-child th),
+html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] :is(thead th, tr:first-child th) :is(a, a:link, a:visited, a:hover, a:focus-visible) {
+  color:#000000 !important;
+  -webkit-text-fill-color:#000000 !important;
+}
+
 /* Le tableau natif est conservé : seules ses surfaces et ses espacements changent. */
 #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table {
   width:100% !important;
