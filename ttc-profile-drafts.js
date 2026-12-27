@@ -259,15 +259,38 @@
     return panel;
   }
 
-  function makeSection(title, result, kind) {
+  function countDraftItems(result, kind) {
+    if (!result || result.empty || result.nodeType !== 1) return 0;
+
+    if (kind === "messages") {
+      var messageCards = result.querySelectorAll(".ttc-drafts-post-card, .post_search");
+      if (messageCards.length) return messageCards.length;
+      return result.querySelectorAll('input[type="checkbox"][name^="delete_draft["]').length;
+    }
+
+    var topicRows = result.querySelectorAll(".topicslist_row");
+    if (topicRows.length) return topicRows.length;
+    return Array.prototype.filter.call(result.querySelectorAll("table tbody tr"), function(row) {
+      return !!row.querySelector("a.topictitle");
+    }).length;
+  }
+
+  function makeSection(title, result, kind, count, active) {
     var section = document.createElement("section");
     section.className = "ttc-drafts-section ttc-drafts-section--" + kind;
+    section.id = "ttc-drafts-section-" + kind;
+    section.hidden = !active;
 
     var heading = document.createElement("h2");
     heading.className = "ttc-drafts-heading";
     heading.id = "ttc-drafts-heading-" + kind;
-    section.setAttribute("aria-labelledby", heading.id);
     heading.textContent = title;
+
+    var countLabel = document.createElement("span");
+    countLabel.className = "ttc-drafts-heading-count";
+    countLabel.textContent = count + (count > 1 ? " éléments" : " élément");
+    heading.appendChild(countLabel);
+    section.setAttribute("aria-labelledby", heading.id);
     section.appendChild(heading);
 
     if (result && result.nodeType === 1) {
@@ -279,6 +302,93 @@
     }
 
     return section;
+  }
+
+  function makeManager(results) {
+    var workspace = document.createElement("div");
+    workspace.className = "ttc-drafts-workspace";
+
+    var sidebar = document.createElement("aside");
+    sidebar.className = "ttc-drafts-sidebar";
+    sidebar.setAttribute("aria-label", "Navigation des brouillons");
+
+    var sidebarLabel = document.createElement("p");
+    sidebarLabel.className = "ttc-drafts-sidebar-label";
+    sidebarLabel.textContent = "DOSSIERS";
+    sidebar.appendChild(sidebarLabel);
+
+    var nav = document.createElement("nav");
+    nav.className = "ttc-drafts-nav";
+    nav.setAttribute("aria-label", "Catégories de brouillons");
+
+    var main = document.createElement("div");
+    main.className = "ttc-drafts-main";
+
+    var categories = [
+      { kind: "messages", title: "Messages", icon: "✉", result: results[0] },
+      { kind: "topics", title: "Sujets", icon: "▤", result: results[1] }
+    ];
+    var total = 0;
+
+    categories.forEach(function(category, index) {
+      var count = countDraftItems(category.result, category.kind);
+      total += count;
+
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "ttc-drafts-nav-button";
+      button.setAttribute("aria-controls", "ttc-drafts-section-" + category.kind);
+      button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+
+      var icon = document.createElement("span");
+      icon.className = "ttc-drafts-nav-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = category.icon;
+
+      var name = document.createElement("span");
+      name.className = "ttc-drafts-nav-name";
+      name.textContent = category.title;
+
+      var badge = document.createElement("span");
+      badge.className = "ttc-drafts-nav-count";
+      badge.textContent = String(count);
+      badge.setAttribute("aria-label", count + (count > 1 ? " brouillons" : " brouillon"));
+
+      button.appendChild(icon);
+      button.appendChild(name);
+      button.appendChild(badge);
+      nav.appendChild(button);
+
+      var section = makeSection(
+        category.kind === "messages" ? "Brouillons de messages" : "Brouillons de sujets",
+        category.result,
+        category.kind,
+        count,
+        index === 0
+      );
+      main.appendChild(section);
+
+      button.addEventListener("click", function() {
+        nav.querySelectorAll(".ttc-drafts-nav-button").forEach(function(item) {
+          var selected = item === button;
+          item.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        main.querySelectorAll(".ttc-drafts-section").forEach(function(item) {
+          item.hidden = item !== section;
+        });
+      });
+    });
+
+    sidebar.appendChild(nav);
+
+    var summary = document.createElement("p");
+    summary.className = "ttc-drafts-sidebar-summary";
+    summary.textContent = total + (total > 1 ? " brouillons enregistrés" : " brouillon enregistré");
+    sidebar.appendChild(summary);
+
+    workspace.appendChild(sidebar);
+    workspace.appendChild(main);
+    return workspace;
   }
 
   function fetchDraftPage(url, type) {
@@ -323,11 +433,7 @@
       fetchDraftPage(DRAFT_MESSAGE_URL, "messages"),
       fetchDraftPage(DRAFT_TOPIC_URL, "topics")
     ]).then(function (results) {
-      var wrapper = document.createElement("div");
-      wrapper.className = "ttc-drafts-wrapper";
-      wrapper.appendChild(makeSection("Brouillons de messages", results[0], "messages"));
-      wrapper.appendChild(makeSection("Brouillons de sujets", results[1], "topics"));
-      loading.replaceWith(wrapper);
+      loading.replaceWith(makeManager(results));
     }).catch(function (error) {
       console.error("[TTC Brouillons] Erreur de préparation :", error);
       loading.className = "ttc-drafts-error";
