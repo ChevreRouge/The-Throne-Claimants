@@ -8,14 +8,15 @@ body:has(#ucp) #tabs {
 
 body:has(#ucp) #tabs ul {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-start;
   align-items: stretch;
-  gap: 7px;
+  gap: 4px;
   margin: 0;
   padding: 0 0 10px;
   list-style: none;
   border-bottom: 1px solid var(--muted);
+  white-space: nowrap;
 }
 
 body:has(#ucp) #tabs li {
@@ -31,10 +32,10 @@ body:has(#ucp) #tabs li {
 
 body:has(#ucp) #tabs li a {
   display: block;
-  padding: 9px 15px;
+  padding: 7px 9px;
   color: var(--textColor) !important;
   font-family: var(--font);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
@@ -212,13 +213,19 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel fieldset dd input:is([
 }
 
 @media (max-width: 700px) {
+  body:has(#ucp) #tabs {
+    overflow-x: auto;
+  }
+
   body:has(#ucp) #tabs ul {
-    gap: 6px;
+    gap: 4px;
+    width: max-content;
+    min-width: 100%;
   }
 
   body:has(#ucp) #tabs li a {
-    padding: 8px 11px;
-    font-size: 14px;
+    padding: 7px 9px;
+    font-size: 13px;
   }
 
   body:has(#ucp) #ucp .panel {
