@@ -975,3 +975,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Les styles du panneau, du bloc #checkboxes, du tableau table.table1, des séparateurs en thème sombre et du comportement mobile sont conservés ; seuls leurs chemins de ciblage sont corrigés.
 - Aucun changement de template, JavaScript, CSS principal, autre onglet, toolbar, panneau Notiffi ou fonctionnalité native de notification.
 - overall_header charge ttc-profile-settings.css via une URL CDN épinglée sur le commit CSS exact.
+
+
+106. ONGLET NOTIFICATIONS — CIBLAGE DU TABLEAU DE PRÉFÉRENCES
+- La capture utilisateur confirme qu'il s'agit de la page des préférences de notifications (types de notifications, email, push/toolbar), et non du centre/historique des notifications.
+- La structure native confirmée par les ressources Forumactif est table#checkboxes. Les anciennes règles ancrées sur form[name="notif_list"] ne correspondaient donc pas à cette page et sont remplacées.
+- Les styles ciblent désormais table#checkboxes et ses cellules : contraste du texte, surfaces, en-tête, alignement des colonnes, séparateurs rouge clair en thème sombre et cases à cocher natives. Le conteneur #cp-main n'est ciblé que pour le titre et le débordement mobile, avec :has(table#checkboxes).
+- Aucune modification du fonctionnement des préférences, des cases, du bouton Enregistrer, de la toolbar, de Notiffi, des templates de profil ou du JavaScript.
+- overall_header charge ttc-profile-settings.css avec une URL CDN épinglée sur le commit CSS exact.
