@@ -670,7 +670,7 @@ body:has(#parent_editor_simple) #cp-main.ucp-main {
 body:has(#parent_editor_simple) #parent_editor_simple {
   display: grid !important;
   grid-template-columns: 220px minmax(0, 1fr) !important;
-  align-items: start !important;
+  align-items: stretch !important;
   column-gap: 16px !important;
   row-gap: 10px !important;
   width: 100% !important;
@@ -684,12 +684,15 @@ body:has(#parent_editor_simple) #parent_editor_simple {
 body:has(#parent_editor_simple) #parent_editor_simple > #smiley-box {
   grid-column: 1 !important;
   grid-row: 1 !important;
+  align-self: stretch !important;
   float: none !important;
   width: 100% !important;
   max-width: 220px !important;
   min-width: 0 !important;
   margin: 0 !important;
   box-sizing: border-box !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
 }
 body:has(#parent_editor_simple) #parent_editor_simple > #message-box {
   grid-column: 2 !important;
