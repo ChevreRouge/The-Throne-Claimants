@@ -833,32 +833,33 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) #main-content > .panel
   background-color: #315B78 !important;
   border-color: #6386A0 !important;
 }
-body:has(table#checkboxes) h1.page-title {
+/* Titres Notifications : le bandeau et les glyphes sont deux couches distinctes.
+   Le texte est enveloppé par le script dans un span intrinsèque ; le parent ne
+   porte plus de dégradé textuel susceptible d'entrer en conflit avec ::before. */
+body:has(table#checkboxes) :is(h1.page-title, h2).ttc-notifications-title {
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
+body:has(table#checkboxes) h1.page-title.ttc-notifications-title {
   position: relative !important;
   isolation: isolate !important;
   display: block !important;
   box-sizing: border-box !important;
   margin: 0 0 14px !important;
   padding: 10px 16px !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  background-color: transparent !important;
-  background-image: var(--ttc-title-gold-gradient) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  background-repeat: no-repeat !important;
-  /* Le titre occupe toute la largeur du bandeau : contraindre le dégradé
-     à la largeur du mot pour éviter son étirement sur toute la ligne. */
-  background-size: 230px 100% !important;
-  background-position: center center !important;
-  background-color: transparent !important;
   border: 1px solid transparent !important;
   border-radius: 6px !important;
   opacity: 1 !important;
   filter: none !important;
   mix-blend-mode: normal !important;
 }
-body:has(table#checkboxes) h1.page-title::before {
+body:has(table#checkboxes) h1.page-title.ttc-notifications-title::before {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
@@ -877,7 +878,7 @@ body:has(table#checkboxes) h1.page-title::before {
   border-radius: 6px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(45,65,43,.22) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title::before {
+html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title.ttc-notifications-title::before {
   background-color: #2D4052 !important;
   background-image: linear-gradient(115deg,
     rgba(255,255,255,.24) 0%,
@@ -889,19 +890,11 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title::before 
   border-color: #6386A0 !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.34) !important;
 }
-
-/* Le vrai titre « Options » de la page Notifications est un h2 natif.
-   Lui appliquer directement la finition typographique partagée des autres h2,
-   sans transformer son éventuel conteneur ni son fond en bandeau. */
-body:has(table#checkboxes) h2 {
-  /* Le titre ne doit pas étirer son dégradé sur toute la largeur du panneau. */
-  display: table !important;
+body:has(table#checkboxes) .ttc-metallic-title-text {
+  display: inline-block !important;
   width: max-content !important;
   max-width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  background: var(--ttc-title-gold-gradient) center / 100% 100% no-repeat !important;
-  background-color: transparent !important;
+  background: var(--ttc-title-gold-gradient) 0 0 / 100% 100% no-repeat !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
   color: transparent !important;
@@ -911,7 +904,7 @@ body:has(table#checkboxes) h2 {
     0 -1px 0 rgba(255, 250, 220, .30),
     0 0 8px rgba(238, 198, 108, .24) !important;
 }
-html:not([data-color-scheme="dark"]) body:has(table#checkboxes) h2 {
+html:not([data-color-scheme="dark"]) body:has(table#checkboxes) .ttc-metallic-title-text {
   text-shadow:
     0 1px 0 rgba(68, 42, 24, .38),
     0 -1px 0 rgba(255, 244, 225, .42),
