@@ -13,7 +13,7 @@ html[data-color-scheme="dark"] #cp-main > form:has(> .panel.panel-left + .panel.
 
 /* Le panneau gauche observé sur l'éditeur est vide : ne réserver de place
    que lorsqu'il ne contient réellement aucun élément dans son .inner. */
-html[data-color-scheme="dark"] #cp-main > form:has(> .panel.panel-left + .panel.panel-right) > .panel.panel-left:has(> .inner:not(:has(*))) {
+html[data-color-scheme="dark"] #cp-main > form:has(> .panel.panel-left + .panel.panel-right) > .panel.panel-left:has(> .inner:empty) {
   display: none !important;
 }
 
