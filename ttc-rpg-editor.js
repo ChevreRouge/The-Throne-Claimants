@@ -34,6 +34,16 @@
     return cell;
   }
 
+  function hasMeaningfulContent(node) {
+    return Array.from(node.childNodes).some(function (child) {
+      if (child.nodeType === Node.TEXT_NODE) return Boolean(child.textContent.trim());
+      if (child.nodeType !== Node.ELEMENT_NODE) return false;
+      if (child.matches(".corners-top, .corners-bottom, .clear, br")) return false;
+      if (child.matches("input, select, textarea, button, a, img, iframe, canvas, svg")) return true;
+      return hasMeaningfulContent(child);
+    });
+  }
+
   function makeInventoryBlock() {
     const block = document.createElement("section");
     block.className = "ttc-rpg-inventory";
@@ -180,11 +190,7 @@
 
     const left = form.querySelector(":scope > .panel.panel-left");
     if (left) {
-      const leftInner = left.querySelector(":scope > .inner");
-      const empty = leftInner
-        ? !leftInner.children.length && !leftInner.textContent.trim()
-        : !left.children.length && !left.textContent.trim();
-      if (empty) left.classList.add("ttc-rpg-editor-empty");
+      if (!hasMeaningfulContent(left)) left.classList.add("ttc-rpg-editor-empty");
     }
 
     if (inner.dataset.ttcRpgEditorBuilt === "1") return;
