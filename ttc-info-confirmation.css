@@ -291,18 +291,19 @@ html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-c
 }
 
 
-/* Pour la confirmation d'ajout d'un tag, conserver le message encadré
-   mais supprimer le grand panneau de fond qui l'entourait. */
+/* Confirmation d'ajout d'un tag suivi : le conteneur extérieur disparaît.
+   display:contents retire sa boîte entière (fond, bordure, ombre, padding et marge)
+   sans supprimer ni déplacer le titre ou la notification qu'il contient. */
 body.ttc-info-confirmation-page .ttc-info-confirmation-card:has(.ttc-info-confirmation-status--tag-follow) {
-  background: transparent !important;
-  background-image: none !important;
+  display: contents !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
   border: 0 !important;
-  box-shadow: none !important;
-}
-
-html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-card:has(.ttc-info-confirmation-status--tag-follow) {
-  background: transparent !important;
+  border-radius: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
   background-image: none !important;
-  border: 0 !important;
   box-shadow: none !important;
 }
