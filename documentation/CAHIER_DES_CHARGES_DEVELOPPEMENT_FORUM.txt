@@ -1650,3 +1650,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Chargement : overall_header pointe vers cette version (commit a0c681a33c64e250fe76b8639d1896d614dff13c).
 - Contrôle : la feuille de style partagée ttc-title-metallic.css n'a pas été modifiée ; les sélecteurs ajoutés sont conditionnés par la présence de form.ttc-rpg-editor-form et ne visent aucune autre page.
 - Vérification visuelle réelle sur le forum encore nécessaire pour confirmer le rendu final dans les deux thèmes.
+
+
+177. ÉDITEUR « FEUILLE DE PERSONNAGE » — RETRAIT DES EFFETS NON DEMANDÉS ET REPRISE DE L'ALIGNEMENT
+- Retour utilisateur : éléments non centrés/alignés, double effet visuel sur le titre, grand fond bleu derrière les onglets remontant jusqu'à la bannière, et espace excessif sous les boutons « Enregistrer » et « Réinitialiser ».
+- Diagnostic CSS : les règles précédentes recoloraient #main-content, un .panel parent et #cp-main via :has(). Ces conteneurs dépassent le formulaire RPG et englobent la bannière/navigation ; leur recoloration pouvait donc créer le grand aplat bleu non demandé. Le pseudo-élément h1.page-title::before ajoutait un second bandeau métallique en plus du dégradé partagé.
+- Correction : suppression de la recoloration des wrappers extérieurs, suppression complète du pseudo-élément décoratif du titre (le titre conserve uniquement ttc-title-metallic.css), centrage du titre, limitation de l'axe du panneau RPG à 1000px, centrage commun du tableau et de l'inventaire, réduction du padding inférieur du formulaire et suppression de l'espacement inférieur du bloc .submit-buttons.
+- Fichiers : ttc-rpg-editor.css (commit 8a92f76f7074d0df1ce410f487f1ea2b4c783d34) ; overall_header (commit 4acb1c1d55eac5b094ded440c5ae4025f2e72789).
+- Portée : éditeur /rpg_sheet_edit uniquement ; aucune modification de ttc-title-metallic.css, du CSS principal, des autres onglets ou du JavaScript RPG.
+- Vérification technique : référence CDN CSS actualisée et règles de fond ciblant les wrappers extérieurs retirées. Le rendu visuel réel doit encore être contrôlé sur le forum dans les deux thèmes ; en particulier, l'espacement exact des boutons dépend aussi du balisage natif Forumactif.
