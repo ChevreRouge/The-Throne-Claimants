@@ -1730,3 +1730,5 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Fichier corrigé : `ttc-rpg-editor.js`.
 - Commit du correctif : 98c98dd9d184a871401a791e4e4bd516652dfca3.
 - Validation effectuée : contrôle du code publié et de la condition de routage ; le rendu réel sur le forum reste à confirmer après rechargement.
+
+Complément — publication effective du correctif : le template `overall_footer_end` charge désormais `ttc-rpg-editor.js` depuis le commit `98c98dd9d184a871401a791e4e4bd516652dfca3` (au lieu de l’ancienne référence CDN `8cae203b09928a2889f7f93eef06d10551ea0081`). Modification du template publiée dans le commit `eb53ce51e5f94a64b4f06f8634dfafd7cb0c5625`.
