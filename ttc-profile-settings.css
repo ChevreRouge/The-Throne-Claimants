@@ -86,11 +86,11 @@ body:has(#tabs) #tabs li.activetab {
 }
 body:has(#tabs) #tabs li:hover,
 body:has(#tabs) #tabs li:focus-within {
-  background: color-mix(in srgb, var(--violet) 28%, var(--bg1));
+  background: color-mix(in srgb, #579B62 28%, var(--bg1));
 }
 body:has(#tabs) #tabs li.activetab {
-  background: color-mix(in srgb, var(--violet) 38%, var(--bg1));
-  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--violet) 78%, white);
+  background: color-mix(in srgb, #579B62 38%, var(--bg1));
+  box-shadow: inset 0 3px 0 color-mix(in srgb, #579B62 78%, white);
 }
 body:has(#tabs) #tabs li:nth-child(9) a {
   flex-direction: column;
@@ -106,11 +106,11 @@ body:has(#tabs) #tabs li:nth-child(9) a::before {
 }
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover,
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li:focus-within {
-  background: color-mix(in srgb, var(--rouge) 28%, var(--bg1));
+  background: color-mix(in srgb, #4D91C9 28%, var(--bg1));
 }
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab {
-  background: color-mix(in srgb, var(--rouge) 42%, var(--bg1));
-  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--rouge) 82%, white);
+  background: color-mix(in srgb, #4D91C9 42%, var(--bg1));
+  box-shadow: inset 0 3px 0 color-mix(in srgb, #4D91C9 82%, white);
 }
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li a,
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover a,
