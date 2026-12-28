@@ -229,3 +229,63 @@ html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-c
   background: linear-gradient(180deg, #F0E2C8 0%, #D8BD94 100%) !important;
   border-color: #8F653B !important;
 }
+
+
+/* Confirmation d'ajout d'un tag suivi : véritable notification mise en évidence.
+   Style volontairement limité à cette confirmation, sans toucher aux autres messages. */
+body.ttc-info-confirmation-page .ttc-info-confirmation-status--tag-follow {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: min(100%, 680px) !important;
+  margin: 20px auto 28px !important;
+  padding: 17px 22px !important;
+  color: #FFF0D7 !important;
+  -webkit-text-fill-color: #FFF0D7 !important;
+  background: #35110F !important;
+  background-image: none !important;
+  border: 1px solid #9A7045 !important;
+  border-left: 4px solid #D0AD79 !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 235, 198, .12), 0 4px 13px rgba(0, 0, 0, .22) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  text-shadow: none !important;
+}
+
+body.ttc-info-confirmation-page .ttc-info-confirmation-status--tag-follow::before {
+  content: "✦" !important;
+  display: inline-block !important;
+  margin-right: 12px !important;
+  color: #E6C58A !important;
+  -webkit-text-fill-color: #E6C58A !important;
+  font-size: 17px !important;
+  vertical-align: 1px !important;
+}
+
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-status--tag-follow {
+  color: #263A27 !important;
+  -webkit-text-fill-color: #263A27 !important;
+  background: #E4EEDC !important;
+  background-image: none !important;
+  border-color: #66875C !important;
+  border-left-color: #477B3D !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), 0 4px 12px rgba(54, 74, 45, .13) !important;
+}
+
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-status--tag-follow::before {
+  color: #477B3D !important;
+  -webkit-text-fill-color: #477B3D !important;
+}
+
+@media (max-width: 560px) {
+  body.ttc-info-confirmation-page .ttc-info-confirmation-status--tag-follow {
+    margin: 16px auto 22px !important;
+    padding: 14px 12px !important;
+    font-size: 17px !important;
+  }
+  body.ttc-info-confirmation-page .ttc-info-confirmation-status--tag-follow::before {
+    margin-right: 8px !important;
+  }
+}
