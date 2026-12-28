@@ -159,7 +159,8 @@
       "vos paramètres ont été mis à jour",
       "vient d'être ajouté à vos favoris",
       "vient d’etre ajouté à vos favoris",
-      "vient d'etre ajoute a vos favoris"
+      "vient d'etre ajoute a vos favoris",
+      "vous suivez désormais le tag"
     ];
     var status = Array.from(document.querySelectorAll("p, div, span"))
       .filter(function (element) {
@@ -177,11 +178,13 @@
       })[0];
 
     var hasActionLinks = !!(primaryLink && secondaryLink);
+    var statusText = normalize(status && status.textContent);
     var hasProfileUpdate = !!(status &&
-      (normalize(status.textContent).indexOf("profil a été mis à jour") !== -1 ||
-       normalize(status.textContent).indexOf("préférences ont été mises à jour") !== -1 ||
-       normalize(status.textContent).indexOf("paramètres ont été mis à jour") !== -1));
-    if (!hasActionLinks && !hasProfileUpdate) return;
+      (statusText.indexOf("profil a été mis à jour") !== -1 ||
+       statusText.indexOf("préférences ont été mises à jour") !== -1 ||
+       statusText.indexOf("paramètres ont été mis à jour") !== -1));
+    var hasTagFollow = !!(status && statusText.indexOf("vous suivez désormais le tag") !== -1);
+    if (!hasActionLinks && !hasProfileUpdate && !hasTagFollow) return;
 
     var card = hasActionLinks ? primaryLink.parentElement : title.parentElement;
     while (card && card !== document.body &&
