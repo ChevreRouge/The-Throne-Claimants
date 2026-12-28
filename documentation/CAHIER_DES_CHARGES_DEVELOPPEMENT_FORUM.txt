@@ -1634,3 +1634,19 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Référence CDN : commit a4b9562812b7f3a9a4c7fb1686aae654c01b39a3.
 - Fichier modifié : overall_header (commit c761b5b5efb0eba47faa67ef97a0661a3dcb6271).
 - Contrôle : l'URL de la feuille RPG du profil pointe vers le commit contenant le CSS étendu aux deux thèmes.
+
+
+175. ÉDITEUR « FEUILLE DE PERSONNAGE » — EXÉCUTION IDENTIQUE DANS LES DEUX THÈMES
+- Diagnostic : ttc-rpg-editor.js contenait une sortie anticipée si data-color-scheme n'était pas « dark ». La transformation du formulaire (tableau des statistiques, déplacement des champs XP, jauges et inventaire) ne pouvait donc pas être construite en thème clair.
+- Correction : supprimer uniquement cette condition de thème. La condition de chemin /rpg_sheet_edit est conservée ; les fonctionnalités et champs restent les mêmes dans les deux thèmes.
+- Fichier : ttc-rpg-editor.js (commit a21b6fedff72f12baf8759ca4a889b2e1005660a).
+- Chargement : overall_footer_end pointe désormais vers cette version (commit 87413d63319bc2e79b6370ad804afd95505b1ca1).
+
+176. ÉDITEUR « FEUILLE DE PERSONNAGE » — BANDEAU MÉTALLIQUE ET FOND DU CONTENEUR
+- Diagnostic : les règles spécifiques du titre imposaient une couleur de texte opaque et un background directement sur h1.page-title, ce qui écrasait le dégradé or partagé de ttc-title-metallic.css. En outre, le panneau extérieur était recoloré mais son .inner natif pouvait conserver le fond sombre, laissant apparaître un grand bloc noir.
+- Correction du titre : déplacer le décor métallique sur ::before, sans écraser background-clip:text, color et -webkit-text-fill-color du titre partagé. Le bandeau suit var(--accent2) dans les deux thèmes.
+- Correction du fond : appliquer le fond thématique également au .inner du panneau parent qui contient le formulaire RPG ; neutraliser son background-image et son ombre résiduelle.
+- Fichier : ttc-rpg-editor.css (commit final de la feuille : da6717fcf9d71a5f9227dcfcc0afecbf32d6897e).
+- Chargement : overall_header pointe vers cette version (commit a0c681a33c64e250fe76b8639d1896d614dff13c).
+- Contrôle : la feuille de style partagée ttc-title-metallic.css n'a pas été modifiée ; les sélecteurs ajoutés sont conditionnés par la présence de form.ttc-rpg-editor-form et ne visent aucune autre page.
+- Vérification visuelle réelle sur le forum encore nécessaire pour confirmer le rendu final dans les deux thèmes.
