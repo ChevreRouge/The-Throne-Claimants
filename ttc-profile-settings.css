@@ -46,7 +46,7 @@ body:has(#tabs) #tabs li {
   box-sizing: border-box;
   border: 0;
   border-radius: 7px 7px 0 0;
-  background: color-mix(in srgb, #579B62 14%, var(--bg1));
+  background: #579B62;
   transform: translateY(0);
   transform-origin: center bottom;
   transition: transform .35s cubic-bezier(.2,.7,.2,1), background-color .25s ease, box-shadow .25s ease;
@@ -77,7 +77,7 @@ body:has(#tabs) #tabs li a:visited {
   text-decoration: none;
 }
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li {
-  background: color-mix(in srgb, #4D91C9 14%, var(--bg1));
+  background: #4D91C9;
 }
 /* Les onglets se soulèvent comme des intercalaires ; le panneau de contenu,
    placé au-dessus (z-index:2), masque naturellement leur prolongement inférieur. */
