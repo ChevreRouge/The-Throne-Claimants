@@ -1619,3 +1619,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Correction : remplacer le préfixe exclusivement clair par html pour les 29 occurrences de la feuille dédiée. Les sélecteurs restent strictement limités à #profile-advanced-details et aux classes propres à .ttc-profile-rpg-sheet ; les valeurs de couleurs restent fondées sur les variables CSS du thème actif. Aucun autre onglet ni template n'est modifié.
 - Fichier modifié : ttc-profile-rpg-sheet.css (commit a4b9562812b7f3a9a4c7fb1686aae654c01b39a3).
 - Contrôles : remplacement limité aux 29 préfixes de thème ; sélecteurs toujours circonscrits à la feuille RPG du profil ; structure HTML et données RPG inchangées. Le rendu réel en thème clair et sombre reste à confirmer sur le forum.
+
+
+173. ONGLET « TAGS SUIVIS » — CHARGEMENT DE LA FEUILLE DE STYLE DÉDIÉE
+- Demande : remettre en état l'onglet « Tags » sans modifier les autres onglets validés.
+- Diagnostic vérifié : le dépôt contient CSS externes/CSS tags suivis.css, dont les sélecteurs ciblent les formulaires natifs addtag_form et tag_list ainsi que le tableau #checkboxes. Aucune référence à cette feuille n'était présente dans overall_header ; les règles dédiées n'étaient donc pas chargées par le thème.
+- Correction : ajouter dans overall_header une référence CDN épinglée au commit cb0a73b756ee6147c3e24e3d521fcca382a61f86, à proximité des feuilles CSS du profil. La feuille reste limitée aux formulaires et au tableau propres à la page des tags suivis ; aucune règle générale des autres onglets n'est ajoutée.
+- Fichiers : overall_header (commit 601bf32f742b16254706fcfc73e4bc0492d04333) ; dépendance CSS existante CSS externes/CSS tags suivis.css (non modifiée).
+- Contrôles : référence CDN construite à partir du dernier commit du fichier ; vérification que l'URL est unique et que les sélecteurs CSS sont limités à addtag_form, tag_list et #checkboxes. Le rendu réel de la page et la correspondance exacte entre cet onglet et l'intitulé « Tags » du menu doivent être confirmés sur le forum.
