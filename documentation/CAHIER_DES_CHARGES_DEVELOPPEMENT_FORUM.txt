@@ -1771,3 +1771,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les fonds des panneaux et des lignes restent sobres, unis et directement issus des surfaces prévues pour chaque thème. Les bordures utilisent un accent cohérent ; les effets de survol peuvent modifier légèrement la luminosité ou la bordure, sans introduire une nouvelle couleur.
 - Portée exclusive : feuille CSS externes/CSS tags suivis.css. Conserver intégralement la structure, l'ordre, les dimensions, les espacements, le tableau natif, les contrôles, les actions groupées et le responsive validés. Ne modifier aucune autre page, palette globale ou bouton partagé.
 - Vérifications attendues : aucun gradient ou background-image décoratif dans la feuille Tags ; couleurs sombres définies explicitement et sans mauve ; couleurs claires cohérentes avec la palette claire ; aucune modification de mise en page ou de fonctionnement natif. Le rendu réel reste à vérifier dans les deux thèmes.
+
+
+189. NOTIFICATION DE RÉUSSITE APRÈS AJOUT D'UN TAG SUIVI — MISE EN ÉVIDENCE DU MESSAGE
+- La détection de la phrase « Vous suivez désormais le tag » ne suffit pas : la phrase doit être visuellement présentée comme une véritable notification d'information.
+- Sur la page de confirmation, isoler le message de réussite dans un encadré dédié, immédiatement identifiable et nettement lisible : fond uni, bordure visible avec accent latéral, contraste élevé, padding suffisant et petit repère visuel décoratif. Le texte doit rester le contenu principal et être lisible sans dépendre uniquement de la couleur.
+- Définir les couleurs séparément pour les thèmes clair et sombre en reprenant leurs palettes existantes : thème sombre rouge/bordeaux profond, ivoire et or ; thème clair vert sauge, texte sombre et bordure verte. Aucun mauve, aucun dégradé ajouté, aucune texture.
+- La mise en évidence est strictement limitée à la confirmation d'ajout d'un tag suivi ; ne pas modifier l'apparence des autres confirmations, des notifications globales, ni la page de gestion des tags.
+- Conserver le texte natif et le comportement Forumactif. Ne pas déplacer ni réécrire les éléments de la page.
+- Vérifier le sélecteur réellement appliqué par le script, la spécificité CSS, l'ordre de chargement, les deux thèmes et le responsive. Le rendu réel reste à valider après intégration.
