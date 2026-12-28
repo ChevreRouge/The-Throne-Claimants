@@ -1676,3 +1676,13 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Fichiers : ttc-rpg-editor.css (commit 0804ddb7b2d2ae503c919789844a519b127bce24) ; overall_header (commit 682f8629e5681c32c808a6c1edf3772a852cd340). Le déplacement JavaScript et son chargement restent ceux documentés dans la version précédente : ttc-rpg-editor.js (commit 1cff2de00de3dd33e29f2b7fb3a4ae9f94ea0a29) et overall_footer_end (commit 5dadcfba61c8520847b94a8755792851eba7259e).
 - Portée : page /rpg_sheet_edit uniquement ; aucune modification de ttc-title-metallic.css, des autres onglets du profil ou du CSS principal.
 - Contrôle technique : sélecteurs limités au formulaire RPG ; référence CDN CSS actualisée. Le rendu du forum doit être contrôlé après rechargement forcé dans les deux thèmes.
+
+
+180. ÉDITEUR RPG — CASSE DU TITRE, LARGEUR DU PANNEAU ET CENTRAGE DES BOUTONS
+- Retour utilisateur : le titre « Feuille de personnage » ne doit pas être forcé en majuscules ; le bloc bleu doit occuper la même largeur que le fond de contenu des autres pages ; les boutons « Enregistrer » et « Réinitialiser » doivent être centrés dans leur zone.
+- Titre : suppression de text-transform: uppercase sur le seul h1.ttc-rpg-editor-title. La casse du texte source est désormais respectée.
+- Largeur : le panneau parent qui contient l'éditeur et son .inner ne sont plus limités par une largeur maximale héritée ; #cp-main est explicitement étiré à 100 % de la zone de contenu. Le formulaire et son panneau bleu conservent leur largeur intégrale.
+- Boutons : .submit-buttons devient une ligne flex centrée, avec alignement vertical, espacement régulier et retour à la ligne possible sur petit écran ; les flottants natifs sont neutralisés uniquement dans l'éditeur RPG.
+- Portée : /rpg_sheet_edit uniquement. Aucun changement au CSS partagé, aux autres pages, au JavaScript, aux données RPG ou au fonctionnement de sauvegarde/réinitialisation.
+- Fichiers : ttc-rpg-editor.css (commit 9775753afc805aaa7fb0d5f70299592739442f3c) ; overall_header (commit c73cb59de0c387a63e472b2943716daf9b46020d) ; présent cahier des charges.
+- Contrôles techniques : vérifier la suppression de la capitalisation forcée, l'étirement du conteneur parent, le centrage flex des actions et la référence CDN épinglée sur le nouveau commit CSS. Le rendu visuel réel doit être contrôlé sur le forum après rechargement forcé.
