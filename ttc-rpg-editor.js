@@ -175,6 +175,50 @@
   function pair(pairData, body, inv, xpControls) {
     const label = norm(pairData.label.textContent);
 
+    /* Dans l'éditeur natif, « Les Niveaux » peut contenir le tableau RPG
+       complet dans son DD. Le laisser comme une valeur unique crée une
+       colonne gauche vide et enferme les cinq statistiques à droite.
+       On remonte donc ses lignes dans le tableau principal, sans cloner
+       les cellules ni leurs éventuels contrôles. */
+    if (label === "les niveaux") {
+      const nested = pairData.value.querySelector("table#rpg-les-niveaux, table");
+      if (nested) {
+        const sourceRows = Array.from(nested.rows);
+        let inserted = 0;
+
+        sourceRows.forEach(function (sourceRow, index) {
+          const cells = Array.from(sourceRow.children).filter(function (cell) {
+            return cell.matches("th, td");
+          });
+          if (cells.length < 2) return;
+
+          const row = document.createElement("tr");
+          const heading = document.createElement("th");
+          const value = document.createElement("td");
+
+          attrs(cells[0], heading);
+          attrs(cells[1], value);
+
+          heading.scope = index === 0 ? "col" : "row";
+          heading.className = index === 0 ? "ttc-rpg-subhead-cell" : "ttc-rpg-stat-name";
+          value.className = index === 0 ? "ttc-rpg-subhead-cell" : "ttc-rpg-stat-value";
+
+          while (cells[0].firstChild) heading.appendChild(cells[0].firstChild);
+          while (cells[1].firstChild) value.appendChild(cells[1].firstChild);
+
+          row.append(heading, value);
+          if (index === 0) row.className = "ttc-rpg-subhead-row";
+          body.appendChild(row);
+          inserted += 1;
+        });
+
+        if (inserted) {
+          nested.remove();
+          return true;
+        }
+      }
+    }
+
     if (label === "inventaire" || label.startsWith("inventaire ")) {
       if (!inv.block) {
         const created = inventory();
@@ -259,13 +303,14 @@
     if (!pairs.length) return false;
 
     const before = body.lastElementChild;
+    let flattenedLevels = false;
     pairs.forEach(function (pairData) {
-      pair(pairData, body, inv, xpControls);
+      if (pair(pairData, body, inv, xpControls) === true) flattenedLevels = true;
     });
 
     const last = body.lastElementChild;
     const cell = last && last !== before && last.querySelector("td");
-    if (cell) {
+    if (cell && !flattenedLevels) {
       Array.from(dl.childNodes).forEach(function (node) {
         if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) return;
         if (node.nodeType === Node.ELEMENT_NODE && (node.tagName === "DT" || node.tagName === "DD")) return;
