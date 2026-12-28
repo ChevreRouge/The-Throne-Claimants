@@ -515,7 +515,7 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b412cba976d2c95796e4cbedb2bd753831563ad4/ttc-post-editor.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@952c3ccfc9affe111e8e18032bec562c747aff22/ttc-editor-dropdown-dark.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@89c28c041a0f93e54e96f66c43780fa5a15cad2a/ttc-rpg-editor.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6f7b40f1a8668e0d63f7194b413d89db1a37a907/ttc-rpg-editor.css">
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@8cf80aa83f9afe27357552e5a541712b79e27907/ttc-search-popup.js"></script>
 </head>
 
