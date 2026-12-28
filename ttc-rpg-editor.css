@@ -851,16 +851,43 @@ html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
 }
 
 
-/* TTC — Dimensions globales de l'éditeur RPG : même largeur que le bandeau
-   des pages sujet (900px maximum), avec un axe central commun à tous les éléments.
-   Le conteneur #cp-main reste fluide ; c'est le bloc bleu lui-même qui est plafonné. */
+/* TTC — Audit largeur éditeur RPG.
+   Le bandeau sujet récupère les 10px de padding de son .container via
+   .ttc-topic-page { padding:0 }. L'éditeur doit neutraliser les mêmes
+   wrappers Forumactif avant de mesurer ses 900px, sinon il reste 20px plus étroit. */
+html:root .container:has(#cp-main > form.ttc-rpg-editor-form),
+html:root .panel:has(#cp-main > form.ttc-rpg-editor-form),
+html:root .panel:has(#cp-main > form.ttc-rpg-editor-form) > .inner {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html:root #main-content:has(#cp-main > form.ttc-rpg-editor-form) #cp-main {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+/* Le bloc bleu reprend la largeur réellement disponible du bandeau sujet :
+   900px sur desktop, 100% de la zone utile sur écran étroit. */
 html:root #cp-main > form.ttc-rpg-editor-form {
   display: flow-root !important;
   width: min(900px, 100%) !important;
   max-width: 900px !important;
   min-width: 0 !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  margin: 0 auto !important;
   box-sizing: border-box !important;
 }
 html:root #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel,
@@ -870,8 +897,7 @@ html:root #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  margin: 0 !important;
   box-sizing: border-box !important;
 }
 html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title,
