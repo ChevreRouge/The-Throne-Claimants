@@ -727,26 +727,25 @@ html:root #main-content:has(#cp-main > form.ttc-rpg-editor-form) h1.page-title {
   margin-bottom: 10px !important;
 }
 
-/* Axe commun du formulaire, du tableau et de l'inventaire. */
+/* Le formulaire RPG occupe toute la largeur de la zone des onglets. */
 html:root #cp-main > form.ttc-rpg-editor-form {
   display: flow-root !important;
   width: 100% !important;
-  max-width: 100% !important;
+  max-width: none !important;
   min-width: 0 !important;
   padding-bottom: 4px !important;
   box-sizing: border-box !important;
 }
-
 html:root #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel {
+  display: block !important;
   float: none !important;
   clear: both !important;
   width: 100% !important;
-  max-width: 1000px !important;
+  max-width: none !important;
   min-width: 0 !important;
   margin: 0 auto !important;
   box-sizing: border-box !important;
 }
-
 html:root #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner {
   width: 100% !important;
   max-width: 100% !important;
@@ -754,14 +753,12 @@ html:root #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner {
   margin: 0 auto !important;
   box-sizing: border-box !important;
 }
-
 html:root #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats {
   width: 100% !important;
   max-width: 1000px !important;
   margin-inline: auto !important;
   box-sizing: border-box !important;
 }
-
 html:root #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory {
   width: 100% !important;
   max-width: 1000px !important;
@@ -787,49 +784,41 @@ html:root .panel:has(#cp-main > form.ttc-rpg-editor-form) > .inner {
 }
 
 
-/* Le titre de page devient le bandeau d'en-tête intégré au bloc bleu RPG.
-   Le texte conserve le dégradé or partagé de ttc-title-metallic.css. */
+/* Bandeau du titre : même finition métallique que les en-têtes natifs.
+   Deux couches : or métallisé pour le texte, dégradé accent2 pour le bandeau. */
 html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
   position: relative !important;
-  isolation: isolate !important;
   display: block !important;
   width: 100% !important;
-  max-width: 1000px !important;
+  max-width: none !important;
   min-width: 0 !important;
-  margin: 0 auto 12px !important;
+  margin: 0 0 12px !important;
   padding: 13px 18px 14px !important;
   box-sizing: border-box !important;
-  border: 1px solid rgba(210, 178, 105, .9) !important;
+  border: 1px solid color-mix(in srgb, var(--accent2) 72%, #000 28%) !important;
   border-radius: 2px !important;
-  background-color: transparent !important;
-  background-image: var(--ttc-title-gold-gradient) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
+  background-image:
+    var(--ttc-title-gold-gradient),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--accent2) 68%, #fff 32%) 0%,
+      color-mix(in srgb, var(--accent2) 88%, #fff 12%) 16%,
+      var(--accent2) 48%,
+      color-mix(in srgb, var(--accent2) 76%, #000 24%) 100%) !important;
+  background-size: auto, 100% 100% !important;
+  background-position: center, center !important;
+  background-origin: border-box, padding-box !important;
+  background-clip: text, padding-box !important;
+  -webkit-background-clip: text, padding-box !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   text-align: center !important;
   line-height: 1.2 !important;
   letter-spacing: .045em !important;
   text-transform: uppercase !important;
-  text-shadow: none !important;
-}
-html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title::before {
-  content: "" !important;
-  position: absolute !important;
-  z-index: -1 !important;
-  inset: 0 !important;
-  background:
-    linear-gradient(180deg,
-      #657d83 0%,
-      #354c54 17%,
-      #536a70 34%,
-      #263b43 53%,
-      #50656a 72%,
-      #293f46 100%) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.42),
-    inset 0 -2px 0 rgba(0,0,0,.38),
-    0 1px 3px rgba(0,0,0,.22) !important;
+  text-shadow:
+    0 1px 0 rgba(75, 48, 12, .38),
+    0 -1px 0 rgba(255, 250, 220, .30),
+    0 0 8px rgba(238, 198, 108, .24) !important;
 }
 @media (max-width: 700px) {
   html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
