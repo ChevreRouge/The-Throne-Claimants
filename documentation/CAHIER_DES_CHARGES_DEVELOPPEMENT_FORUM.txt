@@ -1611,3 +1611,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Portée : titre de cette seule page RPG ; aucun changement aux titres des autres pages, au texte du titre, à la structure du formulaire ou aux données RPG.
 - Fichiers : ttc-rpg-editor.css (commit `758b4ceb8c0f8656962a9b875729c483cbf3f28b`), overall_header (référence CDN mise à jour), présent cahier des charges.
 - Contrôles : vérifier les sélecteurs limités à la page RPG, le dégradé métallique et les couleurs de texte dans les deux thèmes, l'équilibre CSS et la référence CDN.
+
+
+172. ONGLET « FEUILLE DE PERSONNAGE » DU PROFIL — APPLICATION AUX DEUX THÈMES
+- Demande : reprendre l'audit des deux derniers onglets non validés, sans toucher aux onglets déjà validés. La feuille de personnage doit conserver la même structure de présentation en thème clair et en thème sombre, avec les couleurs provenant des variables du thème actif.
+- Diagnostic vérifié : le template profile_advanced_body place le contenu de la feuille dans le wrapper .ttc-profile-rpg-sheet à l'intérieur de switch_rpg. La feuille ttc-profile-rpg-sheet.css ne comportait que des sélecteurs préfixés par html:not([data-color-scheme="dark"]), donc ses règles de mise en page et de présentation ne s'appliquaient qu'au thème clair.
+- Correction : remplacer le préfixe exclusivement clair par html pour les 29 occurrences de la feuille dédiée. Les sélecteurs restent strictement limités à #profile-advanced-details et aux classes propres à .ttc-profile-rpg-sheet ; les valeurs de couleurs restent fondées sur les variables CSS du thème actif. Aucun autre onglet ni template n'est modifié.
+- Fichier modifié : ttc-profile-rpg-sheet.css (commit a4b9562812b7f3a9a4c7fb1686aae654c01b39a3).
+- Contrôles : remplacement limité aux 29 préfixes de thème ; sélecteurs toujours circonscrits à la feuille RPG du profil ; structure HTML et données RPG inchangées. Le rendu réel en thème clair et sombre reste à confirmer sur le forum.
