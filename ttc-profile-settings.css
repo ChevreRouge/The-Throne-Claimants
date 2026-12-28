@@ -1491,16 +1491,16 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
    Le texte est enveloppé par le script dans un span intrinsèque ; le parent ne
    porte plus de dégradé textuel susceptible d'entrer en conflit avec ::before. */
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) :is(h1.page-title, h2).ttc-notifications-title {
-  /* Reprendre exactement la typographie globale des titres de page :
-     police décorative et dégradé du thème, sans aplat blanc. */
+  /* Le titre conserve la police décorative du thème.
+     Le dégradé métallique est appliqué au span du texte, pas au bandeau. */
   font-family: var(--titlefont) !important;
   font-size: var(--title-size) !important;
   font-weight: 700 !important;
   text-transform: lower !important;
   text-align: center !important;
-  background: var(--titleGradient) !important;
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
+  background: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   text-shadow: none !important;
@@ -1553,6 +1553,12 @@ body:has(table#checkboxes):not(:has(form[name="tag_list"])) .ttc-metallic-title-
   display: inline-block !important;
   width: max-content !important;
   max-width: 100% !important;
+  font-family: var(--titlefont) !important;
+  font-size: inherit !important;
+  font-weight: 700 !important;
+  font-style: inherit !important;
+  line-height: inherit !important;
+  text-transform: lower !important;
   background: var(--ttc-title-gold-gradient) 0 0 / 100% 100% no-repeat !important;
   background-clip: text !important;
   -webkit-background-clip: text !important;
