@@ -328,3 +328,23 @@ html:not([data-color-scheme="dark"]) #cp-main:has(form[name="addtag_form"]):has(
   #cp-main form[name="addtag_form"] *,
   #cp-main form[name="tag_list"] * { transition: none !important; }
 }
+
+
+/* Retrait du panneau natif Forumactif qui enveloppe #cp-main sur la page
+   des tags suivis. Les deux formulaires conservent leurs propres surfaces ;
+   seuls les conteneurs extérieurs à #cp-main deviennent transparents. */
+body:has(#cp-main > form[name="addtag_form"]):has(#cp-main > form[name="tag_list"]) .panel:has(#cp-main),
+body:has(#cp-main > form[name="addtag_form"]):has(#cp-main > form[name="tag_list"]) .panel:has(#cp-main) > .inner,
+body:has(#cp-main > form[name="addtag_form"]):has(#cp-main > form[name="tag_list"]) #main-content:has(#cp-main) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body:has(#cp-main > form[name="addtag_form"]):has(#cp-main > form[name="tag_list"]) .panel:has(#cp-main) {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
