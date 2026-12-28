@@ -849,3 +849,46 @@ html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
     margin-bottom: 10px !important;
   }
 }
+
+
+/* TTC — Dimensions globales de l'éditeur RPG : même largeur que le bandeau
+   des pages sujet (900px maximum), avec un axe central commun à tous les éléments.
+   Le conteneur #cp-main reste fluide ; c'est le bloc bleu lui-même qui est plafonné. */
+html:root #cp-main > form.ttc-rpg-editor-form {
+  display: flow-root !important;
+  width: min(900px, 100%) !important;
+  max-width: 900px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+html:root #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel,
+html:root #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title,
+html:root #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats,
+html:root #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory,
+html:root #cp-main > form.ttc-rpg-editor-form .submit-buttons {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+html:root #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats {
+  display: table !important;
+  table-layout: fixed !important;
+}
+html:root #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory {
+  display: flex !important;
+  flex-direction: column !important;
+}
