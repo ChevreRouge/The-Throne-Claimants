@@ -46,7 +46,7 @@ body:has(#tabs) #tabs li {
   box-sizing: border-box;
   border: 0;
   border-radius: 7px 7px 0 0;
-  background: color-mix(in srgb, var(--bg2) 72%, var(--bg1));
+  background: color-mix(in srgb, #579B62 14%, var(--bg1));
   transform: translateY(0);
   transform-origin: center bottom;
   transition: transform .35s cubic-bezier(.2,.7,.2,1), background-color .25s ease, box-shadow .25s ease;
