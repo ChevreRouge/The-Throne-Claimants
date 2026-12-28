@@ -384,6 +384,14 @@
     removeStandalonePnj(main, form);
     removeEditorPreamble(form, right);
 
+    /* Le titre de page est déplacé dans le formulaire RPG : il devient
+       le bandeau d'en-tête du bloc bleu, au lieu de rester isolé au-dessus. */
+    const pageTitle = document.querySelector("#main-content h1.page-title");
+    if (pageTitle) {
+      pageTitle.classList.add("ttc-rpg-editor-title");
+      form.insertBefore(pageTitle, right);
+    }
+
     const inner = right.querySelector(":scope > .inner") || right;
     form.classList.add("ttc-rpg-editor-form");
     right.classList.add("ttc-rpg-editor-panel");
@@ -416,7 +424,6 @@
 
     if (!state.body.children.length) {
       state.table.remove();
-      title.remove();
     } else {
       if (inv.block) state.table.insertAdjacentElement("afterend", inv.block);
 
