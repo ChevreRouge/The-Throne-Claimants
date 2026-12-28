@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  if (window.location.pathname.replace(/\/$/, "") !== "/rpg_sheet_edit") return;
+  if (!/^\/rpg_sheet_edit(?:\.php)?\/?$/.test(window.location.pathname)) return;
 
   function norm(value) {
     return String(value || "")
