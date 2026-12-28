@@ -1753,3 +1753,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le chargement CDN de la feuille dédiée doit rester épinglé sur le commit exact qui contient la version livrée.
 - Portée : onglet Tags uniquement, plus exclusion de cette page des règles Notifications partagées. Aucun changement de structure HTML, de données, de JavaScript fonctionnel ou de commandes natives.
 - Vérifications attendues : absence de flottants/colonnes latérales entre les deux formulaires, ordre ajout puis liste, commandes groupées conservées, sélecteurs Notifications exclusifs à leur page, référence CDN exacte. Le rendu réel doit être vérifié dans les deux thèmes et sur mobile après intégration.
+
+
+187. CONFIRMATION D'AJOUT D'UN TAG SUIVI — HABILLAGE DU MESSAGE DE RÉUSSITE
+- Demande : rendre le message natif « Vous suivez désormais le tag » aussi lisible et élégant que les autres notifications d'information du forum.
+- Diagnostic : le composant commun de confirmation est déjà défini dans `ttc-info-confirmation.css` et chargé globalement. Son script `ttc-info-confirmation.js` reconnaissait les confirmations de message, de profil, de préférences, de paramètres et de favoris, mais pas la confirmation d'ajout d'un tag suivi.
+- Correction : ajouter cette phrase à la détection des réussites. En l'absence de liens d'action, le script repère le titre « Informations », retrouve le conteneur commun avec le texte de confirmation et lui applique les classes existantes `ttc-info-confirmation-page`, `ttc-info-confirmation-card`, `ttc-info-confirmation-title` et `ttc-info-confirmation-status`. Le style commun existant assure la lisibilité et les palettes clair/sombre.
+- Aucun texte natif, lien, formulaire, comportement d'abonnement ou flux Forumactif n'est remplacé. Aucun nouveau CSS n'est nécessaire.
+- Fichiers : `ttc-info-confirmation.js` (commit c47e4e58335203f96f1643841d4273244beda2ab) ; `overall_footer_end` (commit 257883109abe39689ae27ba0992a5cc60af84523) pour épingler le script ; présent cahier des charges.
+- Contrôles : vérifier la phrase détectée, l'application conditionnelle des classes au conteneur de confirmation, la référence CDN exacte et la syntaxe JavaScript. Le rendu réel doit être contrôlé après ajout d'un tag en thème clair et sombre.
