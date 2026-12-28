@@ -187,6 +187,11 @@
         let inserted = 0;
 
         sourceRows.forEach(function (sourceRow, index) {
+          /* La première ligne du tableau imbriqué n'est qu'un en-tête
+             « Les Niveaux | Niveaux/Vies » : elle ne doit pas être affichée
+             dans l'éditeur. On conserve directement les cinq statistiques. */
+          if (index === 0) return;
+
           const cells = Array.from(sourceRow.children).filter(function (cell) {
             return cell.matches("th, td");
           });
@@ -199,15 +204,14 @@
           attrs(cells[0], heading);
           attrs(cells[1], value);
 
-          heading.scope = index === 0 ? "col" : "row";
-          heading.className = index === 0 ? "ttc-rpg-subhead-cell" : "ttc-rpg-stat-name";
-          value.className = index === 0 ? "ttc-rpg-subhead-cell" : "ttc-rpg-stat-value";
+          heading.scope = "row";
+          heading.className = "ttc-rpg-stat-name";
+          value.className = "ttc-rpg-stat-value";
 
           while (cells[0].firstChild) heading.appendChild(cells[0].firstChild);
           while (cells[1].firstChild) value.appendChild(cells[1].firstChild);
 
           row.append(heading, value);
-          if (index === 0) row.className = "ttc-rpg-subhead-row";
           body.appendChild(row);
           inserted += 1;
         });
