@@ -1491,13 +1491,18 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
    Le texte est enveloppé par le script dans un span intrinsèque ; le parent ne
    porte plus de dégradé textuel susceptible d'entrer en conflit avec ::before. */
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) :is(h1.page-title, h2).ttc-notifications-title {
-  color: var(--textColor) !important;
-  -webkit-text-fill-color: currentColor !important;
-  background: none !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  background-clip: border-box !important;
-  -webkit-background-clip: border-box !important;
+  /* Reprendre exactement la typographie globale des titres de page :
+     police décorative et dégradé du thème, sans aplat blanc. */
+  font-family: var(--titlefont) !important;
+  font-size: var(--title-size) !important;
+  font-weight: 700 !important;
+  text-transform: lower !important;
+  text-align: center !important;
+  background: var(--titleGradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
   text-shadow: none !important;
 }
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title {
