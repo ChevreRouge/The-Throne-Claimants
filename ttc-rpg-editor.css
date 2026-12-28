@@ -918,3 +918,19 @@ html:root #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory {
   display: flex !important;
   flex-direction: column !important;
 }
+
+/* Finitions d'espacement : le bandeau titre reprend les bords du tableau,
+   dont le contenu est inset de 10px dans le panneau ; le bas du fond reprend
+   exactement le même espace que celui entre l'inventaire et les actions. */
+html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
+  width: calc(100% - 20px) !important;
+  max-width: calc(100% - 20px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html:root #cp-main > form.ttc-rpg-editor-form .submit-buttons {
+  margin-top: 10px !important;
+}
+html:root #cp-main > form.ttc-rpg-editor-form {
+  padding-bottom: 10px !important;
+}
