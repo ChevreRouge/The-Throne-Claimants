@@ -1594,3 +1594,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Périmètre : ttc-rpg-editor.css et sa référence CDN dans overall_header. Aucun changement de JavaScript, données RPG, champs, fonctionnement de sauvegarde ou CSS principal.
 - Fichiers : ttc-rpg-editor.css (commit `7237e9314bb80d2bb91a1197537c949a5104837b`), overall_header (référence CSS mise à jour), présent cahier des charges.
 - Contrôles : relire les deux fichiers depuis main ; vérifier le pin CDN ; vérifier que les règles structurelles existent pour les deux thèmes ; vérifier que les variables de palette claire sont appliquées aux fonds, bordures, titres et jauges ; vérifier les sélecteurs du panneau et des titres ; vérifier l'équilibre des accolades CSS. Le rendu visuel réel des deux thèmes reste à valider sur le forum.
+
+170. ÉDITEUR RPG — FOND DU CONTENEUR EXTÉRIEUR
+- Retour utilisateur : les contenus internes ont désormais le bon rendu dans les deux thèmes, mais un grand bloc noir subsiste autour de l'ensemble de l'éditeur.
+- Diagnostic : les règles précédentes recoloraient le formulaire et les panneaux internes, mais pas les wrappers Forumactif qui entourent le formulaire, notamment #main-content, les .panel ancêtres et #cp-main. Leur fond noir restait donc visible autour du bloc complet.
+- Correction : cibler les wrappers qui contiennent effectivement #cp-main > form.ttc-rpg-editor-form avec :has(), uniquement sur la page de l'éditeur RPG. En thème sombre, appliquer var(--mutedDark) au fond, background-color, supprimer le background-image, harmoniser la bordure et supprimer l'ombre. En thème clair, appliquer var(--bg1), bordure var(--muted), sans fond image ni ombre.
+- Portée : aucun changement de la structure interne, des dimensions, des tableaux, de l'inventaire, des jauges XP, du JavaScript ou des autres pages du panneau d'administration.
+- Fichiers : ttc-rpg-editor.css (commit `64b3325e7f713abc2baf14221a0196341f05a88b`), overall_header (référence CDN mise à jour), présent cahier des charges.
+- Contrôles : relire CSS et template depuis main ; vérifier le pin CDN ; vérifier que les sélecteurs :has() ciblent uniquement les wrappers contenant le formulaire RPG ; vérifier les règles des deux thèmes et l'équilibre des accolades. Le rendu réel doit encore être confirmé sur Forumactif.
