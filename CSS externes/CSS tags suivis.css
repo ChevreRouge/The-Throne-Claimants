@@ -2,10 +2,16 @@
    Mise en page verticale, contrôles et données natifs Forumactif conservés. */
 
 #cp-main:has(form[name="addtag_form"]):has(form[name="tag_list"]) {
-  --ttc-tags-border: color-mix(in srgb, var(--accent3) 72%, var(--muted));
-  --ttc-tags-border-soft: color-mix(in srgb, var(--accent3) 35%, transparent);
-  --ttc-tags-panel: var(--bg1);
-  --ttc-tags-row: var(--bg2);
+  --ttc-tags-border: #6B2020;
+  --ttc-tags-border-soft: rgba(224, 122, 122, .38);
+  --ttc-tags-panel: #1A0000;
+  --ttc-tags-row: #330000;
+  --ttc-tags-row-hover: #451010;
+  --ttc-tags-header: #1A0000;
+  --ttc-tags-button: #315B78;
+  --ttc-tags-button-border: #6386A0;
+  --ttc-tags-button-text: #F0F5F8;
+  --ttc-tags-button-hover: #426F8D;
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -14,6 +20,19 @@
   min-width: 0 !important;
   box-sizing: border-box !important;
   float: none !important;
+}
+
+html:not([data-color-scheme="dark"]) #cp-main:has(form[name="addtag_form"]):has(form[name="tag_list"]) {
+  --ttc-tags-border: #66875C;
+  --ttc-tags-border-soft: rgba(102, 135, 92, .42);
+  --ttc-tags-panel: #98C189;
+  --ttc-tags-row: #D7C6E0;
+  --ttc-tags-row-hover: #C6D9BE;
+  --ttc-tags-header: #DCE8D8;
+  --ttc-tags-button: #98C189;
+  --ttc-tags-button-border: #66875C;
+  --ttc-tags-button-text: #263A27;
+  --ttc-tags-button-hover: #B5D2A9;
 }
 
 /* Le titre de page reste le bandeau commun déjà employé par les autres onglets. */
@@ -55,12 +74,8 @@
   min-height: 36px !important;
   padding: 9px 14px !important;
   color: var(--accent3) !important;
-  background: linear-gradient(
-    112deg,
-    color-mix(in srgb, var(--accent2) 34%, var(--bg1)),
-    color-mix(in srgb, var(--accent2) 12%, var(--bg1)) 52%,
-    var(--bg1)
-  ) !important;
+  background: var(--ttc-tags-header) !important;
+  background-image: none !important;
   border-bottom: 1px solid var(--ttc-tags-border-soft) !important;
   font-family: var(--font) !important;
   font-size: 11px !important;
@@ -116,9 +131,10 @@
   box-sizing: border-box !important;
   margin: 0 !important;
   padding: 8px 18px !important;
-  color: var(--textColor) !important;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 88%, white), var(--accent2)) !important;
-  border: 1px solid var(--accent3) !important;
+  color: var(--ttc-tags-button-text) !important;
+  background: var(--ttc-tags-button) !important;
+  background-image: none !important;
+  border: 1px solid var(--ttc-tags-button-border) !important;
   border-radius: 4px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 2px 5px rgba(0,0,0,.14) !important;
   font-family: var(--font) !important;
@@ -130,7 +146,8 @@
 }
 #cp-main form[name="addtag_form"] input[type="submit"]:hover,
 #cp-main form[name="addtag_form"] button:hover {
-  filter: brightness(1.08) !important;
+  background: var(--ttc-tags-button-hover) !important;
+  filter: none !important;
   transform: translateY(-1px) !important;
 }
 
@@ -167,7 +184,7 @@
 #cp-main form[name="tag_list"] #checkboxes thead th {
   padding: 6px 10px !important;
   color: var(--textColor) !important;
-  background: color-mix(in srgb, var(--accent2) 26%, var(--bg1)) !important;
+  background: var(--ttc-tags-header) !important;
   border: 0 !important;
   font-size: 11px !important;
   font-weight: 700 !important;
@@ -187,7 +204,7 @@
   transition: background-color .16s ease, border-color .16s ease !important;
 }
 #cp-main form[name="tag_list"] #checkboxes tbody tr:hover td {
-  background: color-mix(in srgb, var(--accent2) 18%, var(--ttc-tags-row)) !important;
+  background: var(--ttc-tags-row-hover) !important;
   border-top-color: var(--accent3) !important;
   border-bottom-color: var(--accent3) !important;
 }
@@ -254,10 +271,11 @@
   box-sizing: border-box !important;
   margin: 0 !important;
   padding: 6px 12px !important;
-  color: var(--textColor) !important;
-  -webkit-text-fill-color: var(--textColor) !important;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 88%, white), var(--accent2)) !important;
-  border: 1px solid var(--accent3) !important;
+  color: var(--ttc-tags-button-text) !important;
+  -webkit-text-fill-color: var(--ttc-tags-button-text) !important;
+  background: var(--ttc-tags-button) !important;
+  background-image: none !important;
+  border: 1px solid var(--ttc-tags-button-border) !important;
   border-radius: 4px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 1px 4px rgba(0,0,0,.12) !important;
   font-family: var(--font) !important;
@@ -276,10 +294,11 @@
 }
 /* Les liens marqués par le script commun ne reprennent pas le style Notifications. */
 #cp-main form[name="tag_list"] .right-box a.ttc-notification-bulk-action {
-  color: var(--textColor) !important;
-  -webkit-text-fill-color: var(--textColor) !important;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 88%, white), var(--accent2)) !important;
-  border-color: var(--accent3) !important;
+  color: var(--ttc-tags-button-text) !important;
+  -webkit-text-fill-color: var(--ttc-tags-button-text) !important;
+  background: var(--ttc-tags-button) !important;
+  background-image: none !important;
+  border-color: var(--ttc-tags-button-border) !important;
   text-shadow: none !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 1px 4px rgba(0,0,0,.12) !important;
 }
