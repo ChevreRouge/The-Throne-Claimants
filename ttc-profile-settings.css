@@ -274,10 +274,7 @@ html:root body #main-content .ttc-drafts-page > .ttc-drafts-title {
   position:relative !important;
   isolation:isolate !important;
   z-index:6 !important;
-  display:flex !important;
-  flex:0 0 auto !important;
-  align-items:center !important;
-  justify-content:center !important;
+  display:block !important;
   width:100% !important;
   max-width:none !important;
   min-height:54px !important;
