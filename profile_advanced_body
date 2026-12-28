@@ -297,7 +297,7 @@
 
 								<div class="ttc-profile-rpg-fields">
 									<!-- BEGIN rpg_fields_left -->
-									<div class="column1 ttc-profile-rpg-field">
+									<div class="ttc-profile-rpg-field">
 										<dl class="details">
 											<dt>{switch_rpg.rpg_fields_left.F_NAME} :</dt>
 											<dd>{switch_rpg.rpg_fields_left.F_VALUE_NEW}</dd>
@@ -306,7 +306,7 @@
 									<!-- END rpg_fields_left -->
 
 									<!-- BEGIN rpg_fields -->
-									<div class="column2 ttc-profile-rpg-field">
+									<div class="ttc-profile-rpg-field">
 										<dl class="details">
 											<dt>{switch_rpg.rpg_fields.F_NAME} :</dt>
 											<dd>{switch_rpg.rpg_fields.F_VALUE_NEW}</dd>
