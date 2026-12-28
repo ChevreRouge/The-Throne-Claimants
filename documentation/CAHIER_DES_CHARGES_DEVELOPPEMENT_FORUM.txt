@@ -1780,3 +1780,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - La mise en évidence est strictement limitée à la confirmation d'ajout d'un tag suivi ; ne pas modifier l'apparence des autres confirmations, des notifications globales, ni la page de gestion des tags.
 - Conserver le texte natif et le comportement Forumactif. Ne pas déplacer ni réécrire les éléments de la page.
 - Vérifier le sélecteur réellement appliqué par le script, la spécificité CSS, l'ordre de chargement, les deux thèmes et le responsive. Le rendu réel reste à valider après intégration.
+
+
+190. CONFIRMATION D'AJOUT D'UN TAG SUIVI — SUPPRESSION TOTALE DU CONTENEUR EXTÉRIEUR
+- Retour utilisateur : le grand bloc de fond entourant la confirmation est indésirable, gêne le rendu et n'apporte rien. Il doit disparaître totalement.
+- Pour cette confirmation uniquement, ne conserver aucun panneau/carte extérieur : pas de fond, bordure, ombre, padding, marge de carte ni surface noire/bordeaux derrière le contenu. Le conteneur ne doit plus générer de boîte visuelle ni réserver un espace propre.
+- Conserver uniquement le titre natif et la notification de réussite déjà mise en évidence. Le style propre du message « Vous suivez désormais le tag » reste intact, dans les deux thèmes.
+- Portée exclusive à la confirmation d'ajout d'un tag suivi. Les autres pages de confirmation conservent leur carte actuelle. Ne pas modifier le texte natif ni les comportements Forumactif.
