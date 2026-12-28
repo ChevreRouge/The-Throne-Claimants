@@ -716,3 +716,28 @@ html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rp
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-fill {
   background: linear-gradient(90deg,var(--accent2),var(--accent1)) !important;
 }
+
+
+/* TTC — suppression du fond noir des conteneurs parents autour de l'éditeur RPG. */
+/* Les wrappers Forumactif autour du formulaire conservent leur propre fond.
+   On les recolore uniquement sur cette page, pas sur les autres pages du PA. */
+html[data-color-scheme="dark"] #main-content:has(#cp-main > form.ttc-rpg-editor-form),
+html[data-color-scheme="dark"] .panel:has(#cp-main > form.ttc-rpg-editor-form),
+html[data-color-scheme="dark"] #cp-main:has(> form.ttc-rpg-editor-form) {
+  background: var(--mutedDark) !important;
+  background-color: var(--mutedDark) !important;
+  background-image: none !important;
+  border-color: var(--mutedDark) !important;
+  box-shadow: none !important;
+  color: var(--textColor) !important;
+}
+html:not([data-color-scheme="dark"]) #main-content:has(#cp-main > form.ttc-rpg-editor-form),
+html:not([data-color-scheme="dark"]) .panel:has(#cp-main > form.ttc-rpg-editor-form),
+html:not([data-color-scheme="dark"]) #cp-main:has(> form.ttc-rpg-editor-form) {
+  background: var(--bg1) !important;
+  background-color: var(--bg1) !important;
+  background-image: none !important;
+  border-color: var(--muted) !important;
+  box-shadow: none !important;
+  color: var(--textColor) !important;
+}
