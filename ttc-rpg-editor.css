@@ -74,3 +74,63 @@ html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg
     min-width: 116px !important;
   }
 }
+
+
+/* Rendu compact de l'éditeur : les champs restent natifs et éditables,
+   mais leur apparence se rapproche des valeurs en lecture seule de la référence. */
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tbody tr.ttc-rpg-subhead-row > * {
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+  background: var(--bg2) !important;
+  font-style: italic;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tbody tr.ttc-rpg-subhead-row > th {
+  font-weight: 700 !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tbody tr.ttc-rpg-subhead-row > td {
+  text-align: center !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats td.ttc-rpg-stat-value input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+  display: inline-block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  text-align: inherit !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats td.ttc-rpg-stat-value input:focus-visible {
+  outline: 1px solid var(--accent3) !important;
+  outline-offset: 2px !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-values input:not([type="hidden"]) {
+  width: 22px !important;
+  min-width: 22px !important;
+  max-width: 22px !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  line-height: inherit !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-track {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 1px !important;
+  max-width: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
