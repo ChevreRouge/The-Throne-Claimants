@@ -2133,3 +2133,17 @@ html:root body .ttc-drafts-page .ttc-drafts-sidebar-submit input[type="submit"]:
     transition:none !important;
   }
 }
+
+/* Brouillons — réappliquer explicitement la finition or au titre principal.
+   Le fond du bandeau reste sur ::before ; le dégradé ne concerne que les glyphes. */
+html:root body #main-content .ttc-drafts-page > h2.ttc-drafts-title {
+  background-image:var(--ttc-title-gold-gradient) !important;
+  background-clip:text !important;
+  -webkit-background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  text-shadow:
+    0 1px 0 rgba(75, 48, 12, .38),
+    0 -1px 0 rgba(255, 250, 220, .30),
+    0 0 8px rgba(238, 198, 108, .24) !important;
+}
