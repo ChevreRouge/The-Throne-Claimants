@@ -766,21 +766,44 @@ html:root #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory {
   box-sizing: border-box !important;
 }
 
-/* Le formulaire ne réserve plus une grande zone vide sous les boutons natifs. */
+/* Le formulaire ne réserve plus une grande zone vide sous les boutons natifs.
+   Les deux actions restent centrées dans toute la largeur de leur conteneur. */
 html:root #cp-main > form.ttc-rpg-editor-form .submit-buttons {
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+html:root #cp-main > form.ttc-rpg-editor-form .submit-buttons > * {
+  float: none !important;
+  margin-inline: 0 !important;
 }
 
 /* Retire uniquement l'enveloppe sombre native autour du bloc bleu de l'éditeur.
    Le fond du formulaire RPG lui-même reste inchangé. */
 html:root .panel:has(#cp-main > form.ttc-rpg-editor-form),
 html:root .panel:has(#cp-main > form.ttc-rpg-editor-form) > .inner {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box !important;
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
   border-color: transparent !important;
   box-shadow: none !important;
+}
+html:root #main-content:has(#cp-main > form.ttc-rpg-editor-form) #cp-main {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 
 
@@ -814,7 +837,7 @@ html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
   text-align: center !important;
   line-height: 1.2 !important;
   letter-spacing: .045em !important;
-  text-transform: uppercase !important;
+  text-transform: none !important;
   text-shadow:
     0 1px 0 rgba(75, 48, 12, .38),
     0 -1px 0 rgba(255, 250, 220, .30),
