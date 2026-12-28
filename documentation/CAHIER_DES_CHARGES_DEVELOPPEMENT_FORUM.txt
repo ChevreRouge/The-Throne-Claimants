@@ -1787,3 +1787,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - Pour cette confirmation uniquement, ne conserver aucun panneau/carte extérieur : pas de fond, bordure, ombre, padding, marge de carte ni surface noire/bordeaux derrière le contenu. Le conteneur ne doit plus générer de boîte visuelle ni réserver un espace propre.
 - Conserver uniquement le titre natif et la notification de réussite déjà mise en évidence. Le style propre du message « Vous suivez désormais le tag » reste intact, dans les deux thèmes.
 - Portée exclusive à la confirmation d'ajout d'un tag suivi. Les autres pages de confirmation conservent leur carte actuelle. Ne pas modifier le texte natif ni les comportements Forumactif.
+
+
+191. HARMONISATION DES TITRES PRINCIPAUX DES ONGLETS « BROUILLONS » ET « TAGS »
+- Les titres principaux « Brouillons » et « Suivre des tags sur le forum » doivent reprendre exactement le traitement global des titres de page des autres onglets du Profil : structure h1.page-title, police décorative, taille et graisse globales, alignement centré, dégradé métallique partagé et ombres propres au thème.
+- Le dégradé est fourni par la cascade globale : or métallique en thème sombre et bronze poli en thème clair via --ttc-title-gold-gradient. Ne pas recopier une palette ou une finition locale.
+- Brouillons : le script ttc-profile-drafts.js crée désormais le titre principal en h1.page-title (classe complémentaire ttc-drafts-title conservée pour l'identification). Le titre n'a plus de bandeau local ni de pseudo-élément ; il reste en dehors de la zone de défilement des listes.
+- Tags : conserver le titre natif h1.page-title et supprimer les règles locales qui lui ajoutaient un bandeau, un pseudo-élément, une hauteur, un padding ou une mise en forme différente. Le CSS dédié Tags ne doit plus redéfinir son apparence typographique.
+- Les titres secondaires internes à la page Brouillons, les panneaux, les formulaires, les données, les tableaux, les commandes, les interactions natives, les autres onglets et les deux palettes restent inchangés.
+- Les fichiers concernés sont ttc-profile-drafts.js, ttc-profile-settings.css et CSS externes/CSS tags suivis.css. Les références CDN correspondantes dans overall_footer_end et overall_header doivent être épinglées sur les commits exacts livrés.
+- Contrôler que le script crée bien un h1.page-title, qu'aucune règle locale de bandeau/pseudo-élément ne cible les deux titres, que la cascade globale métallique reste active, que les références CDN sont exactes et que les autres onglets ne sont pas affectés. Le rendu navigateur reste à valider sur le forum en thème clair et sombre.
