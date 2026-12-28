@@ -61,6 +61,7 @@ body:has(#tabs) #tabs li a:visited {
   min-height: 0;
   box-sizing: border-box;
   padding: 4px 5px;
+  transform: translateY(-3px);
   color: #000 !important;
   -webkit-text-fill-color: #000 !important;
   font-family: var(--font);
