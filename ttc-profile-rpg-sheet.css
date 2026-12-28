@@ -1,12 +1,12 @@
 /* TTC — Feuille de personnage du profil avancé ModernBB.
    Finition limitée au thème clair et au wrapper présent uniquement dans switch_rpg. */
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) > .inner > .corners-top,
-html:not([data-color-scheme="dark"]) #profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) > .inner > .corners-bottom {
+html #profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) > .inner > .corners-top,
+html #profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) > .inner > .corners-bottom {
   display:none !important;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) {
+html #profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) {
   margin:0 !important;
   padding:0 !important;
   background:transparent !important;
@@ -14,7 +14,7 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details #cp-main > .panel
   box-shadow:none !important;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) > .inner {
+html #profile-advanced-details #cp-main > .panel:has(.ttc-profile-rpg-sheet) > .inner {
   margin:0 !important;
   padding:0 !important;
   background:transparent !important;
@@ -22,7 +22,7 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details #cp-main > .panel
   box-shadow:none !important;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main {
+html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main {
   display:block !important;
   float:none !important;
   width:100% !important;
@@ -31,8 +31,8 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details:has(.ttc-profile-
   box-sizing:border-box !important;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > .panel,
-html:not([data-color-scheme="dark"]) #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > .panel > .inner {
+html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > .panel,
+html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > .panel > .inner {
   display:block !important;
   width:100% !important;
   max-width:100% !important;
@@ -40,7 +40,7 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details:has(.ttc-profile-
   box-sizing:border-box !important;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-sheet {
+html #profile-advanced-details .ttc-profile-rpg-sheet {
   display:flex;
   flex-direction:column;
   gap:16px;
@@ -52,7 +52,7 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-
   box-sizing:border-box;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-sheet-portrait {
+html #profile-advanced-details .ttc-profile-rpg-sheet-portrait {
   display:flex;
   align-items:center;
   justify-content:center;
@@ -67,11 +67,11 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.18),var(--shadowBox);
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-sheet-portrait:not(:has(img)) {
+html #profile-advanced-details .ttc-profile-rpg-sheet-portrait:not(:has(img)) {
   display:none;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-sheet-portrait img {
+html #profile-advanced-details .ttc-profile-rpg-sheet-portrait img {
   display:block;
   width:auto;
   max-width:100%;
@@ -82,7 +82,7 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-
   box-shadow:0 2px 8px rgba(0,0,0,.22);
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields {
+html #profile-advanced-details .ttc-profile-rpg-fields {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:stretch;
@@ -91,7 +91,7 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-
   min-width:0;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field {
+html #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field {
   display:block !important;
   position:relative !important;
   float:none !important;
@@ -104,15 +104,15 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-
   box-sizing:border-box !important;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details,
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dt,
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dd {
+html #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details,
+html #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dt,
+html #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dd {
   min-width:0 !important;
   max-width:100% !important;
   box-sizing:border-box !important;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details {
+html #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details {
   display:flex;
   flex-direction:column;
   align-items:stretch;
@@ -130,7 +130,7 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 3px rgba(0,0,0,.08);
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dt {
+html #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dt {
   display:block;
   width:100%;
   margin:0 !important;
@@ -144,7 +144,7 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-
   letter-spacing:.025em;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dd {
+html #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dd {
   display:block;
   width:100%;
   min-width:0;
@@ -158,17 +158,17 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-
   word-break:normal;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dd img {
+html #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dd img {
   max-width:100%;
   height:auto;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dd a {
+html #profile-advanced-details .ttc-profile-rpg-fields > .ttc-profile-rpg-field > dl.details > dd a {
   color:var(--accent3);
   overflow-wrap:anywhere;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-admin {
+html #profile-advanced-details .ttc-profile-rpg-admin {
   display:flex;
   justify-content:center;
   align-items:center;
@@ -180,27 +180,27 @@ html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-
   text-align:center;
 }
 
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-admin a,
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-admin input,
-html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-admin button {
+html #profile-advanced-details .ttc-profile-rpg-admin a,
+html #profile-advanced-details .ttc-profile-rpg-admin input,
+html #profile-advanced-details .ttc-profile-rpg-admin button {
   max-width:100%;
 }
 
 @media (max-width:700px) {
-  html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-sheet {
+  html #profile-advanced-details .ttc-profile-rpg-sheet {
     gap:12px;
   }
 
-  html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-sheet-portrait {
+  html #profile-advanced-details .ttc-profile-rpg-sheet-portrait {
     padding:8px;
   }
 
-  html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-fields {
+  html #profile-advanced-details .ttc-profile-rpg-fields {
     grid-template-columns:minmax(0,1fr);
     gap:9px;
   }
 
-  html:not([data-color-scheme="dark"]) #profile-advanced-details .ttc-profile-rpg-field > dl.details {
+  html #profile-advanced-details .ttc-profile-rpg-field > dl.details {
     padding:10px 12px !important;
   }
 }
