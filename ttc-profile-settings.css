@@ -76,6 +76,9 @@ body:has(#tabs) #tabs li a:visited {
   text-wrap: balance;
   text-decoration: none;
 }
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li {
+  background: color-mix(in srgb, #4D91C9 14%, var(--bg1));
+}
 /* Les onglets se soulèvent comme des intercalaires ; le panneau de contenu,
    placé au-dessus (z-index:2), masque naturellement leur prolongement inférieur. */
 body:has(#tabs) #tabs li:hover,
