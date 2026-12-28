@@ -307,3 +307,22 @@ body.ttc-info-confirmation-page .ttc-info-confirmation-card:has(.ttc-info-confir
   background-image: none !important;
   box-shadow: none !important;
 }
+
+
+/* Forumactif place parfois le contenu de confirmation dans un .panel externe.
+   C'est ce panneau natif — et non seulement la carte décorée par le script —
+   qui porte le grand fond sombre. On neutralise sa surface uniquement lorsqu'il
+   contient la confirmation d'ajout d'un tag suivi. */
+body.ttc-info-confirmation-page .panel:has(.ttc-info-confirmation-status--tag-follow),
+body.ttc-info-confirmation-page .panel:has(.ttc-info-confirmation-status--tag-follow) > .inner {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.ttc-info-confirmation-page .panel:has(.ttc-info-confirmation-status--tag-follow) {
+  border: 0 !important;
+  padding: 0 !important;
+}
