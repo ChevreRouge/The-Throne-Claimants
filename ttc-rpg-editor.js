@@ -290,6 +290,41 @@
     if (!rest) fieldset.remove();
   }
 
+  function removeStandalonePnj(main, form) {
+    let node = form.previousSibling;
+    while (node) {
+      const previous = node.previousSibling;
+      const isStandalonePnj = node.nodeType === Node.TEXT_NODE
+        ? norm(node.textContent) === "pnj"
+        : node.nodeType === Node.ELEMENT_NODE
+          && !node.matches(".page-title,#tabs")
+          && norm(node.textContent) === "pnj";
+      if (isStandalonePnj) node.remove();
+      node = previous;
+    }
+  }
+
+  function removeEditorPreamble(form, right) {
+    let node = form.firstChild;
+    while (node && node !== right) {
+      const next = node.nextSibling;
+
+      if (node.nodeType === Node.ELEMENT_NODE && node.matches('input[type="hidden"]')) {
+        node = next;
+        continue;
+      }
+
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        Array.from(node.querySelectorAll('input[type="hidden"]')).forEach(function (input) {
+          form.insertBefore(input, right);
+        });
+      }
+
+      node.remove();
+      node = next;
+    }
+  }
+
   function init() {
     const main = document.querySelector("#cp-main");
     const form = main && main.querySelector(":scope > form");
@@ -297,6 +332,9 @@
 
     const right = form.querySelector(":scope > .panel.panel-right");
     if (!right) return;
+
+    removeStandalonePnj(main, form);
+    removeEditorPreamble(form, right);
 
     const inner = right.querySelector(":scope > .inner") || right;
     form.classList.add("ttc-rpg-editor-form");
@@ -319,11 +357,9 @@
     const fieldset = first.closest("fieldset");
     const anchor = fieldset && inner.contains(fieldset) ? fieldset : first;
 
-    const title = document.createElement("h3");
-    title.className = "ttc-rpg-title";
-    title.textContent = "Feuille de personnage";
-
-    inner.insertBefore(title, anchor);
+    inner.querySelectorAll(":scope > .ttc-rpg-title").forEach(function (title) {
+      title.remove();
+    });
     inner.insertBefore(state.table, anchor);
 
     dls.forEach(function (dl) {
