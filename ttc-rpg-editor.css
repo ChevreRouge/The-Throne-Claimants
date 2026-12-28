@@ -774,3 +774,14 @@ html:root #cp-main > form.ttc-rpg-editor-form .submit-buttons {
   margin-bottom: 0 !important;
   padding-bottom: 0 !important;
 }
+
+/* Retire uniquement l'enveloppe sombre native autour du bloc bleu de l'éditeur.
+   Le fond du formulaire RPG lui-même reste inchangé. */
+html:root .panel:has(#cp-main > form.ttc-rpg-editor-form),
+html:root .panel:has(#cp-main > form.ttc-rpg-editor-form) > .inner {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
