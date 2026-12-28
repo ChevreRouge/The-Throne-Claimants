@@ -1722,3 +1722,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Portée : référence de chargement JavaScript de l'éditeur RPG uniquement ; aucun changement aux données, aux champs ou à la logique de sauvegarde.
 - Fichiers : overall_footer_end (commit 1ecfa85feadc815b74a789f29e995063507814d0) ; présent cahier des charges.
 - Contrôles : vérifier que l'URL du script pointe vers le commit 8cae203b09928a2889f7f93eef06d10551ea0081 et que le fichier à ce commit possède le blob a604d26a3c0789ef950d4efbafe612f96a9368f1, identique à la version actuelle de main. Le rechargement et la sauvegarde doivent être testés sur le forum.
+
+
+184 bis. ÉDITEUR RPG — CORRECTION DE LA DÉTECTION DE L’URL
+- Constat : l’éditeur était initialisé uniquement si pathname valait exactement `/rpg_sheet_edit`. L’URL réelle utilisée par le forum est `/rpg_sheet_edit.php?tid=...` ; le suffixe `.php` faisait échouer le test et le script quittait immédiatement, laissant la page dans sa structure native non stylisée.
+- Correction : accepter explicitement `/rpg_sheet_edit` et `/rpg_sheet_edit.php`, avec ou sans slash final. Les paramètres de requête (`tid`) ne sont pas concernés car ils ne font pas partie de `pathname`.
+- Fichier corrigé : `ttc-rpg-editor.js`.
+- Commit du correctif : 98c98dd9d184a871401a791e4e4bd516652dfca3.
+- Validation effectuée : contrôle du code publié et de la condition de routage ; le rendu réel sur le forum reste à confirmer après rechargement.
