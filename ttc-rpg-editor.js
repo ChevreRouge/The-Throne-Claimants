@@ -2,7 +2,6 @@
 (function () {
   "use strict";
 
-  if (document.documentElement.dataset.colorScheme !== "dark") return;
   if (window.location.pathname.replace(/\/$/, "") !== "/rpg_sheet_edit") return;
 
   function norm(value) {
