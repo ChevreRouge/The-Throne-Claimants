@@ -285,18 +285,11 @@ html:root body #main-content .ttc-drafts-page > .ttc-drafts-title {
   margin:0 !important;
   padding:10px 16px !important;
   text-align:center !important;
-  color:var(--textColor) !important;
-  -webkit-text-fill-color:var(--textColor) !important;
-  font-family:var(--font) !important;
   font-size:26px !important;
   font-weight:700 !important;
   line-height:1.2 !important;
-  background:none !important;
-  background-color:transparent !important;
-  background-image:none !important;
-  background-clip:border-box !important;
-  -webkit-background-clip:border-box !important;
-  text-shadow:none !important;
+  /* Laisser le h2 récupérer la police et la finition métallique globales.
+     Le fond du bandeau reste indépendant sur ::before. */
   border:0 !important;
 }
 html:root body #main-content .ttc-drafts-page > .ttc-drafts-title::before {
