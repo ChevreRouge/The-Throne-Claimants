@@ -1627,3 +1627,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Correction : ajouter dans overall_header une référence CDN épinglée au commit cb0a73b756ee6147c3e24e3d521fcca382a61f86, à proximité des feuilles CSS du profil. La feuille reste limitée aux formulaires et au tableau propres à la page des tags suivis ; aucune règle générale des autres onglets n'est ajoutée.
 - Fichiers : overall_header (commit 601bf32f742b16254706fcfc73e4bc0492d04333) ; dépendance CSS existante CSS externes/CSS tags suivis.css (non modifiée).
 - Contrôles : référence CDN construite à partir du dernier commit du fichier ; vérification que l'URL est unique et que les sélecteurs CSS sont limités à addtag_form, tag_list et #checkboxes. Le rendu réel de la page et la correspondance exacte entre cet onglet et l'intitulé « Tags » du menu doivent être confirmés sur le forum.
+
+
+174. FEUILLE RPG DU PROFIL — ACTUALISATION DE LA RÉFÉRENCE CDN
+- Suite à la correction documentée en section 172, actualiser la référence de ttc-profile-rpg-sheet.css dans overall_header afin que le forum charge effectivement le fichier modifié.
+- Référence CDN : commit a4b9562812b7f3a9a4c7fb1686aae654c01b39a3.
+- Fichier modifié : overall_header (commit c761b5b5efb0eba47faa67ef97a0661a3dcb6271).
+- Contrôle : l'URL de la feuille RPG du profil pointe vers le commit contenant le CSS étendu aux deux thèmes.
