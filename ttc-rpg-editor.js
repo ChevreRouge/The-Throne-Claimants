@@ -14,15 +14,22 @@
       .trim();
   }
 
-  function copyAttributes(source, target) {
+  function copySafeAttributes(source, target) {
     Array.from(source.attributes).forEach(function (attribute) {
-      target.setAttribute(attribute.name, attribute.value);
+      if (
+        attribute.name === "id" ||
+        attribute.name === "title" ||
+        attribute.name.startsWith("aria-") ||
+        attribute.name.startsWith("data-")
+      ) {
+        target.setAttribute(attribute.name, attribute.value);
+      }
     });
   }
 
   function makeCell(tagName, source) {
     const cell = document.createElement(tagName);
-    if (source) copyAttributes(source, cell);
+    if (source) copySafeAttributes(source, cell);
     return cell;
   }
 
@@ -90,7 +97,6 @@
 
     /* Les éventuels nœuds non dt/dd (aide, séparateurs) sont conservés dans
        la cellule de valeur de la dernière paire, sans dupliquer les contrôles. */
-    const lastPair = pairs[pairs.length - 1];
     const lastRow = tbody.lastElementChild;
     const lastValue = lastRow && lastRow.querySelector("td");
     if (lastValue) {
