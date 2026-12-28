@@ -200,7 +200,7 @@
         wrapper.className = "ttc-rpg-xp-values";
         const originalText = pairData.value.textContent || "";
         const hasSlash = /\//.test(originalText);
-        let inputIndex = 0;
+        if (!hasSlash) inputs[1].before(document.createTextNode(" / "));
 
         inputs.forEach(function (input, index) {
           input.classList.add("ttc-rpg-xp-input");
@@ -218,12 +218,7 @@
             wrapper.appendChild(document.createTextNode(" / "));
           }
           wrapper.appendChild(node);
-          if (node === inputs[0]) inputIndex++;
         });
-
-        if (!hasSlash && inputIndex === 1) {
-          wrapper.appendChild(document.createTextNode(" / "));
-        }
         if (!/\bXP\b/i.test(originalText)) {
           wrapper.appendChild(document.createTextNode(" XP"));
         }
