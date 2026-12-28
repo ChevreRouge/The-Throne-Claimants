@@ -199,7 +199,12 @@
     card.classList.add("ttc-info-confirmation-card");
     title.classList.add("ttc-info-confirmation-title");
     wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
-    if (status) status.classList.add("ttc-info-confirmation-status");
+    if (status) {
+      status.classList.add("ttc-info-confirmation-status");
+      if (hasTagFollow) {
+        status.classList.add("ttc-info-confirmation-status--tag-follow");
+      }
+    }
 
     if (hasActionLinks) {
       primaryLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
