@@ -144,3 +144,129 @@ html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg
   min-width: 42px !important;
   max-width: 42px !important;
 }
+
+
+/* TTC — Harmonisation de la page d'édition RPG : centrage, fonds thématiques,
+   inventaire à la largeur du tableau et typographie plus lisible. */
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form {
+  background: var(--mutedDark) !important;
+  color: var(--textColor) !important;
+  padding: 12px 14px 24px !important;
+  border-radius: 3px;
+}
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form {
+  background: var(--bg1) !important;
+  color: var(--textColor) !important;
+  padding: 12px 14px 24px !important;
+  border-radius: 3px;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form > .panel.panel-right,
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner {
+  background: transparent !important;
+  color: var(--textColor) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Le tableau et l'inventaire partagent exactement le même axe et la même largeur. */
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats,
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory {
+  display: table;
+  width: 100% !important;
+  max-width: 1000px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 150px !important;
+  min-height: 150px !important;
+  margin-top: 12px !important;
+  border-color: var(--mutedDark) !important;
+  background: var(--bg2) !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-title,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-title {
+  border-color: var(--mutedDark) !important;
+  background: var(--accent2) !important;
+  color: var(--textAccent2) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  padding: 6px 9px !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-content,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-content {
+  background: var(--bg2) !important;
+  color: var(--textColor) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-content textarea,
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-content input,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-content textarea,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-content input {
+  background: var(--bg2) !important;
+  color: var(--textColor) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+/* Taille de lecture augmentée pour les deux thèmes, sans changer leurs palettes. */
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats th,
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats td,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats th,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats td {
+  padding: 9px 10px !important;
+  color: var(--textColor) !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-head-cell,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-head-cell {
+  font-size: 13px !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-stat-name,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-stat-name {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-stat-value,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-stat-value {
+  font-size: 13px !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-meta,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-meta {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-meta strong,
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-percent,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-meta strong,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-percent {
+  font-size: 12px !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-row > td,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats .ttc-rpg-xp-row > td {
+  padding: 7px 10px 10px !important;
+}
+@media (max-width: 700px) {
+  html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats th,
+  html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats td,
+  html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats th,
+  html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats td {
+    padding: 7px 6px !important;
+    font-size: 12px !important;
+  }
+}
