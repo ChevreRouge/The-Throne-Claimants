@@ -778,3 +778,24 @@ html:root #main-content:has(#cp-main > form.ttc-rpg-editor-form) h1.page-title::
     inset 0 -2px 0 rgba(0,0,0,.28),
     0 1px 3px rgba(0,0,0,.18) !important;
 }
+
+
+/* TTC — neutralisation du second fond natif ModernBB autour du formulaire.
+   Le panneau extérieur avait été recoloré, mais son .inner conservait le fond
+   sombre du thème et formait le grand rectangle noir visible autour du contenu. */
+html[data-color-scheme="dark"] .panel:has(#cp-main > form.ttc-rpg-editor-form) > .inner {
+  background: var(--mutedDark) !important;
+  background-color: var(--mutedDark) !important;
+  background-image: none !important;
+  border-color: var(--mutedDark) !important;
+  box-shadow: none !important;
+  color: var(--textColor) !important;
+}
+html:not([data-color-scheme="dark"]) .panel:has(#cp-main > form.ttc-rpg-editor-form) > .inner {
+  background: var(--bg1) !important;
+  background-color: var(--bg1) !important;
+  background-image: none !important;
+  border-color: var(--muted) !important;
+  box-shadow: none !important;
+  color: var(--textColor) !important;
+}
