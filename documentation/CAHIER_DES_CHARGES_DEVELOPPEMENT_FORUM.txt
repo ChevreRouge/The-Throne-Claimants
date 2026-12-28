@@ -1713,3 +1713,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Portée : uniquement /rpg_sheet_edit ; aucun changement de structure HTML, JavaScript, fonctionnement des champs ou styles globaux.
 - Fichiers : ttc-rpg-editor.css (commit cbd87ee92e7daa754afe41354605d81753d6c7da) ; overall_header (référence CDN actualisée) ; présent cahier des charges.
 - Contrôles : vérifier la référence CDN, la largeur calc(100% - 20px) du titre, la marge supérieure de 10px des actions et le padding inférieur de 10px du formulaire.
+
+
+184. ÉDITEUR RPG — RÉAPPLICATION DE LA MISE EN PAGE APRÈS ENREGISTREMENT
+- Retour utilisateur : après clic sur « Enregistrer », la page rechargeait le formulaire natif, puis l'éditeur perdait sa mise en page personnalisée.
+- Diagnostic vérifié dans le dépôt : le template overall_footer_end chargeait encore ttc-rpg-editor.js depuis le commit 1cff2de00de3dd33e29f2b7fb3a4ae9f94ea0a29, qui ne correspondait plus à la version actuelle du script. La version actuelle, contenant toute la transformation du formulaire (tableau, champs XP, jauges, inventaire et déplacement du titre), est présente au commit 8cae203b09928a2889f7f93eef06d10551ea0081. La feuille CSS était, elle, déjà chargée depuis sa version récente.
+- Correction : actualiser uniquement l'URL CDN du script dans overall_footer_end pour charger la version complète actuelle. Le bouton Enregistrer et le traitement natif de Forumactif ne sont pas interceptés ni remplacés : la sauvegarde continue à recharger normalement la page, puis le script reconstruit la présentation.
+- Portée : référence de chargement JavaScript de l'éditeur RPG uniquement ; aucun changement aux données, aux champs ou à la logique de sauvegarde.
+- Fichiers : overall_footer_end (commit 1ecfa85feadc815b74a789f29e995063507814d0) ; présent cahier des charges.
+- Contrôles : vérifier que l'URL du script pointe vers le commit 8cae203b09928a2889f7f93eef06d10551ea0081 et que le fichier à ce commit possède le blob a604d26a3c0789ef950d4efbafe612f96a9368f1, identique à la version actuelle de main. Le rechargement et la sauvegarde doivent être testés sur le forum.
