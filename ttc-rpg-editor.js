@@ -1,22 +1,368 @@
-/* TTC RPG editor — reprise du tableau unique des profils de sujet. */
-(function(){
-"use strict";
-if(document.documentElement.dataset.colorScheme!=="dark")return;
-if(window.location.pathname.replace(/\/$/,"")!=="/rpg_sheet_edit")return;
-function norm(v){return String(v||"").replace(/\u00a0/g," ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();}
-const xpFields=[{key:"siege",label:"XP de Siège"},{key:"pied",label:"XP Le combat à pied"},{key:"monte",label:"XP Le combat monté"},{key:"aerien",label:"XP Le combat aérien"},{key:"infiltration",label:"XP L'infiltration"}];
-function parseRatio(container){if(!container)return null;for(const image of Array.from(container.querySelectorAll("img[alt]"))){const m=image.alt.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);if(m)return{current:m[1],total:m[2]};}const m=(container.textContent||"").match(/\(?\s*(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)\s*\)?/);return m?{current:m[1],total:m[2]}:null;}
-function extractXp(doc,field){var expected=norm(field.label);var candidates=Array.from(doc.querySelectorAll("fieldset,dl")).filter(function(el){return norm(el.textContent).includes(expected);}).sort(function(a,b){return a.textContent.length-b.textContent.length;});for(var i=0;i<candidates.length;i++){var ratio=parseRatio(candidates[i]);if(ratio)return ratio;}var labels=Array.from(doc.querySelectorAll("span.gen,label,dt")).filter(function(el){return norm(el.textContent).includes(expected);});for(var j=0;j<labels.length;j++){var container=labels[j].closest("fieldset,dl");var value=parseRatio(container);if(value)return value;}var body=doc.body?(doc.body.innerText||doc.body.textContent||""):"";var pos=body.toLocaleLowerCase("fr").indexOf(field.label.toLocaleLowerCase("fr"));if(pos!==-1){var tail=body.slice(pos+field.label.length,pos+field.label.length+140);var match=tail.match(/\(?\s*(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)\s*\)?/);if(match)return{current:match[1],total:match[2]};}return null;}
-function readMemberSheet(memberId){if(!/^\d+$/.test(String(memberId||"")))return Promise.resolve(null);return fetch("/u"+memberId+"rpgsheet",{credentials:"same-origin"}).then(function(response){if(!response.ok)throw new Error("Feuille RPG inaccessible ("+response.status+")");return response.text();}).then(function(html){var doc=new DOMParser().parseFromString(html,"text/html");var xp={};xpFields.forEach(function(field){xp[field.key]=extractXp(doc,field);});return{xp:xp};}).catch(function(error){console.warn("[TTC RPG] Impossible de lire les valeurs XP de la feuille :",error);return null;});}
-function statKey(row){var label=norm(row.cells[0]?row.cells[0].textContent:"");if(label.includes("siege"))return"siege";if(label.includes("combat a pied"))return"pied";if(label.includes("combat monte"))return"monte";if(label.includes("combat aerien"))return"aerien";if(label.includes("infiltration"))return"infiltration";return"";}
-function createGaugeRow(statRow,value){var row=document.createElement("tr");row.className="ttc-rpg-xp-row";var cell=document.createElement("td");cell.colSpan=2;var gauge=document.createElement("div");gauge.className="ttc-rpg-xp-gauge";var meta=document.createElement("div");meta.className="ttc-rpg-xp-meta";var label=document.createElement("span");label.className="ttc-rpg-xp-label";label.textContent="Expérience";var amount=document.createElement("strong");var available=Boolean(value);amount.textContent=available?value.current+" / "+value.total+" XP":"XP indisponible";var current=available?Number(String(value.current).replace(",",".")):0;var total=available?Number(String(value.total).replace(",",".")):0;var percent=total>0?Math.max(0,Math.min(100,current/total*100)):0;var percentLabel=document.createElement("span");percentLabel.className="ttc-rpg-xp-percent";percentLabel.textContent=Math.round(percent)+" %";meta.append(label,amount,percentLabel);var track=document.createElement("div");track.className="ttc-rpg-xp-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label","Progression XP — "+statRow.cells[0].textContent.trim());track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");track.setAttribute("aria-valuenow",String(Math.round(percent)));var fill=document.createElement("span");fill.className="ttc-rpg-xp-fill";fill.style.width=percent+"%";track.appendChild(fill);gauge.append(meta,track);cell.appendChild(gauge);row.appendChild(cell);return row;}
-function meaningful(n){return Array.from(n.childNodes).some(function(c){if(c.nodeType===Node.TEXT_NODE)return!!c.textContent.trim();if(c.nodeType!==Node.ELEMENT_NODE)return false;if(c.matches(".corners-top,.corners-bottom,.clear,br"))return false;if(c.matches("input,select,textarea,button,a,img,iframe,canvas,svg"))return true;return meaningful(c);});}
-function attrs(a,b){Array.from(a.attributes).forEach(function(x){if(x.name==="id"||x.name==="title"||x.name.startsWith("aria-")||x.name.startsWith("data-"))b.setAttribute(x.name,x.value);});}
-function table(){var t=document.createElement("table"),h=document.createElement("thead"),r=document.createElement("tr"),s=document.createElement("th"),v=document.createElement("th"),b=document.createElement("tbody");t.className="ttc-rpg-stats ttc-rpg-editor-stats";t.setAttribute("aria-label","Feuille de personnage — statistiques");s.scope=v.scope="col";s.className=v.className="ttc-rpg-head-cell";s.textContent="Stats";v.textContent="Niveaux/Vies";r.append(s,v);h.appendChild(r);t.append(h,b);return{table:t,body:b};}
-function inventory(){var b=document.createElement("section"),h=document.createElement("h3"),c=document.createElement("div");b.className="ttc-rpg-inventory";b.setAttribute("aria-label","Inventaire du personnage");h.className="ttc-rpg-inventory-title";h.textContent="Inventaire";c.className="ttc-rpg-inventory-content";b.append(h,c);return{block:b,content:c};}
-function pair(p,body,inv){var label=norm(p.label.textContent);if(label==="inventaire"||label.startsWith("inventaire ")){if(!inv.block){var x=inventory();inv.block=x.block;inv.content=x.content;}while(p.value.firstChild)inv.content.appendChild(p.value.firstChild);return;}var tr=document.createElement("tr"),th=document.createElement("th"),td=document.createElement("td");attrs(p.label,th);attrs(p.value,td);th.scope="row";th.className="ttc-rpg-stat-name";td.className="ttc-rpg-stat-value";while(p.label.firstChild)th.appendChild(p.label.firstChild);while(p.value.firstChild)td.appendChild(p.value.firstChild);tr.append(th,td);body.appendChild(tr);}
-function move(dl,body,inv){var pairs=[],label=null;Array.from(dl.children).forEach(function(c){if(c.tagName==="DT")label=c;else if(c.tagName==="DD"&&label){pairs.push({label:label,value:c});label=null;}});if(!pairs.length)return false;var before=body.lastElementChild;pairs.forEach(function(p){pair(p,body,inv);});var last=body.lastElementChild,cell=last&&last!==before&&last.querySelector("td");if(cell)Array.from(dl.childNodes).forEach(function(n){if(n.nodeType===Node.TEXT_NODE&&!n.textContent.trim())return;if(n.nodeType===Node.ELEMENT_NODE&&(n.tagName==="DT"||n.tagName==="DD"))return;cell.appendChild(n);});dl.remove();return true;}
-function cleanup(fs){if(fs.matches(".submit-buttons")||fs.querySelector("input,select,textarea,button,a,img,iframe,canvas,svg"))return;var rest=Array.from(fs.childNodes).some(function(n){if(n.nodeType===Node.TEXT_NODE)return!!n.textContent.trim();if(n.nodeType!==Node.ELEMENT_NODE)return false;if(n.matches("legend,.corners-top,.corners-bottom,.clear,br"))return false;return meaningful(n)||!!n.textContent.trim();});if(!rest)fs.remove();}
-function init(){var main=document.querySelector("#cp-main"),form=main&&main.querySelector(":scope > form");if(!form)return;var right=form.querySelector(":scope > .panel.panel-right");if(!right)return;var inner=right.querySelector(":scope > .inner")||right;form.classList.add("ttc-rpg-editor-form");right.classList.add("ttc-rpg-editor-panel");var left=form.querySelector(":scope > .panel.panel-left");if(left&&!meaningful(left))left.classList.add("ttc-rpg-editor-empty");if(inner.dataset.ttcRpgEditorBuilt==="1")return;var dls=Array.from(inner.querySelectorAll("dl")).filter(function(d){return!d.parentElement.closest("dl");});if(!dls.length)return;var state=table(),inv={block:null,content:null},first=dls[0],fs=first.closest("fieldset"),anchor=fs&&inner.contains(fs)?fs:first,title=document.createElement("h3");title.className="ttc-rpg-title";title.textContent="Feuille de personnage";inner.insertBefore(title,anchor);inner.insertBefore(state.table,anchor);dls.forEach(function(d){move(d,state.body,inv);});if(!state.body.children.length){state.table.remove();title.remove();}else{if(inv.block)state.table.insertAdjacentElement("afterend",inv.block);var memberId=new URLSearchParams(window.location.search).get("u");readMemberSheet(memberId).then(function(data){if(!state.table.isConnected||state.table.dataset.ttcRpgEditorXpReady==="1")return;Array.from(state.body.rows).forEach(function(row){var key=statKey(row);var field=xpFields.find(function(item){return item.key===key;});if(!field)return;row.insertAdjacentElement("afterend",createGaugeRow(row,data?data.xp[key]:null));});state.table.dataset.ttcRpgEditorXpReady="1";});}Array.from(inner.querySelectorAll("fieldset")).reverse().forEach(cleanup);inner.querySelectorAll(":scope > .clear").forEach(function(c){if(!meaningful(c))c.remove();});inner.dataset.ttcRpgEditorBuilt="1";}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+/* TTC RPG editor — champs XP natifs intégrés à la ligne d'expérience correspondante. */
+(function () {
+  "use strict";
+
+  if (document.documentElement.dataset.colorScheme !== "dark") return;
+  if (window.location.pathname.replace(/\/$/, "") !== "/rpg_sheet_edit") return;
+
+  function norm(value) {
+    return String(value || "")
+      .replace(/\u00a0/g, " ")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("fr")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
+  const xpFields = [
+    { key: "siege", label: "XP de Siège" },
+    { key: "pied", label: "XP Le combat à pied" },
+    { key: "monte", label: "XP Le combat monté" },
+    { key: "aerien", label: "XP Le combat aérien" },
+    { key: "infiltration", label: "XP L'infiltration" }
+  ];
+
+  function statKey(row) {
+    const label = norm(row.cells[0] ? row.cells[0].textContent : "");
+    if (label.includes("siege")) return "siege";
+    if (label.includes("combat a pied")) return "pied";
+    if (label.includes("combat monte")) return "monte";
+    if (label.includes("combat aerien")) return "aerien";
+    if (label.includes("infiltration")) return "infiltration";
+    return "";
+  }
+
+  function createGaugeRow(statRow, controls) {
+    const row = document.createElement("tr");
+    row.className = "ttc-rpg-xp-row";
+
+    const cell = document.createElement("td");
+    cell.colSpan = 2;
+
+    const gauge = document.createElement("div");
+    gauge.className = "ttc-rpg-xp-gauge";
+
+    const meta = document.createElement("div");
+    meta.className = "ttc-rpg-xp-meta";
+
+    const label = document.createElement("span");
+    label.className = "ttc-rpg-xp-label";
+    label.textContent = "Expérience";
+
+    const amount = document.createElement("strong");
+    const inputs = controls ? controls.inputs : [];
+    const currentInput = inputs[0] || null;
+    const totalInput = inputs[1] || null;
+
+    if (controls && controls.wrapper && currentInput && totalInput) {
+      amount.appendChild(controls.wrapper);
+      currentInput.setAttribute("aria-label", "Expérience acquise — " + statRow.cells[0].textContent.trim());
+      totalInput.setAttribute("aria-label", "Expérience nécessaire — " + statRow.cells[0].textContent.trim());
+    } else {
+      amount.textContent = "XP indisponible";
+    }
+
+    const percentLabel = document.createElement("span");
+    percentLabel.className = "ttc-rpg-xp-percent";
+
+    meta.append(label, amount, percentLabel);
+
+    const track = document.createElement("div");
+    track.className = "ttc-rpg-xp-track";
+    track.setAttribute("role", "progressbar");
+    track.setAttribute("aria-label", "Progression XP — " + statRow.cells[0].textContent.trim());
+    track.setAttribute("aria-valuemin", "0");
+    track.setAttribute("aria-valuemax", "100");
+
+    const fill = document.createElement("span");
+    fill.className = "ttc-rpg-xp-fill";
+    track.appendChild(fill);
+
+    function numericValue(input) {
+      if (!input) return 0;
+      const parsed = Number(String(input.value || "0").replace(",", "."));
+      return Number.isFinite(parsed) ? Math.max(0, parsed) : 0;
+    }
+
+    function updateProgress() {
+      const current = numericValue(currentInput);
+      const total = numericValue(totalInput);
+      const percent = total > 0 ? Math.max(0, Math.min(100, current / total * 100)) : 0;
+      const rounded = Math.round(percent);
+
+      percentLabel.textContent = rounded + " %";
+      fill.style.width = percent + "%";
+      track.setAttribute("aria-valuenow", String(rounded));
+    }
+
+    if (currentInput && totalInput) {
+      updateProgress();
+      currentInput.addEventListener("input", updateProgress);
+      totalInput.addEventListener("input", updateProgress);
+    } else {
+      percentLabel.textContent = "0 %";
+      track.setAttribute("aria-valuenow", "0");
+    }
+
+    gauge.append(meta, track);
+    cell.appendChild(gauge);
+    row.appendChild(cell);
+    return row;
+  }
+
+  function meaningful(node) {
+    return Array.from(node.childNodes).some(function (child) {
+      if (child.nodeType === Node.TEXT_NODE) return !!child.textContent.trim();
+      if (child.nodeType !== Node.ELEMENT_NODE) return false;
+      if (child.matches(".corners-top,.corners-bottom,.clear,br")) return false;
+      if (child.matches("input,select,textarea,button,a,img,iframe,canvas,svg")) return true;
+      return meaningful(child);
+    });
+  }
+
+  function attrs(source, target) {
+    Array.from(source.attributes).forEach(function (attribute) {
+      if (
+        attribute.name === "id" ||
+        attribute.name === "title" ||
+        attribute.name.startsWith("aria-") ||
+        attribute.name.startsWith("data-")
+      ) {
+        target.setAttribute(attribute.name, attribute.value);
+      }
+    });
+  }
+
+  function table() {
+    const element = document.createElement("table");
+    const head = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    const statsHeader = document.createElement("th");
+    const levelsHeader = document.createElement("th");
+    const body = document.createElement("tbody");
+
+    element.className = "ttc-rpg-stats ttc-rpg-editor-stats";
+    element.setAttribute("aria-label", "Feuille de personnage — statistiques");
+
+    statsHeader.scope = levelsHeader.scope = "col";
+    statsHeader.className = levelsHeader.className = "ttc-rpg-head-cell";
+    statsHeader.textContent = "Stats";
+    levelsHeader.textContent = "Niveaux/Vies";
+
+    headerRow.append(statsHeader, levelsHeader);
+    head.appendChild(headerRow);
+    element.append(head, body);
+
+    return { table: element, body: body };
+  }
+
+  function inventory() {
+    const block = document.createElement("section");
+    const heading = document.createElement("h3");
+    const content = document.createElement("div");
+
+    block.className = "ttc-rpg-inventory";
+    block.setAttribute("aria-label", "Inventaire du personnage");
+    heading.className = "ttc-rpg-inventory-title";
+    heading.textContent = "Inventaire";
+    content.className = "ttc-rpg-inventory-content";
+
+    block.append(heading, content);
+    return { block: block, content: content };
+  }
+
+  function pair(pairData, body, inv, xpControls) {
+    const label = norm(pairData.label.textContent);
+
+    if (label === "inventaire" || label.startsWith("inventaire ")) {
+      if (!inv.block) {
+        const created = inventory();
+        inv.block = created.block;
+        inv.content = created.content;
+      }
+      while (pairData.value.firstChild) {
+        inv.content.appendChild(pairData.value.firstChild);
+      }
+      return;
+    }
+
+    const xpField = xpFields.find(function (field) {
+      return label === norm(field.label);
+    });
+
+    if (xpField) {
+      const inputs = Array.from(pairData.value.querySelectorAll("input"))
+        .filter(function (input) { return input.type !== "hidden"; });
+
+      if (inputs.length >= 2) {
+        const wrapper = document.createElement("span");
+        wrapper.className = "ttc-rpg-xp-values";
+        const originalText = pairData.value.textContent || "";
+        const hasSlash = /\//.test(originalText);
+        let inputIndex = 0;
+
+        inputs.forEach(function (input, index) {
+          input.classList.add("ttc-rpg-xp-input");
+          if (index === 0 && !input.hasAttribute("aria-label")) {
+            input.setAttribute("aria-label", "Expérience acquise");
+          }
+          if (index === 1 && !input.hasAttribute("aria-label")) {
+            input.setAttribute("aria-label", "Expérience nécessaire");
+          }
+        });
+
+        Array.from(pairData.value.childNodes).forEach(function (node) {
+          if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "BR") return;
+          if (node === inputs[1] && !hasSlash) {
+            wrapper.appendChild(document.createTextNode(" / "));
+          }
+          wrapper.appendChild(node);
+          if (node === inputs[0]) inputIndex++;
+        });
+
+        if (!hasSlash && inputIndex === 1) {
+          wrapper.appendChild(document.createTextNode(" / "));
+        }
+        if (!/\bXP\b/i.test(originalText)) {
+          wrapper.appendChild(document.createTextNode(" XP"));
+        }
+
+        xpControls[xpField.key] = { wrapper: wrapper, inputs: inputs };
+        return;
+      }
+    }
+
+    const row = document.createElement("tr");
+    const heading = document.createElement("th");
+    const value = document.createElement("td");
+
+    attrs(pairData.label, heading);
+    attrs(pairData.value, value);
+
+    heading.scope = "row";
+    heading.className = "ttc-rpg-stat-name";
+    value.className = "ttc-rpg-stat-value";
+
+    while (pairData.label.firstChild) heading.appendChild(pairData.label.firstChild);
+    while (pairData.value.firstChild) value.appendChild(pairData.value.firstChild);
+
+    row.append(heading, value);
+    body.appendChild(row);
+  }
+
+  function move(dl, body, inv, xpControls) {
+    const pairs = [];
+    let label = null;
+
+    Array.from(dl.children).forEach(function (child) {
+      if (child.tagName === "DT") {
+        label = child;
+      } else if (child.tagName === "DD" && label) {
+        pairs.push({ label: label, value: child });
+        label = null;
+      }
+    });
+
+    if (!pairs.length) return false;
+
+    const before = body.lastElementChild;
+    pairs.forEach(function (pairData) {
+      pair(pairData, body, inv, xpControls);
+    });
+
+    const last = body.lastElementChild;
+    const cell = last && last !== before && last.querySelector("td");
+    if (cell) {
+      Array.from(dl.childNodes).forEach(function (node) {
+        if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) return;
+        if (node.nodeType === Node.ELEMENT_NODE && (node.tagName === "DT" || node.tagName === "DD")) return;
+        cell.appendChild(node);
+      });
+    }
+
+    dl.remove();
+    return true;
+  }
+
+  function cleanup(fieldset) {
+    if (fieldset.matches(".submit-buttons") || fieldset.querySelector("input,select,textarea,button,a,img,iframe,canvas,svg")) return;
+
+    const rest = Array.from(fieldset.childNodes).some(function (node) {
+      if (node.nodeType === Node.TEXT_NODE) return !!node.textContent.trim();
+      if (node.nodeType !== Node.ELEMENT_NODE) return false;
+      if (node.matches("legend,.corners-top,.corners-bottom,.clear,br")) return false;
+      return meaningful(node) || !!node.textContent.trim();
+    });
+
+    if (!rest) fieldset.remove();
+  }
+
+  function init() {
+    const main = document.querySelector("#cp-main");
+    const form = main && main.querySelector(":scope > form");
+    if (!form) return;
+
+    const right = form.querySelector(":scope > .panel.panel-right");
+    if (!right) return;
+
+    const inner = right.querySelector(":scope > .inner") || right;
+    form.classList.add("ttc-rpg-editor-form");
+    right.classList.add("ttc-rpg-editor-panel");
+
+    const left = form.querySelector(":scope > .panel.panel-left");
+    if (left && !meaningful(left)) left.classList.add("ttc-rpg-editor-empty");
+
+    if (inner.dataset.ttcRpgEditorBuilt === "1") return;
+
+    const dls = Array.from(inner.querySelectorAll("dl")).filter(function (dl) {
+      return !dl.parentElement.closest("dl");
+    });
+    if (!dls.length) return;
+
+    const state = table();
+    const inv = { block: null, content: null };
+    const xpControls = {};
+    const first = dls[0];
+    const fieldset = first.closest("fieldset");
+    const anchor = fieldset && inner.contains(fieldset) ? fieldset : first;
+
+    const title = document.createElement("h3");
+    title.className = "ttc-rpg-title";
+    title.textContent = "Feuille de personnage";
+
+    inner.insertBefore(title, anchor);
+    inner.insertBefore(state.table, anchor);
+
+    dls.forEach(function (dl) {
+      move(dl, state.body, inv, xpControls);
+    });
+
+    if (!state.body.children.length) {
+      state.table.remove();
+      title.remove();
+    } else {
+      if (inv.block) state.table.insertAdjacentElement("afterend", inv.block);
+
+      Array.from(state.body.rows).forEach(function (row) {
+        const key = statKey(row);
+        const field = xpFields.find(function (item) { return item.key === key; });
+        if (!field) return;
+        row.insertAdjacentElement("afterend", createGaugeRow(row, xpControls[key] || null));
+      });
+    }
+
+    Array.from(inner.querySelectorAll("fieldset")).reverse().forEach(cleanup);
+    inner.querySelectorAll(":scope > .clear").forEach(function (clear) {
+      if (!meaningful(clear)) clear.remove();
+    });
+
+    inner.dataset.ttcRpgEditorBuilt = "1";
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();
