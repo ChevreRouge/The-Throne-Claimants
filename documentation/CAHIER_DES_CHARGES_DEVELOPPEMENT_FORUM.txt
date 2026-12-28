@@ -1686,3 +1686,13 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Portée : /rpg_sheet_edit uniquement. Aucun changement au CSS partagé, aux autres pages, au JavaScript, aux données RPG ou au fonctionnement de sauvegarde/réinitialisation.
 - Fichiers : ttc-rpg-editor.css (commit 9775753afc805aaa7fb0d5f70299592739442f3c) ; overall_header (commit c73cb59de0c387a63e472b2943716daf9b46020d) ; présent cahier des charges.
 - Contrôles techniques : vérifier la suppression de la capitalisation forcée, l'étirement du conteneur parent, le centrage flex des actions et la référence CDN épinglée sur le nouveau commit CSS. Le rendu visuel réel doit être contrôlé sur le forum après rechargement forcé.
+
+
+181. ÉDITEUR RPG — HARMONISATION DE LA LARGEUR GLOBALE
+- Objectif : le fond bleu de la page d'édition RPG doit avoir exactement la même largeur maximale que le bandeau des pages sujet, soit 900px, et l'ensemble doit être centré.
+- Le bandeau des pages sujet utilise width: min(900px, 100%). Le formulaire bleu de /rpg_sheet_edit reprend désormais cette même règle, avec max-width: 900px, margin-left/right: auto et box-sizing: border-box.
+- Le conteneur #cp-main reste fluide ; seule la page/formulaire bleu est plafonnée à 900px. Le panneau RPG et son .inner occupent 100% de la largeur du formulaire.
+- Le titre, le tableau des statistiques, l'inventaire et la zone des boutons utilisent tous 100% de la même largeur intérieure, sans limite autonome de 1000px ; leurs bords partagent donc le même axe.
+- Portée : /rpg_sheet_edit uniquement. Aucun changement de contenu, de JavaScript, de fonctionnalités ou de styles partagés.
+- Fichiers : ttc-rpg-editor.css (commit 580a4d2dbebf47e2555eacfad3cf48e214eb254c) ; overall_header (commit c365ea93bb567e6aa73ab965bf43e44eb0462696) ; présent cahier des charges.
+- Contrôle : vérifier après rechargement forcé que le fond bleu et le bandeau ont la même largeur, que les bords du tableau et de l'inventaire sont alignés et que l'ensemble est centré sur grand écran comme sur mobile.
