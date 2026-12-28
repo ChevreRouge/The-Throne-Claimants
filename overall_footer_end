@@ -606,6 +606,8 @@ document.addEventListener('change', function(e) {
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@edbf71319fafd4dd8fb304ba69e52190b354d04b/ttc-info-confirmation.js" defer></script>
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0189d9ae41e55494458ce15d8581d4656689b362/ttc-profile-drafts.js"></script>
 
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@25cd66549e6a5f7bc2d0d614429a611d3cb9c9a9/ttc-rpg-editor.js"></script>
+
 </body>
 </html>
             
