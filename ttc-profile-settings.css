@@ -37,17 +37,18 @@ body:has(#tabs) #tabs li {
   z-index: 0;
   min-width: 0;
   width: 0;
-  height: 52px;
-  min-height: 52px;
+  height: 62px;
+  min-height: 62px;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
   box-sizing: border-box;
-  border: 1px solid var(--muted);
-  border-bottom-color: transparent;
+  border: 0;
   border-radius: 7px 7px 0 0;
   background: color-mix(in srgb, var(--bg2) 72%, var(--bg1));
-  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  transform: translateY(0);
+  transform-origin: center bottom;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), background-color .25s ease, box-shadow .25s ease;
 }
 body:has(#tabs) #tabs li a,
 body:has(#tabs) #tabs li:hover a,
@@ -73,16 +74,21 @@ body:has(#tabs) #tabs li a:visited {
   text-wrap: balance;
   text-decoration: none;
 }
-body:has(#tabs) #tabs li:hover {
-  background: var(--bg1);
-  border-color: var(--accent2);
+/* Les onglets se soulèvent comme des intercalaires ; le panneau de contenu,
+   placé au-dessus (z-index:2), masque naturellement leur prolongement inférieur. */
+body:has(#tabs) #tabs li:hover,
+body:has(#tabs) #tabs li:focus-within,
+body:has(#tabs) #tabs li.activetab {
+  z-index: 3;
+  transform: translateY(-10px);
+}
+body:has(#tabs) #tabs li:hover,
+body:has(#tabs) #tabs li:focus-within {
+  background: color-mix(in srgb, var(--violet) 28%, var(--bg1));
 }
 body:has(#tabs) #tabs li.activetab {
-  z-index: 0;
-  background: var(--bg1);
-  border-color: var(--accent2);
-  border-bottom-color: transparent;
-  box-shadow: inset 0 3px 0 var(--accent2);
+  background: color-mix(in srgb, var(--violet) 38%, var(--bg1));
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--violet) 78%, white);
 }
 body:has(#tabs) #tabs li:nth-child(9) a {
   flex-direction: column;
@@ -97,12 +103,12 @@ body:has(#tabs) #tabs li:nth-child(9) a::before {
   text-align: center;
 }
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover,
-html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab {
-  border-color: var(--accent3);
+html[data-color-scheme="dark"] body:has(#tabs) #tabs li:focus-within {
+  background: color-mix(in srgb, var(--rouge) 28%, var(--bg1));
 }
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li.activetab {
-  border-bottom-color: transparent;
-  box-shadow: inset 0 3px 0 var(--accent3);
+  background: color-mix(in srgb, var(--rouge) 42%, var(--bg1));
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--rouge) 82%, white);
 }
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li a,
 html[data-color-scheme="dark"] body:has(#tabs) #tabs li:hover a,
