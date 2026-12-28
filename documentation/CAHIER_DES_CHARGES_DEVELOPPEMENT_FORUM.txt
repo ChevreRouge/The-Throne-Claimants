@@ -1705,3 +1705,11 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Portée : page /rpg_sheet_edit uniquement grâce au sélecteur :has(#cp-main > form.ttc-rpg-editor-form). Aucun changement du CSS principal, du bandeau sujet, des autres pages, du JavaScript, des données RPG ou des fonctionnalités du formulaire.
 - Fichiers : ttc-rpg-editor.css (commit f2f0d6a481c262263c2b3fb6a4dca804816a1e5b) ; overall_header (référence CDN actualisée) ; présent cahier des charges.
 - Contrôles techniques : vérifier la référence CDN, la présence du reset de padding sur les wrappers qui contiennent le formulaire, la limite 900px et l'alignement des éléments internes. Le rendu Forumactif réel doit être contrôlé après rechargement forcé dans les deux thèmes.
+
+
+183. ÉDITEUR RPG — LARGEUR DU BANDEAU TITRE ET ESPACEMENT INFÉRIEUR
+- Demande : réduire la largeur du bandeau métallique du titre afin que ses bords correspondent à ceux du tableau des statistiques ; augmenter légèrement la hauteur du fond bleu en bas pour obtenir le même espacement entre l'inventaire et les boutons Enregistrer/Réinitialiser qu'entre les boutons et le bord inférieur du fond.
+- Correction CSS : le bandeau titre est centré et limité à calc(100% - 20px), afin de reprendre les 10px de retrait de chaque côté du tableau dans le panneau intérieur. Les boutons conservent leur centrage ; leur conteneur reçoit 10px de marge supérieure. Le formulaire reçoit 10px de padding inférieur, ce qui équilibre l'espace sous les boutons.
+- Portée : uniquement /rpg_sheet_edit ; aucun changement de structure HTML, JavaScript, fonctionnement des champs ou styles globaux.
+- Fichiers : ttc-rpg-editor.css (commit cbd87ee92e7daa754afe41354605d81753d6c7da) ; overall_header (référence CDN actualisée) ; présent cahier des charges.
+- Contrôles : vérifier la référence CDN, la largeur calc(100% - 20px) du titre, la marge supérieure de 10px des actions et le padding inférieur de 10px du formulaire.
