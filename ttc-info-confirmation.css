@@ -289,3 +289,20 @@ html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-c
     margin-right: 8px !important;
   }
 }
+
+
+/* Pour la confirmation d'ajout d'un tag, conserver le message encadré
+   mais supprimer le grand panneau de fond qui l'entourait. */
+body.ttc-info-confirmation-page .ttc-info-confirmation-card:has(.ttc-info-confirmation-status--tag-follow) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html:not([data-color-scheme="dark"]) body.ttc-info-confirmation-page .ttc-info-confirmation-card:has(.ttc-info-confirmation-status--tag-follow) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
