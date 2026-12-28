@@ -1,109 +1,113 @@
 /* THE THRONE CLAIMANTS — PAGE DES TAGS SUIVIS */
-/* PAGE DES TAGS SUIVIS --- */
+/* Interface encadrée, accents dorés — formulaires natifs conservés. */
+#cp-main:has(form[name="addtag_form"], form[name="tag_list"]) {
+  --ttc-tags-gold: var(--accent2);
+  --ttc-tags-gold-soft: color-mix(in srgb, var(--accent2) 28%, transparent);
+  --ttc-tags-surface: var(--fond);
+  --ttc-tags-row: var(--boxcol);
+  width: 100%; box-sizing: border-box;
+}
+#cp-main:has(form[name="addtag_form"], form[name="tag_list"]) > h1 {
+  margin: 0 0 20px; padding: 14px 18px; border: 1px solid var(--ttc-tags-gold);
+  border-radius: 4px;
+  background: linear-gradient(180deg,color-mix(in srgb,var(--ttc-tags-gold) 34%,var(--ttc-tags-surface)),color-mix(in srgb,var(--ttc-tags-gold) 12%,var(--ttc-tags-surface)) 48%,var(--ttc-tags-surface));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16),0 5px 16px rgba(0,0,0,.18);
+  color: var(--text); text-align: center; letter-spacing: .12em; text-transform: uppercase;
+}
 #cp-main form[name="addtag_form"] {
-  margin: 15px 0 25px;
+  margin: 0 0 22px; padding: 0; overflow: hidden; border: 1px solid var(--ttc-tags-gold);
+  border-radius: 5px; background: var(--ttc-tags-surface); box-shadow: 0 7px 20px rgba(0,0,0,.16);
 }
-
+#cp-main form[name="addtag_form"]::before {
+  content: "AJOUTER UN TAG À SUIVRE"; display: block; padding: 11px 16px;
+  border-bottom: 1px solid var(--ttc-tags-gold-soft);
+  background: linear-gradient(180deg,color-mix(in srgb,var(--ttc-tags-gold) 24%,var(--ttc-tags-surface)),color-mix(in srgb,var(--ttc-tags-gold) 8%,var(--ttc-tags-surface)));
+  color: var(--ttc-tags-gold); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-align: center;
+}
 #cp-main form[name="addtag_form"] > p {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  padding: 15px;
-  background: var(--fond);
-  border: var(--border);
-  border-radius: 5px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0; padding: 17px;
+  background: transparent; border: 0; border-radius: 0;
 }
-
 #cp-main form[name="addtag_form"] #addtag {
-  flex: 1 1 220px;
-  min-width: 0;
+  flex: 1 1 240px; min-width: 0; min-height: 42px; box-sizing: border-box; padding: 10px 13px;
+  border: 1px solid var(--ttc-tags-gold-soft); border-radius: 3px; outline: 0;
+  background: var(--boxcol); color: var(--text); cursor: text;
+  transition: border-color .2s ease,box-shadow .2s ease;
 }
-
+#cp-main form[name="addtag_form"] #addtag:focus {
+  border-color: var(--ttc-tags-gold); box-shadow: 0 0 0 3px var(--ttc-tags-gold-soft);
+}
+#cp-main form[name="addtag_form"] input[type="submit"],
+#cp-main form[name="addtag_form"] button {
+  min-height: 42px; padding: 10px 22px; border: 1px solid var(--ttc-tags-gold); border-radius: 3px;
+  background: linear-gradient(180deg,color-mix(in srgb,var(--ttc-tags-gold) 90%,white),var(--ttc-tags-gold));
+  color: var(--textAccent2); font-weight: 700; letter-spacing: .06em; transition: filter .2s ease,transform .2s ease;
+}
+#cp-main form[name="addtag_form"] input[type="submit"]:hover,
+#cp-main form[name="addtag_form"] button:hover { filter: brightness(1.12); transform: translateY(-1px); }
 #cp-main form[name="tag_list"] > .panel {
-  margin: 15px 0 0;
-  padding: 15px;
-  background: var(--fond);
-  border: var(--border);
-  border-radius: 5px;
+  margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--ttc-tags-gold);
+  border-radius: 5px; background: var(--ttc-tags-surface); box-shadow: 0 7px 20px rgba(0,0,0,.16);
 }
-
-#cp-main form[name="tag_list"] .inner {
-  padding: 0;
+#cp-main form[name="tag_list"] > .panel::before {
+  content: "MES TAGS SUIVIS"; display: block; padding: 12px 16px;
+  border-bottom: 1px solid var(--ttc-tags-gold-soft);
+  background: linear-gradient(180deg,color-mix(in srgb,var(--ttc-tags-gold) 24%,var(--ttc-tags-surface)),color-mix(in srgb,var(--ttc-tags-gold) 8%,var(--ttc-tags-surface)));
+  color: var(--ttc-tags-gold); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-align: center;
 }
-
+#cp-main form[name="tag_list"] > .panel > .inner { padding: 16px; background: transparent; }
 #cp-main #checkboxes {
-  width: 100%;
-  margin: 0;
-  border-collapse: separate;
-  border-spacing: 0 6px;
-  table-layout: fixed;
+  width: 100%; margin: 0; border-collapse: separate; border-spacing: 0 6px; table-layout: auto;
 }
-
 #cp-main #checkboxes thead th {
-  padding: 10px 12px;
-  background: var(--accent1);
-  color: var(--textAccent2);
-  text-align: left;
-  font-weight: 700;
+  padding: 11px 14px; border: 0; background: color-mix(in srgb,var(--ttc-tags-gold) 22%,var(--ttc-tags-surface));
+  color: var(--text); text-align: left; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
 }
-
-#cp-main #checkboxes thead th:first-child {
-  border-radius: 5px 0 0 5px;
-}
-
-#cp-main #checkboxes thead th:last-child {
-  width: 55px;
-  border-radius: 0 5px 5px 0;
-  text-align: center;
-}
-
+#cp-main #checkboxes thead th:first-child { border-radius: 3px 0 0 3px; }
+#cp-main #checkboxes thead th:last-child { width: 58px; border-radius: 0 3px 3px 0; text-align: center; }
 #cp-main #checkboxes tbody td {
-  padding: 10px 12px;
-  background: var(--boxcol);
-  border: 0;
-  overflow-wrap: anywhere;
+  padding: 12px 14px; border: 0; border-top: 1px solid var(--ttc-tags-gold-soft);
+  border-bottom: 1px solid var(--ttc-tags-gold-soft); background: var(--ttc-tags-row);
+  color: var(--text); overflow-wrap: anywhere; transition: background-color .18s ease,border-color .18s ease;
 }
-
-#cp-main #checkboxes tbody td:first-child {
-  border-radius: 5px 0 0 5px;
+#cp-main #checkboxes tbody tr:hover td {
+  background: color-mix(in srgb,var(--ttc-tags-gold) 12%,var(--ttc-tags-row)); border-color: var(--ttc-tags-gold);
 }
-
+#cp-main #checkboxes tbody td:first-child { border-left: 1px solid var(--ttc-tags-gold-soft); border-radius: 3px 0 0 3px; }
 #cp-main #checkboxes tbody td:last-child {
-  width: 55px;
-  border-radius: 0 5px 5px 0;
-  text-align: center;
+  width: 58px; border-right: 1px solid var(--ttc-tags-gold-soft); border-radius: 0 3px 3px 0; text-align: center;
 }
-
-#cp-main #checkboxes input {
-  accent-color: var(--accent2);
-}
-
+#cp-main #checkboxes input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--ttc-tags-gold); vertical-align: middle; cursor: pointer; }
 #cp-main form[name="tag_list"] .right-box {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 15px 0 0;
-  text-align: right;
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 9px;
+  margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--ttc-tags-gold-soft); text-align: right;
 }
-
-#cp-main form[name="tag_list"] .right-box br {
-  display: none;
+#cp-main form[name="tag_list"] .right-box br { display: none; }
+#cp-main form[name="tag_list"] .right-box input,
+#cp-main form[name="tag_list"] .right-box button {
+  min-height: 36px; padding: 8px 14px; border: 1px solid var(--ttc-tags-gold-soft); border-radius: 3px;
+  background: var(--boxcol); color: var(--text); transition: border-color .2s ease,background-color .2s ease;
 }
-
+#cp-main form[name="tag_list"] .right-box input:hover,
+#cp-main form[name="tag_list"] .right-box button:hover {
+  border-color: var(--ttc-tags-gold); background: color-mix(in srgb,var(--ttc-tags-gold) 16%,var(--boxcol));
+}
+#cp-main form[name="addtag_form"] input,
+#cp-main form[name="tag_list"] input,
+#cp-main form[name="tag_list"] button { font: inherit; }
 @media (max-width: 600px) {
-  #cp-main form[name="addtag_form"] > p {
-    align-items: stretch;
-  }
-
-  #cp-main form[name="addtag_form"] #addtag {
-    flex-basis: 100%;
-  }
-
-  #cp-main form[name="tag_list"] .right-box {
-    justify-content: center;
-  }
+  #cp-main:has(form[name="addtag_form"],form[name="tag_list"]) > h1 { padding: 12px 10px; font-size: 17px; }
+  #cp-main form[name="addtag_form"] > p { align-items: stretch; padding: 13px; }
+  #cp-main form[name="addtag_form"] #addtag { flex-basis: 100%; }
+  #cp-main form[name="addtag_form"] input[type="submit"],
+  #cp-main form[name="addtag_form"] button { width: 100%; }
+  #cp-main form[name="tag_list"] > .panel > .inner { padding: 10px; overflow-x: auto; }
+  #cp-main #checkboxes { min-width: 300px; }
+  #cp-main #checkboxes thead th,#cp-main #checkboxes tbody td { padding: 10px 9px; }
+  #cp-main form[name="tag_list"] .right-box { justify-content: stretch; }
+  #cp-main form[name="tag_list"] .right-box input,
+  #cp-main form[name="tag_list"] .right-box button { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cp-main form[name="addtag_form"] *,#cp-main form[name="tag_list"] * { transition: none !important; }
 }
