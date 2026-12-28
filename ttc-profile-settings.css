@@ -1447,7 +1447,7 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_editavatar fiel
 
 /* TTC — Onglet Notifications : panneau, tableau et bandeaux.
    Style compact et hiérarchie visuelle cohérente avec les autres onglets UCP. */
-body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
   background: #98C189 !important;
   background-color: #98C189 !important;
   border: 1px solid #66875C !important;
@@ -1455,7 +1455,7 @@ body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
   padding: 22px 24px !important;
   box-shadow: var(--shadowBox) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
   background: #315B78 !important;
   background-color: #315B78 !important;
   border-color: #6386A0 !important;
@@ -1463,7 +1463,7 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) #main-content > .panel
 /* Titres Notifications : le bandeau et les glyphes sont deux couches distinctes.
    Le texte est enveloppé par le script dans un span intrinsèque ; le parent ne
    porte plus de dégradé textuel susceptible d'entrer en conflit avec ::before. */
-body:has(table#checkboxes) :is(h1.page-title, h2).ttc-notifications-title {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) :is(h1.page-title, h2).ttc-notifications-title {
   color: var(--textColor) !important;
   -webkit-text-fill-color: currentColor !important;
   background: none !important;
@@ -1473,7 +1473,7 @@ body:has(table#checkboxes) :is(h1.page-title, h2).ttc-notifications-title {
   -webkit-background-clip: border-box !important;
   text-shadow: none !important;
 }
-body:has(table#checkboxes) h1.page-title.ttc-notifications-title {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title {
   position: relative !important;
   isolation: isolate !important;
   display: block !important;
@@ -1486,7 +1486,7 @@ body:has(table#checkboxes) h1.page-title.ttc-notifications-title {
   filter: none !important;
   mix-blend-mode: normal !important;
 }
-body:has(table#checkboxes) h1.page-title.ttc-notifications-title::before {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title::before {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
@@ -1505,7 +1505,7 @@ body:has(table#checkboxes) h1.page-title.ttc-notifications-title::before {
   border-radius: 6px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(45,65,43,.22) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title.ttc-notifications-title::before {
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title::before {
   background-color: #2D4052 !important;
   background-image: linear-gradient(115deg,
     rgba(255,255,255,.24) 0%,
@@ -1517,7 +1517,7 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) h1.page-title.ttc-noti
   border-color: #6386A0 !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.34) !important;
 }
-body:has(table#checkboxes) .ttc-metallic-title-text {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) .ttc-metallic-title-text {
   display: inline-block !important;
   width: max-content !important;
   max-width: 100% !important;
@@ -1531,13 +1531,13 @@ body:has(table#checkboxes) .ttc-metallic-title-text {
     0 -1px 0 rgba(255, 250, 220, .30),
     0 0 8px rgba(238, 198, 108, .24) !important;
 }
-html:not([data-color-scheme="dark"]) body:has(table#checkboxes) .ttc-metallic-title-text {
+html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) .ttc-metallic-title-text {
   text-shadow:
     0 1px 0 rgba(68, 42, 24, .38),
     0 -1px 0 rgba(255, 244, 225, .42),
     0 0 8px rgba(201, 154, 104, .24) !important;
 }
-body:has(table#checkboxes) table#checkboxes {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes {
   width: 100% !important;
   max-width: 1100px !important;
   margin: 0 auto 14px !important;
@@ -1549,8 +1549,8 @@ body:has(table#checkboxes) table#checkboxes {
   overflow: hidden;
   color: var(--textColor) !important;
 }
-body:has(table#checkboxes) table#checkboxes th,
-body:has(table#checkboxes) table#checkboxes td {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes th,
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes td {
   padding: 8px 12px !important;
   font-size: 13px !important;
   line-height: 1.35 !important;
@@ -1558,7 +1558,7 @@ body:has(table#checkboxes) table#checkboxes td {
   border-bottom: 1px solid color-mix(in srgb, var(--muted) 65%, transparent) !important;
 }
 /* Un seul bandeau métallique continu sur toute la ligne des trois en-têtes. */
-body:has(table#checkboxes) table#checkboxes tr:first-child {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:first-child {
   background-color: #DCE8D8 !important;
   background-image: linear-gradient(115deg,
     rgba(255,255,255,.30) 0%,
@@ -1571,7 +1571,7 @@ body:has(table#checkboxes) table#checkboxes tr:first-child {
   background-size: 100% 100% !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(45,65,43,.22) !important;
 }
-body:has(table#checkboxes) table#checkboxes th {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes th {
   font-size: 13px !important;
   font-weight: 700 !important;
   text-align: center !important;
@@ -1579,18 +1579,18 @@ body:has(table#checkboxes) table#checkboxes th {
   background: transparent !important;
   box-shadow: none !important;
 }
-body:has(table#checkboxes) table#checkboxes td {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes td {
   color: #312B36 !important;
   background: var(--bg2) !important;
 }
-body:has(table#checkboxes) table#checkboxes tr > td:first-child {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr > td:first-child {
   text-align: left !important;
 }
-body:has(table#checkboxes) table#checkboxes tr > td:not(:first-child) {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr > td:not(:first-child) {
   width: 11% !important;
   text-align: center !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr:first-child {
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:first-child {
   background-color: #2D4052 !important;
   background-image: linear-gradient(115deg,
     rgba(255,255,255,.24) 0%,
@@ -1601,20 +1601,20 @@ html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes tr:fi
     rgba(255,255,255,.13) 100%) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.32), inset 0 -1px 0 rgba(0,0,0,.34) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes th {
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes th {
   color: #FFFFFF !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) table#checkboxes td {
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes td {
   color: #F1F3F5 !important;
   border-bottom-color: rgba(224,122,122,.58) !important;
 }
-body:has(table#checkboxes) table#checkboxes input[type="checkbox"] {
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes input[type="checkbox"] {
   accent-color: var(--accent2);
 }
 
 /* Actions globales Notifications : classes posées sur les deux liens natifs
    après identification de leur libellé visible par ttc-info-confirmation.js. */
-body:has(table#checkboxes) a.ttc-notification-bulk-action,
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) a.ttc-notification-bulk-action,
 body:has(form[action="/search?search_id=watchsearch"]) #cp-main a.ttc-notification-bulk-action,
 body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notification-bulk-action {
   display: inline-flex !important;
@@ -1639,8 +1639,8 @@ body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notifi
   box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 5px rgba(31,43,26,.2) !important;
   transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease !important;
 }
-body:has(table#checkboxes) a.ttc-notification-bulk-action:hover,
-body:has(table#checkboxes) a.ttc-notification-bulk-action:focus-visible,
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) a.ttc-notification-bulk-action:hover,
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) a.ttc-notification-bulk-action:focus-visible,
 body:has(form[action="/search?search_id=watchsearch"]) #cp-main a.ttc-notification-bulk-action:hover,
 body:has(form[action="/search?search_id=watchsearch"]) #cp-main a.ttc-notification-bulk-action:focus-visible,
 body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notification-bulk-action:hover,
@@ -1652,13 +1652,13 @@ body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notifi
   box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 3px 8px rgba(31,43,26,.26) !important;
   transform: translateY(-1px);
 }
-body:has(table#checkboxes) a.ttc-notification-bulk-action:active,
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) a.ttc-notification-bulk-action:active,
 body:has(form[action="/search?search_id=watchsearch"]) #cp-main a.ttc-notification-bulk-action:active,
 body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notification-bulk-action:active {
   transform: translateY(0);
   box-shadow: inset 0 2px 4px rgba(31,43,26,.2) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) a.ttc-notification-bulk-action,
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) a.ttc-notification-bulk-action,
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=watchsearch"]) #cp-main a.ttc-notification-bulk-action,
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notification-bulk-action {
   border-color: #A58A50 !important;
@@ -1668,8 +1668,8 @@ html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favourite
   text-shadow: 0 1px 1px rgba(0,0,0,.62) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 2px 6px rgba(0,0,0,.38) !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes) a.ttc-notification-bulk-action:hover,
-html[data-color-scheme="dark"] body:has(table#checkboxes) a.ttc-notification-bulk-action:focus-visible,
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) a.ttc-notification-bulk-action:hover,
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) a.ttc-notification-bulk-action:focus-visible,
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=watchsearch"]) #cp-main a.ttc-notification-bulk-action:hover,
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=watchsearch"]) #cp-main a.ttc-notification-bulk-action:focus-visible,
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notification-bulk-action:hover,
@@ -1681,13 +1681,13 @@ html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favourite
   box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 3px 9px rgba(0,0,0,.44) !important;
 }
 @media (max-width: 700px) {
-  body:has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) {
+  body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
     padding: 16px !important;
   }
-  body:has(table#checkboxes) table#checkboxes {
+  body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes {
     min-width: 560px !important;
   }
-  body:has(table#checkboxes) #cp-main:has(table#checkboxes) {
+  body:has(table#checkboxes):not(:has(form[name="tag_list"])) #cp-main:has(table#checkboxes) {
     overflow-x: auto !important;
   }
 }
