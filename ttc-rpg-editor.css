@@ -270,3 +270,56 @@ html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.t
     font-size: 12px !important;
   }
 }
+
+
+/* TTC — Fond appliqué à toute l'enveloppe du panneau RPG, y compris son contour et sa zone de titre. */
+/* Thème sombre : le panneau externe, son cadre, son en-tête et son contenu
+   utilisent tous le bleu-gris de la palette ; aucun liseré noir ne subsiste. */
+html[data-color-scheme="dark"] #cp-main .panel.panel-right:has(form.ttc-rpg-editor-form),
+html[data-color-scheme="dark"] #cp-main .panel.panel-right:has(> .inner > form.ttc-rpg-editor-form),
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form,
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form > .panel.panel-right,
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner {
+  background-color: var(--mutedDark) !important;
+  border-color: var(--mutedDark) !important;
+  color: var(--textColor) !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > h2,
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner > h2 {
+  background: var(--mutedDark) !important;
+  border-color: var(--mutedDark) !important;
+  color: var(--textColor) !important;
+}
+/* Thème clair : même traitement, en conservant exclusivement ses variables. */
+html:not([data-color-scheme="dark"]) #cp-main .panel.panel-right:has(form.ttc-rpg-editor-form),
+html:not([data-color-scheme="dark"]) #cp-main .panel.panel-right:has(> .inner > form.ttc-rpg-editor-form),
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner {
+  background-color: var(--bg1) !important;
+  border-color: var(--muted) !important;
+  color: var(--textColor) !important;
+}
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > h2,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner > h2 {
+  background: var(--bg1) !important;
+  border-color: var(--muted) !important;
+  color: var(--textColor) !important;
+}
+/* Le cadre et la bande du titre Inventaire suivent eux aussi la palette active. */
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory {
+  border: 1px solid var(--mutedDark) !important;
+  background: var(--bg2) !important;
+}
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-title {
+  background: var(--accent2) !important;
+  border-color: var(--mutedDark) !important;
+}
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory {
+  border: 1px solid var(--muted) !important;
+  background: var(--bg2) !important;
+}
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-title {
+  background: var(--accent2) !important;
+  border-color: var(--muted) !important;
+}
