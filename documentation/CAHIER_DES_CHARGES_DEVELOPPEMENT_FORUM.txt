@@ -1659,3 +1659,10 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Fichiers : ttc-rpg-editor.css (commit 8a92f76f7074d0df1ce410f487f1ea2b4c783d34) ; overall_header (commit 4acb1c1d55eac5b094ded440c5ae4025f2e72789).
 - Portée : éditeur /rpg_sheet_edit uniquement ; aucune modification de ttc-title-metallic.css, du CSS principal, des autres onglets ou du JavaScript RPG.
 - Vérification technique : référence CDN CSS actualisée et règles de fond ciblant les wrappers extérieurs retirées. Le rendu visuel réel doit encore être contrôlé sur le forum dans les deux thèmes ; en particulier, l'espacement exact des boutons dépend aussi du balisage natif Forumactif.
+
+178. ÉDITEUR RPG — SUPPRESSION DE L'ENVELOPPE NOIRE AUTOUR DU BLOC BLEU
+- Demande : retirer le bloc noir extérieur qui encadre le bloc bleu de l'éditeur, sans supprimer ni recolorer le bloc bleu lui-même.
+- Correction CSS : sur le seul panneau Forumactif qui contient #cp-main > form.ttc-rpg-editor-form et son .inner direct, fond rendu transparent, image de fond supprimée, bordure rendue transparente et ombre supprimée. Le fond du formulaire RPG n'est pas modifié.
+- Fichiers : ttc-rpg-editor.css (commit c90cfce7422d18e414b50bbfe9cc3cfc7c583e74) ; overall_header (commit 33a5ff59a1bf001d13c7ea75a0d0183433f1af0e).
+- Aucun autre onglet ni CSS partagé n'est modifié.
+- Vérification : référence CDN actualisée. Le rendu doit être confirmé après rechargement forcé du forum.
