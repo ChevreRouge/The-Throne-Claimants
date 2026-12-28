@@ -1743,3 +1743,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - Fonctionnalités préservées : ajout réel d'un tag, liste réelle des tags suivis, sélection des lignes et commandes groupées restent assurés par les formulaires et contrôles natifs Forumactif. Aucun tag, compteur, bouton ou résultat fictif n'est injecté.
 - Fichiers : CSS externes/CSS tags suivis.css (commit c470b3858b7af0f85b3e1626c26030d692c5334d) ; overall_header (commit a53b1610813ccc136b6ef7207d812ea1a3bcff1b) pour actualiser la référence CDN ; présent cahier des charges.
 - Contrôles : sélecteurs limités à addtag_form, tag_list, #checkboxes et .right-box ; aucune image ni URL d'image dans la feuille ; référence CDN actualisée et épinglée sur le commit CSS. Le rendu et les actions doivent être testés sur le forum réel, en thème clair/sombre et sur mobile.
+
+
+186. ONGLET « TAGS » DU PROFIL — MISE EN PAGE VERTICALE ET ISOLATION DES STYLES
+- Objectif : faire correspondre l'onglet Tags du profil au schéma de référence : formulaire d'ajout en premier, liste des tags suivis ensuite, puis commandes groupées sous la liste.
+- Les formulaires natifs Forumactif `addtag_form` et `tag_list`, le tableau `#checkboxes`, les cases à cocher, les compteurs, les liens de suppression et les actions groupées restent la source des données et des interactions. Aucun contenu, tag, compteur ou contrôle fictif ne doit être ajouté.
+- La feuille dédiée `CSS externes/CSS tags suivis.css` impose une présentation verticale pleine largeur, harmonise les bandeaux, le champ d'ajout, les lignes et les boutons, et utilise les variables de palette communes pour fonctionner en thème clair et sombre. La disposition mobile empile le champ et le bouton.
+- Le sélecteur global de l'onglet Notifications fondé sur `table#checkboxes` doit exclure explicitement le formulaire `form[name="tag_list"]`, car les deux pages partagent cet identifiant. Cette isolation ne doit pas modifier l'apparence ni le fonctionnement de Notifications.
+- Le chargement CDN de la feuille dédiée doit rester épinglé sur le commit exact qui contient la version livrée.
+- Portée : onglet Tags uniquement, plus exclusion de cette page des règles Notifications partagées. Aucun changement de structure HTML, de données, de JavaScript fonctionnel ou de commandes natives.
+- Vérifications attendues : absence de flottants/colonnes latérales entre les deux formulaires, ordre ajout puis liste, commandes groupées conservées, sélecteurs Notifications exclusifs à leur page, référence CDN exacte. Le rendu réel doit être vérifié dans les deux thèmes et sur mobile après intégration.
