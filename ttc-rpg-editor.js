@@ -214,9 +214,6 @@
 
         Array.from(pairData.value.childNodes).forEach(function (node) {
           if (node.nodeType === Node.ELEMENT_NODE && node.tagName === "BR") return;
-          if (node === inputs[1] && !hasSlash) {
-            wrapper.appendChild(document.createTextNode(" / "));
-          }
           wrapper.appendChild(node);
         });
         if (!/\bXP\b/i.test(originalText)) {
