@@ -1602,3 +1602,12 @@ Ce cahier des charges est un garde-fou de processus ; il réduit les risques mai
 - Portée : aucun changement de la structure interne, des dimensions, des tableaux, de l'inventaire, des jauges XP, du JavaScript ou des autres pages du panneau d'administration.
 - Fichiers : ttc-rpg-editor.css (commit `64b3325e7f713abc2baf14221a0196341f05a88b`), overall_header (référence CDN mise à jour), présent cahier des charges.
 - Contrôles : relire CSS et template depuis main ; vérifier le pin CDN ; vérifier que les sélecteurs :has() ciblent uniquement les wrappers contenant le formulaire RPG ; vérifier les règles des deux thèmes et l'équilibre des accolades. Le rendu réel doit encore être confirmé sur Forumactif.
+
+171. ÉDITEUR RPG — BANDEAU MÉTALLIQUE DU TITRE « FEUILLE DE PERSONNAGE »
+- Demande : le bandeau qui contient le titre « Feuille de personnage » doit avoir un véritable effet métallique, cohérent avec les bandeaux des tableaux et de l'inventaire.
+- Correction : styliser le titre de page h1.page-title/.page-title uniquement dans le conteneur qui contient le formulaire RPG. Le bandeau reçoit un dégradé métallique vertical avec reflet clair supérieur, ton moyen de la couleur d'accent, ombre inférieure, bordure et reliefs internes. Le texte reste lisible et utilise var(--textAccent2).
+- Thème sombre : effet métallique basé sur var(--accent2) de la palette sombre, avec texte de contraste.
+- Thème clair : même structure et même effet métallique, basé sur var(--accent2) de la palette claire, avec texte de contraste. Le bandeau n'impose aucune couleur sombre fixe.
+- Portée : titre de cette seule page RPG ; aucun changement aux titres des autres pages, au texte du titre, à la structure du formulaire ou aux données RPG.
+- Fichiers : ttc-rpg-editor.css (commit `758b4ceb8c0f8656962a9b875729c483cbf3f28b`), overall_header (référence CDN mise à jour), présent cahier des charges.
+- Contrôles : vérifier les sélecteurs limités à la page RPG, le dégradé métallique et les couleurs de texte dans les deux thèmes, l'équilibre CSS et la référence CDN.
