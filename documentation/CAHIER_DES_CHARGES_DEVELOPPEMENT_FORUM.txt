@@ -1908,9 +1908,17 @@ Complément — publication effective du correctif : le template `overall_footer
 
 
 203. ONGLET « FAVORIS » — LISTE DÉFILANTE ET COMMANDES TOUJOURS VISIBLES
-- Reprendre le comportement de « Mes tags suivis » : afficher quatre favoris simultanément, puis proposer une scrollbar verticale interne pour consulter les suivants.
-- La zone défilante est limitée au tbody du tableau natif de /search?search_id=favouritesearch. Les rangées conservent leur structure tabulaire et leur largeur.
-- Le panneau extérieur, #cp-main et le formulaire natif ne défilent plus. Les commandes groupées natives situées après le tableau restent visibles sous la liste, hors de la zone de défilement.
+- Afficher trois favoris simultanément, puis proposer une scrollbar verticale interne au tbody du tableau natif de /search?search_id=favouritesearch pour consulter les suivants.
+- Conserver strictement la hauteur et les dimensions initiales du panneau extérieur : hauteur desktop min(660px, calc(100dvh - 190px)), hauteur tablette min(620px, calc(100dvh - 170px)) et hauteur mobile min(560px, calc(100dvh - 145px)). Ne pas remplacer ces dimensions par height:auto et ne pas réduire le panneau.
+- Le panneau extérieur ne défile pas ; seule la zone tbody possède une scrollbar verticale. Les commandes natives situées après le tableau restent visibles sous la liste, hors de la zone défilante.
 - Les commandes, cases à cocher, formulaire, liens, valeurs et actions de suppression/sélection restent strictement natifs. Aucun template, JavaScript, libellé, palette ou comportement n'est modifié.
-- Le cadre conserve ses surfaces, bordures et couleurs des deux thèmes ; la scrollbar reprend les accents du thème actif. Les règles mobiles annulent également l'ancienne hauteur/scroll du panneau extérieur.
-- Vérifier que le seul conteneur scrollable est le tbody, que les commandes situées après le tableau restent hors de celui-ci, que les rangées gardent leurs colonnes, que le CSS est équilibré et que overall_header référence le commit CSS exact. Le rendu Forumactif reste à valider.
+- Les rangées conservent leur structure tabulaire et leur largeur. Si Forumactif place la ligne d'en-tête dans tbody, la hauteur défilante tient compte de cette ligne en plus des trois favoris.
+- Le cadre conserve ses surfaces, bordures et couleurs des deux thèmes ; la scrollbar reprend les accents du thème actif. Le responsive conserve les hauteurs de panneau déjà définies.
+- Contrôler que les dimensions d'origine du panneau sont inchangées, que seul tbody défile, que trois favoris sont visibles, que les commandes restent hors de cette zone, que le CSS est équilibré et que overall_header référence le commit CSS exact. Le rendu Forumactif reste à valider.
+
+
+204. CORRECTION — HAUTEUR DU PANNEAU FAVORIS PRÉSERVÉE ET TROIS LIGNES VISIBLES
+- Le correctif précédent avait remplacé la hauteur initiale du panneau par height:auto, ce qui réduisait la zone générale. Cette régression est annulée.
+- Les dimensions desktop/tablette/mobile définies avant la limitation de la liste sont restaurées et conservées ; le panneau extérieur est simplement empêché de défiler afin que les commandes restent visibles.
+- La seule hauteur plafonnée est celle du tbody : 132px pour trois lignes de favoris, ou 166px si le premier rang d'en-tête est lui-même inclus dans tbody. La structure de tableau et les colonnes sont préservées.
+- Aucun contrôle natif, formulaire, libellé, action, couleur ou template n'est modifié. Vérifier les sélecteurs, la distinction tbody avec/sans en-tête, les règles responsive préexistantes, l'équilibre CSS et le pin CDN dans overall_header.
