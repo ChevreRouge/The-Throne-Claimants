@@ -4,7 +4,7 @@
   var FORM_SELECTOR = 'form[action*="search_id=favouritesearch"]';
 
   function normalize(value) {
-    return (value || "").replace(/\\s+/g, " ").trim().toLocaleLowerCase("fr");
+    return (value || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("fr");
   }
 
   function findBulkLinks(root) {
@@ -21,16 +21,17 @@
     ));
     return controls.find(function (control) {
       var label = normalize(control.value || control.textContent || control.getAttribute("aria-label"));
-      return label.indexOf("supprimer") !== -1;
+      var fieldsetText = normalize(control.closest("fieldset") && control.closest("fieldset").textContent);
+      return label.indexOf("supprimer") !== -1 ||
+        fieldsetText.indexOf("supprimer") !== -1 ||
+        /delete|remove/i.test((control.name || "") + " " + (control.id || ""));
     }) || null;
   }
 
   function moveNativeActions(form, actionBar) {
     var cpMain = form.closest("#cp-main") || form.parentElement;
-    var links = findBulkLinks(cpMain);
-    links.forEach(function (link) {
-      if (actionBar.contains(link)) return;
-      actionBar.appendChild(link);
+    findBulkLinks(cpMain).forEach(function (link) {
+      if (!actionBar.contains(link)) actionBar.appendChild(link);
     });
 
     var deleteControl = findDeleteControl(form);
@@ -42,7 +43,6 @@
         actionBar.appendChild(deleteControl);
       }
     }
-
     actionBar.classList.toggle("ttc-favorites-actions--empty", !actionBar.children.length);
   }
 
@@ -52,7 +52,7 @@
     visibleRows.forEach(function (row) {
       height += row.getBoundingClientRect().height;
     });
-    // Le tableau utilise 6px de border-spacing vertical, plus les bords externes.
+    // 6px de border-spacing vertical, plus les espacements externes du tableau.
     height += 6 * (visibleRows.length + 1) + 2;
 
     if (dataRows.length > 3) {
@@ -110,8 +110,6 @@
       form.appendChild(actionBar);
     }
 
-    moveNativeActions(form, actionBar);
-
     function refresh() {
       sizeRowsViewport(scroll, headerRow, dataRows);
       moveNativeActions(form, actionBar);
@@ -119,9 +117,7 @@
 
     refresh();
     window.requestAnimationFrame(refresh);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(refresh);
-    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
     window.addEventListener("resize", refresh);
     form.dataset.ttcFavoritesScroll = "ready";
     form.classList.add("ttc-favorites-scroll-ready");
@@ -141,7 +137,7 @@
   }
   window.addEventListener("load", scheduleInit, { once: true });
 
-  // Observer les contrôles natifs tardifs sans ré-envelopper le tableau.
+  // Reprend les contrôles si Forumactif les injecte après le formulaire.
   var observer = new MutationObserver(function () {
     var form = document.querySelector(FORM_SELECTOR);
     if (!form) return;
