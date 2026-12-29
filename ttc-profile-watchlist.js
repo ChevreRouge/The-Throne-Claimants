@@ -98,29 +98,6 @@
   }
 
 
-  function ensureSelectionActions(root, form) {
-    var submit = form.querySelector('input[type="submit"][name="valid"]');
-    if (!submit || form.querySelector(".ttc-watchlist-bulk-actions")) return;
-    var actions = document.createElement("div");
-    actions.className = "ttc-watchlist-bulk-actions";
-    [
-      { label: "Tout sélectionner", checked: true },
-      { label: "Tout désélectionner", checked: false }
-    ].forEach(function (item) {
-      var link = document.createElement("a");
-      link.href = "#";
-      link.className = "ttc-watchlist-bulk-action";
-      link.textContent = item.label;
-      link.addEventListener("click", function (event) {
-        event.preventDefault();
-        form.querySelectorAll('input[type="checkbox"][name^="mark"]').forEach(function (box) {
-          box.checked = item.checked;
-        });
-      });
-      actions.appendChild(link);
-    });
-    submit.parentNode.insertBefore(actions, submit);
-  }
 
   function initWatchlist() {
     var form = document.querySelector(FORM_SELECTOR);
@@ -187,12 +164,10 @@
     }
 
     moveJumpboxOutsidePanel(root, form);
-    ensureSelectionActions(root, form);
     markNativeActions(root);
 
     function refresh() {
       measureRows(scroll, table, headerTable, dataRows);
-      ensureSelectionActions(root, form);
       markNativeActions(root);
     }
 
