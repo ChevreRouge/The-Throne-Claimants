@@ -19,7 +19,7 @@
   order: -1;
 }
 
-/* Le contour de la bannière suit celui du portrait avec une marge régulière de 3px. */
+/* Le contour de la bannière suit celui du portrait avec une marge régulière de 4,5px. */
 #switcheroo .switcheroo__squircle.active::before {
   content: "";
   position: absolute;
