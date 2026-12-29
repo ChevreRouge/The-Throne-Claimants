@@ -2285,3 +2285,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Modification minimale : suppression de ce seul span ; le lien du pseudo, la ligne du modérateur, les bandeaux de section, les membres, les six colonnes et la version mobile restent inchangés.
 - Fichier Forumactif à remplacer : groupcp_info_body. Aucun changement CSS ni mise à jour de pin CDN nécessaire.
 - Contrôles : vérifier la disparition du span ciblé, la conservation du bandeau « Modérateur » et l'absence de changement dans les autres templates. Le rendu réel reste à confirmer après intégration.
+
+
+246. LOCALISATION DES MEMBRES — LIMITE DE TROIS LIGNES
+- La valeur de la colonne « Localisation » doit être légèrement plus petite que le texte courant du tableau : 12 px au lieu de 13 px.
+- La valeur est limitée à trois lignes maximum ; si elle dépasse, le texte est tronqué avec une ellipse à la fin de la troisième ligne.
+- Appliquer le même traitement à la valeur de localisation dans l'affichage mobile compact.
+- Implémentation : classe .ttc-group-location-value dans « CSS externes/CSS pages de groupes.css » ; les templates groupcp_info_body et groupcp_user_body chargent cette feuille via le CDN épinglé au commit d3c71b8af5c631d1ebae291d216a77cc1731c47e.
+- Préserver les autres colonnes, leur typographie et les six colonnes du tableau.
