@@ -12,20 +12,17 @@
     var table = form.querySelector("table");
     if (!table) return;
 
+    // Le DOM confirmé sur le forum contient six lignes : la première est
+    // l'en-tête, les suivantes sont les favoris. Ne pas déduire l'en-tête
+    // depuis textContent : Forumactif concatène parfois les cellules sans espace.
     var rows = Array.prototype.slice.call(table.querySelectorAll("tr"));
-    var headerRow = rows.find(function (row) {
-      var text = normalizeText(row.textContent);
-      return row.querySelector("th") ||
-        (text.indexOf("sujet") !== -1 && text.indexOf("rechercher dans") !== -1);
-    });
-    if (!headerRow) return;
+    if (rows.length < 1) return;
 
-    var dataRows = rows.filter(function (row) {
-      return row !== headerRow && row.querySelector("td");
+    var headerRow = rows[0];
+    var dataRows = rows.slice(1).filter(function (row) {
+      return row.querySelector("td, th");
     });
 
-    // Conserver le tableau natif et sa ligne d'en-tête : aucune copie,
-    // aucun déplacement de cellules et aucune reconstruction des colonnes.
     headerRow.classList.add("ttc-favorites-header-row");
 
     var tableWidth = Math.ceil(table.getBoundingClientRect().width);
@@ -40,19 +37,28 @@
     scroll.style.overflowX = "hidden";
     scroll.style.overflowY = dataRows.length > 3 ? "auto" : "hidden";
 
-    // Seul le tableau est enveloppé : les commandes natives qui le suivent
-    // restent dans le formulaire, à l'intérieur du panneau de fond.
+    // Le conteneur entoure exclusivement le tableau. Le fieldset natif
+    // (dont le bouton Supprimer) reste après lui, dans le même formulaire
+    // et dans le panneau bleu. Aucun contrôle n'est déplacé ou modifié.
     form.insertBefore(scroll, table);
     scroll.appendChild(table);
 
-    var visibleRows = dataRows.slice(0, 3);
-    var headerHeight = headerRow.getBoundingClientRect().height;
-    var visibleHeight = visibleRows.reduce(function (total, row) {
-      return total + row.getBoundingClientRect().height;
-    }, 0);
-    var rowGap = 6;
-    var visibleSpacing = Math.max(0, visibleRows.length) * rowGap;
-    scroll.style.maxHeight = Math.ceil(headerHeight + visibleHeight + visibleSpacing + 2) + "px";
+    function applyThreeRowLimit() {
+      var headerHeight = headerRow.getBoundingClientRect().height;
+      var visibleRows = dataRows.slice(0, 3);
+      var visibleHeight = visibleRows.reduce(function (total, row) {
+        return total + row.getBoundingClientRect().height;
+      }, 0);
+      var spacing = 6 * (visibleRows.length + 1);
+      var targetHeight = Math.ceil(headerHeight + visibleHeight + spacing + 2);
+
+      scroll.style.height = dataRows.length > 3 ? targetHeight + "px" : "auto";
+      scroll.style.maxHeight = dataRows.length > 3 ? targetHeight + "px" : "none";
+      scroll.style.overflowY = dataRows.length > 3 ? "auto" : "hidden";
+    }
+
+    applyThreeRowLimit();
+    window.requestAnimationFrame(applyThreeRowLimit);
 
     form.dataset.ttcFavoritesScroll = "ready";
     form.classList.add("ttc-favorites-scroll-ready");
