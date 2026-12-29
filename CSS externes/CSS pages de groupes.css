@@ -546,3 +546,60 @@
   display:block;
   text-align:left
 }
+
+
+/* Quatre bannières des autres factions : couleurs lues directement sur les pages
+   Forumactif des groupes, puis contrastées avec les surfaces du thème actif. */
+.ttc-group-other-banners{
+  position:absolute;
+  z-index:4;
+  top:17px;
+  left:285px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:10px;
+  min-height:54px;
+  pointer-events:none
+}
+.ttc-group-other-banner{
+  position:relative;
+  display:block;
+  flex:0 0 25px;
+  width:25px;
+  height:48px;
+  overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);
+  background:linear-gradient(115deg,
+    color-mix(in srgb,var(--ttc-other-group-color) 72%,var(--fond) 28%) 0%,
+    var(--ttc-other-group-color) 48%,
+    color-mix(in srgb,var(--ttc-other-group-color) 68%,var(--textColor) 32%) 100%);
+  border:1px solid color-mix(in srgb,var(--ttc-other-group-color) 48%,var(--textColor) 52%);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.38))
+}
+.ttc-group-other-banner:after{
+  content:"";
+  position:absolute;
+  inset:4px 4px 8px;
+  clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);
+  border:1px solid color-mix(in srgb,var(--ttc-other-group-color) 38%,var(--textColor) 62%);
+  opacity:.8
+}
+[data-color-scheme="dark"] .ttc-group-other-banner{
+  background:linear-gradient(115deg,
+    color-mix(in srgb,var(--ttc-other-group-color) 76%,#fff 24%) 0%,
+    var(--ttc-other-group-color) 48%,
+    color-mix(in srgb,var(--ttc-other-group-color) 70%,#000 30%) 100%);
+  border-color:color-mix(in srgb,var(--ttc-other-group-color) 55%,var(--muted) 45%)
+}
+[data-color-scheme="dark"] .ttc-group-other-banner:after{
+  border-color:color-mix(in srgb,var(--ttc-other-group-color) 42%,#fff 58%)
+}
+@media(max-width:760px){
+  .ttc-group-other-banners{top:14px;left:82px;gap:7px;min-height:42px}
+  .ttc-group-other-banner{flex-basis:20px;width:20px;height:39px}
+}
+@media(max-width:480px){
+  .ttc-group-other-banners{top:13px;left:70px;gap:5px}
+  .ttc-group-other-banner{flex-basis:16px;width:16px;height:32px}
+}
