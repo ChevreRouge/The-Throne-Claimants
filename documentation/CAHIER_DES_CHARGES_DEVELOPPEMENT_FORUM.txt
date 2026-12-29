@@ -2171,3 +2171,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les cinq groupes partagent cette même fonction de formatage. La récupération same-origin, les sélecteurs natifs #nb-users-g<ID>, les cibles #count-*, les liens, le HTML et le CSS ne changent pas.
 - Le pin CDN du script dans index_body est actualisé vers le commit 1219ffcd3b1d64f0e6ae32def0e92b37cc42816d. Le template intégrable à remplacer reste Affichage > Templates > Général > index_body.
 - Contrôles : cas attendus 0→00, 1→01, 2→02, 9→09, 10→10, 12→12 ; cinq destinations conservées ; une seule requête /groups ; sélecteurs natifs inchangés ; pin CDN unique et exact ; parsing JavaScript. Le résultat réel est à confirmer sur le forum après remplacement du template et rechargement du cache.
+
+233. QEEL — IDENTIFIANT DU GROUPE ROSE SUR LE FORUM DE TEST
+- Le diagnostic navigateur fourni par l'utilisateur sur le forum de test confirme que /groups répond en HTTP 200 et expose la liste .group_list.
+- Le lien natif du groupe Driwyth est /g4-driwyth et son effectif est porté par l'élément #nb-users-g4. L'identifiant correct du compteur rose sur le forum de test est donc 4, et non 10.
+- Correction minimale dans ttc-qeel-group-counts.js : groupId du compteur count-roses passé de 10 à 4. Les quatre autres correspondances, les IDs cibles, le parsing, le formatage à deux chiffres et la requête same-origin restent inchangés.
+- Le lien du bouton Rose dans index_body pointe toujours vers le groupe du forum actif (URL externe the-throne-claimants.forumactif.com/g10-les-roses) ; il n'est pas utilisé pour récupérer le compteur, qui lit /groups sur le domaine où le script est exécuté. Ne pas confondre l'ID du groupe de test et celui du forum actif.
+- Le pin CDN du script dans index_body est actualisé vers le commit ef72548ddb7566c3ce2d6a2be3ca70f85874d1a1.
+- Contrôles : confirmer la présence du lien /g4-driwyth et de #nb-users-g4 dans le diagnostic utilisateur ; vérifier la correspondance count-roses → groupId 4 ; vérifier le pin CDN exact et l'absence de l'ancien groupId 10 pour count-roses ; analyser la syntaxe JS. Le résultat réel du compteur reste à confirmer après remplacement du template et chargement du script sur le forum de test.
