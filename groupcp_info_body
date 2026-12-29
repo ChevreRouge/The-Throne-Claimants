@@ -133,7 +133,7 @@
     <label>{L_JUMP_TO}</label>{S_JUMPBOX_SELECT}<input class="button2" type="submit" value="{L_GO}" />
   </form>
 </div>
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c4590df7522d04f959b6d6c4179754fa625d9fe1/ttc-group-banner.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@9f6ce27f0abdb8529e7f8902988f2980b25e2fa0/ttc-group-banner.js"></script>
 
 <!-- BEGIN switch_mod_option -->
 <div id="find_username" class="jqmWindow"></div>
