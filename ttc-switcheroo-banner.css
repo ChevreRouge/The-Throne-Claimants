@@ -1,0 +1,102 @@
+/* TTC — Bannière de faction autour de l'avatar actif de Switcheroo.
+   Le haut de la bannière reste aligné sur le haut de la page : aucune règle
+   ne déplace ni ne redimensionne la barre de navigation. */
+#switcheroo .switcheroo__squircle.active {
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 112px !important;
+  height: 116px !important;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  isolation: isolate;
+  z-index: 600 !important;
+  order: -1;
+}
+
+/* Corps de la bannière : couleur réelle du groupe, gris en repli. */
+#switcheroo .switcheroo__squircle.active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, .30) 0%,
+      rgba(255, 255, 255, .08) 22%,
+      transparent 46%,
+      rgba(0, 0, 0, .20) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ttc-switcheroo-banner-color, #858585) 78%, white) 0%,
+      var(--ttc-switcheroo-banner-color, #858585) 54%,
+      color-mix(in srgb, var(--ttc-switcheroo-banner-color, #858585) 68%, black) 100%
+    );
+  clip-path: polygon(0 0, 100% 0, 100% 81%, 50% 100%, 0 81%);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .28));
+}
+
+/* Filet intérieur discret, suivant exactement la découpe de la bannière. */
+#switcheroo .switcheroo__squircle.active::after {
+  content: "";
+  position: absolute;
+  inset: 5px 5px 10px;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, .52);
+  clip-path: polygon(0 0, 100% 0, 100% 81%, 50% 100%, 0 81%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14);
+}
+
+/* L'avatar reste à sa taille carrée habituelle et se place au centre. */
+#switcheroo .switcheroo__squircle.active .switcheroo__avatar {
+  position: absolute !important;
+  top: 8px !important;
+  left: 13px !important;
+  z-index: 2 !important;
+  box-sizing: border-box !important;
+  width: 86px !important;
+  height: 86px !important;
+  aspect-ratio: auto !important;
+  padding: 3px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, .72) !important;
+  border-radius: 3px !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.34), rgba(0,0,0,.20)) !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .32), inset 0 0 0 1px rgba(0, 0, 0, .18) !important;
+}
+
+#switcheroo .switcheroo__squircle.active .switcheroo__avatar img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 1px !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  cursor: default !important;
+}
+
+/* Le décor ne réagit pas au survol : seul le Switcheroo conserve ses actions. */
+#switcheroo .switcheroo__squircle.active:hover {
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #switcheroo .switcheroo__squircle.active,
+  #switcheroo .switcheroo__squircle.active .switcheroo__avatar,
+  #switcheroo .switcheroo__squircle.active .switcheroo__avatar img {
+    transition: none !important;
+  }
+}
