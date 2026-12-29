@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f199ef6173c5b735ebe908ddbd7a9de74efe2312/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@fd7feee326e1b6abddd2b9de604900e3f74fbebf/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
 
@@ -28,61 +28,56 @@
         <table class="ttc-group-table table1" cellspacing="1">
           <thead class="mobile-hidden">
             <tr>
-              <th class="ttc-group-contact">{L_PM}</th>
-              <th class="ttc-group-member-name">{L_USERNAME}</th>
+              <th class="ttc-group-avatar">Avatar</th>
+              <th class="ttc-group-member-name">Nom<br />d'utilisateur</th>
               <th>{L_POSTS}</th>
               <th>{L_FROM}</th>
-              <th>{L_EMAIL}</th>
-              <th>{L_WEBSITE}</th>
+              <th class="ttc-group-contact">Site web<br />E-mail<br />MP</th>
               <th class="ttc-group-select-cell">{L_SELECT}</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="ttc-group-subheading"><th colspan="7">{L_GROUP_MODERATOR}</th></tr>
+            <tr class="ttc-group-subheading"><th colspan="6">{L_GROUP_MODERATOR}</th></tr>
             <tr class="ttc-group-moderator-row row1">
-              <td class="ttc-group-contact">{MOD_PM_IMG}</td>
+              <td class="ttc-group-avatar">{MOD_AVATAR_IMG}</td>
               <td class="ttc-group-member-name">
                 <a href="{U_MOD_VIEWPROFILE}">{MOD_USERNAME}</a><span class="ttc-group-role ttc-group-role-mod">{L_GROUP_MODERATOR}</span>
                 <div class="ttc-group-mobile-info">
                   <div><strong>{L_POSTS} :</strong> {MOD_POSTS}</div>
                   <div><strong>{L_FROM} :</strong> {MOD_FROM}</div>
-                  <div><strong>{L_EMAIL} :</strong> {MOD_EMAIL_IMG}</div>
-                  <div><strong>{L_WEBSITE} :</strong> {MOD_WWW_IMG}</div>
+                  <div class="ttc-group-mobile-contact"><strong>Contact :</strong><span>{MOD_WWW_IMG} {MOD_EMAIL_IMG} {MOD_PM_IMG}</span></div>
                 </div>
               </td>
               <td class="mobile-hidden">{MOD_POSTS}</td>
               <td class="mobile-hidden">{MOD_FROM}</td>
-              <td class="mobile-hidden">{MOD_EMAIL_IMG}</td>
-              <td class="mobile-hidden">{MOD_WWW_IMG}</td>
+              <td class="ttc-group-contact"><div class="ttc-group-contact-stack"><div>{MOD_WWW_IMG}</div><div>{MOD_EMAIL_IMG}</div><div>{MOD_PM_IMG}</div></div></td>
               <td class="ttc-group-select-cell"><!-- BEGIN switch_mod_option -->&nbsp;<!-- END switch_mod_option --></td>
             </tr>
 
-            <tr class="ttc-group-subheading"><th colspan="7">{L_GROUP_MEMBERS}</th></tr>
+            <tr class="ttc-group-subheading"><th colspan="6">{L_GROUP_MEMBERS}</th></tr>
             <!-- BEGIN member_row -->
             <tr class="ttc-group-member-row {member_row.ROW_CLASS}">
-              <td class="ttc-group-contact">{member_row.PM_IMG}</td>
+              <td class="ttc-group-avatar">{member_row.AVATAR_IMG}</td>
               <td class="ttc-group-member-name">
                 <a href="{member_row.U_VIEWPROFILE}">{member_row.USERNAME}</a>
                 <div class="ttc-group-mobile-info">
                   <div><strong>{L_POSTS} :</strong> {member_row.POSTS}</div>
                   <div><strong>{L_FROM} :</strong> {member_row.FROM}</div>
-                  <div><strong>{L_EMAIL} :</strong> {member_row.EMAIL_IMG}</div>
-                  <div><strong>{L_WEBSITE} :</strong> {member_row.WWW_IMG}</div>
+                  <div class="ttc-group-mobile-contact"><strong>Contact :</strong><span>{member_row.WWW_IMG} {member_row.EMAIL_IMG} {member_row.PM_IMG}</span></div>
                 </div>
               </td>
               <td class="mobile-hidden">{member_row.POSTS}</td>
               <td class="mobile-hidden">{member_row.FROM}</td>
-              <td class="mobile-hidden">{member_row.EMAIL_IMG}</td>
-              <td class="mobile-hidden">{member_row.WWW_IMG}</td>
+              <td class="ttc-group-contact"><div class="ttc-group-contact-stack"><div>{member_row.WWW_IMG}</div><div>{member_row.EMAIL_IMG}</div><div>{member_row.PM_IMG}</div></div></td>
               <td class="ttc-group-select-cell"><!-- BEGIN switch_mod_option --><input type="checkbox" name="members[]" value="{member_row.USER_ID}" aria-label="{L_SELECT} {member_row.USERNAME}" /><!-- END switch_mod_option --></td>
             </tr>
             <!-- END member_row -->
 
             <!-- BEGIN switch_no_members -->
-            <tr class="row1"><td class="ttc-group-empty" colspan="7">{L_NO_MEMBERS}</td></tr>
+            <tr class="row1"><td class="ttc-group-empty" colspan="6">{L_NO_MEMBERS}</td></tr>
             <!-- END switch_no_members -->
             <!-- BEGIN switch_hidden_group -->
-            <tr class="row1"><td class="ttc-group-empty" colspan="7">{L_HIDDEN_MEMBERS}</td></tr>
+            <tr class="row1"><td class="ttc-group-empty" colspan="6">{L_HIDDEN_MEMBERS}</td></tr>
             <!-- END switch_hidden_group -->
           </tbody>
         </table>
