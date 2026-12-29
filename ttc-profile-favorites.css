@@ -190,7 +190,6 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
    et reste visible grâce à sticky pendant le défilement des lignes. */
 #cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll {
   display:block !important;
-  width:max-content !important;
   max-width:none !important;
   overflow-x:hidden !important;
   overflow-y:auto !important;
