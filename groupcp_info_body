@@ -1,11 +1,7 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@35a5d99dbe6c589f542c0d4e3c20249de264b940/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3061a7dde937a2d1d153fbb10bc35438ea19ca13/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
   <!-- BEGIN switch_user_logged_in --><p class="ttc-group-lastvisit">{LAST_VISIT_DATE}</p><!-- END switch_user_logged_in -->
-
-  <div class="ttc-group-breadcrumb">
-    <a href="{U_INDEX}">{L_INDEX}</a><span aria-hidden="true">›</span><span>Groupes</span><span aria-hidden="true">›</span><strong>{GROUP_NAME}</strong>
-  </div>
 
   <header class="ttc-group-hero">
     <div class="ttc-group-hero-copy">
