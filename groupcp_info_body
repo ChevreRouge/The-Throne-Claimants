@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e9cb823f5c64af3349ae0b592cbf4728a6cc5382/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e7269cd15d7292eae91ba75a553dd8a79a7a5feb/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
 
@@ -10,12 +10,13 @@
       <h1>{GROUP_NAME}</h1>
       <div class="ttc-group-description">{GROUP_DESC}</div>
     </div>
-    <div class="ttc-group-other-banners" aria-label="Autres factions">
-      <span class="ttc-group-other-banner ttc-group-other-banner--red" title="Rouges" aria-hidden="true"></span>
-      <span class="ttc-group-other-banner ttc-group-other-banner--pink" title="Roses" aria-hidden="true"></span>
-      <span class="ttc-group-other-banner ttc-group-other-banner--purple" title="Violets" aria-hidden="true"></span>
-      <span class="ttc-group-other-banner ttc-group-other-banner--green" title="Verts" aria-hidden="true"></span>
-    </div>
+    <nav class="ttc-group-other-banners" aria-label="Accéder aux quatre autres groupes">
+      <a class="ttc-group-other-banner ttc-group-other-banner--red" href="/g7-les-rouges" data-group-id="7" title="Groupe rouge" aria-label="Accéder au groupe rouge"></a>
+      <a class="ttc-group-other-banner ttc-group-other-banner--pink" href="/g10-les-roses" data-group-id="10" title="Groupe rose" aria-label="Accéder au groupe rose"></a>
+      <a class="ttc-group-other-banner ttc-group-other-banner--blue" href="/g2-les-bleu" data-group-id="2" title="Groupe bleu" aria-label="Accéder au groupe bleu"></a>
+      <a class="ttc-group-other-banner ttc-group-other-banner--purple" href="/g8-les-violets" data-group-id="8" title="Groupe violet" aria-label="Accéder au groupe violet"></a>
+      <a class="ttc-group-other-banner ttc-group-other-banner--green" href="/g3-les-verts" data-group-id="3" title="Groupe vert" aria-label="Accéder au groupe vert"></a>
+    </nav>
     <div class="ttc-group-summary">
       <div class="ttc-group-summary-item"><span>Votre statut :</span><strong>{GROUP_DETAILS}</strong></div>
       <!-- BEGIN switch_count_users_group -->
@@ -132,6 +133,7 @@
     <label>{L_JUMP_TO}</label>{S_JUMPBOX_SELECT}<input class="button2" type="submit" value="{L_GO}" />
   </form>
 </div>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c4590df7522d04f959b6d6c4179754fa625d9fe1/ttc-group-banner.js"></script>
 
 <!-- BEGIN switch_mod_option -->
 <div id="find_username" class="jqmWindow"></div>
