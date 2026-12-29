@@ -252,8 +252,8 @@
       var label = normalizeForMatch(
         control.value || control.textContent || control.getAttribute("aria-label") || ""
       );
-      var isCancel = /^(non|annuler|retour|cancel)\\b/.test(label);
-      var isConfirm = /^(oui|confirmer|supprimer|valider)\\b/.test(label);
+      var isCancel = ["non", "annuler", "retour", "cancel"].some(function (prefix) { return label.indexOf(prefix) === 0; });
+      var isConfirm = ["oui", "confirmer", "supprimer", "valider"].some(function (prefix) { return label.indexOf(prefix) === 0; });
 
       control.classList.add("ttc-info-confirmation-action");
       if (isCancel) {
