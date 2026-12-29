@@ -1970,3 +1970,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - La première ligne de données ne doit jamais hériter du style d'en-tête : le fond d'en-tête cible uniquement .ttc-favorites-header-table. Les styles des deux thèmes et les commandes Forumactif restent inchangés.
 - Le script attend le chargement complet de la page avant les mesures, normalise les espaces du libellé d'en-tête, déplace uniquement la ligne d'en-tête et conserve le formulaire et ses contrôles natifs.
 - Contrôler le diff complet, les sélecteurs de débordement des ancêtres, l'absence de scrollbar sur le panneau, l'absence de clipping horizontal, la séparation header/data, l'alignement des colonnes, la hauteur de trois lignes, les commandes hors scroll, la syntaxe JS/CSS et les références CDN exactes. Le rendu Forumactif reste à valider après remplacement du template.
+
+
+211. FAVORIS — EN-TÊTE CONSERVÉ DANS LE TABLEAU ET COMMANDES DANS LE PANNEAU
+- Le tableau des favoris reste un tableau HTML natif unique. La ligne d'en-tête n'est ni extraite, ni clonée, ni déplacée dans une seconde table ; ses cellules et les colonnes natives restent dans leur structure d'origine.
+- L'en-tête reste visible au sommet de la zone de défilement grâce à position:sticky et à un fond opaque utilisant les variables et le traitement déjà présents pour le thème actif. Le style d'en-tête cible exclusivement la ligne marquée ttc-favorites-header-row ; aucune ligne de données ne reçoit ce style.
+- Le conteneur vertical enveloppe uniquement le tableau. Les commandes natives qui suivent le tableau restent dans le formulaire, dans le panneau de fond, visibles sous la liste et hors de la zone défilante.
+- La hauteur de la zone est calculée à partir de la hauteur réelle de l'en-tête et des trois premières lignes de données. Aucun scroll horizontal n'est présenté ; la largeur du conteneur suit la largeur mesurée du tableau sans modifier les colonnes natives.
+- Le panneau de fond conserve ses dimensions, sa hauteur, son padding, ses bordures et son apparence. Les formulaires, contrôles, liens, noms, valeurs et actions Forumactif restent inchangés.
+- Vérifier le diff, la conservation d'un seul tableau et d'un seul en-tête, le ciblage exclusif de la ligne d'en-tête, les commandes en dehors du conteneur scroll mais dans le panneau, l'absence de scroll horizontal, les deux thèmes, les media queries, la syntaxe JS/CSS et les pins CDN. Le rendu réel reste à valider sur Forumactif.

@@ -2,7 +2,7 @@
   "use strict";
 
   function normalizeText(value) {
-    return (value || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("fr");
+    return (value || "").replace(/\\s+/g, " ").trim().toLocaleLowerCase("fr");
   }
 
   function initFavoritesScroll() {
@@ -20,63 +20,15 @@
     });
     if (!headerRow) return;
 
-    var headerCells = Array.prototype.slice.call(headerRow.children);
-    if (!headerCells.length) return;
-
-    // Mesurer le tableau natif avant de déplacer sa ligne d'en-tête.
-    var measuredWidths = headerCells.map(function (cell) {
-      return Math.max(1, cell.getBoundingClientRect().width);
-    });
-    var measuredTableWidth = table.getBoundingClientRect().width;
-    var tableWidth = Math.ceil(Math.max(
-      measuredTableWidth,
-      measuredWidths.reduce(function (total, width) { return total + width; }, 0)
-    ));
-
     var dataRows = rows.filter(function (row) {
       return row !== headerRow && row.querySelector("td");
     });
 
-    var headerTable = table.cloneNode(false);
-    headerTable.removeAttribute("id");
-    headerTable.classList.add("ttc-favorites-header-table");
-    headerTable.setAttribute("aria-label", "En-tête des favoris");
-    headerTable.style.width = tableWidth + "px";
-    headerTable.style.minWidth = tableWidth + "px";
-    headerTable.style.maxWidth = "none";
-    headerTable.style.margin = "0";
+    // Conserver le tableau natif et sa ligne d'en-tête : aucune copie,
+    // aucun déplacement de cellules et aucune reconstruction des colonnes.
+    headerRow.classList.add("ttc-favorites-header-row");
 
-    var headerGroup = document.createElement("thead");
-    headerGroup.appendChild(headerRow);
-    headerTable.appendChild(headerGroup);
-
-    function applyMeasuredColumns(targetTable) {
-      var previousGroup = targetTable.querySelector("colgroup");
-      if (previousGroup) previousGroup.remove();
-
-      var group = document.createElement("colgroup");
-      measuredWidths.forEach(function (width) {
-        var col = document.createElement("col");
-        col.style.width = width + "px";
-        group.appendChild(col);
-      });
-      targetTable.insertBefore(group, targetTable.firstChild);
-      targetTable.style.tableLayout = "fixed";
-      targetTable.style.width = tableWidth + "px";
-      targetTable.style.minWidth = tableWidth + "px";
-      targetTable.style.maxWidth = "none";
-      targetTable.style.margin = "0";
-    }
-
-    applyMeasuredColumns(headerTable);
-    applyMeasuredColumns(table);
-
-    var shell = document.createElement("div");
-    shell.className = "ttc-favorites-table-shell";
-    shell.style.width = (tableWidth + 16) + "px";
-    shell.style.maxWidth = "none";
-    shell.style.overflow = "visible";
-
+    var tableWidth = Math.ceil(table.getBoundingClientRect().width);
     var scroll = document.createElement("div");
     scroll.className = "ttc-favorites-rows-scroll";
     scroll.setAttribute("role", "region");
@@ -88,19 +40,19 @@
     scroll.style.overflowX = "hidden";
     scroll.style.overflowY = dataRows.length > 3 ? "auto" : "hidden";
 
-    // La ligne d'en-tête devient une table sœur ; seule la table de données défile.
-    form.insertBefore(shell, table);
-    shell.appendChild(headerTable);
-    shell.appendChild(scroll);
+    // Seul le tableau est enveloppé : les commandes natives qui le suivent
+    // restent dans le formulaire, à l'intérieur du panneau de fond.
+    form.insertBefore(scroll, table);
     scroll.appendChild(table);
 
     var visibleRows = dataRows.slice(0, 3);
+    var headerHeight = headerRow.getBoundingClientRect().height;
     var visibleHeight = visibleRows.reduce(function (total, row) {
       return total + row.getBoundingClientRect().height;
     }, 0);
     var rowGap = 6;
-    var visibleSpacing = Math.max(0, visibleRows.length - 1) * rowGap;
-    scroll.style.maxHeight = Math.ceil(visibleHeight + visibleSpacing + 2) + "px";
+    var visibleSpacing = Math.max(0, visibleRows.length) * rowGap;
+    scroll.style.maxHeight = Math.ceil(headerHeight + visibleHeight + visibleSpacing + 2) + "px";
 
     form.dataset.ttcFavoritesScroll = "ready";
     form.classList.add("ttc-favorites-scroll-ready");
