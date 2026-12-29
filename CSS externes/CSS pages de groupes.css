@@ -277,3 +277,7 @@
 
 /* Contacts : masquer les emplacements sans icône pour centrer verticalement les boutons réellement disponibles. */
 .ttc-group-contact-stack>div:not(:has(img)){display:none}
+
+
+/* Colonne Sélectionner : afficher uniquement une case à cocher, légèrement agrandie et centrée. */
+.ttc-group-table td.ttc-group-select-cell input[type="checkbox"]{display:block;width:18px;height:18px;margin:0 auto;accent-color:var(--accent1);cursor:pointer}
