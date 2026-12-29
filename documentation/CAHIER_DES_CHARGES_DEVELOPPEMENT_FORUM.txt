@@ -2188,3 +2188,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les href présents dans index_body pointent vers les groupes du forum actif ; ils ne servent pas à déterminer les IDs des groupes du forum de test. Ne pas les modifier à partir du diagnostic du forum de test.
 - Le template index_body charge le script externe avec un pin CDN vers le commit exact de ttc-qeel-group-counts.js. Après cette correction, le pin doit viser 6a915f30782d91ad65afa0c87fa6bbdbb2d2615a.
 - Contrôles attendus : les cinq associations du script correspondent au diagnostic ; les IDs 1, 2 et 8 ne sont pas utilisés par les compteurs ; le template contient une seule URL CDN vers le nouveau pin et aucune URL vers l'ancien pin. Le résultat réel doit être confirmé sur le forum de test après remplacement de index_body et rechargement du cache.
+
+235. QEEL — UNIFORMISATION DES BARRES SÉPARATRICES PAR THÈME
+- Constat : plusieurs séparateurs du QEEL utilisaient des couleurs codées en dur et différentes les unes des autres : bronze #C6A36B pour la séparation Stats & Events et la description des factions, mauve translucide rgba(160, 145, 190, 0.22) entre les anniversaires, ainsi qu'une surcharge bronze sur les soulignements des titres.
+- Correction dans ttc-qeel.css : toutes ces barres utilisent désormais la variable de thème --muted. Les séparateurs partagent donc exactement la même couleur au sein d'un thème, et basculent automatiquement vers la valeur --muted correspondante lorsque le thème change.
+- Les règles concernées sont les bordures supérieures des deux blocs d'anniversaires, la séparation du bloc Event, la séparation de la description des factions et la couleur de soulignement des titres de panneaux/crédits.
+- Aucun fond, texte, cadre extérieur, dimension, espacement, lien ou script du QEEL n'a été modifié.
+- Le pin CSS dans index_body est actualisé vers bf2a91b5a38b1eaa9f603c7a396496769d252adb. Le template intégrable à remplacer reste Affichage > Templates > Général > index_body.
+- Contrôles : rechercher les anciennes couleurs dans les règles de séparateurs ; vérifier l'usage de --muted sur chaque barre ; vérifier le pin CDN unique et exact. Le rendu des deux thèmes doit être confirmé après intégration du template.
