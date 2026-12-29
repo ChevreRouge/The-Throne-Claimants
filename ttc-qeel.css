@@ -756,3 +756,29 @@
 [data-color-scheme="dark"] .ttc-qeel-portrait #lastuser_avatar {
   transform: translate(1px, 12px);
 }
+
+
+/* QEEL — couleurs explicites des barres séparatrices selon le thème.
+   Sombre : or ; clair : bronze. Ces règles couvrent les traits des titres,
+   des anniversaires, du bloc Event et de la description des factions. */
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-credits h2,
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-panel h2 {
+  border-bottom-color: #A87945 !important;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-birthdays-upcoming,
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-stats .ttc-qeel-event,
+:root:not([data-color-scheme="dark"]) .ttc-qeel .ttc-qeel-faction-description-wrap {
+  border-top-color: #A87945 !important;
+}
+
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-credits h2,
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-panel h2 {
+  border-bottom-color: #C6A36B !important;
+}
+
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-birthdays-upcoming,
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-stats .ttc-qeel-event,
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-faction-description-wrap {
+  border-top-color: #C6A36B !important;
+}
