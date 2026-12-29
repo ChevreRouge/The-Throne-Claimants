@@ -18,7 +18,7 @@
         { id: '3', key: 'green' }
     ];
 
-    var currentMatch = window.location.pathname.match(/\\/g(\\d+)(?:-|\\/|$)/i);
+    var currentMatch = window.location.pathname.match(/\/g(\d+)(?:-|\/|$)/i);
     if (!currentMatch) return;
 
     var currentFaction = factions.find(function (faction) {
