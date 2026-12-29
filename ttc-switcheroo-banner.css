@@ -1,11 +1,11 @@
-/* TTC — Bannière de faction inspirée de la référence utilisateur.
-   Le haut reste aligné sur le haut de la page ; la navigation n'est pas touchée. */
+/* TTC — Bannière de faction ajustée au contour du portrait actif.
+   Le tissu dépasse le portrait d'environ 2px sur les quatre côtés ; la navigation reste inchangée. */
 #switcheroo .switcheroo__squircle.active {
   position: relative !important;
   display: block !important;
   box-sizing: border-box !important;
-  width: 56px !important;
-  height: 110px !important;
+  width: 50px !important;
+  height: 98px !important;
   top: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -19,7 +19,7 @@
   order: -1;
 }
 
-/* Silhouette de bannière suspendue : côtés droits puis pans obliques vers la pointe. */
+/* Le contour de la bannière suit celui du portrait avec une marge régulière de 2px. */
 #switcheroo .switcheroo__squircle.active::before {
   content: "";
   position: absolute;
@@ -40,26 +40,15 @@
       var(--ttc-switcheroo-banner-color, #858585) 54%,
       color-mix(in srgb, var(--ttc-switcheroo-banner-color, #858585) 68%, black) 100%
     );
-  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+  clip-path: polygon(0 0, 100% 0, 100% 83%, 50% 100%, 0 83%);
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .30));
 }
 
-/* Liseré intérieur suivant la silhouette de la bannière. */
-#switcheroo .switcheroo__squircle.active::after {
-  content: "";
-  position: absolute;
-  inset: 4px 4px 9px;
-  z-index: 3;
-  pointer-events: none;
-  border: 1px solid rgba(255, 255, 255, .62);
-  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
-}
-
-/* Portrait vertical contenu dans le tissu ; la pointe est découpée dans l'image aussi. */
+/* Le portrait conserve exactement sa forme et ses dimensions validées. */
 #switcheroo .switcheroo__squircle.active .switcheroo__avatar {
   position: absolute !important;
-  top: 6px !important;
-  left: 5px !important;
+  top: 2px !important;
+  left: 2px !important;
   z-index: 2 !important;
   box-sizing: border-box !important;
   width: 46px !important;
