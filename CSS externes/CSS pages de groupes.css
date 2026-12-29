@@ -4,9 +4,6 @@
 .ttc-group-page{width:min(1080px,96%);margin:26px auto 42px;color:var(--textColor);font:16px/1.55 var(--font,Georgia,serif)}
 .ttc-group-page *{box-sizing:border-box}
 .ttc-group-lastvisit{margin:0 0 10px;text-align:right;color:var(--mutedDarker);font-size:13px}
-.ttc-group-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 14px;padding:10px 14px;background:var(--bg1);border:var(--border);border-radius:6px;color:var(--mutedDarker);font-size:13px}
-.ttc-group-breadcrumb a{color:var(--textColor);text-decoration:none}
-.ttc-group-breadcrumb strong{color:var(--accent1)}
 .ttc-group-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,260px);gap:24px;align-items:center;padding:26px 28px;background:var(--boxcol);border:var(--border);border-left:4px solid var(--accent1);border-radius:8px;box-shadow:var(--shadowBox)}
 .ttc-group-eyebrow{display:block;margin-bottom:5px;color:var(--accent1);font:700 11px/1.4 var(--font,Georgia,serif);letter-spacing:.13em;text-transform:uppercase}
 .ttc-group-hero h1,.ttc-group-page-title h1{margin:0 0 8px;text-align:left;color:var(--textColor);font:600 clamp(27px,4vw,38px)/1.1 var(--titlefont,Georgia,serif)}
