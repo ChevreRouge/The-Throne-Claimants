@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@341e0777f7b5af1db91396c1702356a6bf30a21e/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b65dd4683cb396a557b820b25c452f21299897e2/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
 
@@ -10,7 +10,12 @@
       <h1>{GROUP_NAME}</h1>
       <div class="ttc-group-description">{GROUP_DESC}</div>
     </div>
-    <div class="ttc-group-other-banners" aria-label="Couleurs des autres groupes"></div>
+    <div class="ttc-group-other-banners" aria-label="Autres factions">
+      <span class="ttc-group-other-banner ttc-group-other-banner--red" title="Rouges" aria-hidden="true"></span>
+      <span class="ttc-group-other-banner ttc-group-other-banner--pink" title="Roses" aria-hidden="true"></span>
+      <span class="ttc-group-other-banner ttc-group-other-banner--purple" title="Violets" aria-hidden="true"></span>
+      <span class="ttc-group-other-banner ttc-group-other-banner--green" title="Verts" aria-hidden="true"></span>
+    </div>
     <div class="ttc-group-summary">
       <div class="ttc-group-summary-item"><span>Votre statut :</span><strong>{GROUP_DETAILS}</strong></div>
       <!-- BEGIN switch_count_users_group -->
@@ -148,4 +153,4 @@ $(document).ready(function(){
 //]]>
 </script>
 <!-- END switch_mod_option -->
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1af6f99de332cbf9b284ac5027216301ffff553b/ttc-group-banner.js"></script>
+
