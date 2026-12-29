@@ -91,12 +91,13 @@
 
 
 /* TTC — Centrage horizontal du bloc Switcheroo sur grand desktop.
-   #switcheroo reste en position static : left n'a donc aucun effet sur son placement.
-   Le décalage visuel de 16px corrige le centre mesuré (59px) vers le centre cible (75px).
+   Le positionnement relatif rend left opérant sans créer de contexte de transformation.
+   Le décalage de 16px corrige le centre mesuré (59px) vers le centre cible (75px).
    Le parent entier est déplacé pour garder la bannière et la liste d'avatars solidaires.
    Les largeurs intermédiaires et mobiles conservent leur positionnement actuel. */
 @media (min-width: 1251px) {
   #switcheroo {
-    transform: translateX(16px) !important;
+    position: relative !important;
+    left: 16px !important;
   }
 }
