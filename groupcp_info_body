@@ -1,7 +1,11 @@
-<!-- GROUPE : EN-TETE -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@35a5d99dbe6c589f542c0d4e3c20249de264b940/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+
 <div class="ttc-group-page">
   <!-- BEGIN switch_user_logged_in --><p class="ttc-group-lastvisit">{LAST_VISIT_DATE}</p><!-- END switch_user_logged_in -->
-  <div class="ttc-group-breadcrumb"><a href="/">Accueil</a><span>›</span><span>Groupes</span><span>›</span><strong>{GROUP_NAME}</strong></div>
+
+  <div class="ttc-group-breadcrumb">
+    <a href="{U_INDEX}">{L_INDEX}</a><span aria-hidden="true">›</span><span>Groupes</span><span aria-hidden="true">›</span><strong>{GROUP_NAME}</strong>
+  </div>
 
   <header class="ttc-group-hero">
     <div class="ttc-group-hero-copy">
@@ -10,90 +14,145 @@
       <div class="ttc-group-description">{GROUP_DESC}</div>
     </div>
     <div class="ttc-group-summary">
-      <div class="ttc-group-summary-item"><span class="ttc-group-summary-icon">♟</span><span>{L_GROUP_MEMBERSHIP}</span><strong>{GROUP_DETAILS}</strong></div>
-      <!-- BEGIN switch_count_users_group --><div class="ttc-group-summary-item"><span class="ttc-group-summary-icon">◎</span><span>{switch_count_users_group.L_GROUP_COUNT}</span><strong>{switch_count_users_group.GROUP_COUNT}</strong></div><!-- END switch_count_users_group -->
+      <div class="ttc-group-summary-item"><span class="ttc-group-summary-icon" aria-hidden="true">♟</span><span>{L_GROUP_MEMBERSHIP}</span><strong>{GROUP_DETAILS}</strong></div>
+      <!-- BEGIN switch_count_users_group -->
+      <div class="ttc-group-summary-item"><span class="ttc-group-summary-icon" aria-hidden="true">◎</span><span>{switch_count_users_group.L_GROUP_COUNT}</span><strong>{switch_count_users_group.GROUP_COUNT}</strong></div>
+      <!-- END switch_count_users_group -->
     </div>
   </header>
 
   <nav class="ttc-group-tabs" aria-label="Navigation du groupe">
-    <a class="is-active" href="#group-members">Membres</a>
-    <a href="#group-information">Informations</a>
+    <a class="is-active" href="#group-members">{L_GROUP_MEMBERS}</a>
+    <a href="#group-information">{L_GROUP_INFORMATION}</a>
     <!-- BEGIN switch_mod_option --><a href="#group-admin">Administration</a><!-- END switch_mod_option -->
   </nav>
 
   <section class="ttc-group-section" id="group-members">
     <div class="ttc-group-section-heading">
-      <div><span class="ttc-group-section-mark">♟</span><h2>{L_GROUP_MEMBERS}</h2></div>
+      <div><span class="ttc-group-section-mark" aria-hidden="true">♟</span><h2>{L_GROUP_MEMBERS}</h2></div>
       <span class="ttc-group-section-note">{L_USERNAME}</span>
     </div>
+
     <form action="{S_GROUPCP_ACTION}" method="post" name="post">
       <div class="ttc-group-table-wrap">
-        <table class="ttc-group-table" cellspacing="0">
-          <thead><tr>
-            <!-- BEGIN switch_anonymous_auth --><th class="ttc-col-contact">{L_PM}</th><!-- END switch_anonymous_auth -->
-            <th class="ttc-col-member">{L_USERNAME}</th><th>{L_POSTS}</th><th>{L_FROM}</th>
-            <!-- BEGIN switch_anonymous_auth --><th>{L_EMAIL}</th><!-- END switch_anonymous_auth -->
-            <th>{L_WEBSITE}</th><!-- BEGIN switch_mod_option --><th class="ttc-col-select">{L_SELECT}</th><!-- END switch_mod_option -->
-          </tr></thead>
-          <tbody>
-            <tr class="ttc-group-subheading"><th colspan="8">{L_GROUP_MODERATOR}</th></tr>
-            <tr class="ttc-group-moderator-row">
-              <!-- BEGIN switch_anonymous_auth --><td class="ttc-group-contact">{MOD_PM_IMG}</td><!-- END switch_anonymous_auth -->
-              <td class="ttc-group-member-name"><a href="{U_MOD_VIEWPROFILE}">{MOD_USERNAME}</a><span class="ttc-group-role ttc-group-role-mod">{L_GROUP_MODERATOR}</span></td>
-              <td data-label="{L_POSTS}">{MOD_POSTS}</td><td data-label="{L_FROM}">{MOD_FROM}</td>
-              <!-- BEGIN switch_anonymous_auth --><td data-label="{L_EMAIL}">{MOD_EMAIL_IMG}</td><!-- END switch_anonymous_auth -->
-              <td data-label="{L_WEBSITE}">{MOD_WWW_IMG}</td><!-- BEGIN switch_mod_option --><td class="ttc-group-select-cell">—</td><!-- END switch_mod_option -->
+        <table class="ttc-group-table table1" cellspacing="1">
+          <thead class="mobile-hidden">
+            <tr>
+              <th class="ttc-group-contact">{L_PM}</th>
+              <th class="ttc-group-member-name">{L_USERNAME}</th>
+              <th>{L_POSTS}</th>
+              <th>{L_FROM}</th>
+              <th>{L_EMAIL}</th>
+              <th>{L_WEBSITE}</th>
+              <th class="ttc-group-select-cell">{L_SELECT}</th>
             </tr>
-            <tr class="ttc-group-subheading"><th colspan="8">{L_GROUP_MEMBERS}</th></tr>
+          </thead>
+          <tbody>
+            <tr class="ttc-group-subheading"><th colspan="7">{L_GROUP_MODERATOR}</th></tr>
+            <tr class="ttc-group-moderator-row row1">
+              <td class="ttc-group-contact">{MOD_PM_IMG}</td>
+              <td class="ttc-group-member-name">
+                <a href="{U_MOD_VIEWPROFILE}">{MOD_USERNAME}</a><span class="ttc-group-role ttc-group-role-mod">{L_GROUP_MODERATOR}</span>
+                <div class="ttc-group-mobile-info">
+                  <div><strong>{L_POSTS} :</strong> {MOD_POSTS}</div>
+                  <div><strong>{L_FROM} :</strong> {MOD_FROM}</div>
+                  <div><strong>{L_EMAIL} :</strong> {MOD_EMAIL_IMG}</div>
+                  <div><strong>{L_WEBSITE} :</strong> {MOD_WWW_IMG}</div>
+                </div>
+              </td>
+              <td class="mobile-hidden">{MOD_POSTS}</td>
+              <td class="mobile-hidden">{MOD_FROM}</td>
+              <td class="mobile-hidden">{MOD_EMAIL_IMG}</td>
+              <td class="mobile-hidden">{MOD_WWW_IMG}</td>
+              <td class="ttc-group-select-cell"><!-- BEGIN switch_mod_option -->&nbsp;<!-- END switch_mod_option --></td>
+            </tr>
+
+            <tr class="ttc-group-subheading"><th colspan="7">{L_GROUP_MEMBERS}</th></tr>
             <!-- BEGIN member_row -->
             <tr class="ttc-group-member-row {member_row.ROW_CLASS}">
-              <!-- BEGIN switch_anonymous_auth --><td class="ttc-group-contact">{member_row.PM_IMG}</td><!-- END switch_anonymous_auth -->
-              <td class="ttc-group-member-name"><a href="{member_row.U_VIEWPROFILE}">{member_row.USERNAME}</a><span class="ttc-group-role">{L_GROUP_MEMBERS}</span></td>
-              <td data-label="{L_POSTS}">{member_row.POSTS}</td><td data-label="{L_FROM}">{member_row.FROM}</td>
-              <!-- BEGIN switch_anonymous_auth --><td data-label="{L_EMAIL}">{member_row.EMAIL_IMG}</td><!-- END switch_anonymous_auth -->
-              <td data-label="{L_WEBSITE}">{member_row.WWW_IMG}</td>
-              <!-- BEGIN switch_mod_option --><td class="ttc-group-select-cell"><input type="checkbox" name="members[]" value="{member_row.USER_ID}" aria-label="{L_SELECT} {member_row.USERNAME}" /></td><!-- END switch_mod_option -->
+              <td class="ttc-group-contact">{member_row.PM_IMG}</td>
+              <td class="ttc-group-member-name">
+                <a href="{member_row.U_VIEWPROFILE}">{member_row.USERNAME}</a>
+                <div class="ttc-group-mobile-info">
+                  <div><strong>{L_POSTS} :</strong> {member_row.POSTS}</div>
+                  <div><strong>{L_FROM} :</strong> {member_row.FROM}</div>
+                  <div><strong>{L_EMAIL} :</strong> {member_row.EMAIL_IMG}</div>
+                  <div><strong>{L_WEBSITE} :</strong> {member_row.WWW_IMG}</div>
+                </div>
+              </td>
+              <td class="mobile-hidden">{member_row.POSTS}</td>
+              <td class="mobile-hidden">{member_row.FROM}</td>
+              <td class="mobile-hidden">{member_row.EMAIL_IMG}</td>
+              <td class="mobile-hidden">{member_row.WWW_IMG}</td>
+              <td class="ttc-group-select-cell"><!-- BEGIN switch_mod_option --><input type="checkbox" name="members[]" value="{member_row.USER_ID}" aria-label="{L_SELECT} {member_row.USERNAME}" /><!-- END switch_mod_option --></td>
             </tr>
             <!-- END member_row -->
-            <!-- BEGIN switch_no_members --><tr><td class="ttc-group-empty" colspan="8">{L_NO_MEMBERS}</td></tr><!-- END switch_no_members -->
-            <!-- BEGIN switch_hidden_group --><tr><td class="ttc-group-empty" colspan="8">{L_HIDDEN_MEMBERS}</td></tr><!-- END switch_hidden_group -->
+
+            <!-- BEGIN switch_no_members -->
+            <tr class="row1"><td class="ttc-group-empty" colspan="7">{L_NO_MEMBERS}</td></tr>
+            <!-- END switch_no_members -->
+            <!-- BEGIN switch_hidden_group -->
+            <tr class="row1"><td class="ttc-group-empty" colspan="7">{L_HIDDEN_MEMBERS}</td></tr>
+            <!-- END switch_hidden_group -->
           </tbody>
         </table>
       </div>
-      <div class="ttc-group-table-footer"><span class="ttc-group-pagination">{PAGINATION}</span>
-        <!-- BEGIN switch_mod_option --><span class="ttc-group-selection-hint">{L_SELECT}</span><!-- END switch_mod_option -->
+
+      <div class="ttc-group-table-footer">
+        <span class="ttc-group-pagination">{PAGINATION}</span>
       </div>
+
       <!-- BEGIN switch_mod_option -->
       <section class="ttc-group-admin" id="group-admin">
-        <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark">⚙</span><h2>Options d'administration</h2></div></div>
+        <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark" aria-hidden="true">⚙</span><h2>Options d'administration</h2></div></div>
         <!-- BEGIN switch_grp_admin --><p class="ttc-group-admin-explain">{L_ADMIN_GRP_EXPLAIN}</p><!-- END switch_grp_admin -->
         <div class="ttc-group-admin-actions">
-          <div class="ttc-group-add-member"><label for="username">{L_ADD_MEMBER}</label><div><input class="inputbox" type="text" id="username" name="username" /><input class="button1" type="submit" name="add" value="{L_ADD_MEMBER}" /><input class="button2" type="button" id="find_user" value="{L_FIND_USERNAME}" /></div></div>
+          <div class="ttc-group-add-member">
+            <label for="username">{L_ADD_MEMBER}</label>
+            <div>
+              <input class="inputbox" type="text" id="username" name="username" />
+              <input class="button1" type="submit" name="add" value="{L_ADD_MEMBER}" />
+              <input class="button2" type="button" id="find_user" value="{L_FIND_USERNAME}" />
+            </div>
+          </div>
           <input class="button2 ttc-group-remove" type="submit" name="remove" value="{L_REMOVE_SELECTED}" />
         </div>
         {S_HIDDEN_FIELDS}
       </section>
       <!-- END switch_mod_option -->
+
       {PENDING_USER_BOX}
     </form>
   </section>
 
   <section class="ttc-group-section ttc-group-information" id="group-information">
-    <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark">ⓘ</span><h2>{L_GROUP_INFORMATION}</h2></div></div>
-    <form action="{S_GROUPCP_ACTION}" method="post"><div class="ttc-group-info-grid">
-      <div class="ttc-group-info-item"><span>{L_GROUP_NAME}</span><strong>{GROUP_NAME}</strong></div>
-      <div class="ttc-group-info-item"><span>{L_GROUP_DESC}</span><div>{GROUP_DESC}</div></div>
-      <div class="ttc-group-info-item"><span>{L_GROUP_MEMBERSHIP}</span><div>{GROUP_DETAILS}
-        <!-- BEGIN switch_subscribe_group_input --><input class="button1" type="submit" name="joingroup" value="{L_JOIN_GROUP}" /><!-- END switch_subscribe_group_input -->
-        <!-- BEGIN switch_unsubscribe_group_input --><input class="button2" type="submit" name="unsub" value="{L_UNSUBSCRIBE_GROUP}" /><!-- END switch_unsubscribe_group_input -->
-      </div></div>
-      <!-- BEGIN switch_mod_option --><div class="ttc-group-info-item ttc-group-type"><span>{L_GROUP_TYPE}</span><div><label><input type="radio" name="group_type" value="{S_GROUP_OPEN_TYPE}" {S_GROUP_OPEN_CHECKED} {S_GROUP_OPEN_DISABLED} />{L_GROUP_OPEN}</label><label><input type="radio" name="group_type" value="{S_GROUP_CLOSED_TYPE}" {S_GROUP_CLOSED_CHECKED} />{L_GROUP_CLOSED}</label><label><input type="radio" name="group_type" value="{S_GROUP_HIDDEN_TYPE}" {S_GROUP_HIDDEN_CHECKED} />{L_GROUP_HIDDEN}</label><input class="button1" type="submit" name="groupstatus" value="{L_UPDATE}" /></div></div><!-- END switch_mod_option -->
-    </div>{S_HIDDEN_FIELDS}</form>
+    <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark" aria-hidden="true">ⓘ</span><h2>{L_GROUP_INFORMATION}</h2></div></div>
+    <form action="{S_GROUPCP_ACTION}" method="post">
+      <div class="ttc-group-info-grid">
+        <div class="ttc-group-info-item"><span>{L_GROUP_NAME}</span><strong>{GROUP_NAME}</strong></div>
+        <div class="ttc-group-info-item"><span>{L_GROUP_DESC}</span><div>{GROUP_DESC}</div></div>
+        <div class="ttc-group-info-item"><span>{L_GROUP_MEMBERSHIP}</span><div>{GROUP_DETAILS}
+          <!-- BEGIN switch_subscribe_group_input --><input class="button1" type="submit" name="joingroup" value="{L_JOIN_GROUP}" /><!-- END switch_subscribe_group_input -->
+          <!-- BEGIN switch_unsubscribe_group_input --><input class="button2" type="submit" name="unsub" value="{L_UNSUBSCRIBE_GROUP}" /><!-- END switch_unsubscribe_group_input -->
+        </div></div>
+        <!-- BEGIN switch_mod_option -->
+        <div class="ttc-group-info-item ttc-group-type"><span>{L_GROUP_TYPE}</span><div>
+          <label><input type="radio" name="group_type" value="{S_GROUP_OPEN_TYPE}" {S_GROUP_OPEN_CHECKED} {S_GROUP_OPEN_DISABLED} />{L_GROUP_OPEN}</label>
+          <label><input type="radio" name="group_type" value="{S_GROUP_CLOSED_TYPE}" {S_GROUP_CLOSED_CHECKED} />{L_GROUP_CLOSED}</label>
+          <label><input type="radio" name="group_type" value="{S_GROUP_HIDDEN_TYPE}" {S_GROUP_HIDDEN_CHECKED} />{L_GROUP_HIDDEN}</label>
+          <input class="button1" type="submit" name="groupstatus" value="{L_UPDATE}" />
+        </div></div>
+        <!-- END switch_mod_option -->
+      </div>
+      {S_HIDDEN_FIELDS}
+    </form>
   </section>
-  <form class="ttc-group-jumpbox" action="{S_JUMPBOX_ACTION}" method="get" name="jumpbox" onsubmit="if(document.jumpbox.f.value == -1){return false;}"><label>{L_JUMP_TO}</label>{S_JUMPBOX_SELECT}<input class="button2" type="submit" value="{L_GO}" /></form>
+
+  <form class="ttc-group-jumpbox" action="{S_JUMPBOX_ACTION}" method="get" name="jumpbox" onsubmit="if(document.jumpbox.f.value == -1){return false;}">
+    <label>{L_JUMP_TO}</label>{S_JUMPBOX_SELECT}<input class="button2" type="submit" value="{L_GO}" />
+  </form>
 </div>
 
-<!-- MODAL DE RECHERCHE D'UTILISATEUR -->
 <!-- BEGIN switch_mod_option -->
 <div id="find_username" class="jqmWindow"></div>
 <script src="{JQUERY_DIR}jqmodal/jqmodal.js" type="text/javascript"></script>
