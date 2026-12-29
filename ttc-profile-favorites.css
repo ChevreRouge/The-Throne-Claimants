@@ -1,8 +1,8 @@
 /* TTC — Favoris ModernBB.
-   Le panneau extérieur contient #cp-main ; le formulaire garde les contrôles
-   Forumactif natifs. Seul .ttc-favorites-rows-scroll défile. */
+   Le panneau extérieur contient #cp-main. Le tableau seul défile ; les actions
+   natives restent dans le formulaire, sous le tableau et dans le panneau. */
 
-#main-content > :has(form[action*="search_id=favouritesearch"]) {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) {
   display:flex !important;
   flex-direction:column !important;
   width:100% !important;
@@ -22,8 +22,7 @@
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox) !important;
 }
 
-/* Le conteneur de contenu et le formulaire partagent toute la hauteur utile. */
-#main-content > :has(form[action*="search_id=favouritesearch"]) #cp-main {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) #cp-main {
   display:flex !important;
   flex:1 1 auto !important;
   flex-direction:column !important;
@@ -43,14 +42,14 @@
   box-shadow:none !important;
 }
 
-#main-content > :has(form[action*="search_id=favouritesearch"]) #cp-main > .page-title {
-  position:relative !important;
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) #cp-main > .page-title {
   flex:0 0 auto !important;
   margin:0 auto 12px !important;
+  position:relative !important;
   z-index:2 !important;
 }
 
-#main-content > :has(form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) #cp-main > form[action*="search_id=favouritesearch"] {
   display:flex !important;
   flex:1 1 auto !important;
   flex-direction:column !important;
@@ -66,8 +65,8 @@
   overflow:hidden !important;
 }
 
-/* Le tableau reste natif, mais sa largeur ne peut plus créer de scroll horizontal. */
-#cp-main:has(form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] table {
+/* Tableau natif : largeur bornée au panneau, sans minimum qui crée un scroll X. */
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] table {
   width:100% !important;
   min-width:0 !important;
   max-width:100% !important;
@@ -79,46 +78,17 @@
   border:0 !important;
   color:var(--textColor) !important;
 }
-#cp-main:has(form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] th,
-#cp-main:has(form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] td {
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] th,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] td {
   min-width:0 !important;
-  max-width:0 !important;
   box-sizing:border-box !important;
   overflow-wrap:anywhere !important;
   word-break:normal !important;
 }
-#cp-main:has(form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] td.posts,
-#cp-main:has(form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] td.views {
-  text-align:center !important;
-  white-space:normal !important;
-}
-#cp-main:has(form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] .mobile-visible {
-  display:none !important;
-}
-
-/* Thème clair : les six libellés de colonnes doivent être en noir pur.
-   Le ciblage couvre le texte des cellules d'en-tête et leurs liens natifs,
-   sans toucher aux lignes de sujets ni au thème sombre. */
-html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] :is(thead th, tr:first-child th),
-html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] :is(thead th, tr:first-child th) :is(a, a:link, a:visited, a:hover, a:focus-visible) {
-  color:#000000 !important;
-  -webkit-text-fill-color:#000000 !important;
-}
-
-/* Le tableau natif est conservé : seules ses surfaces et ses espacements changent. */
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table {
-  width:100% !important;
-  min-width:680px !important;
-  margin:0 auto 8px !important;
-  border-collapse:separate !important;
-  border-spacing:0 6px !important;
-  background:transparent !important;
-  border:0 !important;
-  color:var(--textColor) !important;
-}
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] thead th,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr:first-child th {
-  padding:9px 10px !important;
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] thead th,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr:first-child th,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr:first-child td {
+  padding:9px 8px !important;
   background:transparent !important;
   color:var(--textColor) !important;
   font-family:var(--font) !important;
@@ -128,16 +98,21 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   border-top:1px solid var(--muted) !important;
   border-bottom:1px solid var(--muted) !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tbody tr,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr.row1,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr.row2 {
+html:not([data-color-scheme="dark"]) #cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] :is(thead th,tr:first-child th,tr:first-child td),
+html:not([data-color-scheme="dark"]) #cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] :is(thead th,tr:first-child th,tr:first-child td) a {
+  color:#000000 !important;
+  -webkit-text-fill-color:#000000 !important;
+}
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tbody tr,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr.row1,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr.row2 {
   background-color:var(--mutedDark) !important;
   background-image:linear-gradient(112deg,rgba(255,255,255,.095),rgba(255,255,255,.018) 25%,rgba(0,0,0,.075) 52%,rgba(255,255,255,.035) 78%,rgba(0,0,0,.065)) !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tbody td,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr.row1 td,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr.row2 td {
-  padding:9px 10px !important;
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tbody td,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr.row1 td,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr.row2 td {
+  padding:9px 8px !important;
   color:var(--textColor) !important;
   background:transparent !important;
   border-top:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
@@ -146,23 +121,23 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   font-size:12px !important;
   line-height:1.35 !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tbody tr td:first-child,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr.row1 td:first-child,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr.row2 td:first-child {
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tbody tr td:first-child,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr.row1 td:first-child,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr.row2 td:first-child {
   border-left:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
   border-radius:5px 0 0 5px !important;
   text-align:left !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tbody tr td:last-child,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr.row1 td:last-child,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr.row2 td:last-child {
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tbody tr td:last-child,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr.row1 td:last-child,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] tr.row2 td:last-child {
   border-right:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important;
   border-radius:0 5px 5px 0 !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] a.topictitle,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] a.topictitle:visited {
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] a.topictitle,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] a.topictitle:visited {
   display:inline !important;
-  max-width:none !important;
+  max-width:100% !important;
   color:var(--accent3) !important;
   -webkit-text-fill-color:var(--accent3) !important;
   font-family:var(--font) !important;
@@ -173,22 +148,22 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   overflow-wrap:anywhere !important;
   text-decoration:none !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] a.topictitle:hover,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] a.topictitle:focus-visible {
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] a.topictitle:hover,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] a.topictitle:focus-visible {
   text-decoration:underline !important;
   text-underline-offset:2px !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] td.posts,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] td.views {
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] td.posts,
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] td.views {
   text-align:center !important;
-  white-space:nowrap !important;
+  white-space:normal !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] .mobile-visible {
+#cp-main:has(> form[action*="search_id=favouritesearch"]) form[action*="search_id=favouritesearch"] .mobile-visible {
   display:none !important;
 }
 
-/* En-tête fixe dans la zone de trois favoris ; la scrollbar reste verticale. */
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll {
+/* Le conteneur ne contient que le tableau : 3 lignes de données visibles. */
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll {
   display:block !important;
   flex:0 0 auto !important;
   width:100% !important;
@@ -202,24 +177,24 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   scrollbar-width:thin !important;
   scrollbar-color:var(--accent3) var(--accent2) !important;
 }
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar {
   width:8px !important;
   height:0 !important;
 }
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-track {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-track {
   background:var(--accent2) !important;
   border-radius:6px !important;
 }
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-thumb {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-thumb {
   background:var(--accent3) !important;
   border:2px solid var(--accent2) !important;
   border-radius:6px !important;
 }
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-thumb:hover {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-thumb:hover {
   background:var(--muted) !important;
 }
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-header-row > th,
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-header-row > td {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-header-row > th,
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-header-row > td {
   position:sticky !important;
   top:0 !important;
   z-index:5 !important;
@@ -227,8 +202,8 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   background-image:linear-gradient(112deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 25%,rgba(0,0,0,.12) 52%,rgba(255,255,255,.07) 78%,rgba(0,0,0,.10)) !important;
 }
 
-/* Actions natives regroupées sous le tableau, toujours dans le panneau bleu. */
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions {
+/* Les commandes natives restent hors scroll, dans le panneau de fond. */
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions {
   display:flex !important;
   flex:0 0 auto !important;
   flex-wrap:wrap !important;
@@ -243,7 +218,7 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   border-top:1px solid color-mix(in srgb,var(--muted) 75%,transparent) !important;
   overflow:visible !important;
 }
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions fieldset {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions fieldset {
   display:flex !important;
   flex:0 0 auto !important;
   flex-wrap:wrap !important;
@@ -257,8 +232,8 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   background:transparent !important;
   overflow:visible !important;
 }
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"],
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"] {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"],
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"] {
   appearance:none !important;
   -webkit-appearance:none !important;
   display:inline-flex !important;
@@ -278,13 +253,13 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 5px rgba(31,43,26,.2) !important;
   cursor:pointer !important;
 }
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"]:hover,
-#main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"]:hover {
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"]:hover,
+#main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"]:hover {
   border-color:#647D58 !important;
   background:linear-gradient(180deg,#FFFFFF 0%,#EDF3E8 48%,#D5E4CC 100%) !important;
 }
-html[data-color-scheme="dark"] #main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"],
-html[data-color-scheme="dark"] #main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"] {
+html[data-color-scheme="dark"] #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"],
+html[data-color-scheme="dark"] #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"] {
   border-color:#A58A50 !important;
   background:linear-gradient(180deg,#637D8F 0%,#405B70 50%,#293F53 100%) !important;
   color:#FFF7E6 !important;
@@ -292,8 +267,8 @@ html[data-color-scheme="dark"] #main-content > :has(form[action*="search_id=favo
   text-shadow:0 1px 1px rgba(0,0,0,.62) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 2px 6px rgba(0,0,0,.38) !important;
 }
-html[data-color-scheme="dark"] #main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"]:hover,
-html[data-color-scheme="dark"] #main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"]:hover {
+html[data-color-scheme="dark"] #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"]:hover,
+html[data-color-scheme="dark"] #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"]:hover {
   border-color:#D0B36F !important;
   background:linear-gradient(180deg,#7892A2 0%,#506D82 50%,#344E64 100%) !important;
   color:#FFFFFF !important;
@@ -301,25 +276,25 @@ html[data-color-scheme="dark"] #main-content > :has(form[action*="search_id=favo
 }
 
 @media (max-width:850px) {
-  #main-content > :has(form[action*="search_id=favouritesearch"]) {
+  #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) {
     height:min(620px,calc(100dvh - 170px)) !important;
     max-height:calc(100dvh - 170px) !important;
     padding:14px 14px 12px !important;
   }
 }
 @media (max-width:560px) {
-  #main-content > :has(form[action*="search_id=favouritesearch"]) {
+  #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) {
     height:min(560px,calc(100dvh - 145px)) !important;
     min-height:250px !important;
     max-height:calc(100dvh - 145px) !important;
     padding:12px 10px 10px !important;
   }
-  #main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions {
+  #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions {
     justify-content:stretch !important;
   }
-  #main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions a,
-  #main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"],
-  #main-content > :has(form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"] {
+  #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions a,
+  #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions input[type="submit"],
+  #main-content > :has(#cp-main form[action*="search_id=favouritesearch"]) .ttc-favorites-actions button[type="submit"] {
     flex:1 1 140px !important;
   }
 }
