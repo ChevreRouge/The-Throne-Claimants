@@ -5,7 +5,7 @@
 
   var groupCounters = [
     { groupId: 2, counterId: "count-bleus" },
-    { groupId: 10, counterId: "count-roses" },
+    { groupId: 4, counterId: "count-roses" },
     { groupId: 7, counterId: "count-rouges" },
     { groupId: 3, counterId: "count-verts" },
     { groupId: 8, counterId: "count-violets" }
