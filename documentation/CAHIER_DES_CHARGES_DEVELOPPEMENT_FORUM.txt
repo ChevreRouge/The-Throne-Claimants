@@ -2378,3 +2378,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Correction minimale dans groupcp_info_body : déplacement du conteneur .ttc-group-admin-footer avant .ttc-group-admin-type-row. Aucun bouton, libellé, champ, valeur, condition Forumactif ou comportement de soumission n'est modifié.
 - La feuille « CSS externes/CSS pages de groupes.css » reste inchangée : ses marges verticales existantes séparent déjà les blocs. Aucun autre template n'est concerné.
 - Contrôles : vérifier l'ordre HTML des trois conteneurs, la présence unique du bouton name="remove", des trois radios name="group_type" et du bouton name="groupstatus", ainsi que la conservation de switch_mod_option autour de toute la section. Le rendu réel reste à confirmer après remplacement du template sur Forumactif.
+
+
+256. PAGES DES GROUPES — TYPOGRAPHIE ET DA DU CHOIX DU TYPE DE GROUPE
+- Retour utilisateur à partir de la capture : les libellés natifs « Groupe ouvert », « Groupe fermé » et « Groupe invisible » sont trop grands et trop sombres ; leur typographie doit être réduite et harmonisée avec le champ « Ajouter le membre ».
+- Les trois libellés radio utilisent explicitement la police du forum, une taille de 13px, une graisse 600 et la couleur de texte du thème actif. Les radios restent natives, avec leur accent de thème, et sont ramenées à 13 × 13px.
+- Le fieldset .ttc-group-type abandonne le grand aplat rouge/marron hérité de var(--bg1) : il reprend une surface sobre var(--bg) en thème clair et var(--bg2) en thème sombre, avec contour discret, angles de 4px et relief intérieur/extérieur léger. La légende « Type du groupe » conserve la typographie, la couleur bronze et la casse déjà harmonisées avec « Ajouter le membre ».
+- Le bouton « Mettre à jour », les valeurs radio, les noms de champs, les conditions Forumactif, l'ordre des blocs et les comportements natifs ne changent pas. Le champ « Ajouter le membre » et les autres composants ne sont pas modifiés.
+- La correction est isolée dans « CSS externes/CSS pages de groupes.css ». Les templates groupcp_info_body et groupcp_user_body chargent cette feuille via le CDN épinglé au commit b1a21491c02c598b2c01500472e408f6c3a2ed29.
+- Contrôles : vérifier les libellés à 13px, les trois radios natives, la surface du fieldset dans les deux thèmes, la légende et les deux pins CDN identiques. Le rendu réel reste à confirmer sur Forumactif après actualisation de la feuille externe.
