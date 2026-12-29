@@ -73,7 +73,7 @@
 
     var shell = document.createElement("div");
     shell.className = "ttc-favorites-table-shell";
-    shell.style.width = (tableWidth + 8) + "px";
+    shell.style.width = (tableWidth + 16) + "px";
     shell.style.maxWidth = "none";
     shell.style.overflow = "visible";
 

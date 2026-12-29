@@ -196,7 +196,7 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
 #cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll > table {
   border-collapse:separate !important;
   border-spacing:0 6px !important;
-  margin:0 auto !important;
+  margin:0 !important;
 }
 #cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-table-shell {
   display:block !important;
@@ -215,7 +215,7 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
 }
 #cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll {
   display:block !important;
-  width:max-content !important;
+  width:100% !important;
   max-width:none !important;
   overflow-x:hidden !important;
   overflow-y:auto !important;
