@@ -282,6 +282,51 @@
 /* Contacts : masquer les emplacements sans icône pour centrer verticalement les boutons réellement disponibles. */
 .ttc-group-contact-stack>div:not(:has(img)){display:none}
 
+/* Boutons de contact : médaillons carrés discrets, sans agrandir les pictogrammes Forumactif. */
+.ttc-group-contact-stack a,
+.ttc-group-mobile-contact a{
+ display:inline-flex;
+ flex:0 0 30px;
+ width:30px;
+ height:30px;
+ align-items:center;
+ justify-content:center;
+ padding:2px;
+ border:1px solid color-mix(in srgb,var(--accent1) 54%,var(--muted));
+ border-radius:6px;
+ background:linear-gradient(145deg,
+  color-mix(in srgb,var(--categories) 78%,#fff 22%),
+  var(--bg1));
+ box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.52),
+  inset 0 -1px 0 rgba(0,0,0,.08),
+  0 2px 4px rgba(0,0,0,.14);
+ text-decoration:none;
+ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease
+}
+.ttc-group-contact-stack a:hover,
+.ttc-group-mobile-contact a:hover{
+ transform:translateY(-1px);
+ border-color:var(--accent1);
+ box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.58),
+  0 0 0 1px color-mix(in srgb,var(--accent1) 18%,transparent),
+  0 3px 7px rgba(0,0,0,.2);
+ filter:brightness(1.06)
+}
+.ttc-group-contact-stack a:focus-visible,
+.ttc-group-mobile-contact a:focus-visible{
+ outline:2px solid var(--accent1);
+ outline-offset:3px
+}
+.ttc-group-contact-stack a:active,
+.ttc-group-mobile-contact a:active{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+ .ttc-group-contact-stack a,
+ .ttc-group-mobile-contact a{transition:none}
+}
+
+
 
 /* Colonne Sélectionner : afficher uniquement une case à cocher, légèrement agrandie et centrée. */
 .ttc-group-table td.ttc-group-select-cell input[type="checkbox"]{display:block;width:18px;height:18px;margin:0 auto;accent-color:var(--accent1);cursor:pointer}
