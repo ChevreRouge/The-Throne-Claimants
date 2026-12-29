@@ -2134,3 +2134,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - La fonction ensureSelectionActions, qui fabriquait une seconde paire de liens, a été supprimée ainsi que ses appels. Le script ne crée désormais aucune commande de sélection.
 - Le pin CDN de ttc-profile-watchlist.js dans overall_header doit pointer vers le commit qui contient cette suppression.
 - Contrôles à effectuer après chaque évolution : rechercher toute création de liens « Tout sélectionner » / « Tout désélectionner » dans le script ; vérifier qu'une seule paire native est présente sur la page réelle et que les deux commandes fonctionnent.
+
+13. AJUSTEMENT — CENTRAGE DU PANNEAU SUJETS SURVEILLÉS (29/12/2026)
+- Le contenu du panneau Sujets surveillés doit être centré dans la surface de fond, et non décalé vers la gauche ou aligné systématiquement à droite.
+- La zone défilante et le tableau d'en-tête doivent occuper la largeur disponible et être centrés dans leur conteneur.
+- Les commandes natives de sélection et l'action native de suppression sont centrées horizontalement dans le panneau. Leurs éléments, liens et comportements Forumactif restent natifs.
+- Modification limitée à ttc-profile-watchlist.css ; le pin CDN correspondant est actualisé dans overall_header.
+- Le rendu réel après remplacement du template reste à confirmer par l'utilisateur.
