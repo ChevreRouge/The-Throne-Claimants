@@ -65,7 +65,7 @@ html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-lastpost 
 html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-lastpost a { display:inline-block !important; max-width:100% !important; }
 html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_row input[type="checkbox"] { justify-self:center !important; accent-color:var(--accent3) !important; }
 html.ttc-watchlist-route #main-content .ttc-watchlist-page .pagination { margin:10px 0 0 !important; text-align:center !important; }
-html:not([data-color-scheme="dark"]) html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header { color:#000 !important; }
+html.ttc-watchlist-route:not([data-color-scheme="dark"]) #main-content .ttc-watchlist-page .ttc-watchlist-header { color:#000 !important; }
 @media (max-width:760px) {
   html.ttc-watchlist-route #main-content .ttc-watchlist-page { padding:14px 12px !important; }
   html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header,
