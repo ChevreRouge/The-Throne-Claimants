@@ -1960,3 +1960,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - Si le tableau est plus large que le bloc de fond, l'en-tête et les lignes dépassent latéralement ensemble. Le bloc de fond conserve sa largeur et ses dimensions.
 - Le conteneur ne présente qu'un défilement vertical. Son overflow horizontal est masqué, sans réduction des largeurs de colonnes.
 - Les commandes restent hors du conteneur scroll. Vérifier également l'intégrité de la balise CSS dans overall_header.
+
+
+210. FAVORIS — CONTENEUR DE DÉFILEMENT STRICTEMENT LIMITÉ AUX LIGNES
+- Le panneau de fond conserve exactement ses dimensions, sa hauteur, son padding, ses bordures et son apparence. Il ne porte ni scrollbar verticale ni scrollbar horizontale.
+- Le titre, la table d'en-tête, les lignes de favoris et les commandes natives restent visibles dans le flux normal. Les commandes de sélection/suppression ne sont jamais incluses dans la zone scrollable.
+- L'en-tête reste une table distincte placée au-dessus de la seule zone défilante des lignes. Le conteneur commun de l'en-tête et des lignes peut dépasser latéralement du panneau de fond si la largeur native mesurée du tableau l'exige ; il ne doit ni être comprimé ni être coupé par le panneau ou #cp-main.
+- La scrollbar verticale appartient exclusivement au conteneur des lignes. Aucun scroll horizontal n'est présenté ; la largeur du conteneur tient compte de la place nécessaire à la scrollbar verticale, tandis que le tableau conserve les largeurs de colonnes mesurées avant déplacement de l'en-tête.
+- La première ligne de données ne doit jamais hériter du style d'en-tête : le fond d'en-tête cible uniquement .ttc-favorites-header-table. Les styles des deux thèmes et les commandes Forumactif restent inchangés.
+- Le script attend le chargement complet de la page avant les mesures, normalise les espaces du libellé d'en-tête, déplace uniquement la ligne d'en-tête et conserve le formulaire et ses contrôles natifs.
+- Contrôler le diff complet, les sélecteurs de débordement des ancêtres, l'absence de scrollbar sur le panneau, l'absence de clipping horizontal, la séparation header/data, l'alignement des colonnes, la hauteur de trois lignes, les commandes hors scroll, la syntaxe JS/CSS et les références CDN exactes. Le rendu Forumactif reste à valider après remplacement du template.
