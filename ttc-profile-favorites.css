@@ -209,3 +209,16 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
     min-width:580px !important;
   }
 }
+
+
+/* Favoris : le panneau et les commandes restent fixes ; seul le corps de la liste défile. */
+#main-content > :has(#cp-main > form[action="/search?search_id=favouritesearch"]) { height:auto !important; min-height:300px !important; max-height:none !important; overflow:visible !important; overscroll-behavior:auto !important; scrollbar-width:auto !important; }
+#main-content > :has(#cp-main > form[action="/search?search_id=favouritesearch"]) #cp-main { overflow:visible !important; }
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody { display:block !important; width:100% !important; max-height:176px !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important; scrollbar-width:thin !important; scrollbar-color:var(--accent3) var(--accent2) !important; }
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody > tr { display:table !important; width:100% !important; table-layout:fixed !important; }
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody::-webkit-scrollbar { width:8px !important; }
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody::-webkit-scrollbar-track { background:var(--accent2) !important; border-radius:6px !important; }
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody::-webkit-scrollbar-thumb { background:var(--accent3) !important; border:2px solid var(--accent2) !important; border-radius:6px !important; }
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody::-webkit-scrollbar-thumb:hover { background:var(--muted) !important; }
+@media (max-width:850px) { #main-content > :has(#cp-main > form[action="/search?search_id=favouritesearch"]) { height:auto !important; max-height:none !important; overflow:visible !important; } }
+@media (max-width:560px) { #main-content > :has(#cp-main > form[action="/search?search_id=favouritesearch"]) { height:auto !important; min-height:250px !important; max-height:none !important; overflow:visible !important; } }

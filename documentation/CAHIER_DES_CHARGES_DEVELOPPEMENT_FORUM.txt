@@ -1905,3 +1905,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Conserver le tableau natif, les cases à cocher, les lignes, les colonnes, les couleurs des deux thèmes, les interactions de survol, le responsive et les autres éléments de la page. Aucun JavaScript ou template n'est nécessaire : la limitation est isolée dans CSS externes/CSS tags suivis.css.
 - Le défilement doit rester vertical, avec largeur de tableau et colonnes conservées ; sur mobile, les commandes continuent de pouvoir se répartir sur plusieurs lignes sous la liste.
 - Contrôler que seuls tbody et ses rangées reçoivent les propriétés de défilement, que .right-box demeure un élément frère hors de cette zone, que les quatre lignes sont visibles dans la hauteur définie, que les deux thèmes et les media queries existants restent actifs, et que overall_header référence le commit CSS exact. Le rendu réel est à valider sur Forumactif.
+
+
+203. ONGLET « FAVORIS » — LISTE DÉFILANTE ET COMMANDES TOUJOURS VISIBLES
+- Reprendre le comportement de « Mes tags suivis » : afficher quatre favoris simultanément, puis proposer une scrollbar verticale interne pour consulter les suivants.
+- La zone défilante est limitée au tbody du tableau natif de /search?search_id=favouritesearch. Les rangées conservent leur structure tabulaire et leur largeur.
+- Le panneau extérieur, #cp-main et le formulaire natif ne défilent plus. Les commandes groupées natives situées après le tableau restent visibles sous la liste, hors de la zone de défilement.
+- Les commandes, cases à cocher, formulaire, liens, valeurs et actions de suppression/sélection restent strictement natifs. Aucun template, JavaScript, libellé, palette ou comportement n'est modifié.
+- Le cadre conserve ses surfaces, bordures et couleurs des deux thèmes ; la scrollbar reprend les accents du thème actif. Les règles mobiles annulent également l'ancienne hauteur/scroll du panneau extérieur.
+- Vérifier que le seul conteneur scrollable est le tbody, que les commandes situées après le tableau restent hors de celui-ci, que les rangées gardent leurs colonnes, que le CSS est équilibré et que overall_header référence le commit CSS exact. Le rendu Forumactif reste à valider.
