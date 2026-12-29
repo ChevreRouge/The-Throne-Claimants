@@ -2471,3 +2471,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - La hauteur est diminuée de la même valeur que le dépassement afin de conserver le bord inférieur et la longueur visible sous le bandeau. Le revers horizontal, le filet intérieur, la silhouette, la couleur dynamique, les positions horizontales et le responsive ne changent pas.
 - La feuille « CSS externes/CSS pages de groupes.css » reçoit le correctif ; les templates groupcp_info_body et groupcp_user_body sont mis à jour uniquement pour pointer vers le nouveau pin CDN.
 - Contrôles : valeurs top/height desktop, tablette et mobile, présence inchangée du revers et du filet intérieur, accolades CSS équilibrées et pins CDN identiques. Le rendu réel reste à confirmer sur Forumactif.
+
+
+264. PAGES DES GROUPES — APPLICATION FORCÉE DE LA RÉDUCTION SUPÉRIEURE DE 3PX
+- Le rendu précédent n'ayant montré aucun changement côté forum, les propriétés top et height de .ttc-group-hero-banner sont désormais forcées avec !important afin d'éviter qu'une règle CSS concurrente les écrase.
+- Valeurs conservées : desktop top:-9px/height:125px ; tablette top:-7px/height:111px ; mobile top:-5px/height:97px. Cela conserve la réduction de 3px du bord supérieur par rapport aux dimensions initiales tout en gardant le bas à la même position.
+- Nouveau pin CDN : d9365e448f0b59ae35836826395905d9f7ed0682. Les templates groupcp_info_body et groupcp_user_body pointent tous deux vers ce pin. Aucun changement de couleur, de forme, de revers ou de position horizontale.
+- Le CSS et les deux templates ont été vérifiés dans le dépôt ; le rendu du forum reste à vérifier après remplacement des templates dans le panneau d'administration.
