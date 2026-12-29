@@ -227,12 +227,12 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
 
 /* Favoris — le cadre bleu existant est le conteneur direct de #cp-main.
    Il garde sa hauteur ; titre et commandes restent fixes, seule la liste défile. */
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) {
   display:flex !important;
   flex-direction:column !important;
   overflow:hidden !important;
 }
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) > #cp-main {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) > #cp-main {
   display:flex !important;
   flex:1 1 auto !important;
   flex-direction:column !important;
@@ -241,10 +241,10 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   max-height:100% !important;
   overflow:visible !important;
 }
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) > #cp-main > .page-title {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) > #cp-main > .page-title {
   flex:0 0 auto !important;
 }
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) > #cp-main > form[action*="search_id=favouritesearch"] {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) > #cp-main > form[action*="search_id=favouritesearch"] {
   display:flex !important;
   flex:1 1 auto !important;
   flex-direction:column !important;
@@ -254,7 +254,7 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   max-height:100% !important;
   overflow:hidden !important;
 }
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll {
   display:block !important;
   flex:0 1 auto !important;
   width:100% !important;
@@ -268,25 +268,25 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   scrollbar-width:thin !important;
   scrollbar-color:var(--accent3) var(--accent2) !important;
 }
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar {
   width:8px !important;
   height:0 !important;
 }
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-track {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-track {
   background:var(--accent2) !important;
 }
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-thumb {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-thumb {
   background:var(--accent3) !important;
   border:2px solid var(--accent2) !important;
   border-radius:6px !important;
 }
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-header-row > th,
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-header-row > td {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-header-row > th,
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) .ttc-favorites-header-row > td {
   position:sticky !important;
   top:0 !important;
   z-index:5 !important;
 }
-#main-content > :has(> #cp-main > form[action*="search_id=favouritesearch"]) > #cp-main > form[action*="search_id=favouritesearch"] fieldset {
+#main-content > :has(#cp-main > form[action*="search_id=favouritesearch"]) > #cp-main > form[action*="search_id=favouritesearch"] fieldset {
   display:flex !important;
   flex:0 0 auto !important;
   flex-wrap:wrap !important;
