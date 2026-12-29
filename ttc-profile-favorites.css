@@ -208,20 +208,22 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
 }
 
 
-/* Favoris : le tableau entier devient la seule zone défilante.
-   On conserve le modèle de tableau natif afin que toutes les colonnes
-   de l'en-tête et des lignes restent parfaitement alignées. */
-#main-content > :has(#cp-main > form[action="/search?search_id=favouritesearch"]) {
-  overflow-x:hidden !important;
-  overflow-y:hidden !important;
+/* Favoris : l'en-tête natif est déplacé hors du conteneur scroll par JS.
+   Le tableau et ses colonnes restent tabulaires ; seules les lignes défilent. */
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-header-table,
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll > table {
+  border-collapse:separate !important;
+  border-spacing:0 6px !important;
+  margin:0 auto !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-header-table {
+  display:table !important;
   overflow:visible !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll {
   display:block !important;
   width:100% !important;
-  max-height:330px !important;
+  max-width:100% !important;
   overflow-x:auto !important;
   overflow-y:auto !important;
   overscroll-behavior:contain !important;
@@ -229,33 +231,19 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   scrollbar-width:thin !important;
   scrollbar-color:var(--accent3) var(--accent2) !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table thead,
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table tbody {
-  width:100% !important;
-}
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table::-webkit-scrollbar {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar {
   width:8px !important;
   height:8px !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table::-webkit-scrollbar-track {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-track {
   background:var(--accent2) !important;
   border-radius:6px !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table::-webkit-scrollbar-thumb {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-thumb {
   background:var(--accent3) !important;
   border:2px solid var(--accent2) !important;
   border-radius:6px !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table::-webkit-scrollbar-thumb:hover {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll::-webkit-scrollbar-thumb:hover {
   background:var(--muted) !important;
-}
-@media (max-width:850px) {
-  #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table {
-    max-height:310px !important;
-  }
-}
-@media (max-width:560px) {
-  #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table {
-    max-height:290px !important;
-  }
 }

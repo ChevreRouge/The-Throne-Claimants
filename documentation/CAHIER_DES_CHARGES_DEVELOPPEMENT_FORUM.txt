@@ -1943,3 +1943,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le tableau retrouve son modèle natif de colonnes et ses largeurs automatiques. Aucun affichage grid, aucune largeur de colonne inventée, aucun effet de fond sticky ajouté.
 - L'en-tête retrouve son style non sticky et transparent d'origine ; il défile avec le tableau pour éviter tout chevauchement/transparence pendant le scroll.
 - Cette restauration est une mesure de remise en état, pas la réalisation finale de l'exigence « en-tête hors de la scrollbar ». Cette séparation doit être faite dans le DOM (en-tête distinct + corps défilant) après vérification de la structure exacte du tableau rendu par Forumactif ; elle ne doit pas être simulée en changeant le modèle de tableau.
+
+
+208. FAVORIS — SÉPARATION RÉELLE DE L'EN-TÊTE ET DES LIGNES DÉFILANTES
+- L'en-tête (Sujet, Rechercher dans, Réponses, Auteur, Vues, Derniers Messages, X) est déplacé par JavaScript dans une table distincte placée immédiatement au-dessus du conteneur scrollable.
+- Les lignes de données restent dans le tableau d'origine, placé dans un conteneur à défilement vertical. Le script mesure les largeurs réelles des cellules de l'en-tête avant déplacement et les réapplique via colgroup aux deux tableaux pour préserver les colonnes, sans valeurs de largeur arbitraires.
+- La hauteur de la zone scroll est calculée à partir de la hauteur réelle des trois premières lignes et de leur espacement. Si plus de trois favoris existent, les suivants sont accessibles par scrollbar.
+- Le tableau conserve son affichage tabulaire natif. Aucun display:grid n'est appliqué aux lignes et aucun effet visuel n'est ajouté à l'en-tête.
+- Les commandes natives restent en dehors du tableau et du conteneur scroll. Le panneau extérieur, ses dimensions et les thèmes restent inchangés.
+- Script inclus depuis overall_header avec defer. Le script ne modifie ni formulaire, ni nom/valeur d'inputs, ni lien ou action Forumactif. Vérifier la détection de la ligne d'en-tête, les largeurs mesurées, la hauteur calculée, l'absence de doublon après load et le pin CDN exact.
