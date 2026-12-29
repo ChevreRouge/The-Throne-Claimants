@@ -148,4 +148,4 @@ $(document).ready(function(){
 //]]>
 </script>
 <!-- END switch_mod_option -->
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ef0932c1887891727b5a33f329a85f4af32a668a/ttc-group-banner.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b78e46912a976dd5ba88444383ed069db9d350b1/ttc-group-banner.js"></script>
