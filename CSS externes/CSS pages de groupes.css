@@ -483,8 +483,7 @@
 }
 
 
-/* Bannière médiévale fixée au bord supérieur du bandeau.
-   La couleur vient de --ttc-group-banner-color, injectée par ttc-group-banner.js. */
+/* Bannière médiévale bleue : sa teinte suit la variable --bleu du thème actif. */
 .ttc-group-page .ttc-group-hero-copy:before{content:none!important;display:none!important}
 .ttc-group-page .ttc-group-hero-banner{
   --ttc-group-banner-color:var(--bleu);
