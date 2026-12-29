@@ -106,12 +106,17 @@
   width:34px !important;
   text-align:center !important;
 }
-#main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(2) { width:27% !important; }
-#main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(3) { width:16% !important; }
+#main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(2) { width:28% !important; }
+#main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(3) { width:15% !important; }
 #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(4) { width:7% !important; }
 #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(5) { width:15% !important; }
 #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(6) { width:7% !important; }
-#main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(7) { width:auto !important; }
+#main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(7) { width:100px !important; }
+#main-content > .ttc-favorites-page table.ttc-favorites-table td:nth-child(7) a:has(img) {
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
 
 #main-content > .ttc-favorites-page table.ttc-favorites-table tr.ttc-favorites-header-row > th,
 #main-content > .ttc-favorites-page table.ttc-favorites-table tr.ttc-favorites-header-row > td {
@@ -295,6 +300,30 @@ html[data-color-scheme="dark"] #main-content > .ttc-favorites-page .ttc-favorite
   background:linear-gradient(180deg,#7892A2 0%,#506D82 50%,#344E64 100%) !important;
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
+}
+@media (max-width:700px) {
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(1),
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(8) {
+    width:24px !important;
+  }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(2) { width:22% !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(3) { width:9% !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(4) { width:5% !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(5) { width:10% !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(6) { width:5% !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(7) { width:88px !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table td:nth-child(7) a:has(img) {
+    width:100% !important;
+    max-width:100% !important;
+    height:25px !important;
+  }
+}
+@media (max-width:400px) {
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(2) { width:20% !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(3) { width:8% !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(4) { width:4% !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(5) { width:9% !important; }
+  #main-content > .ttc-favorites-page table.ttc-favorites-table :is(th,td):nth-child(6) { width:4% !important; }
 }
 @media (max-width:850px) {
   #main-content > .ttc-favorites-page {
