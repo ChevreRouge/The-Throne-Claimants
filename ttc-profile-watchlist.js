@@ -35,7 +35,7 @@
       header = document.createElement("div");
       header.className = "ttc-watchlist-header";
       header.setAttribute("aria-hidden", "true");
-      ["Sujets","Réponses / Vues","Derniers Messages","X"].forEach(function(label) {
+      ["Sujets","Réponses / Vues","Derniers Messages"].forEach(function(label) {
         var cell = document.createElement("span");
         cell.textContent = label;
         header.appendChild(cell);
