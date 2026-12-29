@@ -3,24 +3,23 @@
   <div class="ttc-group-table-wrap">
     <table class="ttc-group-table ttc-group-pending-table table1" cellspacing="1">
       <thead class="mobile-hidden">
-        <tr><th class="ttc-group-contact">{L_PM}</th><th class="ttc-group-member-name">{L_USERNAME}</th><th>{L_POSTS}</th><th>{L_FROM}</th><th>{L_EMAIL}</th><th>{L_WEBSITE}</th><th class="ttc-group-select-cell">{L_SELECT}</th></tr>
+        <tr><th class="ttc-group-avatar">Avatar</th><th class="ttc-group-member-name">Nom<br />d'utilisateur</th><th>{L_POSTS}</th><th>{L_FROM}</th><th class="ttc-group-contact">Site web<br />E-mail<br />MP</th><th class="ttc-group-select-cell">{L_SELECT}</th></tr>
       </thead>
       <tbody>
-        <tr class="ttc-group-subheading"><th colspan="7">{L_PENDING_MEMBERS}</th></tr>
+        <tr class="ttc-group-subheading"><th colspan="6">{L_PENDING_MEMBERS}</th></tr>
         <!-- BEGIN pending_members_row -->
         <tr class="ttc-group-member-row {pending_members_row.ROW_CLASS}">
-          <td class="ttc-group-contact">{pending_members_row.PM_IMG}</td>
+          <td class="ttc-group-avatar">{pending_members_row.AVATAR_IMG}</td>
           <td class="ttc-group-member-name">
             <a href="{pending_members_row.U_VIEWPROFILE}">{pending_members_row.USERNAME}</a>
             <div class="ttc-group-mobile-info">
               <div><strong>{L_POSTS} :</strong> {pending_members_row.POSTS}</div>
               <div><strong>{L_FROM} :</strong> {pending_members_row.FROM}</div>
-              <div><strong>{L_EMAIL} :</strong> {pending_members_row.EMAIL_IMG}</div>
-              <div><strong>{L_WEBSITE} :</strong> {pending_members_row.WWW_IMG}</div>
+              <div class="ttc-group-mobile-contact"><strong>Contact :</strong><span>{pending_members_row.WWW_IMG} {pending_members_row.EMAIL_IMG} {pending_members_row.PM_IMG}</span></div>
             </div>
           </td>
           <td class="mobile-hidden">{pending_members_row.POSTS}</td><td class="mobile-hidden">{pending_members_row.FROM}</td>
-          <td class="mobile-hidden">{pending_members_row.EMAIL_IMG}</td><td class="mobile-hidden">{pending_members_row.WWW_IMG}</td>
+          <td class="ttc-group-contact"><div class="ttc-group-contact-stack"><div>{pending_members_row.WWW_IMG}</div><div>{pending_members_row.EMAIL_IMG}</div><div>{pending_members_row.PM_IMG}</div></div></td>
           <td class="ttc-group-select-cell"><input type="checkbox" name="pending_members[]" value="{pending_members_row.USER_ID}" checked="checked" aria-label="{L_SELECT} {pending_members_row.USERNAME}" /></td>
         </tr>
         <!-- END pending_members_row -->
