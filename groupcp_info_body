@@ -1,10 +1,11 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e8b3bddaa61ecc558990f28b12c774328706bd37/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f847837d08a31275ae0ff6194f5b57f523bb55d3/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
 
 
   <header class="ttc-group-hero">
     <div class="ttc-group-hero-copy">
+      <span class="ttc-group-hero-banner" aria-hidden="true"></span>
       <span class="ttc-group-eyebrow">{L_GROUP_INFORMATION}</span>
       <h1>{GROUP_NAME}</h1>
       <div class="ttc-group-description">{GROUP_DESC}</div>
@@ -147,3 +148,4 @@ $(document).ready(function(){
 //]]>
 </script>
 <!-- END switch_mod_option -->
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ef0932c1887891727b5a33f329a85f4af32a668a/ttc-group-banner.js"></script>
