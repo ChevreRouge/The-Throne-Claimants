@@ -228,10 +228,10 @@
     if (!card || card === document.body || card === document.documentElement) return false;
 
     document.body.classList.add("ttc-info-confirmation-page");
-    card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--favorites-delete");
+    card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--draft-delete");
     title.classList.add("ttc-info-confirmation-title");
     wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
-    status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--favorites-delete");
+    status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--draft-delete");
 
     var controls = Array.from(card.querySelectorAll(
       'input[type="submit"], input[type="button"], button[type="submit"], button:not([type]), a'

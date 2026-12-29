@@ -1842,3 +1842,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le titre « Informations », le message et les contrôles natifs de confirmation/annulation reçoivent les classes communes de présentation. Le thème sombre conserve la palette rouge/bleu/or et le thème clair la palette mauve/vert/bronze.
 - La détection est limitée à cette phrase normalisée (accents et apostrophes tolérés) et ne doit pas intercepter les autres confirmations. Les actions et formulaires natifs Forumactif restent inchangés.
 - Le traitement est ajouté à ttc-info-confirmation.js, chargé depuis overall_footer_end avec une URL CDN épinglée sur le commit exact. Aucun CSS dédié supplémentaire n'est nécessaire : les classes de présentation communes existantes sont réutilisées.
+
+
+196. CORRECTION DU STYLE DE CONFIRMATION DE SUPPRESSION DES FAVORIS
+- La confirmation « Êtes-vous sûr de vouloir supprimer tous les favoris sélectionnés ? » doit réutiliser strictement les classes CSS déjà définies et validées pour la confirmation de suppression des brouillons, plutôt que des classes favorites spécifiques sans règles de présentation dédiées.
+- Le script attribue donc à la carte et au message les classes ttc-info-confirmation-card--draft-delete et ttc-info-confirmation-status--draft-delete. Les classes communes d'action primaire/secondaire restent identiques.
+- Aucun nouveau style, aucune modification des contrôles natifs, du formulaire, de l'action de suppression ou des confirmations brouillons/sujets surveillés. Les deux thèmes réutilisent les règles CSS existantes.
+- Vérifier que les classes attribuées par le script correspondent exactement aux sélecteurs présents dans ttc-info-confirmation.css et que la référence CDN dans overall_footer_end pointe vers le script mis à jour.
