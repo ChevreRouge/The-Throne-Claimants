@@ -2141,3 +2141,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les commandes natives de sélection et l'action native de suppression sont centrées horizontalement dans le panneau. Leurs éléments, liens et comportements Forumactif restent natifs.
 - Modification limitée à ttc-profile-watchlist.css ; le pin CDN correspondant est actualisé dans overall_header.
 - Le rendu réel après remplacement du template reste à confirmer par l'utilisateur.
+
+14. CORRECTION — CENTRAGE DU CONTENU SUJETS SURVEILLÉS (29/12/2026)
+- La demande porte sur le centrage de l'ensemble du contenu dans le panneau bleu : tableau et liste, commandes natives de sélection, bouton d'arrêt de surveillance et pagination.
+- La feuille ttc-profile-watchlist.css neutralise désormais, dans le seul panneau identifié par .ttc-watchlist-page, les flottants et décalages hérités des wrappers Forumactif. Le formulaire natif est organisé en colonne et ses zones de contenu/actions sont étirées puis centrées ; la pagination du panneau est centrée.
+- Aucun lien ni bouton natif n'est recréé ou cloné. Les interactions de sélection et de suppression restent celles de Forumactif.
+- Le pin CSS dans overall_header est mis à jour vers ba1a01352425def7ea76a8894894af21a94d80fb.
+- Diagnostic navigateur précédemment déposé montrait encore les anciennes ressources CDN (CSS 9abb9f56... et JS 67930c0f...), sans marqueurs TTC d'initialisation. Ce relevé est antérieur à la dernière version de overall_header et ne prouve pas l'état après remplacement.
+- Contrôles effectués sur les sources : diff limité à la feuille Sujets surveillés, vérification de l'équilibre des accolades CSS, vérification du pin dans overall_header. Le centrage réel doit être confirmé après intégration du template.
