@@ -2247,6 +2247,7 @@ Complément — publication effective du correctif : le template `overall_footer
 
 234. PAGES DES GROUPES — LISIBILITÉ ET SÉPARATION DES COLONNES
 - Dans les tableaux des membres et des membres en attente, chaque colonne doit être visuellement séparée par une bordure verticale discrète afin que les cellules restent clairement identifiables.
-- Aucun mot ne doit être coupé au milieu par un retour à la ligne. Les cellules conservent les mots entiers sur une même ligne ; si la largeur disponible est insuffisante, le tableau peut défiler horizontalement plutôt que comprimer ou casser les mots.
-- Les seuls retours à la ligne forcés dans les en-têtes sont ceux demandés explicitement : « Nom / d'utilisateur » et « Site web / E-mail / MP ». Les autres libellés restent sur une seule ligne.
+- Aucune scrollbar horizontale ne doit apparaître, sur ordinateur comme sur mobile. Le tableau reste contenu dans la largeur de son panneau.
+- Aucun mot ne doit être coupé au milieu. Les retours à la ligne automatiques sont autorisés uniquement entre les mots, lorsque l'espace disponible l'exige ; adapter les largeurs de colonnes, les espacements et la typographie pour conserver une lecture confortable.
+- Les seuls retours à la ligne forcés dans les en-têtes sont ceux demandés explicitement : « Nom / d'utilisateur » et « Site web / E-mail / MP ». Les autres libellés restent sur une seule ligne lorsque leur largeur le permet.
 - Conserver les six colonnes, leurs contenus, les deux thèmes et la disposition responsive mobile existante.
