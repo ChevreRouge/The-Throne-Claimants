@@ -4,11 +4,11 @@
   "use strict";
 
   var groupCounters = [
-    { groupId: 2, counterId: "count-bleus" },
+    { groupId: 3, counterId: "count-bleus" },
     { groupId: 4, counterId: "count-roses" },
     { groupId: 7, counterId: "count-rouges" },
-    { groupId: 3, counterId: "count-verts" },
-    { groupId: 8, counterId: "count-violets" }
+    { groupId: 6, counterId: "count-verts" },
+    { groupId: 5, counterId: "count-violets" }
   ];
 
   function updateGroupCounters() {
