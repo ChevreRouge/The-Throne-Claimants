@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@68fa4350aaf3fe5a0a32075e7007ba9db46f0ca3/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@94f3222e60b207200d355257e6ae49a2e0416dc6/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
 
@@ -100,7 +100,9 @@
               <input class="button2" type="button" id="find_user" value="{L_FIND_USERNAME}" />
             </div>
           </div>
-          <!-- BEGIN switch_grp_admin -->
+        </div>
+        <!-- BEGIN switch_grp_admin -->
+        <div class="ttc-group-admin-type-row">
           <fieldset class="ttc-group-type">
             <legend>{L_GROUP_TYPE}</legend>
             <div class="ttc-group-type-options">
@@ -110,7 +112,9 @@
               <input class="button1" type="submit" name="groupstatus" value="{L_UPDATE}" />
             </div>
           </fieldset>
-          <!-- END switch_grp_admin -->
+        </div>
+        <!-- END switch_grp_admin -->
+        <div class="ttc-group-admin-footer">
           <input class="button2 ttc-group-remove" type="submit" name="remove" value="{L_REMOVE_SELECTED}" />
         </div>
         {S_HIDDEN_FIELDS}
