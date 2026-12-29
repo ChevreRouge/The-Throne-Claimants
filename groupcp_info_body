@@ -98,11 +98,9 @@
               <input class="inputbox" type="text" id="username" name="username" />
               <input class="button1" type="submit" name="add" value="{L_ADD_MEMBER}" />
               <input class="button2" type="button" id="find_user" value="{L_FIND_USERNAME}" />
+              <input class="button2 ttc-group-remove" type="submit" name="remove" value="{L_REMOVE_SELECTED}" />
             </div>
           </div>
-        </div>
-        <div class="ttc-group-admin-footer">
-          <input class="button2 ttc-group-remove" type="submit" name="remove" value="{L_REMOVE_SELECTED}" />
         </div>
         <div class="ttc-group-admin-type-row">
           <div class="ttc-group-type-title" id="ttc-group-type-title">{L_GROUP_TYPE}</div>
