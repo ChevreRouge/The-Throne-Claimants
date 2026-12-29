@@ -630,6 +630,12 @@
   border:1px solid color-mix(in srgb,var(--ttc-other-group-color) 42%,#fff 58%);
   opacity:.78
 }
+[data-color-scheme="dark"] .ttc-group-other-banner{
+  border-color:color-mix(in srgb,var(--ttc-other-group-color) 55%,var(--muted) 45%)
+}
+[data-color-scheme="dark"] .ttc-group-other-banner:after{
+  border-color:color-mix(in srgb,var(--ttc-other-group-color) 42%,#fff 58%)
+}
 .ttc-group-other-banner:hover,
 .ttc-group-other-banner:focus-visible{
   transform:translateY(-3px);
