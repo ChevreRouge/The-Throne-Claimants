@@ -782,3 +782,13 @@
 [data-color-scheme="dark"] .ttc-qeel .ttc-qeel-faction-description-wrap {
   border-top-color: #C6A36B !important;
 }
+
+/* QEEL — cadres de la zone d'activité en thème sombre.
+   Le titre, le conteneur des deux informations et chacune des deux surfaces
+   reprennent le liseré or déjà validé pour les séparateurs du thème sombre. */
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-title,
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-activity,
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-activity-current,
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-activity-recent {
+  border-color: #C6A36B !important;
+}
