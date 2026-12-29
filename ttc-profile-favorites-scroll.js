@@ -44,8 +44,9 @@
   }
 
   function moveJumpboxOutsidePanel(root, favoritesForm) {
-    var scope = root.parentElement || document;
-    var selects = Array.prototype.slice.call(scope.querySelectorAll("select"));
+    // Ne cherche que dans le panneau Favoris : un autre select de la page
+    // (profil, navigation ou formulaire voisin) ne doit jamais être déplacé.
+    var selects = Array.prototype.slice.call(root.querySelectorAll("select"));
     var jumpSelect = selects.find(function (select) {
       if (select.closest("form") === favoritesForm) return false;
       var context = normalize(
@@ -58,21 +59,14 @@
     });
     if (!jumpSelect) return;
 
-    var jumpForm = jumpSelect.closest("form");
-    var block = jumpForm || jumpSelect.closest(".jumpbox") || jumpSelect.parentElement;
-    if (!block || block === favoritesForm) return;
+    // Le formulaire JUMPBOX est l'unique bloc déplacé. Surtout, ne jamais
+    // remonter dans ses ancêtres : ils peuvent contenir toute la page.
+    var block = jumpSelect.closest("form");
+    if (!block || block === favoritesForm ||
+        block.contains(favoritesForm) || block.contains(root) ||
+        !root.contains(block)) return;
 
-    while (block.parentElement && block.parentElement !== root &&
-      block.parentElement !== root.parentElement) {
-      block = block.parentElement;
-    }
-
-    if (root.contains(block)) {
-      root.insertAdjacentElement("afterend", block);
-    } else if (block.parentElement === root.parentElement &&
-      block.previousElementSibling !== root) {
-      root.insertAdjacentElement("afterend", block);
-    }
+    root.insertAdjacentElement("afterend", block);
   }
 
   function measureRows(scroll, table, headerTable, dataRows) {
