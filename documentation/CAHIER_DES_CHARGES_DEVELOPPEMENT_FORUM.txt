@@ -2252,3 +2252,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Répartition du tableau : Avatar 10 %, Nom d'utilisateur 18 %, Messages 16 %, Localisation 18 %, contacts 18 % et Sélectionner 20 %. Les colonnes Avatar et Localisation sont resserrées ; Messages et Sélectionner disposent de davantage de place.
 - Les seuls retours à la ligne forcés dans les en-têtes sont ceux demandés explicitement : « Nom / d'utilisateur » et « Site web / E-mail / MP ». Les autres libellés restent sur une seule ligne lorsque leur largeur le permet.
 - Conserver les six colonnes, leurs contenus, les deux thèmes et la disposition responsive mobile existante.
+
+
+242. PAGES DES GROUPES — CENTRAGE DU CONTENU DES CELLULES
+- Demande utilisateur : centrer horizontalement et verticalement chaque information contenue dans les cellules des tableaux, y compris les informations de chaque membre.
+- Audit : les tableaux concernés sont celui des membres et celui des membres en attente, tous deux stylés par .ttc-group-table dans CSS pages de groupes.css. Les lignes de membres comprennent les cellules avatar, pseudo/rôle, messages, localisation, contacts et sélection ; sur mobile, les informations secondaires sont regroupées dans .ttc-group-mobile-info et les contacts dans .ttc-group-mobile-contact.
+- Correction minimale dans CSS pages de groupes.css : toutes les cellules d'en-tête et de corps (.ttc-group-table th et td) sont centrées horizontalement et alignées verticalement au milieu. Les blocs d'informations secondaires mobiles sont également centrés, et leur ligne de contacts utilise justify-content:center. Aucun contenu, largeur de colonne, retour à la ligne, séparation verticale, fond, couleur, bordure ou comportement responsive n'est modifié.
+- Le pin CDN de la feuille CSS est actualisé vers 775ef7b0e9cee17de71dbb4c97979eeadb0ee734 dans groupcp_info_body et groupcp_user_body. Le template groupcp_pending_info est inclus dans groupcp_info_body et n'a pas de pin indépendant.
+- Contrôles : vérifier les règles de centrage en fin de feuille, les deux pins CDN identiques et exacts, la conservation des six colonnes et des règles responsive. Le rendu réel sur ordinateur et mobile, en thème clair et sombre, reste à confirmer après remplacement des deux templates dans Forumactif.
