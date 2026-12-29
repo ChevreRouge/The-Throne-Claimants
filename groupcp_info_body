@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b96e19a729645dbe0b88182f2b13d5218fcce786/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@abb2b87246f721b7a98fa5632e69e519d0943543/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
   <!-- BEGIN switch_user_logged_in --><p class="ttc-group-lastvisit">{LAST_VISIT_DATE}</p><!-- END switch_user_logged_in -->
