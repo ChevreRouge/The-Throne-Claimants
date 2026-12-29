@@ -1,29 +1,41 @@
-/* TTC — Organisation ciblée de l'onglet Sujets surveillés.
-   Les cartes et leurs liens natifs sont conservés ; seul leur conteneur défile. */
+/* TTC — Sujets surveillés : ciblage robuste du formulaire natif Forumactif. */
 (function () {
   "use strict";
   var MAX_VISIBLE_ROWS = 3;
-  function onWatchlistRoute() {
-    return new URLSearchParams(window.location.search).get("search_id") === "watchsearch";
+  function isWatchlistPage() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("search_id") === "watchsearch") return true;
+    return Array.prototype.some.call(document.querySelectorAll('form[action*="watchsearch"]'), function(form) {
+      return /watchsearch/.test(form.action || "");
+    });
+  }
+  function findRoot() {
+    return document.querySelector(".container.ttc-watchlist-page") ||
+      document.querySelector(".container:has(.topicslist_row)") ||
+      (document.querySelector(".topicslist_row") && document.querySelector(".topicslist_row").closest(".container"));
   }
   function measure(scroll, rows) {
     scroll.style.setProperty("overflow-x", "hidden", "important");
-    scroll.style.setProperty("overflow-y", rows.length > MAX_VISIBLE_ROWS ? "scroll" : "hidden", "important");
+    scroll.style.setProperty("overflow-y", rows.length > MAX_VISIBLE_ROWS ? "auto" : "hidden", "important");
     if (rows.length > MAX_VISIBLE_ROWS) {
       var last = rows[MAX_VISIBLE_ROWS - 1];
-      var height = Math.ceil(last.getBoundingClientRect().bottom - scroll.getBoundingClientRect().top + 1);
-      scroll.style.setProperty("height", height + "px", "important");
-      scroll.style.setProperty("max-height", height + "px", "important");
+      var top = scroll.getBoundingClientRect().top;
+      var bottom = last.getBoundingClientRect().bottom;
+      var height = Math.ceil(bottom - top);
+      if (height > 0) {
+        scroll.style.setProperty("height", height + "px", "important");
+        scroll.style.setProperty("max-height", height + "px", "important");
+      }
     } else {
       scroll.style.setProperty("height", "auto", "important");
       scroll.style.setProperty("max-height", "none", "important");
     }
   }
   function init() {
-    if (!onWatchlistRoute()) return;
-    var root = document.querySelector("#main-content .container.ttc-watchlist-page, #main-content .container:has(.topicslist_row)");
-    if (!root || root.dataset.ttcWatchlistReady === "1") return;
-    var form = root.querySelector("form");
+    if (!isWatchlistPage()) return;
+    var root = findRoot();
+    if (!root) return;
+    var form = root.querySelector('form[action*="watchsearch"], form[name="post"], form');
     if (!form) return;
     var rows = Array.prototype.slice.call(form.querySelectorAll(".topicslist_row"));
     if (!rows.length) return;
@@ -53,7 +65,6 @@
       form.insertBefore(scroll, rows[0]);
       rows.forEach(function(row) { scroll.appendChild(row); });
     }
-
     function refresh() { measure(scroll, rows); }
     refresh();
     window.requestAnimationFrame(refresh);
@@ -65,10 +76,18 @@
     }
     root.dataset.ttcWatchlistReady = "1";
   }
-  function schedule() {
-    window.requestAnimationFrame(function() { window.requestAnimationFrame(init); });
+  function start() {
+    function schedule() {
+      window.requestAnimationFrame(function() { window.requestAnimationFrame(init); });
+    }
+    schedule();
+    window.addEventListener("load", schedule, { once: true });
+    var observer = new MutationObserver(function() {
+      var root = findRoot();
+      if (root && root.dataset.ttcWatchlistReady !== "1") schedule();
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule, { once: true });
-  else schedule();
-  window.addEventListener("load", schedule, { once: true });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
 })();
