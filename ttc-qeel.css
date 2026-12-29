@@ -792,3 +792,31 @@
   border-color: var(--muted) !important;
   background: rgba(0, 0, 0, 0.12) !important;
 }
+
+
+/* QEEL — conserver le titre métallisé malgré le fond sombre du bandeau.
+   Le fond est peint sur le lien (clip padding-box) ; le dégradé or est
+   appliqué uniquement au texte interne pour éviter l'effet de filtre. */
+[data-color-scheme="dark"] .ttc-qeel a.ttc-qeel-title {
+  background: rgba(0, 0, 0, 0.12) !important;
+  background-image: none !important;
+  background-clip: padding-box !important;
+  -webkit-background-clip: padding-box !important;
+  color: var(--accent3) !important;
+  -webkit-text-fill-color: var(--accent3) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+[data-color-scheme="dark"] .ttc-qeel .ttc-qeel-title-text {
+  background-image: var(--ttc-title-gold-gradient) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow:
+    0 1px 0 rgba(75, 48, 12, .38),
+    0 -1px 0 rgba(255, 250, 220, .30),
+    0 0 8px rgba(238, 198, 108, .24) !important;
+  filter: none !important;
+}
