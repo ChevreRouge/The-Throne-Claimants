@@ -132,7 +132,7 @@
 
 
   function normalizeForMatch(value) {
-    return normalize(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+    return normalize(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
   function decorateDraftDeletionConfirmation() {
@@ -180,8 +180,8 @@
       var label = normalizeForMatch(
         control.value || control.textContent || control.getAttribute("aria-label") || ""
       );
-      var isCancel = /^(non|annuler|retour|cancel)\\b/.test(label);
-      var isConfirm = /^(oui|confirmer|supprimer|valider)\\b/.test(label);
+      var isCancel = /^(non|annuler|retour|cancel)\b/.test(label);
+      var isConfirm = /^(oui|confirmer|supprimer|valider)\b/.test(label);
 
       control.classList.add("ttc-info-confirmation-action");
       if (isCancel) {
@@ -199,6 +199,7 @@
   }
 
   function decorateConfirmationPage() {
+    if (decorateDraftDeletionConfirmation()) return;
     if (decorateDraftConfirmation()) return;
     var links = Array.from(document.querySelectorAll("a"));
     var primaryLink = links.find(function (link) {
