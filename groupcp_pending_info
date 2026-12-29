@@ -20,7 +20,7 @@
           </td>
           <td class="mobile-hidden">{pending_members_row.POSTS}</td><td class="mobile-hidden">{pending_members_row.FROM}</td>
           <td class="ttc-group-contact"><div class="ttc-group-contact-stack"><div>{pending_members_row.WWW_IMG}</div><div>{pending_members_row.EMAIL_IMG}</div><div>{pending_members_row.PM_IMG}</div></div></td>
-          <td class="ttc-group-select-cell"><input type="checkbox" name="pending_members[]" value="{pending_members_row.USER_ID}" checked="checked" aria-label="{L_SELECT} {pending_members_row.USERNAME}" /></td>
+          <td class="ttc-group-select-cell"><input type="checkbox" name="pending_members[]" value="{pending_members_row.USER_ID}" checked="checked" title="{L_SELECT}" /></td>
         </tr>
         <!-- END pending_members_row -->
       </tbody>
