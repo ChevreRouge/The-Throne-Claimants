@@ -118,10 +118,9 @@
   box-sizing:border-box !important;
 }
 
-#main-content > .ttc-favorites-page table.ttc-favorites-table tr.ttc-favorites-header-row > th,
-#main-content > .ttc-favorites-page table.ttc-favorites-table tr.ttc-favorites-header-row > td {
-  position:sticky !important;
-  top:0 !important;
+#main-content > .ttc-favorites-page table.ttc-favorites-header-table tr.ttc-favorites-header-row > th,
+#main-content > .ttc-favorites-page table.ttc-favorites-header-table tr.ttc-favorites-header-row > td {
+  position:static !important;
   z-index:5 !important;
   padding:9px 8px !important;
   background-color:var(--mutedDark) !important;
@@ -134,9 +133,9 @@
   border-top:1px solid var(--muted) !important;
   border-bottom:1px solid var(--muted) !important;
 }
-html:not([data-color-scheme="dark"]) #main-content > .ttc-favorites-page table.ttc-favorites-table tr.ttc-favorites-header-row > th,
-html:not([data-color-scheme="dark"]) #main-content > .ttc-favorites-page table.ttc-favorites-table tr.ttc-favorites-header-row > td,
-html:not([data-color-scheme="dark"]) #main-content > .ttc-favorites-page table.ttc-favorites-table tr.ttc-favorites-header-row > :is(th,td) a {
+html:not([data-color-scheme="dark"]) #main-content > .ttc-favorites-page table.ttc-favorites-header-table tr.ttc-favorites-header-row > th,
+html:not([data-color-scheme="dark"]) #main-content > .ttc-favorites-page table.ttc-favorites-header-table tr.ttc-favorites-header-row > td,
+html:not([data-color-scheme="dark"]) #main-content > .ttc-favorites-page table.ttc-favorites-header-table tr.ttc-favorites-header-row > :is(th,td) a {
   color:#000000 !important;
   -webkit-text-fill-color:#000000 !important;
 }
@@ -190,6 +189,11 @@ html:not([data-color-scheme="dark"]) #main-content > .ttc-favorites-page table.t
   text-underline-offset:2px !important;
 }
 
+#main-content > .ttc-favorites-page table.ttc-favorites-header-table {
+  border-spacing:0 !important;
+  margin-bottom:0 !important;
+}
+
 /* Actions Forumactif : on les habille à leur emplacement natif.
    Les liens restent des liens ; le bouton Supprimer reste dans son fieldset. */
 #main-content > .ttc-favorites-page .ttc-favorites-bulk-actions {
@@ -207,6 +211,10 @@ html:not([data-color-scheme="dark"]) #main-content > .ttc-favorites-page table.t
   clear:both !important;
   text-align:right !important;
   overflow:visible !important;
+  height:auto !important;
+  min-height:48px !important;
+  padding:4px 0 8px !important;
+  line-height:normal !important;
 }
 #main-content > .ttc-favorites-page a.ttc-favorites-bulk-action {
   appearance:none !important;

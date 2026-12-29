@@ -43,32 +43,64 @@
     if (submitFieldset) submitFieldset.classList.add("ttc-favorites-submit");
   }
 
-  function measureRows(scroll, table, headerRow, dataRows) {
-    var visibleRows = dataRows.slice(0, MAX_VISIBLE_ROWS);
-    var lastVisibleRow = visibleRows.length
-      ? visibleRows[visibleRows.length - 1]
-      : headerRow;
-    var tableTop = table.getBoundingClientRect().top;
-    // Mesure réelle depuis le haut du tableau jusqu'au bas de la 3e ligne :
-    // les espacements de cellules sont ainsi comptés sans approximation.
-    var height = lastVisibleRow.getBoundingClientRect().bottom - tableTop + 1;
+  function moveJumpboxOutsidePanel(root, favoritesForm) {
+    var scope = root.parentElement || document;
+    var selects = Array.prototype.slice.call(scope.querySelectorAll("select"));
+    var jumpSelect = selects.find(function (select) {
+      if (select.closest("form") === favoritesForm) return false;
+      var context = normalize(
+        (select.parentElement && select.parentElement.textContent) + " " +
+        (select.parentElement && select.parentElement.parentElement &&
+          select.parentElement.parentElement.textContent)
+      );
+      var name = (select.name || "") + " " + (select.id || "");
+      return /sauter vers/.test(context) || /selected_id|jumpbox/i.test(name);
+    });
+    if (!jumpSelect) return;
+
+    var jumpForm = jumpSelect.closest("form");
+    var block = jumpForm || jumpSelect.closest(".jumpbox") || jumpSelect.parentElement;
+    if (!block || block === favoritesForm) return;
+
+    while (block.parentElement && block.parentElement !== root &&
+      block.parentElement !== root.parentElement) {
+      block = block.parentElement;
+    }
+
+    if (root.contains(block)) {
+      root.insertAdjacentElement("afterend", block);
+    } else if (block.parentElement === root.parentElement &&
+      block.previousElementSibling !== root) {
+      root.insertAdjacentElement("afterend", block);
+    }
+  }
+
+  function measureRows(scroll, table, headerTable, dataRows) {
+    scroll.style.setProperty("overflow-x", "hidden", "important");
+    scroll.style.setProperty("width", "100%", "important");
+    scroll.style.setProperty("max-width", "100%", "important");
+    scroll.style.setProperty("overflow-y",
+      dataRows.length > MAX_VISIBLE_ROWS ? "scroll" : "hidden", "important");
+
+    var availableWidth = scroll.clientWidth;
+    if (availableWidth > 0) {
+      table.style.setProperty("width", availableWidth + "px", "important");
+      headerTable.style.setProperty("width", availableWidth + "px", "important");
+    }
 
     if (dataRows.length > MAX_VISIBLE_ROWS) {
+      var lastVisibleRow = dataRows[MAX_VISIBLE_ROWS - 1];
+      var height = lastVisibleRow.getBoundingClientRect().bottom -
+        scroll.getBoundingClientRect().top + 1;
       var target = Math.ceil(height);
       scroll.style.setProperty("height", target + "px", "important");
       scroll.style.setProperty("min-height", "0", "important");
       scroll.style.setProperty("max-height", target + "px", "important");
-      scroll.style.setProperty("overflow-y", "scroll", "important");
     } else {
       scroll.style.setProperty("height", "auto", "important");
       scroll.style.setProperty("min-height", "0", "important");
       scroll.style.setProperty("max-height", "none", "important");
-      scroll.style.setProperty("overflow-y", "hidden", "important");
     }
-
-    scroll.style.setProperty("overflow-x", "hidden", "important");
-    scroll.style.setProperty("width", "100%", "important");
-    scroll.style.setProperty("max-width", "100%", "important");
   }
 
   function initFavorites() {
@@ -124,10 +156,22 @@
       scroll.appendChild(table);
     }
 
+    var headerTable = root.querySelector("table.ttc-favorites-header-table");
+    if (!headerTable) {
+      headerTable = document.createElement("table");
+      headerTable.className = "ttc-favorites-table ttc-favorites-header-table";
+      headerTable.setAttribute("aria-label", "En-tête des favoris");
+      var header = document.createElement("thead");
+      header.appendChild(headerRow);
+      headerTable.appendChild(header);
+      scroll.parentNode.insertBefore(headerTable, scroll);
+    }
+
+    moveJumpboxOutsidePanel(root, form);
     markNativeActions(root);
 
     function refresh() {
-      measureRows(scroll, table, headerRow, dataRows);
+      measureRows(scroll, table, headerTable, dataRows);
       markNativeActions(root);
     }
 
@@ -139,6 +183,7 @@
     if (typeof ResizeObserver === "function") {
       var resizeObserver = new ResizeObserver(refresh);
       resizeObserver.observe(headerRow);
+      resizeObserver.observe(headerTable);
       dataRows.slice(0, MAX_VISIBLE_ROWS).forEach(function (row) {
         resizeObserver.observe(row);
       });
