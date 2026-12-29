@@ -2249,6 +2249,6 @@ Complément — publication effective du correctif : le template `overall_footer
 - Dans les tableaux des membres et des membres en attente, chaque colonne doit être visuellement séparée par une bordure verticale discrète afin que les cellules restent clairement identifiables.
 - Aucune scrollbar horizontale ne doit apparaître, sur ordinateur comme sur mobile. Le tableau reste contenu dans la largeur de son panneau.
 - Aucun mot ne doit être coupé au milieu. Les retours à la ligne automatiques sont autorisés uniquement entre les mots, lorsque l'espace disponible l'exige ; adapter les largeurs de colonnes, les espacements et la typographie pour conserver une lecture confortable.
-- Répartition du tableau : Avatar 8 %, Nom d'utilisateur 20 %, Messages 16 %, Localisation 18 %, contacts 18 % et Sélectionner 20 %. Les colonnes Avatar et Localisation sont resserrées ; Messages et Sélectionner disposent de davantage de place.
+- Répartition du tableau : Avatar 10 %, Nom d'utilisateur 18 %, Messages 16 %, Localisation 18 %, contacts 18 % et Sélectionner 20 %. Les colonnes Avatar et Localisation sont resserrées ; Messages et Sélectionner disposent de davantage de place.
 - Les seuls retours à la ligne forcés dans les en-têtes sont ceux demandés explicitement : « Nom / d'utilisateur » et « Site web / E-mail / MP ». Les autres libellés restent sur une seule ligne lorsque leur largeur le permet.
 - Conserver les six colonnes, leurs contenus, les deux thèmes et la disposition responsive mobile existante.
