@@ -41,7 +41,7 @@
             <tr class="ttc-group-moderator-row row1">
               <td class="ttc-group-avatar">{MOD_AVATAR_IMG}</td>
               <td class="ttc-group-member-name">
-                <a href="{U_MOD_VIEWPROFILE}">{MOD_USERNAME}</a><span class="ttc-group-role ttc-group-role-mod">{L_GROUP_MODERATOR}</span>
+                <a href="{U_MOD_VIEWPROFILE}">{MOD_USERNAME}</a>
                 <div class="ttc-group-mobile-info">
                   <div><strong>{L_POSTS} :</strong> {MOD_POSTS}</div>
                   <div><strong>{L_FROM} :</strong> {MOD_FROM}</div>
