@@ -97,7 +97,32 @@
     }
   }
 
-  function initFavorites() {
+
+  function ensureSelectionActions(root, form) {
+    var submit = form.querySelector('input[type="submit"][name="valid"]');
+    if (!submit || form.querySelector(".ttc-watchlist-bulk-actions")) return;
+    var actions = document.createElement("div");
+    actions.className = "ttc-watchlist-bulk-actions";
+    [
+      { label: "Tout sélectionner", checked: true },
+      { label: "Tout désélectionner", checked: false }
+    ].forEach(function (item) {
+      var link = document.createElement("a");
+      link.href = "#";
+      link.className = "ttc-watchlist-bulk-action";
+      link.textContent = item.label;
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        form.querySelectorAll('input[type="checkbox"][name^="mark"]').forEach(function (box) {
+          box.checked = item.checked;
+        });
+      });
+      actions.appendChild(link);
+    });
+    submit.parentNode.insertBefore(actions, submit);
+  }
+
+  function initWatchlist() {
     var form = document.querySelector(FORM_SELECTOR);
     if (!form) return false;
 
@@ -185,13 +210,13 @@
       });
     }
 
-    form.dataset.ttcFavoritesReady = "1";
+    form.dataset.ttcWatchlistReady = "1";
     return true;
   }
 
   function scheduleInit() {
     window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(initFavorites);
+      window.requestAnimationFrame(initWatchlist);
     });
   }
 
@@ -201,7 +226,7 @@
 
     var observer = new MutationObserver(function () {
       var form = document.querySelector(FORM_SELECTOR);
-      if (form && form.dataset.ttcFavoritesReady !== "1") scheduleInit();
+      if (form && form.dataset.ttcWatchlistReady !== "1") scheduleInit();
     });
     observer.observe(document.documentElement, { childList: true, subtree: true });
   }
