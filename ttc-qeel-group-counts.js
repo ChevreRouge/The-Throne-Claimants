@@ -3,12 +3,13 @@
 (function () {
   "use strict";
 
+  /* Identifiants relevés directement dans les liens des cinq factions du template QEEL. */
   var groupCounters = [
-    { groupId: 3, counterId: "count-bleus" },
-    { groupId: 4, counterId: "count-roses" },
+    { groupId: 2, counterId: "count-bleus" },
+    { groupId: 10, counterId: "count-roses" },
     { groupId: 7, counterId: "count-rouges" },
-    { groupId: 6, counterId: "count-verts" },
-    { groupId: 5, counterId: "count-violets" }
+    { groupId: 3, counterId: "count-verts" },
+    { groupId: 8, counterId: "count-violets" }
   ];
 
   function updateGroupCounters() {
