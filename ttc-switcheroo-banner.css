@@ -85,6 +85,7 @@
 /* Le bouton de suppression du compte actif est abaissé pour rester accessible au bord supérieur de la page. */
 #switcheroo .switcheroo__squircle.active .switcheroo__delete {
   top: 11px !important;
+  right: -17px !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
