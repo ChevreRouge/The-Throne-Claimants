@@ -170,7 +170,7 @@
   </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@ef72548ddb7566c3ce2d6a2be3ca70f85874d1a1/ttc-qeel-group-counts.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6a915f30782d91ad65afa0c87fa6bbdbb2d2615a/ttc-qeel-group-counts.js" defer></script>
 
 <!-- Changement de texte des informations du QEEL -->
 <script type="text/javascript">
