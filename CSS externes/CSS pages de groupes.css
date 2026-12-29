@@ -487,6 +487,7 @@
    La couleur vient de --ttc-group-banner-color, injectée par ttc-group-banner.js. */
 .ttc-group-page .ttc-group-hero-copy:before{content:none!important;display:none!important}
 .ttc-group-page .ttc-group-hero-banner{
+  --ttc-group-banner-color:var(--bleu);
   position:absolute;
   z-index:3;
   top:-6px!important;
@@ -548,12 +549,12 @@
 }
 
 
-/* Quatre bannières des autres factions : couleurs lues directement sur les pages
-   Forumactif des groupes, puis contrastées avec les surfaces du thème actif. */
+/* Quatre bannières complémentaires : mêmes variables de faction que le QEEL.
+   Leurs couleurs suivent automatiquement la palette claire/sombre. */
 .ttc-group-other-banners{
   position:absolute;
   z-index:4;
-  top:17px;
+  top:-6px;
   left:370px;
   display:flex;
   align-items:flex-start;
@@ -568,38 +569,57 @@
   flex:0 0 25px;
   width:25px;
   height:48px;
-  overflow:hidden;
-  clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);
+  clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);
   background:linear-gradient(115deg,
-    color-mix(in srgb,var(--ttc-other-group-color) 72%,var(--fond) 28%) 0%,
+    color-mix(in srgb,var(--ttc-other-group-color) 72%,#fff 28%) 0%,
     var(--ttc-other-group-color) 48%,
-    color-mix(in srgb,var(--ttc-other-group-color) 68%,var(--textColor) 32%) 100%);
+    color-mix(in srgb,var(--ttc-other-group-color) 74%,#000 26%) 100%);
   border:1px solid color-mix(in srgb,var(--ttc-other-group-color) 48%,var(--textColor) 52%);
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.38))
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));
+  pointer-events:none
+}
+.ttc-group-other-banner--red{--ttc-other-group-color:var(--rouge)}
+.ttc-group-other-banner--pink{--ttc-other-group-color:var(--rose)}
+.ttc-group-other-banner--purple{--ttc-other-group-color:var(--violet)}
+.ttc-group-other-banner--green{--ttc-other-group-color:var(--vert)}
+.ttc-group-other-banner:before{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:-2px;
+  width:calc(100% + 4px);
+  height:5px;
+  border:1px solid color-mix(in srgb,var(--ttc-other-group-color) 35%,#fff 65%);
+  border-radius:0 0 2px 2px;
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--ttc-other-group-color) 78%,#fff 22%) 0%,
+    color-mix(in srgb,var(--ttc-other-group-color) 58%,#000 42%) 48%,
+    color-mix(in srgb,var(--ttc-other-group-color) 76%,#000 24%) 100%);
+  box-shadow:0 2px 3px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.28)
 }
 .ttc-group-other-banner:after{
   content:"";
   position:absolute;
-  inset:4px 4px 8px;
-  clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);
-  border:1px solid color-mix(in srgb,var(--ttc-other-group-color) 38%,var(--textColor) 62%);
-  opacity:.8
+  inset:9px 2px 4px;
+  clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);
+  border:1px solid color-mix(in srgb,var(--ttc-other-group-color) 42%,#fff 58%);
+  opacity:.78
 }
 [data-color-scheme="dark"] .ttc-group-other-banner{
-  background:linear-gradient(115deg,
-    color-mix(in srgb,var(--ttc-other-group-color) 76%,#fff 24%) 0%,
-    var(--ttc-other-group-color) 48%,
-    color-mix(in srgb,var(--ttc-other-group-color) 70%,#000 30%) 100%);
   border-color:color-mix(in srgb,var(--ttc-other-group-color) 55%,var(--muted) 45%)
 }
 [data-color-scheme="dark"] .ttc-group-other-banner:after{
   border-color:color-mix(in srgb,var(--ttc-other-group-color) 42%,#fff 58%)
 }
 @media(max-width:760px){
-  .ttc-group-other-banners{top:14px;left:82px;gap:7px;min-height:42px}
+  .ttc-group-other-banners{top:-4px;left:82px;gap:7px;min-height:42px}
   .ttc-group-other-banner{flex-basis:20px;width:20px;height:39px}
+  .ttc-group-other-banner:before{top:2px;height:4px;left:-2px;width:calc(100% + 4px)}
+  .ttc-group-other-banner:after{inset:7px 2px 3px}
 }
 @media(max-width:480px){
-  .ttc-group-other-banners{top:13px;left:70px;gap:5px}
+  .ttc-group-other-banners{top:-2px;left:70px;gap:5px}
   .ttc-group-other-banner{flex-basis:16px;width:16px;height:32px}
+  .ttc-group-other-banner:before{top:2px;height:3px;left:-1px;width:calc(100% + 2px)}
+  .ttc-group-other-banner:after{inset:6px 1px 3px}
 }
