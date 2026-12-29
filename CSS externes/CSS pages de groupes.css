@@ -189,3 +189,34 @@
  .ttc-group-table th:nth-child(2),.ttc-group-table td:nth-child(2){width:18%}
  .ttc-group-table th:nth-child(4),.ttc-group-table td:nth-child(4){width:17%}
 }
+
+
+/* En-tête et colonnes du tableau des membres : avatar, identité, activité, localisation, contacts, sélection. */
+.ttc-group-table th:nth-child(1),.ttc-group-table td:nth-child(1){width:14%;text-align:center}
+.ttc-group-table th:nth-child(2),.ttc-group-table td:nth-child(2){width:19%}
+.ttc-group-table th:nth-child(3),.ttc-group-table td:nth-child(3){width:9%;text-align:center}
+.ttc-group-table th:nth-child(4),.ttc-group-table td:nth-child(4){width:23%}
+.ttc-group-table th:nth-child(5),.ttc-group-table td:nth-child(5){width:14%;text-align:center}
+.ttc-group-table th:nth-child(6),.ttc-group-table td:nth-child(6){width:9%;text-align:center}
+.ttc-group-table .ttc-group-avatar img{display:block;width:auto;max-width:100%;max-height:110px;margin:0 auto;object-fit:contain}
+.ttc-group-contact-stack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.ttc-group-contact-stack>div{display:flex;min-height:18px;align-items:center;justify-content:center}
+.ttc-group-contact-stack img{display:block;max-width:24px;max-height:20px;object-fit:contain}
+.ttc-group-contact-stack a{display:inline-flex;align-items:center;justify-content:center}
+.ttc-group-table thead th.ttc-group-member-name{white-space:normal;text-align:center}
+.ttc-group-mobile-contact{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ttc-group-mobile-contact img{max-width:20px;max-height:18px;vertical-align:middle}
+@media(max-width:900px) and (min-width:761px){
+ .ttc-group-table th:nth-child(1),.ttc-group-table td:nth-child(1){width:13%}
+ .ttc-group-table th:nth-child(2),.ttc-group-table td:nth-child(2){width:18%}
+ .ttc-group-table th:nth-child(4),.ttc-group-table td:nth-child(4){width:22%}
+ .ttc-group-table th:nth-child(5),.ttc-group-table td:nth-child(5){width:15%}
+}
+@media(max-width:760px){
+ .ttc-group-table th:nth-child(1),.ttc-group-table td:nth-child(1){width:auto}
+ .ttc-group-table th:nth-child(2),.ttc-group-table td:nth-child(2){width:auto}
+ .ttc-group-table th:nth-child(3),.ttc-group-table td:nth-child(3),
+ .ttc-group-table th:nth-child(4),.ttc-group-table td:nth-child(4),
+ .ttc-group-table th:nth-child(5),.ttc-group-table td:nth-child(5){width:auto}
+ .ttc-group-table tbody tr:not(.ttc-group-subheading) td.ttc-group-avatar{display:none}
+}
