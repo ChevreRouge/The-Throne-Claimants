@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f199ef6173c5b735ebe908ddbd7a9de74efe2312/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
-  <!-- BEGIN switch_user_logged_in --><p class="ttc-group-lastvisit">{LAST_VISIT_DATE}</p><!-- END switch_user_logged_in -->
+
 
   <header class="ttc-group-hero">
     <div class="ttc-group-hero-copy">
