@@ -2293,3 +2293,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Appliquer le même traitement à la valeur de localisation dans l'affichage mobile compact.
 - Implémentation : classe .ttc-group-location-value dans « CSS externes/CSS pages de groupes.css » ; les templates groupcp_info_body et groupcp_user_body chargent cette feuille via le CDN épinglé au commit d3c71b8af5c631d1ebae291d216a77cc1731c47e.
 - Préserver les autres colonnes, leur typographie et les six colonnes du tableau.
+
+
+247. PAGES DES GROUPES — CENTRAGE VERTICAL DES CONTACTS DISPONIBLES
+- Demande utilisateur : dans la colonne des contacts, les boutons Site web, E-mail et MP doivent rester centrés verticalement même si une ou deux des trois informations ne sont pas renseignées.
+- Audit : chaque bouton dispose d'un emplacement vertical dédié dans .ttc-group-contact-stack. Les emplacements sans image conservaient leur hauteur minimale et leur espace, même lorsqu'aucun bouton n'était affiché.
+- Correction minimale dans « CSS externes/CSS pages de groupes.css » : masquer les emplacements qui ne contiennent aucune image avec :not(:has(img)). Les boutons présents restent empilés, centrés horizontalement et espacés comme auparavant ; l'alignement vertical au milieu de la cellule les centre dans la hauteur de la ligne.
+- Les templates groupcp_info_body et groupcp_user_body chargent la nouvelle version CSS épinglée au commit c81aaf66341d1b04004ed45e768f342497ed0b0b.
+- Aucun changement de structure HTML, de contenu, d'icône, de taille, d'espacement entre boutons ou de comportement mobile.
+- Contrôles : vérifier le sélecteur, l'équilibre des accolades CSS, les deux pins CDN identiques et exacts, ainsi que les cas avec trois, deux, un et aucun bouton. Le rendu réel reste à confirmer sur le forum après intégration.
