@@ -2260,3 +2260,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Correction minimale dans CSS pages de groupes.css : toutes les cellules d'en-tête et de corps (.ttc-group-table th et td) sont centrées horizontalement et alignées verticalement au milieu. Les blocs d'informations secondaires mobiles sont également centrés, et leur ligne de contacts utilise justify-content:center. Aucun contenu, largeur de colonne, retour à la ligne, séparation verticale, fond, couleur, bordure ou comportement responsive n'est modifié.
 - Le pin CDN de la feuille CSS est actualisé vers 775ef7b0e9cee17de71dbb4c97979eeadb0ee734 dans groupcp_info_body et groupcp_user_body. Le template groupcp_pending_info est inclus dans groupcp_info_body et n'a pas de pin indépendant.
 - Contrôles : vérifier les règles de centrage en fin de feuille, les deux pins CDN identiques et exacts, la conservation des six colonnes et des règles responsive. Le rendu réel sur ordinateur et mobile, en thème clair et sombre, reste à confirmer après remplacement des deux templates dans Forumactif.
+
+
+243. PAGES DES GROUPES — DISTINCTION ENTRE MODÉRATEUR ET MEMBRES
+- Demande utilisateur : rendre la séparation entre la partie « Modérateur » et la partie « Membres du groupe » immédiatement visible.
+- Correction limitée à CSS pages de groupes.css : les lignes de sous-titre des sections deviennent des bandeaux centrés, avec fond légèrement teinté, bordure supérieure et inférieure renforcée, typographie en capitales espacées. Dans le tableau principal, le bandeau « Modérateur » utilise une teinte discrète de l'accent principal ; le bandeau « Membres du groupe » utilise l'accent secondaire et une bordure supérieure plus marquée. Les tableaux des membres en attente conservent le style général des bandeaux.
+- Aucun membre, contenu, colonne, largeur, alignement, séparateur vertical, thème ou comportement mobile n'est modifié.
+- Pin CSS actualisé vers 1d99ae473cea0a4e961b9c78dad12d438851eff7 dans groupcp_info_body et groupcp_user_body.
+- Contrôles : vérifier les deux styles distincts dans le tableau principal, le style générique du tableau des membres en attente, l'équilibre des accolades CSS et les deux pins CDN. Le rendu effectif reste à confirmer après remplacement des templates sur le forum.
