@@ -282,9 +282,10 @@
 /* Contacts : masquer les emplacements sans icône pour centrer verticalement les boutons réellement disponibles. */
 .ttc-group-contact-stack>div:not(:has(img)){display:none}
 
-/* Boutons de contact : médaillons carrés discrets, sans agrandir les pictogrammes Forumactif. */
+/* Boutons de contact : médaillons carrés métallisés de 30×30px. */
 .ttc-group-contact-stack a,
 .ttc-group-mobile-contact a{
+ position:relative;
  display:inline-flex;
  flex:0 0 30px;
  width:30px;
@@ -294,13 +295,8 @@
  padding:2px;
  border:1px solid color-mix(in srgb,var(--accent1) 54%,var(--muted));
  border-radius:6px;
- background:linear-gradient(145deg,
-  color-mix(in srgb,var(--categories) 78%,#fff 22%),
-  var(--bg1));
- box-shadow:
-  inset 0 1px 0 rgba(255,255,255,.52),
-  inset 0 -1px 0 rgba(0,0,0,.08),
-  0 2px 4px rgba(0,0,0,.14);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--categories) 78%,#fff 22%),var(--bg1));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.52),inset 0 -1px 0 rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.14);
  text-decoration:none;
  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease
 }
@@ -308,31 +304,40 @@
 .ttc-group-mobile-contact a:hover{
  transform:translateY(-1px);
  border-color:var(--accent1);
- box-shadow:
-  inset 0 1px 0 rgba(255,255,255,.58),
-  0 0 0 1px color-mix(in srgb,var(--accent1) 18%,transparent),
-  0 3px 7px rgba(0,0,0,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 0 0 1px color-mix(in srgb,var(--accent1) 18%,transparent),0 3px 7px rgba(0,0,0,.2);
  filter:brightness(1.06)
 }
 .ttc-group-contact-stack a:focus-visible,
-.ttc-group-mobile-contact a:focus-visible{
- outline:2px solid var(--accent1);
- outline-offset:3px
-}
+.ttc-group-mobile-contact a:focus-visible{outline:2px solid var(--accent1);outline-offset:3px}
 .ttc-group-contact-stack a:active,
 .ttc-group-mobile-contact a:active{transform:translateY(0)}
-/* Les trois pictogrammes Forumactif ont un fond noir intégré au fichier : le mode de fusion
-   neutralise ce fond sans toucher au bouton ni aux dimensions des images. */
-:root[data-color-scheme="dark"] .ttc-group-contact-stack img,
-:root[data-color-scheme="dark"] .ttc-group-mobile-contact img{mix-blend-mode:screen}
-:root:not([data-color-scheme="dark"]) .ttc-group-contact-stack img,
-:root:not([data-color-scheme="dark"]) .ttc-group-mobile-contact img{
- filter:invert(1);
- mix-blend-mode:multiply
+/* Nouveaux logos vectoriels : fond transparent, tracé net et couleur pilotée par le thème.
+   Les anciennes images raster Forumactif sont masquées, mais leurs liens natifs restent actifs. */
+.ttc-group-contact-stack a img,
+.ttc-group-mobile-contact a img{display:none!important}
+.ttc-group-contact-stack>div>a:after,
+.ttc-group-mobile-contact span>a:after{
+ content:"";
+ display:block;
+ width:16px;
+ height:16px;
+ flex:0 0 16px;
+ background-color:var(--textColor);
+ -webkit-mask-position:center;
+ mask-position:center;
+ -webkit-mask-repeat:no-repeat;
+ mask-repeat:no-repeat;
+ -webkit-mask-size:contain;
+ mask-size:contain
 }
+.ttc-group-contact-stack>div:nth-child(1)>a:after,
+.ttc-group-mobile-contact span>a:nth-of-type(1):after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M3.5%2012h17M12%203c2.4%202.5%203.5%205.5%203.5%209s-1.1%206.5-3.5%209c-2.4-2.5-3.5-5.5-3.5-9S9.6%205.5%2012%203Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M3.5%2012h17M12%203c2.4%202.5%203.5%205.5%203.5%209s-1.1%206.5-3.5%209c-2.4-2.5-3.5-5.5-3.5-9S9.6%205.5%2012%203Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ttc-group-contact-stack>div:nth-child(2)>a:after,
+.ttc-group-mobile-contact span>a:nth-of-type(2):after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22m4%207%208%206%208-6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22m4%207%208%206%208-6%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.ttc-group-contact-stack>div:nth-child(3)>a:after,
+.ttc-group-mobile-contact span>a:nth-of-type(3):after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205.5h16a1.5%201.5%200%200%201%201.5%201.5v9a1.5%201.5%200%200%201-1.5%201.5H10l-5.5%203v-3H4A1.5%201.5%200%200%201%202.5%2016V7A1.5%201.5%200%200%201%204%205.5Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M7%2010h10M7%2013h7%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%205.5h16a1.5%201.5%200%200%201%201.5%201.5v9a1.5%201.5%200%200%201-1.5%201.5H10l-5.5%203v-3H4A1.5%201.5%200%200%201%202.5%2016V7A1.5%201.5%200%200%201%204%205.5Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M7%2010h10M7%2013h7%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
 @media(prefers-reduced-motion:reduce){
- .ttc-group-contact-stack a,
- .ttc-group-mobile-contact a{transition:none}
+ .ttc-group-contact-stack a,.ttc-group-mobile-contact a{transition:none}
 }
 
 
