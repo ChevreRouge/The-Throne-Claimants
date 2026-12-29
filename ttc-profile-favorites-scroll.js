@@ -38,13 +38,14 @@
       height += 6 * (Math.min(dataRows.length, 3) + 1) + 2;
 
       if (dataRows.length > 3) {
-        scroll.style.height = Math.ceil(height) + "px";
-        scroll.style.maxHeight = Math.ceil(height) + "px";
-        scroll.style.overflowY = "auto";
+        scroll.style.setProperty("height", Math.ceil(height) + "px", "important");
+        scroll.style.setProperty("min-height", "0", "important");
+        scroll.style.setProperty("max-height", Math.ceil(height) + "px", "important");
+        scroll.style.setProperty("overflow-y", "scroll", "important");
       } else {
-        scroll.style.height = "auto";
-        scroll.style.maxHeight = "none";
-        scroll.style.overflowY = "hidden";
+        scroll.style.setProperty("height", "auto", "important");
+        scroll.style.setProperty("max-height", "none", "important");
+        scroll.style.setProperty("overflow-y", "hidden", "important");
       }
     }
 
