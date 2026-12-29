@@ -377,7 +377,10 @@
       "vient d'être ajouté à vos favoris",
       "vient d’etre ajouté à vos favoris",
       "vient d'etre ajoute a vos favoris",
-      "vous suivez désormais le tag"
+      "vous suivez désormais le tag",
+      "suppression effectuée avec succès",
+      "suppression effectuée avec succés",
+      "suppression effectuee avec succes"
     ];
     var status = Array.from(document.querySelectorAll("p, div, span"))
       .filter(function (element) {
@@ -400,8 +403,11 @@
       (statusText.indexOf("profil a été mis à jour") !== -1 ||
        statusText.indexOf("préférences ont été mises à jour") !== -1 ||
        statusText.indexOf("paramètres ont été mis à jour") !== -1));
+    var statusTextForMatch = normalizeForMatch(status && status.textContent);
     var hasTagFollow = !!(status && statusText.indexOf("vous suivez désormais le tag") !== -1);
-    if (!hasActionLinks && !hasProfileUpdate && !hasTagFollow) return;
+    var hasTagDeletionSuccess = !!(status &&
+      statusTextForMatch.indexOf("suppression effectuee avec succes") !== -1);
+    if (!hasActionLinks && !hasProfileUpdate && !hasTagFollow && !hasTagDeletionSuccess) return;
 
     var card = hasActionLinks ? primaryLink.parentElement : title.parentElement;
     while (card && card !== document.body &&

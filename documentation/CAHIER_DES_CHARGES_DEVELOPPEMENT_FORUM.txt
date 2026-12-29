@@ -1866,3 +1866,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - La feuille CSS supprime un séparateur littéral parasite laissé entre deux blocs de règles ; les règles dédiées aux favoris restent présentes et correspondent aux classes attribuées par le script.
 - overall_header et overall_footer_end doivent pointer respectivement vers les nouvelles versions exactes de la feuille CSS et du script. Contrôles effectués : cohérence des classes, présence des sélecteurs CSS, syntaxe JavaScript, équilibre des blocs CSS, absence de séparateur parasite et cohérence des références CDN.
 - Le rendu réel des deux thèmes et la soumission Oui/Non restent à valider sur le forum après remplacement des deux templates.
+
+
+199. NOTIFICATION DE SUPPRESSION D'UN TAG — HARMONISATION DE LA RÉUSSITE
+- La notification native Forumactif « Informations — Suppression effectuée avec succés » reprend le composant visuel commun des pages d'information : carte, titre métallique et message lisible, avec les palettes propres aux thèmes sombre et clair.
+- Le script reconnaît les variantes « succès », « succés » et sans accents après normalisation, sans modifier le texte natif affiché.
+- Le traitement utilise les classes communes ttc-info-confirmation-page, ttc-info-confirmation-card, ttc-info-confirmation-title et ttc-info-confirmation-status. Il ne réutilise pas le style spécifique de la confirmation d'ajout d'un tag suivi : la notification de suppression conserve la carte standard.
+- Le message, les éventuels liens, les formulaires et les comportements natifs Forumactif restent inchangés. La détection ne doit pas s'activer pour les autres notifications de tags.
+- Seuls ttc-info-confirmation.js, le présent cahier des charges et le pin du script dans overall_footer_end sont concernés ; la feuille CSS commune déjà chargée fournit les styles nécessaires. Aucun changement de overall_header n'est requis.
+- Vérifications : détection accent-insensible des trois variantes, condition d'activation, conservation du traitement spécifique « Vous suivez désormais le tag », syntaxe et équilibre des blocs JavaScript, référence CDN exacte. Le rendu final doit être vérifié sur Forumactif en thème clair et sombre.
