@@ -1825,3 +1825,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les autres confirmations et notifications restent inchangées ; la détection est strictement limitée à la phrase de suppression des brouillons.
 - Les références CDN dans overall_header et overall_footer_end doivent pointer vers les versions exactes des deux fichiers modifiés.
 - Contrôler le sélecteur textuel, la détection du titre et du message, la préservation des contrôles natifs, la syntaxe JS/CSS, le diff et les références CDN. Le comportement réel de validation/annulation reste à tester sur Forumactif.
+
+
+195. CONFIRMATION D'ARRÊT DU SUIVI DES SUJETS — HARMONISATION VISUELLE
+- La page Forumactif « Informations » affichant « Êtes-vous sûr de vouloir arrêter de surveiller tous les sujets sélectionnés ? » reprend le même composant visuel que la confirmation de suppression des brouillons.
+- Le script ttc-info-confirmation.js reconnaît la phrase après normalisation des accents et des espaces, sans dépendre de l'URL de confirmation.
+- La carte, le titre métallique, le message et les boutons reçoivent des classes dédiées au scénario d'arrêt du suivi ; les styles utilisent la même composition, les mêmes dimensions et les mêmes boutons primaires/secondaires que la confirmation des brouillons.
+- Les contrôles natifs Oui/Non ou équivalents, le formulaire, leurs valeurs, actions et soumission restent intacts. Aucun clic n'est intercepté et aucun sujet n'est désabonné automatiquement.
+- La détection est strictement limitée à la phrase d'arrêt du suivi. Les confirmations de brouillons, les notifications d'ajout de tag et les autres pages d'information restent inchangées.
+- Les références CDN dans overall_header et overall_footer_end doivent pointer vers les versions exactes des deux fichiers externes modifiés.
+- Vérifier le diff, la syntaxe JS/CSS, la détection et l'appel du nouveau traitement, les références CDN et la conservation des contrôles natifs. Le comportement réel Oui/Non reste à tester sur Forumactif.
