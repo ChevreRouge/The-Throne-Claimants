@@ -371,3 +371,53 @@ html[data-color-scheme="dark"] #main-content > .ttc-watchlist-page .ttc-watchlis
     flex:1 1 140px !important;
   }
 }
+
+/* TTC — Centrage réel du contenu Sujets surveillés.
+   Neutralise les alignements et flottants hérités des wrappers Forumactif. */
+#main-content > .ttc-watchlist-page form.ttc-watchlist-form {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+  float:none !important;
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+}
+#main-content > .ttc-watchlist-page .ttc-watchlist-flow,
+#main-content > .ttc-watchlist-page .ttc-watchlist-header-table,
+#main-content > .ttc-watchlist-page .ttc-watchlist-rows-scroll,
+#main-content > .ttc-watchlist-page .ttc-watchlist-bulk-actions,
+#main-content > .ttc-watchlist-page .ttc-watchlist-submit {
+  align-self:stretch !important;
+  float:none !important;
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+#main-content > .ttc-watchlist-page .ttc-watchlist-bulk-actions,
+#main-content > .ttc-watchlist-page .ttc-watchlist-submit {
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  text-align:center !important;
+}
+#main-content > .ttc-watchlist-page :is(.pagination,.pagination a,.pagination span) {
+  float:none !important;
+}
+#main-content > .ttc-watchlist-page .pagination {
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  width:100% !important;
+  margin:12px auto 0 !important;
+  text-align:center !important;
+}
