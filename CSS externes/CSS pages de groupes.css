@@ -40,7 +40,7 @@
 .ttc-group-admin-explain{margin:0 0 12px;color:var(--mutedDarker)}
 .ttc-group-admin-actions{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .ttc-group-add-member{flex:1;min-width:250px}
-.ttc-group-add-member>label{display:block;margin-bottom:6px;color:var(--mutedDarker);font-weight:700}
+.ttc-group-add-member>label,.ttc-group-type>legend{display:block;margin:0 0 8px;padding:0;color:var(--mutedDarker);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .ttc-group-add-member>div{display:flex;gap:7px;flex-wrap:wrap}
 .ttc-group-add-member .inputbox{flex:1;min-width:130px}
 .ttc-group-page input.inputbox,.ttc-group-page select{max-width:100%;padding:8px 10px;border:var(--border);border-radius:4px;background:var(--bg);color:var(--textColor);font:inherit}
@@ -54,8 +54,9 @@
 .ttc-group-info-item>strong{color:var(--accent1)}
 .ttc-group-info-item>div{line-height:1.6}
 .ttc-group-info-item .button1,.ttc-group-info-item .button2{margin:7px 5px 0 0}
-.ttc-group-type{grid-column:1/-1}
+.ttc-group-type{flex:1 1 100%;min-width:250px;margin:0;padding:12px 14px;border:var(--border);border-radius:5px;background:var(--bg1)}
 .ttc-group-type label{display:inline-flex;align-items:center;gap:5px;margin:0 14px 7px 0}
+.ttc-group-type>legend{float:none;width:auto}
 .ttc-group-type input[type=radio]{accent-color:var(--accent1)}
 .ttc-group-jumpbox{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:15px 0;color:var(--mutedDarker);font-size:13px}
 .ttc-group-jumpbox select{max-width:260px}
