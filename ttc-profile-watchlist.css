@@ -50,6 +50,8 @@
 /* Le tableau natif garde ses huit colonnes et ses contrôles. */
 #main-content > .ttc-watchlist-page .ttc-watchlist-rows-scroll {
   display:block !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
   flex:0 0 auto !important;
   width:100% !important;
   min-width:0 !important;
@@ -198,8 +200,11 @@ html:not([data-color-scheme="dark"]) #main-content > .ttc-watchlist-page table.t
 }
 
 #main-content > .ttc-watchlist-page table.ttc-watchlist-header-table {
+  display:table !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 auto !important;
   border-spacing:0 !important;
-  margin-bottom:0 !important;
 }
 
 /* Actions Forumactif : on les habille à leur emplacement natif.
@@ -209,7 +214,7 @@ html:not([data-color-scheme="dark"]) #main-content > .ttc-watchlist-page table.t
   flex:0 0 auto !important;
   flex-wrap:wrap !important;
   align-items:center !important;
-  justify-content:flex-end !important;
+  justify-content:center !important;
   gap:8px !important;
   width:100% !important;
   min-width:0 !important;
@@ -217,7 +222,7 @@ html:not([data-color-scheme="dark"]) #main-content > .ttc-watchlist-page table.t
   padding:0 !important;
   float:none !important;
   clear:both !important;
-  text-align:right !important;
+  text-align:center !important;
   overflow:visible !important;
   height:auto !important;
   min-height:48px !important;
@@ -256,7 +261,7 @@ html:not([data-color-scheme="dark"]) #main-content > .ttc-watchlist-page table.t
   flex:0 0 auto !important;
   flex-wrap:wrap !important;
   align-items:center !important;
-  justify-content:flex-end !important;
+  justify-content:center !important;
   gap:8px !important;
   width:100% !important;
   min-width:0 !important;
@@ -266,7 +271,7 @@ html:not([data-color-scheme="dark"]) #main-content > .ttc-watchlist-page table.t
   border:0 !important;
   border-top:1px solid color-mix(in srgb,var(--muted) 75%,transparent) !important;
   background:transparent !important;
-  text-align:right !important;
+  text-align:center !important;
   overflow:visible !important;
 }
 #main-content > .ttc-watchlist-page .ttc-watchlist-submit input[type="submit"],
