@@ -2418,3 +2418,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - La feuille « CSS externes/CSS pages de groupes.css » est épinglée au commit e8b3bddaa61ecc558990f28b12c774328706bd37 dans groupcp_info_body et groupcp_user_body.
 - Templates à actualiser dans Forumactif : groupcp_info_body et groupcp_user_body (mise à jour du pin CDN). Aucun autre fichier de code n'est modifié.
 - Contrôles : largeur du champ 31,5 %, nowrap desktop, deux boutons en largeur intrinsèque, marge neutralisée sur les trois éléments, gap/column-gap uniformes à 7px, responsive mobile en colonne et largeur 100 %, deux pins CDN identiques, syntaxe CSS équilibrée. Le rendu réel reste à valider sur Forumactif.
+
+
+259. PAGES DES GROUPES — REMONTÉE DE « SUPPRIMER LA SÉLECTION » SUR LA LIGNE D'ACTIONS
+- Demande utilisateur : remonter le bouton « Supprimer la sélection » afin qu'il ne reste plus sur une ligne isolée sous les contrôles d'ajout de membre.
+- Correction structurelle dans groupcp_info_body : déplacer le bouton submit name="remove" dans le même conteneur flex que le champ username, le bouton « Ajouter le membre » et le bouton « Trouver un nom d'utilisateur ». Il devient le quatrième et dernier élément de cette rangée, après « Trouver un nom d'utilisateur ».
+- La règle desktop déjà en place sur .ttc-group-add-member>div s'applique aux quatre éléments : flex-wrap:nowrap, gap/column-gap de 7px, marges neutralisées à zéro ; le champ conserve 31,5 % et les boutons gardent leur largeur intrinsèque. Aucun changement CSS n'est requis pour ce déplacement, car le sélecteur des boutons couvre déjà tous les input.button2 enfants directs de la rangée.
+- À 760px et moins, la règle responsive existante empile les quatre contrôles en colonne, chacun en pleine largeur, avec 7px d'espacement.
+- Le conteneur .ttc-group-admin-footer isolé est supprimé du template. Le bouton garde ses classes, son type submit, son nom remove, son libellé Forumactif et son comportement natif. Le bloc « Type du groupe » reste ensuite à sa place et remonte avec la disparition de l'ancienne ligne dédiée au bouton de suppression.
+- Seul template à remplacer : groupcp_info_body. La feuille CSS externe et son pin CDN ne changent pas ; groupcp_user_body n'est pas modifié.
+- Contrôles : vérifier que les quatre éléments sont des enfants directs de la même rangée, dans l'ordre champ username / ajout / recherche / suppression ; présence unique de name="remove", name="add", id="find_user" ; conservation des trois radios et du bouton groupstatus ; CSS existant couvrant les quatre contrôles, gap 7px, nowrap desktop et pile mobile ; syntaxe HTML/conditions Forumactif équilibrées. Le rendu réel reste à valider sur Forumactif.
