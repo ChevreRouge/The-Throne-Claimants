@@ -1921,3 +1921,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - La règle de défilement sur tbody est supprimée. Le tableau natif entier devient le conteneur défilant, avec une hauteur maximale d'environ trois lignes et l'en-tête sticky ; ses groupes de lignes et ses colonnes gardent leur modèle de mise en page natif.
 - Les dimensions initiales du panneau extérieur sont conservées. Les commandes natives restent en dessous du tableau, hors de la zone défilante. Les contrôles et les actions Forumactif ne sont pas modifiés.
 - Vérifier l'absence de display:block sur tbody, le défilement appliqué au tableau, la présence du sticky header, la conservation des styles des deux thèmes, l'équilibre CSS et le pin CDN dans overall_header.
+
+
+205. ONGLET « FAVORIS » — FOND OPAQUE DE L'EN-TÊTE PENDANT LE DÉFILEMENT
+- Le retour visuel montre que les lignes des favoris transparaissent derrière les libellés de colonnes pendant le scroll.
+- Les cellules d'en-tête sticky (thead th et tr:first-child th) reçoivent désormais un fond opaque composé de var(--mutedDark) et du même dégradé que le bandeau d'en-tête, au lieu de background:transparent.
+- Le niveau de superposition sticky, la typographie, les bordures, les colonnes, le défilement du tableau, les dimensions du panneau et les commandes natives restent inchangés.
+- Le correctif utilise les variables de thème existantes afin de conserver le rendu clair/sombre. Vérifier la lisibilité des libellés pendant le scroll et l'absence de transparence des lignes sous l'en-tête.
