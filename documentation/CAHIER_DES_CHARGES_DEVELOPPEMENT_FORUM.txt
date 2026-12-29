@@ -2370,3 +2370,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Aucun changement CSS, aucune modification des trois valeurs radio, des libellés, du bouton de mise à jour, des champs d'ajout/suppression ou de la condition switch_grp_admin autour du texte explicatif.
 - Seul template Forumactif à remplacer : groupcp_info_body. La feuille CSS existante reste inchangée et son pin CDN reste identique dans les deux templates.
 - Contrôles : présence d'un seul bloc type, trois radios, un bouton groupstatus, aucun switch_grp_admin autour du fieldset, switch_mod_option parent de la section, balises conditionnelles équilibrées. Le rendu et l'action de mise à jour restent à confirmer sur le forum réel.
+
+
+255. PAGES DES GROUPES — ORDRE DES ACTIONS D'ADMINISTRATION
+- Précision utilisateur : dans le bloc « Options d'administration », le bouton « Supprimer la sélection » doit apparaître après « Ajouter un membre » et avant le fieldset « Type de groupe ».
+- Ordre structurel attendu dans le DOM : ajout d'un membre, suppression de la sélection, puis type de groupe. Les trois éléments restent dans la même section .ttc-group-admin et dans le même formulaire.
+- Correction minimale dans groupcp_info_body : déplacement du conteneur .ttc-group-admin-footer avant .ttc-group-admin-type-row. Aucun bouton, libellé, champ, valeur, condition Forumactif ou comportement de soumission n'est modifié.
+- La feuille « CSS externes/CSS pages de groupes.css » reste inchangée : ses marges verticales existantes séparent déjà les blocs. Aucun autre template n'est concerné.
+- Contrôles : vérifier l'ordre HTML des trois conteneurs, la présence unique du bouton name="remove", des trois radios name="group_type" et du bouton name="groupstatus", ainsi que la conservation de switch_mod_option autour de toute la section. Le rendu réel reste à confirmer après remplacement du template sur Forumactif.
