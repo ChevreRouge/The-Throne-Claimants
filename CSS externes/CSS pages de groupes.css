@@ -486,7 +486,7 @@
 /* Bannière médiévale bleue : sa teinte suit la variable --bleu du thème actif. */
 .ttc-group-page .ttc-group-hero-copy:before{content:none!important;display:none!important}
 .ttc-group-page .ttc-group-hero-banner{
-  --ttc-group-banner-color:var(--bleu);
+  --ttc-group-banner-color:var(--ttc-faction-blue);
   position:absolute;
   z-index:3;
   top:-6px!important;
@@ -548,8 +548,28 @@
 }
 
 
-/* Quatre bannières complémentaires : mêmes variables de faction que le QEEL.
-   Leurs couleurs suivent automatiquement la palette claire/sombre. */
+/* Navigation entre les cinq factions : mêmes teintes que les boutons du QEEL. */
+.ttc-group-page{
+  --ttc-faction-blue:var(--bleu);
+  --ttc-faction-pink:var(--rose);
+  --ttc-faction-red:var(--rouge);
+  --ttc-faction-green:var(--vert);
+  --ttc-faction-purple:var(--violet)
+}
+[data-color-scheme="dark"] .ttc-group-page{
+  --ttc-faction-blue:#7FA9D0;
+  --ttc-faction-pink:#D49AB2;
+  --ttc-faction-red:#D4777B;
+  --ttc-faction-green:#91B38A;
+  --ttc-faction-purple:#B18BCB
+}
+.ttc-group-page[data-current-faction="blue"] .ttc-group-hero-banner{--ttc-group-banner-color:var(--ttc-faction-blue)}
+.ttc-group-page[data-current-faction="red"] .ttc-group-hero-banner{--ttc-group-banner-color:var(--ttc-faction-red)}
+.ttc-group-page[data-current-faction="pink"] .ttc-group-hero-banner{--ttc-group-banner-color:var(--ttc-faction-pink)}
+.ttc-group-page[data-current-faction="purple"] .ttc-group-hero-banner{--ttc-group-banner-color:var(--ttc-faction-purple)}
+.ttc-group-page[data-current-faction="green"] .ttc-group-hero-banner{--ttc-group-banner-color:var(--ttc-faction-green)}
+
+/* Quatre bannières complémentaires : taille réduite et dépassement identique à la bannière principale. */
 .ttc-group-other-banners{
   position:absolute;
   z-index:4;
@@ -575,12 +595,18 @@
     color-mix(in srgb,var(--ttc-other-group-color) 74%,#000 26%) 100%);
   border:1px solid color-mix(in srgb,var(--ttc-other-group-color) 48%,var(--textColor) 52%);
   filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));
-  pointer-events:none
+  text-decoration:none!important;
+  cursor:pointer;
+  pointer-events:auto;
+  transform:translateY(0);
+  transition:transform .22s ease,filter .22s ease;
+  will-change:transform
 }
-.ttc-group-other-banner--red{--ttc-other-group-color:var(--rouge)}
-.ttc-group-other-banner--pink{--ttc-other-group-color:var(--rose)}
-.ttc-group-other-banner--purple{--ttc-other-group-color:var(--violet)}
-.ttc-group-other-banner--green{--ttc-other-group-color:var(--vert)}
+.ttc-group-other-banner--red{--ttc-other-group-color:var(--ttc-faction-red)}
+.ttc-group-other-banner--pink{--ttc-other-group-color:var(--ttc-faction-pink)}
+.ttc-group-other-banner--blue{--ttc-other-group-color:var(--ttc-faction-blue)}
+.ttc-group-other-banner--purple{--ttc-other-group-color:var(--ttc-faction-purple)}
+.ttc-group-other-banner--green{--ttc-other-group-color:var(--ttc-faction-green)}
 .ttc-group-other-banner:before{
   content:"";
   position:absolute;
@@ -604,12 +630,14 @@
   border:1px solid color-mix(in srgb,var(--ttc-other-group-color) 42%,#fff 58%);
   opacity:.78
 }
-[data-color-scheme="dark"] .ttc-group-other-banner{
-  border-color:color-mix(in srgb,var(--ttc-other-group-color) 55%,var(--muted) 45%)
+.ttc-group-other-banner:hover,
+.ttc-group-other-banner:focus-visible{
+  transform:translateY(-3px);
+  filter:brightness(1.16) drop-shadow(0 3px 6px color-mix(in srgb,var(--ttc-other-group-color) 65%,transparent));
+  outline:2px solid color-mix(in srgb,var(--ttc-other-group-color) 70%,#fff 30%);
+  outline-offset:3px
 }
-[data-color-scheme="dark"] .ttc-group-other-banner:after{
-  border-color:color-mix(in srgb,var(--ttc-other-group-color) 42%,#fff 58%)
-}
+.ttc-group-other-banner[hidden]{display:none!important}
 @media(max-width:760px){
   .ttc-group-other-banners{top:-4px;left:82px;gap:7px;min-height:42px}
   .ttc-group-other-banner{flex-basis:20px;width:20px;height:39px}
@@ -621,4 +649,7 @@
   .ttc-group-other-banner{flex-basis:16px;width:16px;height:32px}
   .ttc-group-other-banner:before{top:2px;height:3px;left:-1px;width:calc(100% + 2px)}
   .ttc-group-other-banner:after{inset:6px 1px 3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ttc-group-other-banner{transition:none}
 }
