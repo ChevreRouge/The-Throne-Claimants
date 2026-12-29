@@ -489,11 +489,11 @@
 .ttc-group-page .ttc-group-hero-banner{
   position:absolute;
   z-index:3;
-  top:-9px;
+  top:-9px!important;
   left:30px;
   display:block;
   width:56px;
-  height:125px;
+  height:125px!important;
   margin:0;
   clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);
   background:linear-gradient(115deg,
@@ -527,9 +527,9 @@
   opacity:.78
 }
 @media(max-width:760px){
-  .ttc-group-page .ttc-group-hero-banner{top:-7px;left:20px;width:48px;height:111px}
+  .ttc-group-page .ttc-group-hero-banner{top:-7px!important;left:20px;width:48px;height:111px!important}
 }
 @media(max-width:480px){
   .ttc-group-page .ttc-group-hero-copy{grid-template-columns:48px minmax(0,1fr);column-gap:12px}
-  .ttc-group-page .ttc-group-hero-banner{top:-5px;left:20px;width:40px;height:97px}
+  .ttc-group-page .ttc-group-hero-banner{top:-5px!important;left:20px;width:40px;height:97px!important}
 }
