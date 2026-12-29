@@ -2462,3 +2462,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - La silhouette en pointe, la couleur dynamique injectée par ttc-group-banner.js, les palettes des deux thèmes, la largeur, l'alignement horizontal et le reste de l'en-tête ne changent pas. Aucun template HTML ni JavaScript n'est modifié fonctionnellement.
 - La feuille « CSS externes/CSS pages de groupes.css » est mise à jour ; les templates groupcp_info_body et groupcp_user_body reçoivent uniquement le nouveau pin CDN.
 - Contrôles : vérifier top:-12px/height:128px sur desktop, top:-10px/height:114px sur tablette, top:-8px/height:100px sur mobile, revers top:8px/height:12px, filet intérieur décalé à 23px, accolades CSS équilibrées et identité des deux pins CDN. Le rendu réel et l'effet visuel de tissu replié restent à valider sur Forumactif.
+
+
+
+263. PAGES DES GROUPES — RÉDUCTION DU DÉPASSEMENT SUPÉRIEUR DE LA BANNIÈRE
+- Demande utilisateur : réduire de 3px la partie supérieure qui dépasse du bandeau, sans déplacer le bas visible de la bannière.
+- Ajustement CSS : desktop top:-12px/height:128px devient top:-9px/height:125px ; tablette top:-10px/height:114px devient top:-7px/height:111px ; mobile top:-8px/height:100px devient top:-5px/height:97px.
+- La hauteur est diminuée de la même valeur que le dépassement afin de conserver le bord inférieur et la longueur visible sous le bandeau. Le revers horizontal, le filet intérieur, la silhouette, la couleur dynamique, les positions horizontales et le responsive ne changent pas.
+- La feuille « CSS externes/CSS pages de groupes.css » reçoit le correctif ; les templates groupcp_info_body et groupcp_user_body sont mis à jour uniquement pour pointer vers le nouveau pin CDN.
+- Contrôles : valeurs top/height desktop, tablette et mobile, présence inchangée du revers et du filet intérieur, accolades CSS équilibrées et pins CDN identiques. Le rendu réel reste à confirmer sur Forumactif.
