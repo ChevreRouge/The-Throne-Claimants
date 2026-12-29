@@ -2352,3 +2352,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Aucune option, valeur, condition Forumactif ou fonctionnalité n'est supprimée ou modifiée. Le changement concerne uniquement la disposition dans le panneau « Options d'administration ».
 - CSS épinglé au commit 68fa4350aaf3fe5a0a32075e7007ba9db46f0ca3 dans groupcp_info_body et groupcp_user_body.
 - Contrôles : grille et emplacements vérifiés, trois options présentes, deux pins CDN identiques, accolades CSS équilibrées. Le rendu Forumactif reste à confirmer après remplacement.
+
+
+253. PAGES DES GROUPES — STRUCTURE HTML DISTINCTE POUR LE TYPE DE GROUPE
+- Retour utilisateur : la disposition précédente, malgré une grille CSS à une colonne, ne produit toujours pas le résultat attendu ; ne pas continuer à tenter de forcer les éléments avec grid-row.
+- Correction structurelle : le bloc « Ajouter le membre » reste dans .ttc-group-admin-actions ; le fieldset « Type de groupe » est désormais un conteneur frère, directement après ce bloc et toujours à l'intérieur de la section .ttc-group-admin ; la commande de suppression est placée dans un pied de bloc séparé.
+- Le placement vertical découle désormais de l'ordre réel des éléments HTML et non d'un placement CSS Grid. Le conteneur du type possède son propre espacement supérieur et conserve son fieldset visuel.
+- Les trois choix natifs, leurs variables Forumactif, les conditions switch_grp_admin et le bouton de mise à jour sont conservés. Le champ de suppression reste disponible.
+- La feuille CSS externe est épinglée au commit 94f3222e60b207200d355257e6ae49a2e0416dc6 dans les deux templates de pages de groupes.
+- Contrôles à effectuer : structure HTML, présence des trois options, ordre des trois espaces, pins CDN identiques, accolades CSS équilibrées. Le rendu Forumactif reste à valider après intégration.
