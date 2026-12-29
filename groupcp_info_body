@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b1a21491c02c598b2c01500472e408f6c3a2ed29/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@36d35f386c1cf16b88a611d237a74874c73e16f3/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
 
@@ -105,8 +105,8 @@
           <input class="button2 ttc-group-remove" type="submit" name="remove" value="{L_REMOVE_SELECTED}" />
         </div>
         <div class="ttc-group-admin-type-row">
-          <fieldset class="ttc-group-type">
-            <legend>{L_GROUP_TYPE}</legend>
+          <div class="ttc-group-type-title" id="ttc-group-type-title">{L_GROUP_TYPE}</div>
+          <fieldset class="ttc-group-type" aria-labelledby="ttc-group-type-title">
             <div class="ttc-group-type-options">
               <label><input type="radio" name="group_type" value="{S_GROUP_OPEN_TYPE}" {S_GROUP_OPEN_CHECKED} {S_GROUP_OPEN_DISABLED} />{L_GROUP_OPEN}</label>
               <label><input type="radio" name="group_type" value="{S_GROUP_CLOSED_TYPE}" {S_GROUP_CLOSED_CHECKED} />{L_GROUP_CLOSED}</label>
