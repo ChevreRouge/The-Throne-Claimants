@@ -2302,3 +2302,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les templates groupcp_info_body et groupcp_user_body chargent la nouvelle version CSS épinglée au commit c81aaf66341d1b04004ed45e768f342497ed0b0b.
 - Aucun changement de structure HTML, de contenu, d'icône, de taille, d'espacement entre boutons ou de comportement mobile.
 - Contrôles : vérifier le sélecteur, l'équilibre des accolades CSS, les deux pins CDN identiques et exacts, ainsi que les cas avec trois, deux, un et aucun bouton. Le rendu réel reste à confirmer sur le forum après intégration.
+
+
+248. PAGES DES GROUPES — CASES DE SÉLECTION
+- Demande utilisateur : dans la colonne « Sélectionner », ne conserver que la case à cocher dans chaque cellule concernée et l'agrandir légèrement.
+- Audit : le template des membres contient déjà uniquement l'input checkbox dans les cellules sélectionnables ; aucun texte ou élément supplémentaire n'est ajouté dans ces cellules. La cellule du modérateur reste non sélectionnable.
+- Correction minimale dans « CSS externes/CSS pages de groupes.css » : cibler uniquement les input[type="checkbox"] de la colonne, les afficher en bloc, leur donner une dimension de 18 × 18 px et les centrer horizontalement avec margin auto. La couleur d'accent existante est conservée.
+- Les templates groupcp_info_body et groupcp_user_body chargent la nouvelle version CSS épinglée au commit 0efb37486535d267cd094f2f24ec0ab8e23aea6f.
+- Aucun changement de structure HTML, de libellé d'en-tête, de colonne ou de fonctionnalité de sélection.
+- Contrôles : vérifier le sélecteur limité à la colonne, les dimensions, le centrage, l'équilibre des accolades CSS et les deux pins CDN. Le rendu réel reste à confirmer sur le forum après intégration.
