@@ -200,47 +200,55 @@
 
 
   function decorateFavoritesRemovalConfirmation() {
+    var phrase = "etes-vous sur de vouloir supprimer tous les favoris selectionnes";
+    var bodyText = normalizeForMatch(document.body ? document.body.textContent : "");
+    if (bodyText.indexOf(phrase) === -1) return false;
+
+    /* Le titre et le texte de confirmation peuvent être dans des balises différentes. */
     var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
       .find(function (element) {
         return normalizeForMatch(element.textContent) === "informations";
       });
-    if (!title) return false;
 
-    var phrase = "etes-vous sur de vouloir supprimer tous les favoris selectionnes";
-    /* Forumactif peut placer ce texte dans un paragraphe, une cellule ou un
-       conteneur intermédiaire différent selon le template actif. On cherche
-       donc dans tous les éléments, et non dans une liste de balises supposées. */
     var status = Array.from(document.querySelectorAll("body *"))
       .filter(function (element) {
         var content = normalizeForMatch(element.textContent);
-        if (content.indexOf(phrase) === -1) return false;
-        return !Array.from(element.children).some(function (child) {
-          return normalizeForMatch(child.textContent).indexOf(phrase) !== -1;
-        });
+        return content.indexOf(phrase) !== -1 &&
+          !Array.from(element.children).some(function (child) {
+            return normalizeForMatch(child.textContent).indexOf(phrase) !== -1;
+          });
       })
       .sort(function (a, b) {
         return a.textContent.length - b.textContent.length;
       })[0];
     if (!status) return false;
 
-    /* Priorité au conteneur commun titre/message. Si Forumactif sépare le
-       titre du panneau, on habille le panneau qui contient le message. */
-    var card = status;
-    while (card && card !== document.body &&
-      (!card.contains(title) || card === title)) {
-      card = card.parentElement;
-    }
-    if (!card || card === document.body || card === document.documentElement) {
-      card = status.closest(".panel") || status.closest("#main-content") || status.parentElement;
+    /* Le panneau natif du message porte la carte ; le titre est décoré à part si besoin. */
+    var card = status.closest(".panel") ||
+      status.closest("#main-content") ||
+      status.closest("#content") ||
+      status.parentElement;
+
+    if (title && !card.contains(title)) {
+      var ancestor = status;
+      while (ancestor && ancestor !== document.body && !ancestor.contains(title)) {
+        ancestor = ancestor.parentElement;
+      }
+      if (ancestor && ancestor !== document.body && ancestor !== document.documentElement) {
+        card = ancestor;
+      }
     }
     if (!card || card === document.body || card === document.documentElement) return false;
 
     document.body.classList.add("ttc-info-confirmation-page");
     card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--favorites-delete");
-    title.classList.add("ttc-info-confirmation-title");
-    wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
+    if (title) {
+      title.classList.add("ttc-info-confirmation-title");
+      wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
+    }
     status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--favorites-delete");
 
+    /* Les commandes restent natives : seules les classes de présentation changent. */
     var controls = Array.from(card.querySelectorAll(
       'input[type="submit"], input[type="button"], button[type="submit"], button:not([type]), a'
     )).filter(function (control) {
@@ -252,9 +260,12 @@
       var label = normalizeForMatch(
         control.value || control.textContent || control.getAttribute("aria-label") || ""
       );
-      var isCancel = ["non", "annuler", "retour", "cancel"].some(function (prefix) { return label.indexOf(prefix) === 0; });
-      var isConfirm = ["oui", "confirmer", "supprimer", "valider"].some(function (prefix) { return label.indexOf(prefix) === 0; });
-
+      var isCancel = ["non", "annuler", "retour", "cancel"].some(function (prefix) {
+        return label.indexOf(prefix) === 0;
+      });
+      var isConfirm = ["oui", "confirmer", "supprimer", "valider"].some(function (prefix) {
+        return label.indexOf(prefix) === 0;
+      });
       control.classList.add("ttc-info-confirmation-action");
       if (isCancel) {
         control.classList.add("ttc-info-confirmation-action--secondary");

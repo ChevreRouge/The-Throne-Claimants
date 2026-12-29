@@ -1857,3 +1857,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les classes CSS favorites sont dédiées et possèdent explicitement les mêmes propriétés de présentation que celles de la suppression des brouillons. Les contrôles natifs restent intacts : aucun changement de type, valeur, formulaire, action, lien ou soumission.
 - Les deux dépendances doivent être publiées et épinglées ensemble : CSS dans overall_header, JavaScript dans overall_footer_end. Les deux templates sont donc à remplacer dans Forumactif.
 - Contrôler les sélecteurs CSS favorites, les deux pins CDN, la détection accent-insensible, le ciblage du panneau et la préservation des contrôles natifs. Le rendu réel clair/sombre et la soumission Oui/Non restent à tester sur le forum.
+
+
+198. CORRECTION DU CIBLAGE — CONFIRMATION DE SUPPRESSION DES FAVORIS
+- La détection commence par vérifier la présence de la phrase complète normalisée dans le texte de la page, puis repère le plus petit élément qui porte effectivement le message.
+- Le panneau natif contenant le message est privilégié pour la carte visuelle. Le titre « Informations » est décoré indépendamment s'il n'est pas un descendant de ce panneau ; la mise en forme du titre ne dépend donc plus d'un ancêtre commun supposé.
+- Les commandes Oui/Non sont recherchées dans le panneau réellement ciblé et reçoivent uniquement des classes CSS. Le type, la valeur, le formulaire, l'action et la soumission native ne sont pas modifiés.
+- La feuille CSS supprime un séparateur littéral parasite laissé entre deux blocs de règles ; les règles dédiées aux favoris restent présentes et correspondent aux classes attribuées par le script.
+- overall_header et overall_footer_end doivent pointer respectivement vers les nouvelles versions exactes de la feuille CSS et du script. Contrôles effectués : cohérence des classes, présence des sélecteurs CSS, syntaxe JavaScript, équilibre des blocs CSS, absence de séparateur parasite et cohérence des références CDN.
+- Le rendu réel des deux thèmes et la soumission Oui/Non restent à valider sur le forum après remplacement des deux templates.

@@ -326,7 +326,8 @@ body.ttc-info-confirmation-page .panel:has(.ttc-info-confirmation-status--tag-fo
   border: 0 !important;
   padding: 0 !important;
 }
-\n
+
+
 /* Confirmation de suppression des brouillons : réutilise la même carte,
    le titre métallique et les boutons que les autres pages Informations. */
 body.ttc-info-confirmation-page .ttc-info-confirmation-card--draft-delete {
