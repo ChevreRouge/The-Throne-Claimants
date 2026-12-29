@@ -78,7 +78,8 @@
       <div class="ttc-qeel-portrait">
         <span id="lastuser_avatar"></span>
         <div class="ttc-qeel-newest" id="newest_user">{NEWEST_USER}</div>
-        <img class="ttc-qeel-portrait-frame" src="https://i.postimg.cc/bNw1W858/cadre-clair-avatar-nouveau-membre.png" alt="">
+        <img class="ttc-qeel-portrait-frame ttc-qeel-portrait-frame--dark" src="https://i23.servimg.com/u/f23/20/65/10/39/cadrei10.png" alt="">
+        <img class="ttc-qeel-portrait-frame ttc-qeel-portrait-frame--light" src="https://i23.servimg.com/u/f23/20/65/10/39/cadrei11.png" alt="">
       </div>
     </section>
 
