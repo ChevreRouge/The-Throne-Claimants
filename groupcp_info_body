@@ -1,7 +1,7 @@
 <!-- GROUPE : EN-TETE -->
 <div class="ttc-group-page">
   <!-- BEGIN switch_user_logged_in --><p class="ttc-group-lastvisit">{LAST_VISIT_DATE}</p><!-- END switch_user_logged_in -->
-  <div class="ttc-group-breadcrumb"><a href="/">Accueil</a><span>›</span><a href="{U_GROUPCP}">Groupes</a><span>›</span><strong>{GROUP_NAME}</strong></div>
+  <div class="ttc-group-breadcrumb"><a href="/">Accueil</a><span>›</span><span>Groupes</span><span>›</span><strong>{GROUP_NAME}</strong></div>
 
   <header class="ttc-group-hero">
     <div class="ttc-group-hero-copy">
