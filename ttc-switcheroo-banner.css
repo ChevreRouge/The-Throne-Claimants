@@ -1,11 +1,11 @@
 /* TTC — Bannière de faction ajustée au contour du portrait actif.
-   Le tissu dépasse le portrait d'environ 3px sur les quatre côtés ; la navigation reste inchangée. */
+   Le tissu dépasse le portrait d'environ 4,5px sur les quatre côtés ; la navigation reste inchangée. */
 #switcheroo .switcheroo__squircle.active {
   position: relative !important;
   display: block !important;
   box-sizing: border-box !important;
-  width: 52px !important;
-  height: 100px !important;
+  width: 78px !important;
+  height: 150px !important;
   top: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -47,12 +47,12 @@
 /* Le portrait conserve exactement sa forme et ses dimensions validées. */
 #switcheroo .switcheroo__squircle.active .switcheroo__avatar {
   position: absolute !important;
-  top: 3px !important;
-  left: 3px !important;
+  top: 4.5px !important;
+  left: 4.5px !important;
   z-index: 2 !important;
   box-sizing: border-box !important;
-  width: 46px !important;
-  height: 94px !important;
+  width: 69px !important;
+  height: 141px !important;
   aspect-ratio: auto !important;
   padding: 0 !important;
   overflow: hidden !important;
