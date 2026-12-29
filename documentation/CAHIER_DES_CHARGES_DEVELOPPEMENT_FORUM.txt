@@ -2311,3 +2311,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les templates groupcp_info_body et groupcp_user_body chargent la nouvelle version CSS épinglée au commit 0efb37486535d267cd094f2f24ec0ab8e23aea6f.
 - Aucun changement de structure HTML, de libellé d'en-tête, de colonne ou de fonctionnalité de sélection.
 - Contrôles : vérifier le sélecteur limité à la colonne, les dimensions, le centrage, l'équilibre des accolades CSS et les deux pins CDN. Le rendu réel reste à confirmer sur le forum après intégration.
+
+
+249. PAGES DES GROUPES — AJUSTEMENT DE LA LOCALISATION ET CORRECTION DES CASES
+- Retour utilisateur : le texte de localisation était trop réduit ; la colonne « Sélectionner » affichait en plus un fragment de texte/markup après la case.
+- Localisation : taille portée de 12 px à 12,5 px, en conservant la limite de trois lignes et l'ellipse.
+- Sélection : suppression de l'interpolation du nom du membre dans l'attribut aria-label des cases à cocher, dans groupcp_info_body et groupcp_pending_info. L'attribut title conserve le libellé de sélection sans concaténer le nom ni exposer de fragment de balisage. Les cases restent des inputs checkbox natifs, sans texte ajouté dans la cellule.
+- Le CSS est épinglé au commit 127cc071fa1d9027494bed33c2483667336196b8 dans groupcp_info_body et groupcp_user_body ; groupcp_pending_info est inclus par le panneau principal et n'a pas de feuille CSS indépendante.
+- Aucun changement des colonnes, des fonctionnalités de sélection, de la taille des cases (18 × 18 px), ni du traitement de troncature de la localisation.
+- Contrôles : vérifier le nouveau font-size, l'absence d'aria-label dynamique, la présence du title statique, les deux pins CDN identiques, l'équilibre des accolades CSS. Le rendu Forumactif reste à confirmer après remplacement des templates.
