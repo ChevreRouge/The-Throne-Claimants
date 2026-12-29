@@ -1835,3 +1835,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - La détection est strictement limitée à la phrase d'arrêt du suivi. Les confirmations de brouillons, les notifications d'ajout de tag et les autres pages d'information restent inchangées.
 - Les références CDN dans overall_header et overall_footer_end doivent pointer vers les versions exactes des deux fichiers externes modifiés.
 - Vérifier le diff, la syntaxe JS/CSS, la détection et l'appel du nouveau traitement, les références CDN et la conservation des contrôles natifs. Le comportement réel Oui/Non reste à tester sur Forumactif.
+
+
+85. CONFIRMATION DE SUPPRESSION DES FAVORIS
+- Lorsque Forumactif affiche le message « Êtes-vous sûr de vouloir supprimer tous les favoris sélectionnés ? », la page de confirmation reprend exactement la carte d'information commune déjà utilisée pour la suppression des brouillons et l'arrêt du suivi des sujets.
+- Le titre « Informations », le message et les contrôles natifs de confirmation/annulation reçoivent les classes communes de présentation. Le thème sombre conserve la palette rouge/bleu/or et le thème clair la palette mauve/vert/bronze.
+- La détection est limitée à cette phrase normalisée (accents et apostrophes tolérés) et ne doit pas intercepter les autres confirmations. Les actions et formulaires natifs Forumactif restent inchangés.
+- Le traitement est ajouté à ttc-info-confirmation.js, chargé depuis overall_footer_end avec une URL CDN épinglée sur le commit exact. Aucun CSS dédié supplémentaire n'est nécessaire : les classes de présentation communes existantes sont réutilisées.
