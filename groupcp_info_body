@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f597196fde56c9a98a4803da4f3edbd2d55da1bd/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f26e9218545d7808c7fd43d37796e277a641dd09/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
 
@@ -11,9 +11,9 @@
       <div class="ttc-group-description">{GROUP_DESC}</div>
     </div>
     <div class="ttc-group-summary">
-      <div class="ttc-group-summary-item"><span>{L_GROUP_MEMBERSHIP}</span><strong>{GROUP_DETAILS}</strong></div>
+      <div class="ttc-group-summary-item"><span>Votre statut :</span><strong>{GROUP_DETAILS}</strong></div>
       <!-- BEGIN switch_count_users_group -->
-      <div class="ttc-group-summary-item"><span>{switch_count_users_group.L_GROUP_COUNT}</span><strong>{switch_count_users_group.GROUP_COUNT}</strong></div>
+      <div class="ttc-group-summary-item"><span>Nombre de membres dans le groupe :</span><strong>{switch_count_users_group.GROUP_COUNT} membres</strong></div>
       <!-- END switch_count_users_group -->
     </div>
   </header>
