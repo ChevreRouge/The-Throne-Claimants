@@ -40,7 +40,7 @@
         { id: '3', name: 'Verts', url: '/g3-les-verts' },
         { id: '8', name: 'Violets', url: '/g8-les-violets' }
     ];
-    var currentMatch = window.location.pathname.match(/\\/g(\\d+)(?:-|$)/i);
+    var currentMatch = window.location.pathname.match(/\/g(\d+)(?:-|$)/i);
     var currentGroupId = currentMatch ? currentMatch[1] : null;
 
     function readGroupColor(sourceDocument) {
