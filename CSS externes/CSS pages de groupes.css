@@ -389,3 +389,31 @@
   border-color:var(--accent3);
   color:var(--textAccent2)
 }
+
+/* ── Type du groupe : harmonisation avec le champ « Ajouter le membre » ── */
+.ttc-group-page .ttc-group-type{
+  background:var(--bg);
+  border:1px solid var(--muted);
+  border-radius:4px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.08)
+}
+.ttc-group-page .ttc-group-type label{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:0 16px 5px 0;
+  color:var(--textColor);
+  font:600 13px/1.4 var(--font,Georgia,serif);
+  letter-spacing:0
+}
+.ttc-group-page .ttc-group-type input[type="radio"]{
+  width:13px;
+  height:13px;
+  margin:0;
+  flex:0 0 13px
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-type{
+  background:var(--bg2);
+  border-color:var(--muted);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 7px rgba(0,0,0,.16)
+}
