@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f26e9218545d7808c7fd43d37796e277a641dd09/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3417927d074aaac9abc44c3e7c38372182c01df2/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
 
@@ -10,6 +10,7 @@
       <h1>{GROUP_NAME}</h1>
       <div class="ttc-group-description">{GROUP_DESC}</div>
     </div>
+    <div class="ttc-group-other-banners" aria-label="Couleurs des autres groupes"></div>
     <div class="ttc-group-summary">
       <div class="ttc-group-summary-item"><span>Votre statut :</span><strong>{GROUP_DETAILS}</strong></div>
       <!-- BEGIN switch_count_users_group -->
@@ -147,4 +148,4 @@ $(document).ready(function(){
 //]]>
 </script>
 <!-- END switch_mod_option -->
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b78e46912a976dd5ba88444383ed069db9d350b1/ttc-group-banner.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@000a30515c300fd153cd65db71b69bc7727ae231/ttc-group-banner.js"></script>
