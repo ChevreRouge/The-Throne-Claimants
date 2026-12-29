@@ -481,3 +481,55 @@
     min-width:0
   }
 }
+
+
+/* Bannière médiévale suspendue : remplacement de l'ancienne couronne.
+   Sa teinte provient de --ttc-group-banner-color, injectée depuis .usr_grp_clr
+   par ttc-group-banner.js ; la couleur Forumactif n'est jamais codée en dur. */
+.ttc-group-page .ttc-group-hero-copy:before{content:none!important;display:none!important}
+.ttc-group-page .ttc-group-hero-banner{
+  grid-column:1;
+  grid-row:1/4;
+  justify-self:center;
+  align-self:start;
+  position:relative;
+  z-index:2;
+  display:block;
+  width:56px;
+  height:130px;
+  margin-top:-28px;
+  clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);
+  background:linear-gradient(115deg,
+    color-mix(in srgb,var(--ttc-group-banner-color,var(--accent1)) 72%,#fff 28%) 0%,
+    var(--ttc-group-banner-color,var(--accent1)) 48%,
+    color-mix(in srgb,var(--ttc-group-banner-color,var(--accent1)) 74%,#000 26%) 100%);
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));
+  pointer-events:none
+}
+.ttc-group-page .ttc-group-hero-banner:before{
+  content:"";
+  position:absolute;
+  top:47%;
+  left:50%;
+  width:11px;
+  height:11px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  border:1px solid color-mix(in srgb,var(--ttc-group-banner-color,var(--accent1)) 38%,#fff 62%);
+  background:color-mix(in srgb,var(--ttc-group-banner-color,var(--accent1)) 58%,#fff 42%);
+  box-shadow:0 1px 3px rgba(0,0,0,.35)
+}
+.ttc-group-page .ttc-group-hero-banner:after{
+  content:"";
+  position:absolute;
+  inset:5px 5px 11px;
+  clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);
+  border:1px solid color-mix(in srgb,var(--ttc-group-banner-color,var(--accent1)) 42%,#fff 58%);
+  opacity:.78
+}
+@media(max-width:760px){
+  .ttc-group-page .ttc-group-hero-banner{width:48px;height:112px;margin-top:-20px}
+}
+@media(max-width:480px){
+  .ttc-group-page .ttc-group-hero-copy{grid-template-columns:48px minmax(0,1fr);column-gap:12px}
+  .ttc-group-page .ttc-group-hero-banner{width:40px;height:96px;margin-top:-16px}
+}
