@@ -269,3 +269,7 @@
 
 /* Centrage explicite des colonnes Avatar et Localisation, y compris leurs en-têtes. */
 .ttc-group-table thead th:nth-child(1),.ttc-group-table tbody tr:not(.ttc-group-subheading) td:nth-child(1),.ttc-group-table thead th:nth-child(4),.ttc-group-table tbody tr:not(.ttc-group-subheading) td:nth-child(4){text-align:center}
+
+
+/* Localisation : texte légèrement réduit et limité à trois lignes avec ellipse si nécessaire. */
+.ttc-group-location-value{display:-webkit-box;max-width:100%;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;font-size:12px;line-height:1.35;overflow-wrap:normal;word-break:normal}
