@@ -12,10 +12,10 @@
        La faction actuellement ouverte est retirée de cette rangée. */
     var factions = [
         { id: '7', key: 'red' },
-        { id: '10', key: 'pink' },
-        { id: '2', key: 'blue' },
-        { id: '8', key: 'purple' },
-        { id: '3', key: 'green' }
+        { id: '4', key: 'pink' },
+        { id: '3', key: 'blue' },
+        { id: '5', key: 'purple' },
+        { id: '6', key: 'green' }
     ];
 
     var currentMatch = window.location.pathname.match(/\/g(\d+)(?:-|\/|$)/i);
