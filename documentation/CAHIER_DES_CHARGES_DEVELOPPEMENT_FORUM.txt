@@ -2320,3 +2320,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le CSS est épinglé au commit 127cc071fa1d9027494bed33c2483667336196b8 dans groupcp_info_body et groupcp_user_body ; groupcp_pending_info est inclus par le panneau principal et n'a pas de feuille CSS indépendante.
 - Aucun changement des colonnes, des fonctionnalités de sélection, de la taille des cases (18 × 18 px), ni du traitement de troncature de la localisation.
 - Contrôles : vérifier le nouveau font-size, l'absence d'aria-label dynamique, la présence du title statique, les deux pins CDN identiques, l'équilibre des accolades CSS. Le rendu Forumactif reste à confirmer après remplacement des templates.
+
+17. HARMONISATION DE LA PALETTE SOMBRE DES PAGES DE GROUPES
+- Le thème sombre des pages de groupes doit suivre une palette bleu acier et or patiné, cohérente avec l'identité sombre générale du forum.
+- Bleu acier de référence : #8EB9FA, utilisé pour les titres principaux, les liens de membres, les repères de la section Modérateur et les états de survol.
+- Or patiné de référence : #C6A36B, utilisé avec retenue pour les filets, les libellés secondaires, les marqueurs et les contours.
+- Les surfaces restent fondées sur les variables sombres existantes (--bg1, --bg2, --bg, --fond, --boxcol) ; les mélanges colorés doivent rester subtils et préserver le contraste du texte.
+- Cette harmonisation est strictement limitée aux éléments descendants de .ttc-group-page lorsque [data-color-scheme="dark"] est actif. Ne pas modifier le thème clair, les couleurs des factions, les autres pages ou la palette générale du forum.
+- Cette palette peut être réévaluée ultérieurement à la demande de l'utilisateur ; elle ne constitue pas un choix définitif pour l'ensemble du forum.
+
