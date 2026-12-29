@@ -234,3 +234,22 @@
  .ttc-group-table th,.ttc-group-table td{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
  .ttc-group-table thead th.ttc-group-member-name{white-space:normal}
 }
+
+
+/* Correction de lisibilité : tableau contenu dans son panneau, sans scrollbar horizontale. */
+.ttc-group-table-wrap{width:100%;max-width:100%;overflow-x:hidden}
+.ttc-group-table{width:100%;min-width:0;max-width:100%;table-layout:fixed}
+.ttc-group-table th,.ttc-group-table td{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;border-right:1px solid var(--muted);padding:9px 5px}
+.ttc-group-table th:last-child,.ttc-group-table td:last-child{border-right:0}
+.ttc-group-table thead th{white-space:normal;overflow-wrap:normal;word-break:normal;font-size:11px;line-height:1.25}
+.ttc-group-table td{font-size:13px;line-height:1.35}
+.ttc-group-table th:nth-child(1),.ttc-group-table td:nth-child(1){width:14%}
+.ttc-group-table th:nth-child(2),.ttc-group-table td:nth-child(2){width:19%}
+.ttc-group-table th:nth-child(3),.ttc-group-table td:nth-child(3){width:9%}
+.ttc-group-table th:nth-child(4),.ttc-group-table td:nth-child(4){width:23%}
+.ttc-group-table th:nth-child(5),.ttc-group-table td:nth-child(5){width:14%}
+.ttc-group-table th:nth-child(6),.ttc-group-table td:nth-child(6){width:9%}
+@media(max-width:760px){
+ .ttc-group-table-wrap{overflow-x:hidden}
+ .ttc-group-table{width:100%;min-width:0;table-layout:fixed}
+}
