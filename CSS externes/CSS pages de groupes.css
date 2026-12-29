@@ -266,3 +266,6 @@
 .ttc-group-table .ttc-group-subheading th{padding:12px 10px;background:color-mix(in srgb,var(--accent3) 13%,var(--bg1));border-top:2px solid color-mix(in srgb,var(--accent3) 65%,var(--muted));border-bottom:1px solid color-mix(in srgb,var(--accent3) 42%,var(--muted));color:var(--accent3);font-size:12px;font-weight:700;letter-spacing:.1em;text-align:center;text-transform:uppercase}
 .ttc-group-table:not(.ttc-group-pending-table) tbody>.ttc-group-subheading:first-child th{background:color-mix(in srgb,var(--accent1) 13%,var(--bg1));border-top-color:var(--accent1);border-bottom-color:color-mix(in srgb,var(--accent1) 48%,var(--muted));color:var(--accent1)}
 .ttc-group-table:not(.ttc-group-pending-table) tbody>.ttc-group-subheading:not(:first-child) th{border-top-width:3px}
+
+/* Centrage explicite des colonnes Avatar et Localisation, y compris leurs en-têtes. */
+.ttc-group-table thead th:nth-child(1),.ttc-group-table tbody tr:not(.ttc-group-subheading) td:nth-child(1),.ttc-group-table thead th:nth-child(4),.ttc-group-table tbody tr:not(.ttc-group-subheading) td:nth-child(4){text-align:center}
