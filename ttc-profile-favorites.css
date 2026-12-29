@@ -226,9 +226,9 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
 }
 #cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-rows-scroll {
   display:block !important;
-  width:100% !important;
-  max-width:100% !important;
-  overflow-x:auto !important;
+  width:max-content !important;
+  max-width:none !important;
+  overflow-x:hidden !important;
   overflow-y:auto !important;
   overscroll-behavior:contain !important;
   scrollbar-gutter:stable !important;

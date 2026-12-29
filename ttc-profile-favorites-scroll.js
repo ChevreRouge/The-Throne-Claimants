@@ -70,8 +70,12 @@
       return total + row.getBoundingClientRect().height;
     }, 0);
     var spacing = Math.max(0, visibleRows.length - 1) * 6;
+    scroll.style.width = tableWidth + "px";
+    scroll.style.maxWidth = "none";
+    scroll.style.boxSizing = "border-box";
     scroll.style.maxHeight = Math.ceil(visibleHeight + spacing + 2) + "px";
     scroll.style.overflowY = dataRows.length > 3 ? "auto" : "hidden";
+    scroll.style.overflowX = "hidden";
 
     form.dataset.ttcFavoritesScroll = "ready";
     form.classList.add("ttc-favorites-scroll-ready");

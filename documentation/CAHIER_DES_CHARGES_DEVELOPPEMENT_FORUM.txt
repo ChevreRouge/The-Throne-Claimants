@@ -1952,3 +1952,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le tableau conserve son affichage tabulaire natif. Aucun display:grid n'est appliqué aux lignes et aucun effet visuel n'est ajouté à l'en-tête.
 - Les commandes natives restent en dehors du tableau et du conteneur scroll. Le panneau extérieur, ses dimensions et les thèmes restent inchangés.
 - Script inclus depuis overall_header avec defer. Le script ne modifie ni formulaire, ni nom/valeur d'inputs, ni lien ou action Forumactif. Vérifier la détection de la ligne d'en-tête, les largeurs mesurées, la hauteur calculée, l'absence de doublon après load et le pin CDN exact.
+
+
+209. FAVORIS — SUPPRESSION DU DÉFILEMENT HORIZONTAL
+- Aucun scroll horizontal ne doit apparaître.
+- Le conteneur des lignes défilantes prend la largeur réelle mesurée du tableau, sans max-width lié au panneau ; l'en-tête séparé garde exactement cette même largeur.
+- Si le tableau est plus large que le bloc de fond, l'en-tête et les lignes dépassent latéralement ensemble. Le bloc de fond conserve sa largeur et ses dimensions.
+- Le conteneur ne présente qu'un défilement vertical. Son overflow horizontal est masqué, sans réduction des largeurs de colonnes.
+- Les commandes restent hors du conteneur scroll. Vérifier également l'intégrité de la balise CSS dans overall_header.
