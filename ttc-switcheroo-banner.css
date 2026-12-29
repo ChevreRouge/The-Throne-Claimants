@@ -88,3 +88,20 @@
     transition: none !important;
   }
 }
+
+
+/* TTC — Centrage horizontal du bloc Switcheroo entre le bord gauche et Bienvenue.
+   Le conteneur entier est déplacé : bannière active et liste d'avatars restent solidaires.
+   Desktop : Bienvenue commence à 150px ; le bloc mesure 78px, donc marge gauche 36px.
+   Écrans intermédiaires : le padding gauche de la navigation passe à 115px. */
+@media (min-width: 901px) {
+  #switcheroo {
+    left: calc((150px - 78px) / 2) !important;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1250px) {
+  #switcheroo {
+    left: calc((115px - 78px) / 2) !important;
+  }
+}
