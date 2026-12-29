@@ -2407,3 +2407,14 @@ Complément — publication effective du correctif : le template `overall_footer
 - La feuille « CSS externes/CSS pages de groupes.css » est épinglée au commit e01e728c93027afc32c7e2db469ab47c2b408fde dans groupcp_info_body et groupcp_user_body.
 - Templates à actualiser dans Forumactif : groupcp_info_body et groupcp_user_body (mise à jour du pin CDN). Aucun autre fichier de code n'est modifié.
 - Contrôles : vérifier la largeur 35 %, l'absence de retour à la ligne sur desktop, le gap constant de 7px, la remise en colonne à 760px et moins, la largeur mobile à 100 %, l'équilibre des accolades CSS et l'identité des deux pins CDN. Le rendu réel reste à valider sur Forumactif.
+
+
+258. PAGES DES GROUPES — CHAMP PLUS COURT ET ESPACEMENT STRICTEMENT UNIFORME
+- Nouvelle précision utilisateur : réduire encore de 10 % la longueur du champ de saisie par rapport à la règle précédente, et corriger réellement l'écart visuel entre les trois contrôles afin qu'ils tiennent ensemble sur une seule ligne desktop.
+- La largeur du champ passe de 35 % à 25 % du conteneur (réduction de 10 points de pourcentage, pour obtenir la compacité demandée et libérer assez de place aux deux boutons). Le champ conserve box-sizing:border-box et min-width:0 pour ne pas imposer une largeur minimale qui ferait déborder la rangée.
+- La rangée desktop est explicitement en flex nowrap, alignée au début, avec gap et column-gap fixés à 7px. Les deux boutons sont en largeur intrinsèque (flex:0 0 auto ; width:auto) ; les marges des trois contrôles sont neutralisées explicitement avec margin:0!important afin qu'aucune marge héritée des styles Forumactif ne crée un intervalle supplémentaire. L'écart entre champ et premier bouton, puis entre les deux boutons, est donc le même.
+- À 760px et moins, la rangée reste en colonne ; les trois contrôles reprennent 100 % de largeur, sans largeur minimale résiduelle.
+- La structure HTML, les libellés, les actions des boutons, les paramètres Forumactif et le bloc « Type du groupe » restent inchangés. Le bloc suivant remonte grâce à la hauteur réduite de la rangée desktop.
+- La feuille « CSS externes/CSS pages de groupes.css » est épinglée au commit aa6d7939d41837229cef109aa1ff63700f787680 dans groupcp_info_body et groupcp_user_body.
+- Templates à actualiser dans Forumactif : groupcp_info_body et groupcp_user_body (mise à jour du pin CDN). Aucun autre fichier de code n'est modifié.
+- Contrôles : largeur du champ 25 %, nowrap desktop, deux boutons en largeur intrinsèque, marge neutralisée sur les trois éléments, gap/column-gap uniformes à 7px, responsive mobile en colonne et largeur 100 %, deux pins CDN identiques, syntaxe CSS équilibrée. Le rendu réel reste à valider sur Forumactif.
