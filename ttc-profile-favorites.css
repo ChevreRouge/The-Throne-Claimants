@@ -92,10 +92,6 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
   border:0 !important;
   color:var(--textColor) !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) .ttc-favorites-header-table tr:first-child {
-  background-color:var(--mutedDark) !important;
-  background-image:linear-gradient(112deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 25%,rgba(0,0,0,.12) 52%,rgba(255,255,255,.07) 78%,rgba(0,0,0,.10)) !important;
-}
 #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] thead th,
 #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] tr:first-child th {
   padding:9px 10px !important;
