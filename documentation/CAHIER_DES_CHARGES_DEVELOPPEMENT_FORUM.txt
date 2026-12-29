@@ -2397,3 +2397,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - La feuille « CSS externes/CSS pages de groupes.css » est mise à jour et son URL CDN est épinglée sur le commit 36d35f386c1cf16b88a611d237a74874c73e16f3 dans groupcp_info_body et groupcp_user_body.
 - Templates à remplacer : groupcp_info_body et groupcp_user_body (ce dernier uniquement pour actualiser le pin CDN). Aucun autre fichier de thème n'est concerné.
 - Contrôles : vérifier que le titre est frère du fieldset et non son descendant, que aria-labelledby pointe vers le titre, que les trois radios et le bouton de mise à jour sont conservés, que les deux pins CDN sont identiques, et que les accolades CSS sont équilibrées. Le rendu réel reste à valider après intégration sur Forumactif.
+
+
+257. PAGES DES GROUPES — RÉDUCTION DU CHAMP « AJOUTER UN MEMBRE »
+- Demande utilisateur : réduire d'environ un tiers la longueur horizontale du champ de saisie sous « Ajouter le membre », afin que le champ et les deux boutons (« Ajouter le membre » et « Trouver un nom d'utilisateur ») tiennent sur une seule ligne sur les largeurs desktop adaptées. Réduire/normaliser également les espacements entre les trois éléments pour qu'ils soient identiques.
+- Correction CSS ciblée : le champ de saisie reçoit une base/largeur de 35 % du conteneur au lieu de prendre tout l'espace flexible disponible ; la rangée ne revient pas à la ligne sur desktop. L'espacement horizontal uniforme est fixé à 7px et les marges propres des trois éléments sont neutralisées.
+- Responsive préservé : à 760px et moins, les éléments repassent en colonne pleine largeur avec un espacement uniforme de 7px ; le champ retrouve une largeur de 100 % et n'est pas contraint par sa base desktop.
+- La structure HTML, les noms de champs, les deux boutons, leurs actions et le bloc « Type du groupe » ne changent pas. Le gain vertical attendu provient du maintien des trois contrôles sur une seule ligne lorsque l'espace desktop est suffisant, ce qui évite leur éventuel retour à la ligne.
+- La feuille « CSS externes/CSS pages de groupes.css » est épinglée au commit e01e728c93027afc32c7e2db469ab47c2b408fde dans groupcp_info_body et groupcp_user_body.
+- Templates à actualiser dans Forumactif : groupcp_info_body et groupcp_user_body (mise à jour du pin CDN). Aucun autre fichier de code n'est modifié.
+- Contrôles : vérifier la largeur 35 %, l'absence de retour à la ligne sur desktop, le gap constant de 7px, la remise en colonne à 760px et moins, la largeur mobile à 100 %, l'équilibre des accolades CSS et l'identité des deux pins CDN. Le rendu réel reste à valider sur Forumactif.
