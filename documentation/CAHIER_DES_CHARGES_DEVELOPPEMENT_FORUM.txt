@@ -2277,3 +2277,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Dépendance CSS publiée et épinglée sur le commit : 7a4de07ad6a7014136a3084dc5094e6ccbbaef35.
 - Templates consommateurs mis à jour : groupcp_info_body et groupcp_user_body.
 - Contrôles : vérification de la présence du nouveau sélecteur, des deux URL CDN identiques et de la syntaxe CSS (accolades équilibrées). Le rendu réel desktop/mobile et clair/sombre reste à confirmer sur le forum après intégration.
+
+
+245. PAGES DES GROUPES — SUPPRESSION DU LIBELLÉ SOUS LE PSEUDO DU MODÉRATEUR
+- Demande utilisateur : supprimer le libellé « Modérateur du groupe » affiché sous le pseudo du modérateur, la distinction étant désormais assurée par le bandeau de section dédié.
+- Audit : dans groupcp_info_body, le libellé était un span .ttc-group-role ttc-group-role-mod placé immédiatement après le lien du pseudo du modérateur. Le bandeau de section « Modérateur » reste présent. Aucun autre contenu ni comportement ne dépend de ce span dans la feuille CSS des pages de groupes.
+- Modification minimale : suppression de ce seul span ; le lien du pseudo, la ligne du modérateur, les bandeaux de section, les membres, les six colonnes et la version mobile restent inchangés.
+- Fichier Forumactif à remplacer : groupcp_info_body. Aucun changement CSS ni mise à jour de pin CDN nécessaire.
+- Contrôles : vérifier la disparition du span ciblé, la conservation du bandeau « Modérateur » et l'absence de changement dans les autres templates. Le rendu réel reste à confirmer après intégration.
