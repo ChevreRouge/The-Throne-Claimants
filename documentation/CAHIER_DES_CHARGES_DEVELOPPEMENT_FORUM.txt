@@ -2387,3 +2387,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le bouton « Mettre à jour », les valeurs radio, les noms de champs, les conditions Forumactif, l'ordre des blocs et les comportements natifs ne changent pas. Le champ « Ajouter le membre » et les autres composants ne sont pas modifiés.
 - La correction est isolée dans « CSS externes/CSS pages de groupes.css ». Les templates groupcp_info_body et groupcp_user_body chargent cette feuille via le CDN épinglé au commit b1a21491c02c598b2c01500472e408f6c3a2ed29.
 - Contrôles : vérifier les libellés à 13px, les trois radios natives, la surface du fieldset dans les deux thèmes, la légende et les deux pins CDN identiques. Le rendu réel reste à confirmer sur Forumactif après actualisation de la feuille externe.
+
+
+256. PAGES DES GROUPES — TITRE DU TYPE À L'EXTÉRIEUR DU CADRE ET COMPACTAGE
+- Précision utilisateur : le titre « Type du groupe » ne doit pas être à l'intérieur du cadre contenant les options, ni toucher ce cadre par sa position. Il reste visuellement au-dessus, dans le même esprit typographique que « Ajouter le membre ».
+- Dans groupcp_info_body, remplacer la légende interne du fieldset par un libellé frère placé juste avant celui-ci. Le fieldset conserve une association accessible via aria-labelledby ; les trois radios et le bouton « Mettre à jour » restent à l'intérieur et conservent leurs noms, valeurs et comportements natifs.
+- Le cadre des options est légèrement réduit en hauteur par une diminution de son padding vertical ; les marges inférieures des libellés des radios sont supprimées. Le titre séparé conserve un espace inférieur visible avant le cadre.
+- Le style du titre est harmonisé avec .ttc-group-add-member > label dans les deux thèmes ; en thème sombre, il utilise l'accent bronze du thème.
+- La feuille « CSS externes/CSS pages de groupes.css » est mise à jour et son URL CDN est épinglée sur le commit 36d35f386c1cf16b88a611d237a74874c73e16f3 dans groupcp_info_body et groupcp_user_body.
+- Templates à remplacer : groupcp_info_body et groupcp_user_body (ce dernier uniquement pour actualiser le pin CDN). Aucun autre fichier de thème n'est concerné.
+- Contrôles : vérifier que le titre est frère du fieldset et non son descendant, que aria-labelledby pointe vers le titre, que les trois radios et le bouton de mise à jour sont conservés, que les deux pins CDN sont identiques, et que les accolades CSS sont équilibrées. Le rendu réel reste à valider après intégration sur Forumactif.
