@@ -2478,3 +2478,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Valeurs conservées : desktop top:-9px/height:125px ; tablette top:-7px/height:111px ; mobile top:-5px/height:97px. Cela conserve la réduction de 3px du bord supérieur par rapport aux dimensions initiales tout en gardant le bas à la même position.
 - Nouveau pin CDN : d9365e448f0b59ae35836826395905d9f7ed0682. Les templates groupcp_info_body et groupcp_user_body pointent tous deux vers ce pin. Aucun changement de couleur, de forme, de revers ou de position horizontale.
 - Le CSS et les deux templates ont été vérifiés dans le dépôt ; le rendu du forum reste à vérifier après remplacement des templates dans le panneau d'administration.
+
+
+
+265. PAGES DES GROUPES — NOUVELLE RÉDUCTION DU DÉPASSEMENT SUPÉRIEUR
+- Précision utilisateur : réduire encore de 3px le dépassement de toute la bannière au-dessus du bandeau. Il ne s'agit pas de raccourcir le revers horizontal.
+- Ajustement CSS en conservant le bord inférieur de la bannière à la même position : desktop top:-9px/height:125px devient top:-6px/height:122px ; tablette top:-7px/height:111px devient top:-4px/height:108px ; mobile top:-5px/height:97px devient top:-2px/height:94px.
+- Le revers (::before), le filet intérieur (::after), la forme, la largeur, l'alignement horizontal, la couleur dynamique et les autres éléments de l'en-tête restent inchangés.
+- La feuille « CSS externes/CSS pages de groupes.css » est mise à jour et les templates groupcp_info_body et groupcp_user_body reçoivent le nouveau pin CDN exact : f597196fde56c9a98a4803da4f3edbd2d55da1bd.
+- Contrôles : valeurs top/height aux trois formats, vérification que le revers reste à top:8px/height:12px et que le filet intérieur conserve inset:23px 5px 11px ; pins CDN identiques ; syntaxe CSS et diff limités aux changements demandés. Le rendu visuel réel reste à confirmer sur Forumactif après intégration.
