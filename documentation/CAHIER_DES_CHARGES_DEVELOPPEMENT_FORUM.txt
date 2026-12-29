@@ -1936,3 +1936,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - La structure visuelle est séparée par CSS : thead reste au-dessus, tbody seul reçoit overflow-y:auto. L'en-tête n'est plus sticky puisqu'il ne défile plus.
 - Les lignes d'en-tête et les lignes de favoris partagent la même grille de sept colonnes afin de conserver les alignements. Le tableau extérieur et le panneau conservent leurs dimensions ; les commandes restent sous le tableau, hors du scroll.
 - Vérifier que le sélecteur scroll ne cible que tbody, que thead n'a ni overflow ni position sticky, que les mêmes sept colonnes s'appliquent aux deux parties, que les dimensions responsive sont conservées et que overall_header référence le CSS exact. Le rendu Forumactif doit être validé après intégration.
+
+
+207. RÉGRESSION DU TABLEAU FAVORIS — RETOUR À LA STRUCTURE TABULAIRE NATIVE
+- La séparation CSS de thead/tbody via display:grid et les sept largeurs forcées a déformé le tableau. Ces règles sont retirées.
+- Le tableau retrouve son modèle natif de colonnes et ses largeurs automatiques. Aucun affichage grid, aucune largeur de colonne inventée, aucun effet de fond sticky ajouté.
+- L'en-tête retrouve son style non sticky et transparent d'origine ; il défile avec le tableau pour éviter tout chevauchement/transparence pendant le scroll.
+- Cette restauration est une mesure de remise en état, pas la réalisation finale de l'exigence « en-tête hors de la scrollbar ». Cette séparation doit être faite dans le DOM (en-tête distinct + corps défilant) après vérification de la structure exacte du tableau rendu par Forumactif ; elle ne doit pas être simulée en changeant le modèle de tableau.
