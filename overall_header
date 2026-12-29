@@ -290,8 +290,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6c2ae0a9b04791cba66e7482b566a48fb308b5b6/ttc-profile-settings.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a4b9562812b7f3a9a4c7fb1686aae654c01b39a3/ttc-profile-rpg-sheet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1bd51bcbadb4d289dfcc1f73760241a08fd9b8ad/CSS%20externes/CSS%20tags%20suivis.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@42d810ef8be7a34b9f27b8c5da1451fe9c010884/ttc-profile-watchlist.css">
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1e01b550b36638d2b549834fcef773d7fd65aa4b/ttc-profile-watchlist.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@cb2fe6bcc28a7e77419e049c62ae45d725ae3b7a/ttc-profile-watchlist.css">
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1d345f1ce1f912702c9fb4b27522798c25f88f53/ttc-profile-watchlist.js" defer></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@abef5bcacf88f594e55686544c041e13f1149fdc/ttc-profile-favorites.css">
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@abef5bcacf88f594e55686544c041e13f1149fdc/ttc-profile-favorites-scroll.js" defer></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f3927e98a59938c1dfd876e0e227c852f84a1c22/ttc-profile-house-badge.css">
