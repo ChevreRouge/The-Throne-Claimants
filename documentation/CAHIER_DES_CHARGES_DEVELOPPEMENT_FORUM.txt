@@ -1908,17 +1908,16 @@ Complément — publication effective du correctif : le template `overall_footer
 
 
 203. ONGLET « FAVORIS » — LISTE DÉFILANTE ET COMMANDES TOUJOURS VISIBLES
-- Afficher trois favoris simultanément, puis proposer une scrollbar verticale interne au tbody du tableau natif de /search?search_id=favouritesearch pour consulter les suivants.
-- Conserver strictement la hauteur et les dimensions initiales du panneau extérieur : hauteur desktop min(660px, calc(100dvh - 190px)), hauteur tablette min(620px, calc(100dvh - 170px)) et hauteur mobile min(560px, calc(100dvh - 145px)). Ne pas remplacer ces dimensions par height:auto et ne pas réduire le panneau.
-- Le panneau extérieur ne défile pas ; seule la zone tbody possède une scrollbar verticale. Les commandes natives situées après le tableau restent visibles sous la liste, hors de la zone défilante.
+- La liste des favoris doit afficher environ trois lignes simultanément, puis permettre de consulter les suivantes avec une scrollbar verticale.
+- La zone défilante est le tableau natif entier, pas tbody seul : le modèle de tableau est conservé afin que les colonnes d'en-tête et les lignes restent alignées. L'en-tête reste sticky.
+- Le panneau extérieur conserve strictement ses dimensions desktop/tablette/mobile d'origine. Les commandes groupées natives restent sous le tableau, hors de la zone défilante.
 - Les commandes, cases à cocher, formulaire, liens, valeurs et actions de suppression/sélection restent strictement natifs. Aucun template, JavaScript, libellé, palette ou comportement n'est modifié.
-- Les rangées conservent leur structure tabulaire et leur largeur. Si Forumactif place la ligne d'en-tête dans tbody, la hauteur défilante tient compte de cette ligne en plus des trois favoris.
-- Le cadre conserve ses surfaces, bordures et couleurs des deux thèmes ; la scrollbar reprend les accents du thème actif. Le responsive conserve les hauteurs de panneau déjà définies.
-- Contrôler que les dimensions d'origine du panneau sont inchangées, que seul tbody défile, que trois favoris sont visibles, que les commandes restent hors de cette zone, que le CSS est équilibré et que overall_header référence le commit CSS exact. Le rendu Forumactif reste à valider.
+- Le cadre conserve ses surfaces, bordures et couleurs des deux thèmes ; la scrollbar reprend les accents du thème actif.
+- Contrôler que tbody n'est plus converti en display:block, que le tableau conserve sa structure, que les commandes restent hors de la zone défilante, que les hauteurs du panneau restent inchangées et que overall_header référence le commit CSS exact. Le rendu Forumactif reste à valider.
 
 
-204. CORRECTION — HAUTEUR DU PANNEAU FAVORIS PRÉSERVÉE ET TROIS LIGNES VISIBLES
-- Le correctif précédent avait remplacé la hauteur initiale du panneau par height:auto, ce qui réduisait la zone générale. Cette régression est annulée.
-- Les dimensions desktop/tablette/mobile définies avant la limitation de la liste sont restaurées et conservées ; le panneau extérieur est simplement empêché de défiler afin que les commandes restent visibles.
-- La seule hauteur plafonnée est celle du tbody : 132px pour trois lignes de favoris, ou 166px si le premier rang d'en-tête est lui-même inclus dans tbody. La structure de tableau et les colonnes sont préservées.
-- Aucun contrôle natif, formulaire, libellé, action, couleur ou template n'est modifié. Vérifier les sélecteurs, la distinction tbody avec/sans en-tête, les règles responsive préexistantes, l'équilibre CSS et le pin CDN dans overall_header.
+204. CORRECTION — TABLEAU FAVORIS DÉFORMÉ PAR LE DÉFILEMENT DE TBODY
+- Le rendu remonté a montré que display:block sur tbody comprimait la zone des lignes à environ la moitié de la largeur du tableau et désalignait visuellement l'en-tête et les colonnes.
+- La règle de défilement sur tbody est supprimée. Le tableau natif entier devient le conteneur défilant, avec une hauteur maximale d'environ trois lignes et l'en-tête sticky ; ses groupes de lignes et ses colonnes gardent leur modèle de mise en page natif.
+- Les dimensions initiales du panneau extérieur sont conservées. Les commandes natives restent en dessous du tableau, hors de la zone défilante. Les contrôles et les actions Forumactif ne sont pas modifiés.
+- Vérifier l'absence de display:block sur tbody, le défilement appliqué au tableau, la présence du sticky header, la conservation des styles des deux thèmes, l'équilibre CSS et le pin CDN dans overall_header.

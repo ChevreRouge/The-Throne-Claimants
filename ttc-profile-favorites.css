@@ -211,9 +211,9 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
 }
 
 
-/* Favoris : conserver la hauteur initiale du panneau ; seule la liste défile.
-   Trois favoris sont visibles. Si Forumactif place l'en-tête dans tbody,
-   sa hauteur est ajoutée à celle des trois lignes. */
+/* Favoris : le tableau entier devient la seule zone défilante.
+   On conserve le modèle de tableau natif afin que toutes les colonnes
+   de l'en-tête et des lignes restent parfaitement alignées. */
 #main-content > :has(#cp-main > form[action="/search?search_id=favouritesearch"]) {
   overflow-x:hidden !important;
   overflow-y:hidden !important;
@@ -221,37 +221,44 @@ html:not([data-color-scheme="dark"]) #cp-main:has(> form[action="/search?search_
 #cp-main:has(> form[action="/search?search_id=favouritesearch"]) {
   overflow:visible !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table {
   display:block !important;
   width:100% !important;
-  max-height:132px !important;
-  overflow-x:hidden !important;
+  max-height:330px !important;
+  overflow-x:auto !important;
   overflow-y:auto !important;
   overscroll-behavior:contain !important;
   scrollbar-gutter:stable !important;
   scrollbar-width:thin !important;
   scrollbar-color:var(--accent3) var(--accent2) !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody:has(> tr:first-child th) {
-  max-height:166px !important;
-}
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody > tr {
-  display:table !important;
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table thead,
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table tbody {
   width:100% !important;
-  table-layout:fixed !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody::-webkit-scrollbar {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table::-webkit-scrollbar {
   width:8px !important;
+  height:8px !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody::-webkit-scrollbar-track {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table::-webkit-scrollbar-track {
   background:var(--accent2) !important;
   border-radius:6px !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody::-webkit-scrollbar-thumb {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table::-webkit-scrollbar-thumb {
   background:var(--accent3) !important;
   border:2px solid var(--accent2) !important;
   border-radius:6px !important;
 }
-#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table > tbody::-webkit-scrollbar-thumb:hover {
+#cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table::-webkit-scrollbar-thumb:hover {
   background:var(--muted) !important;
+}
+@media (max-width:850px) {
+  #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table {
+    max-height:310px !important;
+  }
+}
+@media (max-width:560px) {
+  #cp-main:has(> form[action="/search?search_id=favouritesearch"]) form[action="/search?search_id=favouritesearch"] table {
+    max-height:290px !important;
+  }
 }
