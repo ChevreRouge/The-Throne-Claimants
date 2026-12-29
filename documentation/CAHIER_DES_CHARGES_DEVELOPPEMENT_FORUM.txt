@@ -2204,3 +2204,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les dimensions, la position, le z-index, object-fit, les règles d'affichage par thème, l'avatar, le nom du nouveau membre et tous les autres éléments du QEEL restent inchangés. Aucun changement de ttc-qeel.css n'est requis ; son pin actuel dans index_body reste bf2a91b5a38b1eaa9f603c7a396496769d252adb.
 - Le template intégrable à remplacer est Affichage > Templates > Général > index_body.
 - Contrôles de source : présence exacte des deux URL fournies par l'utilisateur ; association de chaque URL à sa classe de thème ; conservation du pin CSS ; absence de l'ancienne URL postimg ; vérification que les règles CSS affichent le cadre clair uniquement hors thème sombre et le cadre sombre uniquement sous data-color-scheme="dark". Le chargement effectif des images et le rendu visuel doivent être confirmés sur le forum après intégration.
+
+
+237. QEEL — DÉCALAGE HORIZONTAL DE L'AVATAR DU NOUVEAU MEMBRE (29/12/2026)
+- Demande utilisateur : décaler l'avatar du nouveau membre de 1px vers la droite dans les deux thèmes, clair et sombre, sans déplacer le cadre ni le bandeau du nom.
+- Audit : l'avatar est le conteneur natif #lastuser_avatar, positionné dans .ttc-qeel-portrait. Son déplacement vertical validé est de 12px. Une règle générale et une surcharge du thème sombre définissaient toutes deux translateY(12px) ; le CSS du QEEL est chargé directement depuis index_body.
+- Correction minimale dans ttc-qeel.css : les deux déclarations de transformation de #lastuser_avatar utilisent désormais translate(1px, 12px). Le décalage horizontal de 1px est donc identique en thème clair et sombre ; le déplacement vertical de 12px est conservé. Le cadre décoratif, le bandeau du nom, le cadrage de l'image et les dimensions restent inchangés.
+- Le pin CSS dans index_body est actualisé vers 885a9269d4802cc6e8be1f7dc6bd0579430aa3ee. Le template intégrable à remplacer reste Affichage > Templates > Général > index_body.
+- Contrôles : deux déclarations avatar vérifiées avec translate(1px, 12px) ; aucune ancienne transformation translateY(12px) restante sur #lastuser_avatar ; aucune modification des règles du cadre ou du bandeau ; pin CSS unique et exact. Le résultat visuel des deux thèmes reste à confirmer après intégration sur le forum.
