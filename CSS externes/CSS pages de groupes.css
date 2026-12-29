@@ -439,3 +439,34 @@
 :root[data-color-scheme="dark"] .ttc-group-page .ttc-group-type-title{
   color:var(--accent3)
 }
+
+
+/* Administration du groupe : champ d'ajout raccourci pour garder les trois contrôles sur une ligne. */
+.ttc-group-add-member>div{
+  gap:7px;
+  flex-wrap:nowrap
+}
+.ttc-group-add-member .inputbox{
+  flex:0 1 35%;
+  width:35%;
+  min-width:130px
+}
+.ttc-group-add-member>div>*{
+  margin:0
+}
+@media(max-width:760px){
+  .ttc-group-add-member>div{
+    align-items:stretch;
+    flex-direction:column;
+    flex-wrap:nowrap;
+    gap:7px
+  }
+  .ttc-group-add-member .inputbox{
+    flex:0 0 auto;
+    width:100%;
+    min-width:0
+  }
+  .ttc-group-add-member>div>*{
+    width:100%
+  }
+}
