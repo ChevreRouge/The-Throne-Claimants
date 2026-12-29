@@ -5,7 +5,7 @@
   position: relative !important;
   display: block !important;
   box-sizing: border-box !important;
-  width: 112px !important;
+  width: 116px !important;
   height: 116px !important;
   top: 0 !important;
   margin: 0 !important;
@@ -60,12 +60,12 @@
 /* L'avatar reste à sa taille carrée habituelle et se place au centre. */
 #switcheroo .switcheroo__squircle.active .switcheroo__avatar {
   position: absolute !important;
-  top: 8px !important;
+  top: 13px !important;
   left: 13px !important;
   z-index: 2 !important;
   box-sizing: border-box !important;
-  width: 86px !important;
-  height: 86px !important;
+  width: 90px !important;
+  height: 90px !important;
   aspect-ratio: auto !important;
   padding: 3px !important;
   overflow: hidden !important;
