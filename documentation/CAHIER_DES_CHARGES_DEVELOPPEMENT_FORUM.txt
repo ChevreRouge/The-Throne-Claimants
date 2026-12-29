@@ -2125,7 +2125,7 @@ Complément — publication effective du correctif : le template `overall_footer
 - Nouvelle implémentation alignée sur Favoris : le script cible le formulaire watchsearch, retrouve le conteneur racine, identifie `#memberlist`, déplace le thead existant dans un tableau d'en-tête séparé, place le tableau de données dans un scroll interne et mesure trois lignes visibles. Les lignes, liens, cases et soumission natifs sont conservés. Le formulaire Jumpbox est déplacé hors du panneau comme pour Favoris.
 - Ajout des commandes Tout sélectionner / Tout désélectionner, reliées aux cases natives `input[name^="mark"]`, sans remplacer les cases ni la soumission native `valid` (Arrêter de surveiller les sujets sélectionnés).
 - La feuille CSS est une adaptation de la feuille validée Favoris, avec les mêmes largeurs de huit colonnes, l'en-tête métallique, les lignes, le panneau, le scroll et les styles de commandes.
-- Pins dans overall_header : CSS f6fc22d5e718c952ead56d366db7cb0780081b52 ; JS d4df7dbce039a441cb5c823d556ed17c536abb6d. Le template a été actualisé pour charger ces versions.
+- Pins dans overall_header : CSS f6fc22d5e718c952ead56d366db7cb0780081b52 ; JS 25771a5781bb1dfabbac2be8f03ceae79ada87bc. Le template a été actualisé pour charger ces versions.
 - Vérifications : sélecteur exact du formulaire watchsearch, ciblage `#memberlist`, déplacement du thead sans recréer les cellules, déplacement du tableau de données sans cloner les lignes, maintien des cases et du bouton submit natifs, garde idempotente et pins présents. Le rendu live après déploiement reste à confirmer.
 
 12. CORRECTION — DOUBLON DES COMMANDES DE SÉLECTION (29/12/2026)
