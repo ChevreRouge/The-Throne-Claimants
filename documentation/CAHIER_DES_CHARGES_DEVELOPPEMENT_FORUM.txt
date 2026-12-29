@@ -2451,3 +2451,14 @@ Complément — publication effective du correctif : le template `overall_footer
 - CSS externe épinglé au commit 4649c549f064a35e71d728448f607a6edb0147bc. Les templates groupcp_info_body et groupcp_user_body chargent ce nouveau pin CSS.
 - Templates à remplacer dans Forumactif : groupcp_info_body et groupcp_user_body. Le script ttc-group-banner.js ne change pas.
 - Contrôles : bannière en position absolute, top:0, absence de margin-top négatif, traverse d'attache visible, couleur dynamique inchangée, CSS syntaxiquement équilibré, deux pins CSS identiques. Le rendu réel reste à confirmer sur Forumactif après intégration.
+
+
+
+262. PAGES DES GROUPES — BANNIÈRE REPLIÉE PAR-DESSUS LE BANDEAU
+- Précision utilisateur : la partie supérieure de la bannière doit dépasser légèrement au-dessus du bandeau, comme un morceau de tissu (serviette ou t-shirt) replié par-dessus une tringle/une arête et retombant sur la face avant.
+- La bannière reste positionnée absolument par rapport à .ttc-group-hero ; son sommet est remonté de 12px sur desktop. Sa hauteur est augmentée de la même valeur pour conserver la même longueur visible sous le bord supérieur du bandeau.
+- La traverse décorative est transformée en revers horizontal : elle est abaissée de 8px dans la bannière, mesure 12px de haut et reçoit un dégradé vertical, une bordure et une ombre pour matérialiser le pli du tissu au niveau de l'arête. Le filet intérieur commence plus bas afin de ne pas traverser le revers.
+- Les déclinaisons responsive conservent le même principe avec un dépassement de 10px à 760px et moins, puis de 8px à 480px et moins ; les hauteurs sont compensées pour préserver la longueur visible de la bannière.
+- La silhouette en pointe, la couleur dynamique injectée par ttc-group-banner.js, les palettes des deux thèmes, la largeur, l'alignement horizontal et le reste de l'en-tête ne changent pas. Aucun template HTML ni JavaScript n'est modifié fonctionnellement.
+- La feuille « CSS externes/CSS pages de groupes.css » est mise à jour ; les templates groupcp_info_body et groupcp_user_body reçoivent uniquement le nouveau pin CDN.
+- Contrôles : vérifier top:-12px/height:128px sur desktop, top:-10px/height:114px sur tablette, top:-8px/height:100px sur mobile, revers top:8px/height:12px, filet intérieur décalé à 23px, accolades CSS équilibrées et identité des deux pins CDN. Le rendu réel et l'effet visuel de tissu replié restent à valider sur Forumactif.
