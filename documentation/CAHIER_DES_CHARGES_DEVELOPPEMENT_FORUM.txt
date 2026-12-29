@@ -1928,3 +1928,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les cellules d'en-tête sticky (thead th et tr:first-child th) reçoivent désormais un fond opaque composé de var(--mutedDark) et du même dégradé que le bandeau d'en-tête, au lieu de background:transparent.
 - Le niveau de superposition sticky, la typographie, les bordures, les colonnes, le défilement du tableau, les dimensions du panneau et les commandes natives restent inchangés.
 - Le correctif utilise les variables de thème existantes afin de conserver le rendu clair/sombre. Vérifier la lisibilité des libellés pendant le scroll et l'absence de transparence des lignes sous l'en-tête.
+
+
+206. ONGLET « FAVORIS » — EN-TÊTE FIXE HORS DE LA BARRE DE DÉFILEMENT
+- À la demande de l'utilisateur, la première ligne d'en-tête (Sujet, Rechercher dans, Réponses, Auteur, Vues, Derniers Messages, X) doit rester entièrement hors de la zone scrollable.
+- Le fond ajouté sur l'en-tête sticky dans la section précédente est retiré ; aucun nouvel effet décoratif ou changement de palette n'est introduit.
+- La structure visuelle est séparée par CSS : thead reste au-dessus, tbody seul reçoit overflow-y:auto. L'en-tête n'est plus sticky puisqu'il ne défile plus.
+- Les lignes d'en-tête et les lignes de favoris partagent la même grille de sept colonnes afin de conserver les alignements. Le tableau extérieur et le panneau conservent leurs dimensions ; les commandes restent sous le tableau, hors du scroll.
+- Vérifier que le sélecteur scroll ne cible que tbody, que thead n'a ni overflow ni position sticky, que les mêmes sept colonnes s'appliquent aux deux parties, que les dimensions responsive sont conservées et que overall_header référence le CSS exact. Le rendu Forumactif doit être validé après intégration.
