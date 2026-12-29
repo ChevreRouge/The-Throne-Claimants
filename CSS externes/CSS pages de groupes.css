@@ -303,7 +303,8 @@
 :root[data-color-scheme="dark"] .ttc-group-page .ttc-group-section-mark,
 :root[data-color-scheme="dark"] .ttc-group-page .ttc-group-info-item>span,
 :root[data-color-scheme="dark"] .ttc-group-page .ttc-group-admin-explain,
-:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-add-member>label{
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-add-member>label,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-type>legend{
   color:var(--accent3)
 }
 :root[data-color-scheme="dark"] .ttc-group-page .ttc-group-summary{
