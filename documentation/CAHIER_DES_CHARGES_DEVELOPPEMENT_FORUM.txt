@@ -2212,3 +2212,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Correction minimale dans ttc-qeel.css : les deux déclarations de transformation de #lastuser_avatar utilisent désormais translate(1px, 12px). Le décalage horizontal de 1px est donc identique en thème clair et sombre ; le déplacement vertical de 12px est conservé. Le cadre décoratif, le bandeau du nom, le cadrage de l'image et les dimensions restent inchangés.
 - Le pin CSS dans index_body est actualisé vers 885a9269d4802cc6e8be1f7dc6bd0579430aa3ee. Le template intégrable à remplacer reste Affichage > Templates > Général > index_body.
 - Contrôles : deux déclarations avatar vérifiées avec translate(1px, 12px) ; aucune ancienne transformation translateY(12px) restante sur #lastuser_avatar ; aucune modification des règles du cadre ou du bandeau ; pin CSS unique et exact. Le résultat visuel des deux thèmes reste à confirmer après intégration sur le forum.
+
+
+238. QEEL — COULEUR DES BARRES SÉPARATRICES PAR THÈME (29/12/2026)
+- Demande utilisateur : toutes les barres séparatrices du QEEL doivent être dorées en thème sombre et bronze en thème clair.
+- Diagnostic : les règles historiques de ttc-qeel.css utilisaient --muted, ce qui donnait une couleur non métallique en thème sombre. La palette claire contenait déjà des surcharges bronze pour les traits des titres, Event et Factions, mais la séparation du tableau des anniversaires conservait --muted. Les surcharges de palette et les règles de base ne garantissaient donc pas une couleur uniforme sur tous les séparateurs.
+- Correction dans ttc-qeel.css : ajout de règles de thème explicites pour les bordures inférieures des titres de panneaux/crédits et les bordures supérieures des anniversaires à venir, du bloc Event et de la description des factions. Thème sombre : #C6A36B (or). Thème clair : #A87945 (bronze).
+- Les autres bordures d'encadrement, fonds, textes, dimensions, espacements, cadres du portrait et interactions du QEEL ne sont pas modifiés.
+- Le pin CSS dans index_body est actualisé vers 24d394f2abb546a5e91d83c728abf5301e72eacb. Le template intégrable à remplacer reste Affichage > Templates > Général > index_body.
+- Contrôles : vérifier les deux palettes de couleurs et les quatre familles de séparateurs ; confirmer les règles de thème explicites en fin de feuille pour qu'elles priment sur les règles précédentes ; contrôler les accolades CSS, le pin CDN unique et l'absence de l'ancien pin. Le rendu visuel réel des deux thèmes reste à confirmer après intégration.
