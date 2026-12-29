@@ -1805,3 +1805,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - La règle de fond concerne uniquement le panneau extérieur principal de l'onglet Tags. Elle ne modifie pas le fond global du site ni les autres onglets.
 - La feuille externe « CSS externes/CSS tags suivis.css » est republiée et son URL CDN dans overall_header doit pointer vers le commit exact qui contient cette correction.
 - Vérifier le diff, l'unicité de la déclaration modifiée, la présence de var(--accent2), la conservation du dégradé et des sélecteurs ciblés. Le rendu clair/sombre doit être validé sur le forum réel.
+
+
+193. CORRECTION DU FOND EXTÉRIEUR DE L'ONGLET « TAGS » — SÉLECTEUR STRUCTUREL
+- La correction précédente ciblait uniquement #main-content > .panel.row3 > .inner > #cp-main, alors que le DOM réel peut placer #cp-main dans un wrapper intermédiaire ou dans un conteneur différent.
+- Reprendre le sélecteur structurel éprouvé des onglets Favoris et Sujets surveillés : #main-content > :has(#cp-main > form[name="addtag_form"]):has(#cp-main > form[name="tag_list"]).
+- Le conteneur extérieur de Tags porte le fond var(--accent2), le même dégradé métallique, la bordure et l'ombre que les autres onglets du Profil. #cp-main reste transparent pour éviter un second fond intérieur.
+- Le ciblage est limité au wrapper direct de #main-content qui contient simultanément les deux formulaires natifs spécifiques à Tags ; aucun autre onglet n'est concerné.
+- Les deux formulaires, leurs panneaux internes, les lignes, les boutons, le titre, les palettes, les dimensions générales et les comportements restent inchangés.
+- La règle mobile conserve une marge de 10px et un padding compact.
+- Vérifier le diff, l'unicité du sélecteur fonctionnel, la référence CDN et le fait que les styles Favoris/Sujets surveillés servent bien de référence. Rendu final à valider sur le forum réel.
