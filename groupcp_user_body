@@ -1,29 +1,39 @@
-<!-- ESPACE PERSONNEL : GROUPES -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@35a5d99dbe6c589f542c0d4e3c20249de264b940/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+
 <div class="ttc-group-page ttc-usergroups-page">
   <!-- BEGIN switch_user_logged_in --><p class="ttc-group-lastvisit">{LAST_VISIT_DATE}</p><!-- END switch_user_logged_in -->
-  <div class="ttc-group-page-title"><span class="ttc-group-eyebrow">Espace personnel</span><h1>{L_USERGROUPS}</h1><p>Consultez vos appartenances et découvrez les groupes du forum.</p></div>
+  <header class="ttc-group-page-title">
+    <span class="ttc-group-eyebrow">Espace personnel</span>
+    <h1>{L_USERGROUPS}</h1>
+    <p>Consultez vos appartenances et découvrez les groupes du forum.</p>
+  </header>
 
   <!-- BEGIN switch_groups_joined -->
-  <!-- BEGIN switch_groups_member -->
-  <section class="ttc-group-section ttc-usergroup-panel"><div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark">✓</span><h2>{L_GROUP_MEMBERSHIP_DETAILS}</h2></div></div><div class="ttc-group-info-grid"><div class="ttc-group-info-item"><span>{L_YOU_BELONG_GROUPS}</span><div>{GROUP_MEMBER_SELECT_NEW}</div></div></div></section>
-  <!-- END switch_groups_member -->
-  <!-- BEGIN switch_groups_pending -->
-  <section class="ttc-group-section ttc-usergroup-panel"><div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark">◷</span><h2>{L_PENDING_GROUPS}</h2></div></div><div class="ttc-group-info-grid"><div class="ttc-group-info-item"><span>{L_PENDING_GROUPS}</span><div>{GROUP_PENDING_SELECT_NEW}</div></div></div></section>
-  <!-- END switch_groups_pending -->
+    <!-- BEGIN switch_groups_member -->
+    <section class="ttc-group-section ttc-usergroup-panel">
+      <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark" aria-hidden="true">✓</span><h2>{L_GROUP_MEMBERSHIP_DETAILS}</h2></div></div>
+      <div class="ttc-group-info-grid"><div class="ttc-group-info-item"><span>{L_YOU_BELONG_GROUPS}</span><div>{GROUP_MEMBER_SELECT_NEW}</div></div></div>
+    </section>
+    <!-- END switch_groups_member -->
+
+    <!-- BEGIN switch_groups_pending -->
+    <section class="ttc-group-section ttc-usergroup-panel">
+      <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark" aria-hidden="true">◷</span><h2>{L_PENDING_GROUPS}</h2></div></div>
+      <div class="ttc-group-info-grid"><div class="ttc-group-info-item"><span>{L_PENDING_GROUPS}</span><div>{GROUP_PENDING_SELECT_NEW}</div></div></div>
+    </section>
+    <!-- END switch_groups_pending -->
   <!-- END switch_groups_joined -->
 
   <!-- BEGIN switch_groups_remaining -->
-  <section class="ttc-group-section ttc-usergroup-panel"><div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark">＋</span><h2>{L_JOIN_A_GROUP}</h2></div></div><form action="{U_USERGROUP_ACTION}" method="get"><div class="ttc-group-info-grid"><div class="ttc-group-info-item"><span>{L_SELECT_A_GROUP}</span><div>{GROUP_LIST_SELECT}<input class="button1" type="submit" value="{L_VIEW_INFORMATION}" />{S_HIDDEN_FIELDS}</div></div></div></form></section>
+  <section class="ttc-group-section ttc-usergroup-panel">
+    <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark" aria-hidden="true">＋</span><h2>{L_JOIN_A_GROUP}</h2></div></div>
+    <form action="{U_USERGROUP_ACTION}" method="get">
+      <div class="ttc-group-info-grid"><div class="ttc-group-info-item"><span>{L_SELECT_A_GROUP}</span><div>{GROUP_LIST_SELECT}<input class="button1" type="submit" value="{L_VIEW_INFORMATION}" />{S_HIDDEN_FIELDS}</div></div></div>
+    </form>
+  </section>
   <!-- END switch_groups_remaining -->
 
-  <!-- BEGIN switch_display_groups_all -->
-  <section class="ttc-group-section ttc-usergroup-panel"><div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark">▤</span><h2>{switch_display_groups_all.L_ALL_GROUPS}</h2></div></div>
-    <ul class="ttc-group-directory">
-      <!-- BEGIN group_details -->
-      <li><a href="{switch_display_groups_all.group_details.U_GROUP}" {switch_display_groups_all.group_details.GROUP_STYLE}>{switch_display_groups_all.group_details.GROUP_NAME}{switch_display_groups_all.group_details.GROUP_ICON}</a><span>{switch_display_groups_all.group_details.GROUP_STATUS}</span><span>{switch_display_groups_all.group_details.NB_GROUP_MEMBERS}</span></li>
-      <!-- END group_details -->
-    </ul>
-  </section>
-  <!-- END switch_display_groups_all -->
-  <form class="ttc-group-jumpbox" action="{S_JUMPBOX_ACTION}" method="get" name="jumpbox" onsubmit="if(document.jumpbox.f.value == -1){return false;}"><label>{L_JUMP_TO}</label>{S_JUMPBOX_SELECT}<input class="button2" type="submit" value="{L_GO}" /></form>
+  <form class="ttc-group-jumpbox" action="{S_JUMPBOX_ACTION}" method="get" name="jumpbox" onsubmit="if(document.jumpbox.f.value == -1){return false;}">
+    <label>{L_JUMP_TO}</label>{S_JUMPBOX_SELECT}<input class="button2" type="submit" value="{L_GO}" />
+  </form>
 </div>
