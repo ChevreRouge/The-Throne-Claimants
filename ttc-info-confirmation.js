@@ -4,6 +4,11 @@
 (function () {
   "use strict";
 
+  /* Le script peut être présent temporairement dans l'ancien footer et le header.
+     Empêche une double initialisation pendant le remplacement des templates. */
+  if (window.__TTC_INFO_CONFIRMATION_LOADED__) return;
+  window.__TTC_INFO_CONFIRMATION_LOADED__ = true;
+
   function normalize(value) {
     return (value || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("fr");
   }
@@ -201,80 +206,62 @@
 
   function decorateFavoritesRemovalConfirmation() {
     var phrase = "etes-vous sur de vouloir supprimer tous les favoris selectionnes";
+
+    /* Structure constatée dans le diagnostic Forumactif :
+       /search?search_id=favouritesearch > .panel > .inner > h1 + form */
+    var favoriteForm = Array.from(document.forms).find(function (form) {
+      var action = form.getAttribute("action") || "";
+      return action.indexOf("search_id=favouritesearch") !== -1 &&
+        form.querySelector('input[name^="delete_favourite["]');
+    });
+
+    if (favoriteForm) {
+      var message = Array.from(favoriteForm.querySelectorAll("p")).find(function (element) {
+        return normalizeForMatch(element.textContent).indexOf(phrase) !== -1;
+      });
+      var panel = favoriteForm.closest(".panel");
+      var title = panel && panel.querySelector("h1.page-title, h1, h2, h3");
+
+      if (message && panel && title) {
+        document.body.classList.add("ttc-info-confirmation-page");
+        panel.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--favorites-delete");
+        title.classList.add("ttc-info-confirmation-title");
+        wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
+        message.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--favorites-delete");
+
+        var confirm = favoriteForm.querySelector('input[type="submit"][name="confirm"]');
+        var cancel = favoriteForm.querySelector('input[type="submit"][name="cancel"]');
+        if (confirm) confirm.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
+        if (cancel) cancel.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
+        return true;
+      }
+    }
+
+    /* Repli si Forumactif modifie ultérieurement l'URL ou le nom du champ :
+       la détection textuelle générique reste limitée à la phrase exacte. */
     var bodyText = normalizeForMatch(document.body ? document.body.textContent : "");
     if (bodyText.indexOf(phrase) === -1) return false;
 
-    /* Le titre et le message sont décorés indépendamment :
-       Forumactif ne les place pas nécessairement dans le même panneau. */
-    var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
+    var status = Array.from(document.querySelectorAll("p"))
       .find(function (element) {
-        return normalizeForMatch(element.textContent) === "informations";
+        return normalizeForMatch(element.textContent).indexOf(phrase) !== -1;
       });
-
-    /* Recherche du nœud le plus précis contenant réellement la phrase,
-       sans supposer que Forumactif utilise p/div/span/td. */
-    var status = Array.from(document.querySelectorAll("body *"))
-      .filter(function (element) {
-        if (element === document.body || element === document.documentElement) return false;
-        var content = normalizeForMatch(element.textContent);
-        if (content.indexOf(phrase) === -1) return false;
-        return !Array.from(element.children).some(function (child) {
-          return normalizeForMatch(child.textContent).indexOf(phrase) !== -1;
-        });
-      })
-      .sort(function (a, b) {
-        return a.textContent.length - b.textContent.length;
-      })[0];
     if (!status) return false;
 
-    /* Le panneau du message reçoit la carte. Le titre reste stylé même
-       lorsqu'il est rendu dans un conteneur frère par le template natif. */
-    var card = status.closest(".panel") ||
-      status.closest("#main-content") ||
-      status.closest("#content") ||
-      status.parentElement;
-    if (!card || card === document.body || card === document.documentElement) {
-      card = status.parentElement;
-    }
-    if (!card || card === document.body || card === document.documentElement) return false;
+    var card = status.closest(".panel");
+    var heading = card && card.querySelector("h1.page-title, h1, h2, h3");
+    if (!card || !heading) return false;
 
     document.body.classList.add("ttc-info-confirmation-page");
     card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--favorites-delete");
-
-    if (title) {
-      title.classList.add("ttc-info-confirmation-title");
-      wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
-    }
+    heading.classList.add("ttc-info-confirmation-title");
+    wrapMetallicTitle(heading, "ttc-info-confirmation-title--wrapped");
     status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--favorites-delete");
 
-    /* Les boutons reçoivent uniquement des classes visuelles.
-       Type, valeur, formulaire, action et soumission restent natifs. */
-    var controls = Array.from(card.querySelectorAll(
-      'input[type="submit"], input[type="button"], button[type="submit"], button:not([type]), a'
-    )).filter(function (control) {
-      return control.offsetParent !== null || control.type === "submit" || control.type === "button";
-    });
-
-    var primaryAssigned = false;
-    controls.forEach(function (control) {
-      var label = normalizeForMatch(
-        control.value || control.textContent || control.getAttribute("aria-label") || ""
-      );
-      var isCancel = /^(non|annuler|retour|cancel)\\b/.test(label);
-      var isConfirm = /^(oui|confirmer|supprimer|valider)\\b/.test(label);
-
-      control.classList.add("ttc-info-confirmation-action");
-      if (isCancel) {
-        control.classList.add("ttc-info-confirmation-action--secondary");
-      } else if (isConfirm || !primaryAssigned) {
-        control.classList.add("ttc-info-confirmation-action--primary");
-        primaryAssigned = true;
-      } else {
-        control.classList.add("ttc-info-confirmation-action--secondary");
-      }
-    });
-
-    card.setAttribute("role", "group");
+    var fallbackConfirm = card.querySelector('input[type="submit"][name="confirm"]');
+    var fallbackCancel = card.querySelector('input[type="submit"][name="cancel"]');
+    if (fallbackConfirm) fallbackConfirm.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
+    if (fallbackCancel) fallbackCancel.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
     return true;
   }
 

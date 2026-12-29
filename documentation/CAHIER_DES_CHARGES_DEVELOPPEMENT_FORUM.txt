@@ -1885,3 +1885,14 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les styles dédiés déjà présents dans ttc-info-confirmation.css sont réutilisés pour les thèmes sombre et clair ; aucune palette ni règle CSS supplémentaire n'est ajoutée.
 - Seuls ttc-info-confirmation.js, le présent cahier des charges et le pin JavaScript dans overall_footer_end sont modifiés. Le pin CSS dans overall_header reste inchangé.
 - Contrôler la détection accent-insensible, le ciblage indépendant du titre et du panneau, la correspondance des classes CSS, la conservation des contrôles natifs, la syntaxe JavaScript et la référence CDN exacte. Le rendu Forumactif reste à confirmer après remplacement du template.
+
+
+201. CHARGEMENT GARANTI ET CIBLAGE NATIF — CONFIRMATION DE SUPPRESSION DES FAVORIS
+- Le diagnostic réel de la page /search?search_id=favouritesearch a confirmé le HTML natif : .panel > .inner > h1.page-title + form, avec un paragraphe, un input hidden delete_favourite[ID] et deux submit name=confirm / name=cancel.
+- La feuille ttc-info-confirmation.css était effectivement chargée sur cette page, mais la liste des scripts réellement présents dans le DOM ne contenait pas ttc-info-confirmation.js. Le chargement depuis overall_footer_end n'était donc pas effectif dans la page diagnostiquée.
+- Le script est désormais chargé depuis overall_header, à côté de la feuille CSS déjà présente et confirmée dans le diagnostic. Le script est retiré de overall_footer_end afin d'éviter les chargements multiples dans la configuration finale.
+- La détection des favoris cible d'abord le formulaire natif dont l'action contient search_id=favouritesearch et qui contient un champ delete_favourite[...]. Le panneau .panel, le titre h1.page-title, le paragraphe de confirmation et les boutons submit confirm/cancel sont sélectionnés selon la structure HTML observée, sans modifier l'action, le nom, la valeur, le type ou la soumission des contrôles.
+- Un garde global empêche la double initialisation pendant la transition si l'ancien footer est encore installé alors que le nouveau header est déjà remplacé.
+- Le fallback reste limité à la phrase complète normalisée et au panneau .panel.
+- Templates à remplacer : overall_header (chargement du script déplacé) et overall_footer_end (ancienne balise retirée). La feuille CSS n'a pas été modifiée.
+- Vérifier le chargement effectif du script dans la liste document.scripts, la présence des classes sur body/panel/title/message/boutons, la correspondance des classes CSS, la conservation du formulaire natif, les pins CDN et la syntaxe JS.
