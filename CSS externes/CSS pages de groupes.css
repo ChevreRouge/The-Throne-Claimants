@@ -441,18 +441,29 @@
 }
 
 
-/* Administration du groupe : champ d'ajout raccourci pour garder les trois contrôles sur une ligne. */
+/* Administration du groupe : champ compact et espacement strictement identique entre les trois contrôles. */
 .ttc-group-add-member>div{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
   gap:7px;
+  column-gap:7px;
   flex-wrap:nowrap
 }
 .ttc-group-add-member .inputbox{
-  flex:0 1 35%;
-  width:35%;
-  min-width:130px
+  box-sizing:border-box;
+  flex:0 0 25%;
+  width:25%;
+  min-width:0;
+  margin:0!important
 }
-.ttc-group-add-member>div>*{
-  margin:0
+.ttc-group-add-member>div>input.button1,
+.ttc-group-add-member>div>input.button2{
+  box-sizing:border-box;
+  flex:0 0 auto;
+  width:auto;
+  max-width:none;
+  margin:0!important
 }
 @media(max-width:760px){
   .ttc-group-add-member>div{
@@ -461,12 +472,12 @@
     flex-wrap:nowrap;
     gap:7px
   }
-  .ttc-group-add-member .inputbox{
+  .ttc-group-add-member .inputbox,
+  .ttc-group-add-member>div>input.button1,
+  .ttc-group-add-member>div>input.button2{
     flex:0 0 auto;
     width:100%;
+    max-width:100%;
     min-width:0
-  }
-  .ttc-group-add-member>div>*{
-    width:100%
   }
 }
