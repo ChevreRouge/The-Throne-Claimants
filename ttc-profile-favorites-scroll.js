@@ -2,59 +2,61 @@
   "use strict";
 
   function initFavoritesScroll() {
-    var forms = document.querySelectorAll('form[action*="favouritesearch"]');
-    forms.forEach(function (form) {
-      if (form.dataset.ttcFavoritesScroll === "ready") return;
-      var table = form.querySelector("table");
-      if (!table) return;
+    var form = document.querySelector('form[action*="search_id=favouritesearch"]');
+    if (!form || form.dataset.ttcFavoritesScroll === "ready") return;
 
-      var rows = Array.prototype.slice.call(table.querySelectorAll("tr"));
-      if (rows.length < 2) return;
+    var table = form.querySelector("table");
+    if (!table) return;
 
-      var headerRow = rows[0];
-      var dataRows = rows.slice(1).filter(function (row) {
-        return row.querySelector("td, th");
-      });
-      if (!dataRows.length) return;
+    var rows = Array.prototype.slice.call(table.querySelectorAll("tr"));
+    if (rows.length < 2) return;
 
-      var scroll = document.createElement("div");
-      scroll.className = "ttc-favorites-rows-scroll";
-      scroll.setAttribute("role", "region");
-      scroll.setAttribute("aria-label", "Liste des favoris");
-      scroll.tabIndex = 0;
-
-      headerRow.classList.add("ttc-favorites-header-row");
-      form.insertBefore(scroll, table);
-      scroll.appendChild(table);
-
-      function updateHeight() {
-        var visibleRows = dataRows.slice(0, 3);
-        var height = headerRow.getBoundingClientRect().height;
-        visibleRows.forEach(function (row) {
-          height += row.getBoundingClientRect().height;
-        });
-        // border-spacing vertical du tableau : 6px entre les quatre rangées.
-        height += 6 * (visibleRows.length + 1) + 2;
-        if (dataRows.length > 3) {
-          scroll.style.height = Math.ceil(height) + "px";
-          scroll.style.maxHeight = Math.ceil(height) + "px";
-          scroll.style.overflowY = "auto";
-        } else {
-          scroll.style.height = "auto";
-          scroll.style.maxHeight = "none";
-          scroll.style.overflowY = "hidden";
-        }
-      }
-
-      updateHeight();
-      window.requestAnimationFrame(updateHeight);
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(updateHeight);
-      }
-      window.addEventListener("resize", updateHeight);
-      form.dataset.ttcFavoritesScroll = "ready";
-      form.classList.add("ttc-favorites-scroll-ready");
+    var headerRow = rows[0];
+    var dataRows = rows.slice(1).filter(function (row) {
+      return row.querySelector("td, th");
     });
+    if (!dataRows.length) return;
+
+    var scroll = document.createElement("div");
+    scroll.className = "ttc-favorites-rows-scroll";
+    scroll.setAttribute("role", "region");
+    scroll.setAttribute("aria-label", "Liste des favoris");
+    scroll.tabIndex = 0;
+    headerRow.classList.add("ttc-favorites-header-row");
+
+    // Seul le tableau est enveloppé : les fieldsets de sélection et de
+    // suppression restent après lui, dans le formulaire et le panneau.
+    form.insertBefore(scroll, table);
+    scroll.appendChild(table);
+
+    function sizeRowsViewport() {
+      var height = headerRow.getBoundingClientRect().height;
+      dataRows.slice(0, 3).forEach(function (row) {
+        height += row.getBoundingClientRect().height;
+      });
+      // Le tableau utilise border-spacing vertical de 6px.
+      height += 6 * (Math.min(dataRows.length, 3) + 1) + 2;
+
+      if (dataRows.length > 3) {
+        scroll.style.height = Math.ceil(height) + "px";
+        scroll.style.maxHeight = Math.ceil(height) + "px";
+        scroll.style.overflowY = "auto";
+      } else {
+        scroll.style.height = "auto";
+        scroll.style.maxHeight = "none";
+        scroll.style.overflowY = "hidden";
+      }
+    }
+
+    sizeRowsViewport();
+    window.requestAnimationFrame(sizeRowsViewport);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(sizeRowsViewport);
+    }
+    window.addEventListener("resize", sizeRowsViewport);
+
+    form.dataset.ttcFavoritesScroll = "ready";
+    form.classList.add("ttc-favorites-scroll-ready");
   }
 
   function scheduleInit() {
@@ -70,11 +72,10 @@
   }
   window.addEventListener("load", scheduleInit, { once: true });
 
-  // Forumactif peut injecter le contenu du profil après le chargement initial.
+  // Relance si Forumactif insère le formulaire après le chargement initial.
   var observer = new MutationObserver(function () {
-    if (!document.querySelector('form[data-ttc-favorites-scroll="ready"]')) {
-      scheduleInit();
-    }
+    var form = document.querySelector('form[action*="search_id=favouritesearch"]');
+    if (form && form.dataset.ttcFavoritesScroll !== "ready") scheduleInit();
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
