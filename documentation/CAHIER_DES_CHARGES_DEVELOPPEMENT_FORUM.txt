@@ -2439,3 +2439,15 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le template groupcp_info_body contient le nouvel élément décoratif et charge ttc-group-banner.js depuis une URL CDN épinglée au commit b78e46912a976dd5ba88444383ed069db9d350b1. Les templates groupcp_info_body et groupcp_user_body chargent la feuille CSS depuis le CDN épinglé au commit f847837d08a31275ae0ff6194f5b57f523bb55d3.
 - Seuls les templates groupcp_info_body et groupcp_user_body sont à actualiser dans Forumactif ; le second ne reçoit que le nouveau pin CSS. Aucun changement de la couleur du titre, du tableau des membres, des options d'administration, des palettes globales ou de la page « Membres ».
 - Contrôles : vérifier le remplacement de la couronne par le marque-page, la récupération de la couleur via .usr_grp_clr ou un style inline, l'absence de couleurs de groupe codées en dur, l'identité des deux pins CSS, le pin du script, les règles responsive et l'équilibre des accolades CSS. Le changement de couleur du groupe et le rendu réel restent à confirmer sur Forumactif après intégration.
+
+
+
+261. PAGES DES GROUPES — FIXATION DE LA BANNIÈRE AU BANDEAU
+- Retour utilisateur : la première version de la bannière semblait tomber/se détacher du bandeau. La demande est une bannière-marque-page réellement accrochée au bord supérieur du bandeau, et non un élément suspendu au-dessus ou décalé par une marge négative.
+- Cause dans la première règle CSS : la bannière était un élément de grille en position relative, avec margin-top négatif ; elle n'était donc pas ancrée géométriquement au bandeau et son apparence donnait l'impression qu'elle se décrochait.
+- Correction : la bannière passe en position absolute dans .ttc-group-hero, qui est déjà son conteneur de positionnement relatif. Son bord supérieur est fixé à top:0 et son décalage vertical négatif est supprimé. Elle commence donc exactement au bord supérieur intérieur du bandeau et descend depuis ce point.
+- Ajouter une petite traverse horizontale au sommet de la bannière, simulant son attache au bandeau. Conserver la forme de marque-page à pointe centrale, le relief, le filet intérieur et la couleur dynamique injectée par ttc-group-banner.js. Aucun changement de la logique de couleur ni du JavaScript.
+- Les dimensions desktop/tablette/mobile sont adaptées sans marge verticale négative ; le titre et la description conservent leur colonne réservée. Les thèmes clair et sombre utilisent toujours la couleur réelle du groupe.
+- CSS externe épinglé au commit 4649c549f064a35e71d728448f607a6edb0147bc. Les templates groupcp_info_body et groupcp_user_body chargent ce nouveau pin CSS.
+- Templates à remplacer dans Forumactif : groupcp_info_body et groupcp_user_body. Le script ttc-group-banner.js ne change pas.
+- Contrôles : bannière en position absolute, top:0, absence de margin-top négatif, traverse d'attache visible, couleur dynamique inchangée, CSS syntaxiquement équilibré, deux pins CSS identiques. Le rendu réel reste à confirmer sur Forumactif après intégration.
