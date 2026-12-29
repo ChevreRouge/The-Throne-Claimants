@@ -2,7 +2,7 @@
   "use strict";
 
   function normalizeText(value) {
-    return (value || "").replace(/\\s+/g, " ").trim().toLocaleLowerCase("fr");
+    return (value || "").replace(/\s+/g, " ").trim().toLocaleLowerCase("fr");
   }
 
   function initFavoritesScroll() {
