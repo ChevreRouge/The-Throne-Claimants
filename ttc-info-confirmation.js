@@ -202,36 +202,44 @@
   function decorateFavoritesRemovalConfirmation() {
     var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
       .find(function (element) {
-        return normalize(element.textContent) === "informations";
+        return normalizeForMatch(element.textContent) === "informations";
       });
     if (!title) return false;
 
     var phrase = "etes-vous sur de vouloir supprimer tous les favoris selectionnes";
-    var status = Array.from(document.querySelectorAll("p, div, span, td, strong"))
+    /* Forumactif peut placer ce texte dans un paragraphe, une cellule ou un
+       conteneur intermédiaire différent selon le template actif. On cherche
+       donc dans tous les éléments, et non dans une liste de balises supposées. */
+    var status = Array.from(document.querySelectorAll("body *"))
       .filter(function (element) {
         var content = normalizeForMatch(element.textContent);
-        var childAlreadyMatches = Array.from(element.children).some(function (child) {
+        if (content.indexOf(phrase) === -1) return false;
+        return !Array.from(element.children).some(function (child) {
           return normalizeForMatch(child.textContent).indexOf(phrase) !== -1;
         });
-        return content.indexOf(phrase) !== -1 && !childAlreadyMatches;
       })
       .sort(function (a, b) {
         return a.textContent.length - b.textContent.length;
       })[0];
     if (!status) return false;
 
+    /* Priorité au conteneur commun titre/message. Si Forumactif sépare le
+       titre du panneau, on habille le panneau qui contient le message. */
     var card = status;
     while (card && card !== document.body &&
       (!card.contains(title) || card === title)) {
       card = card.parentElement;
     }
+    if (!card || card === document.body || card === document.documentElement) {
+      card = status.closest(".panel") || status.closest("#main-content") || status.parentElement;
+    }
     if (!card || card === document.body || card === document.documentElement) return false;
 
     document.body.classList.add("ttc-info-confirmation-page");
-    card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--draft-delete");
+    card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--favorites-delete");
     title.classList.add("ttc-info-confirmation-title");
     wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
-    status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--draft-delete");
+    status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--favorites-delete");
 
     var controls = Array.from(card.querySelectorAll(
       'input[type="submit"], input[type="button"], button[type="submit"], button:not([type]), a'
@@ -244,8 +252,8 @@
       var label = normalizeForMatch(
         control.value || control.textContent || control.getAttribute("aria-label") || ""
       );
-      var isCancel = /^(non|annuler|retour|cancel)\b/.test(label);
-      var isConfirm = /^(oui|confirmer|supprimer|valider)\b/.test(label);
+      var isCancel = /^(non|annuler|retour|cancel)\\b/.test(label);
+      var isConfirm = /^(oui|confirmer|supprimer|valider)\\b/.test(label);
 
       control.classList.add("ttc-info-confirmation-action");
       if (isCancel) {
@@ -261,7 +269,6 @@
     card.setAttribute("role", "group");
     return true;
   }
-
 
   function decorateWatchlistRemovalConfirmation() {
     var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))

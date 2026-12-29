@@ -418,3 +418,50 @@ body.ttc-info-confirmation-page .ttc-info-confirmation-card--watchlist-delete bu
     margin:10px 0 !important;
   }
 }
+
+
+/* Suppression des favoris : mêmes dimensions et finitions que la confirmation
+   de suppression des brouillons, avec des classes propres au scénario. */
+body.ttc-info-confirmation-page .ttc-info-confirmation-card--favorites-delete {
+  text-align:center !important;
+}
+body.ttc-info-confirmation-page .ttc-info-confirmation-status--favorites-delete {
+  display:block !important;
+  max-width:680px !important;
+  margin:0 auto 24px !important;
+  padding:0 !important;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  font-size:19px !important;
+  font-weight:600 !important;
+  line-height:1.6 !important;
+}
+body.ttc-info-confirmation-page .ttc-info-confirmation-card--favorites-delete .ttc-info-confirmation-action {
+  min-width:112px !important;
+  cursor:pointer !important;
+}
+body.ttc-info-confirmation-page .ttc-info-confirmation-card--favorites-delete input.ttc-info-confirmation-action,
+body.ttc-info-confirmation-page .ttc-info-confirmation-card--favorites-delete button.ttc-info-confirmation-action {
+  appearance:none !important;
+  -webkit-appearance:none !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  min-height:42px !important;
+  margin:8px 7px !important;
+  padding:9px 18px !important;
+  font-family:var(--bodyfont, "Crimson Text", serif) !important;
+  font-size:16px !important;
+  font-weight:700 !important;
+  line-height:1.25 !important;
+}
+@media (max-width:560px) {
+  body.ttc-info-confirmation-page .ttc-info-confirmation-card--favorites-delete input.ttc-info-confirmation-action,
+  body.ttc-info-confirmation-page .ttc-info-confirmation-card--favorites-delete button.ttc-info-confirmation-action {
+    display:flex !important;
+    width:100% !important;
+    margin:10px 0 !important;
+  }
+}

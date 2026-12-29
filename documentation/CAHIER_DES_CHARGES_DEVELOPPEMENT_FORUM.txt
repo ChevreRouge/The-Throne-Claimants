@@ -1849,3 +1849,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le script attribue donc à la carte et au message les classes ttc-info-confirmation-card--draft-delete et ttc-info-confirmation-status--draft-delete. Les classes communes d'action primaire/secondaire restent identiques.
 - Aucun nouveau style, aucune modification des contrôles natifs, du formulaire, de l'action de suppression ou des confirmations brouillons/sujets surveillés. Les deux thèmes réutilisent les règles CSS existantes.
 - Vérifier que les classes attribuées par le script correspondent exactement aux sélecteurs présents dans ttc-info-confirmation.css et que la référence CDN dans overall_footer_end pointe vers le script mis à jour.
+
+
+197. CONFIRMATION DE SUPPRESSION DES FAVORIS — DÉTECTION ROBUSTE ET HABILLAGE COMPLET
+- La confirmation native « Êtes-vous sûr de vouloir supprimer tous les favoris sélectionnés ? » doit recevoir le même composant visuel que les confirmations de suppression des brouillons et d'arrêt du suivi : carte, titre métallique, message et boutons primaires/secondaires, dans les deux thèmes.
+- La détection du message ne doit pas dépendre d'une liste limitée de balises HTML : Forumactif peut placer le texte dans des conteneurs différents. Le script recherche le texte normalisé dans tous les éléments de la page, sélectionne l'élément texte le plus précis, puis retrouve le panneau contenant la confirmation. Si le titre et le message ne partagent pas le même panneau, le titre est décoré séparément et le panneau du message reçoit les classes de carte.
+- Les classes CSS favorites sont dédiées et possèdent explicitement les mêmes propriétés de présentation que celles de la suppression des brouillons. Les contrôles natifs restent intacts : aucun changement de type, valeur, formulaire, action, lien ou soumission.
+- Les deux dépendances doivent être publiées et épinglées ensemble : CSS dans overall_header, JavaScript dans overall_footer_end. Les deux templates sont donc à remplacer dans Forumactif.
+- Contrôler les sélecteurs CSS favorites, les deux pins CDN, la détection accent-insensible, le ciblage du panneau et la préservation des contrôles natifs. Le rendu réel clair/sombre et la soumission Oui/Non restent à tester sur le forum.
