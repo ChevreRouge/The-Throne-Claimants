@@ -2536,3 +2536,17 @@ Complément — publication effective du correctif : le template `overall_footer
 - La feuille « CSS externes/CSS pages de groupes.css » est épinglée au commit fb9ffc49a9c881e483aed8e71973db60b6f80a48 dans groupcp_info_body et groupcp_user_body. Le script ttc-group-banner.js est épinglé au commit c4590df7522d04f959b6d6c4179754fa625d9fe1 dans groupcp_info_body uniquement.
 - Templates à remplacer dans Forumactif : groupcp_info_body et groupcp_user_body (ce dernier uniquement pour actualiser le pin CSS). Dépendances externes : CSS pages de groupes.css et ttc-group-banner.js. Aucun changement dans le QEEL, la page Membres, CSS principal, ttc-qeel.css, ni les couleurs de groupes réglées dans Forumactif.
 - Contrôles : syntaxe JavaScript ; cinq IDs et URL présents ; ordre rouge/rose/bleu/violet/vert ; masquage de la seule faction courante ; cinq sélecteurs de couleur de la grande bannière ; valeurs sombres identiques à ttc-qeel.css ; hover/focus de -3px et surbrillance ; focus clavier et reduced-motion ; pins CDN exacts dans les templates ; syntaxe/équilibre CSS et structures de template. Le clic réel, le rendu des deux thèmes et la mise à jour des informations natives restent à tester après intégration sur Forumactif.
+
+
+271. PAGES DES GROUPES — RECTIFICATION DÉFINITIVE DES CINQ GROUPES ET DE LEURS URL
+- Rectification explicite de l'utilisateur, qui remplace toutes les anciennes correspondances des entrées 268, 269 et 270 :
+  - Rouge : Le peuple Libre — https://a-world-of-mist.forumactif.com/g7-le-peuple-libre — identifiant g7.
+  - Bleu : Scalcairn — https://a-world-of-mist.forumactif.com/g3-scalcairn — identifiant g3.
+  - Violet : Lysara — https://a-world-of-mist.forumactif.com/g5-lysara — identifiant g5.
+  - Rose : Driwyth — https://a-world-of-mist.forumactif.com/g4-driwyth — identifiant g4.
+  - Vert : Les Guildes — https://a-world-of-mist.forumactif.com/g6-les-guildes — identifiant g6.
+- Les cinq liens du template groupcp_info_body sont remplacés par les URL exactes fournies par l'utilisateur, avec le data-group-id correspondant. L'ordre visuel existant rouge, rose, bleu, violet, vert est conservé ; seule la correspondance des groupes/IDs/URL est rectifiée.
+- Le tableau de correspondance dans ttc-group-banner.js devient : g7=red, g4=pink, g3=blue, g5=purple, g6=green. La détection de la page courante, le masquage de sa bannière, l'application de data-current-faction et le comportement de survol/clic restent inchangés.
+- La grande bannière conserve les variables CSS de couleur déjà liées au QEEL ; les petites bannières conservent leurs variables de thème clair/sombre. Aucun changement de palette ni de CSS n'est nécessaire.
+- groupcp_info_body épingle ttc-group-banner.js au commit 9f6ce27f0abdb8529e7f8902988f2980b25e2fa0. Le pin CSS reste fb9ffc49a9c881e483aed8e71973db60b6f80a48. groupcp_user_body et les fichiers QEEL ne sont pas modifiés.
+- Contrôles : les cinq href correspondent exactement aux URL transmises ; les data-group-id et les clés couleur concordent ; la simulation des cinq chemins g7/g3/g5/g4/g6 sélectionne la bonne grande bannière et masque uniquement le bon lien ; syntaxe JS, structures HTML, pins CDN et diff vérifiés. Les navigations réelles restent à confirmer après remplacement du template sur Forumactif.
