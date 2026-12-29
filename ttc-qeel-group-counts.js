@@ -35,8 +35,8 @@
         var updated = 0;
 
         groupCounters.forEach(function (group) {
-          var source = groupList.querySelector("#nb-users-" + group.groupId) ||
-            groupDocument.querySelector("#nb-users-" + group.groupId);
+          var source = groupList.querySelector("#nb-users-g" + group.groupId) ||
+            groupDocument.querySelector("#nb-users-g" + group.groupId);
           var target = document.getElementById(group.counterId);
           if (!source || !target) return;
 
