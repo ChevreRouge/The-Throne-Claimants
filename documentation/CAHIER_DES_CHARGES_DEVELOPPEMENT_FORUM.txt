@@ -1875,3 +1875,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le message, les éventuels liens, les formulaires et les comportements natifs Forumactif restent inchangés. La détection ne doit pas s'activer pour les autres notifications de tags.
 - Seuls ttc-info-confirmation.js, le présent cahier des charges et le pin du script dans overall_footer_end sont concernés ; la feuille CSS commune déjà chargée fournit les styles nécessaires. Aucun changement de overall_header n'est requis.
 - Vérifications : détection accent-insensible des trois variantes, condition d'activation, conservation du traitement spécifique « Vous suivez désormais le tag », syntaxe et équilibre des blocs JavaScript, référence CDN exacte. Le rendu final doit être vérifié sur Forumactif en thème clair et sombre.
+
+
+200. CONFIRMATION DE SUPPRESSION DES FAVORIS — CIBLAGE INDÉPENDANT DU TITRE ET DU PANNEAU
+- La confirmation native « Êtes-vous sûr de vouloir supprimer tous les favoris sélectionnés ? » doit reprendre le même habillage que la confirmation validée de suppression des brouillons : carte, titre métallique « Informations », message centré et boutons d'action.
+- Le script détecte la phrase après normalisation des accents, recherche le nœud de message le plus précis parmi tous les éléments HTML, puis applique la carte au panneau contenant le message. Il ne suppose pas que le titre et le message partagent un même ancêtre visuel.
+- Le titre est décoré indépendamment du panneau du message afin que sa présentation ne dépende pas de la structure exacte générée par Forumactif.
+- Les boutons natifs reçoivent uniquement des classes CSS. Leurs types, valeurs, formulaire parent, actions et soumission restent inchangés.
+- Les styles dédiés déjà présents dans ttc-info-confirmation.css sont réutilisés pour les thèmes sombre et clair ; aucune palette ni règle CSS supplémentaire n'est ajoutée.
+- Seuls ttc-info-confirmation.js, le présent cahier des charges et le pin JavaScript dans overall_footer_end sont modifiés. Le pin CSS dans overall_header reste inchangé.
+- Contrôler la détection accent-insensible, le ciblage indépendant du titre et du panneau, la correspondance des classes CSS, la conservation des contrôles natifs, la syntaxe JavaScript et la référence CDN exacte. Le rendu Forumactif reste à confirmer après remplacement du template.

@@ -204,51 +204,51 @@
     var bodyText = normalizeForMatch(document.body ? document.body.textContent : "");
     if (bodyText.indexOf(phrase) === -1) return false;
 
-    /* Le titre et le texte de confirmation peuvent être dans des balises différentes. */
+    /* Le titre et le message sont décorés indépendamment :
+       Forumactif ne les place pas nécessairement dans le même panneau. */
     var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
       .find(function (element) {
         return normalizeForMatch(element.textContent) === "informations";
       });
 
+    /* Recherche du nœud le plus précis contenant réellement la phrase,
+       sans supposer que Forumactif utilise p/div/span/td. */
     var status = Array.from(document.querySelectorAll("body *"))
       .filter(function (element) {
+        if (element === document.body || element === document.documentElement) return false;
         var content = normalizeForMatch(element.textContent);
-        return content.indexOf(phrase) !== -1 &&
-          !Array.from(element.children).some(function (child) {
-            return normalizeForMatch(child.textContent).indexOf(phrase) !== -1;
-          });
+        if (content.indexOf(phrase) === -1) return false;
+        return !Array.from(element.children).some(function (child) {
+          return normalizeForMatch(child.textContent).indexOf(phrase) !== -1;
+        });
       })
       .sort(function (a, b) {
         return a.textContent.length - b.textContent.length;
       })[0];
     if (!status) return false;
 
-    /* Le panneau natif du message porte la carte ; le titre est décoré à part si besoin. */
+    /* Le panneau du message reçoit la carte. Le titre reste stylé même
+       lorsqu'il est rendu dans un conteneur frère par le template natif. */
     var card = status.closest(".panel") ||
       status.closest("#main-content") ||
       status.closest("#content") ||
       status.parentElement;
-
-    if (title && !card.contains(title)) {
-      var ancestor = status;
-      while (ancestor && ancestor !== document.body && !ancestor.contains(title)) {
-        ancestor = ancestor.parentElement;
-      }
-      if (ancestor && ancestor !== document.body && ancestor !== document.documentElement) {
-        card = ancestor;
-      }
+    if (!card || card === document.body || card === document.documentElement) {
+      card = status.parentElement;
     }
     if (!card || card === document.body || card === document.documentElement) return false;
 
     document.body.classList.add("ttc-info-confirmation-page");
     card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--favorites-delete");
+
     if (title) {
       title.classList.add("ttc-info-confirmation-title");
       wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
     }
     status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--favorites-delete");
 
-    /* Les commandes restent natives : seules les classes de présentation changent. */
+    /* Les boutons reçoivent uniquement des classes visuelles.
+       Type, valeur, formulaire, action et soumission restent natifs. */
     var controls = Array.from(card.querySelectorAll(
       'input[type="submit"], input[type="button"], button[type="submit"], button:not([type]), a'
     )).filter(function (control) {
@@ -260,12 +260,9 @@
       var label = normalizeForMatch(
         control.value || control.textContent || control.getAttribute("aria-label") || ""
       );
-      var isCancel = ["non", "annuler", "retour", "cancel"].some(function (prefix) {
-        return label.indexOf(prefix) === 0;
-      });
-      var isConfirm = ["oui", "confirmer", "supprimer", "valider"].some(function (prefix) {
-        return label.indexOf(prefix) === 0;
-      });
+      var isCancel = /^(non|annuler|retour|cancel)\\b/.test(label);
+      var isConfirm = /^(oui|confirmer|supprimer|valider)\\b/.test(label);
+
       control.classList.add("ttc-info-confirmation-action");
       if (isCancel) {
         control.classList.add("ttc-info-confirmation-action--secondary");
