@@ -2344,3 +2344,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Correction CSS : attribution explicite de l'ordre et d'une base flex de 100 % aux deux espaces ; ordre 1 pour l'ajout, ordre 2 pour le type, ordre 3 pour la suppression. Aucun changement des valeurs, noms de champs, conditions Forumactif ni comportements des contrôles.
 - Dépendance CSS épinglée au commit 6db264ae19e21ad8aeaa25c5d99cd11812f2f2ce dans groupcp_info_body et groupcp_user_body.
 - Contrôles : vérifier les deux lignes distinctes, la largeur du fieldset, la conservation des trois options, l'ordre des actions, l'équilibre des accolades CSS et l'identité des deux pins CDN. Le rendu réel reste à confirmer sur le forum après intégration.
+
+252. PAGES DES GROUPES — PLACEMENT EXPLICITE DU TYPE DANS OPTIONS D'ADMINISTRATION
+- Retour utilisateur : le type de groupe doit être placé dans le bloc « Options d'administration », immédiatement après « Ajouter le membre », dans un deuxième espace sur une ligne distincte.
+- Audit du HTML : les deux éléments sont bien des enfants directs successifs de .ttc-group-admin-actions dans groupcp_info_body ; le fieldset natif .ttc-group-type contient toujours les trois options et le bouton de mise à jour.
+- Correction renforcée : remplacement de la disposition flexible par une grille à une seule colonne avec emplacements explicites : ajout du membre en ligne 1, fieldset du type en ligne 2, suppression de la sélection en ligne 3. Le placement ne dépend donc plus du retour à la ligne du flexbox ni de la largeur disponible.
+- Aucune option, valeur, condition Forumactif ou fonctionnalité n'est supprimée ou modifiée. Le changement concerne uniquement la disposition dans le panneau « Options d'administration ».
+- CSS épinglé au commit 68fa4350aaf3fe5a0a32075e7007ba9db46f0ca3 dans groupcp_info_body et groupcp_user_body.
+- Contrôles : grille et emplacements vérifiés, trois options présentes, deux pins CDN identiques, accolades CSS équilibrées. Le rendu Forumactif reste à confirmer après remplacement.
