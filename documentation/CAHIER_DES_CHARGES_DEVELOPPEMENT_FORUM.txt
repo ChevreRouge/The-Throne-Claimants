@@ -2051,3 +2051,9 @@ Complément — publication effective du correctif : le template `overall_footer
 - La hauteur de la zone scroll est calculée à partir de la position réelle du bas de la troisième ligne visible par rapport au haut du tableau, plutôt qu'en additionnant les hauteurs des lignes et une estimation des espacements. Cela garantit que l'en-tête et trois lignes entières restent visibles malgré les espacements natifs du tableau.
 - Lorsqu'il existe plus de trois favoris, le script force le défilement vertical ; le débordement horizontal reste masqué. Les contrôles natifs restent dans leur position d'origine.
 - Contrôles : parsing JavaScript, présence de la mesure géométrique, seuil trois lignes, overflow-y:scroll, overflow-x:hidden et repin CDN.
+
+220. FAVORIS — COMPATIBILITÉ AVEC LA FLÈCHE DE DERNIER MESSAGE
+- Le balayage des feuilles chargées après ttc-profile-favorites.css a identifié ttc-lastpost-glass-arrow.css, chargé plus tard dans overall_header. Il impose au lien de la septième colonne une largeur de 100px sur ordinateur et 88px sur mobile.
+- La grille du tableau Favoris réserve désormais explicitement cette largeur à la septième colonne, puis la réduit à 88px sur mobile. Le lien natif de la flèche est contraint à 100 % de sa cellule ; le SVG conserve son apparence, son ratio d'affichage, son ancre et sa destination sans créer de débordement horizontal.
+- Les autres colonnes de la table native à huit colonnes sont adaptées aux largeurs mobiles, avec un palier supplémentaire sous 400px. Le conteneur garde overflow-x:hidden et seul le défilement vertical du tableau est autorisé.
+- Contrôles : ordre de chargement confirmé (feuille de la flèche après la feuille Favoris), règle de largeur fixe identifiée, largeur de la septième colonne et du lien bornées aux breakpoints, accolades CSS équilibrées et recherche de sélecteurs concurrents.
