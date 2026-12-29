@@ -282,90 +282,105 @@
 /* Colonne Sélectionner : afficher uniquement une case à cocher, légèrement agrandie et centrée. */
 .ttc-group-table td.ttc-group-select-cell input[type="checkbox"]{display:block;width:18px;height:18px;margin:0 auto;accent-color:var(--accent1);cursor:pointer}
 
-/* ── Palette sombre affinée : bleu acier et or patiné ───────────────────
-   Réservée aux pages de groupes ; le thème clair et les autres pages restent inchangés. */
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-hero{
-  background:linear-gradient(112deg,var(--bg2) 0%,color-mix(in srgb,#8EB9FA 7%,var(--bg1)) 54%,var(--bg2) 100%);
-  border-color:color-mix(in srgb,#C6A36B 48%,var(--border));
-  border-left-color:#C6A36B;
-  box-shadow:var(--shadowBox),inset 0 0 0 4px rgba(0,0,0,.24)
+/* Thème sombre — raccord à la palette commune et aux surfaces métalliques des pages de forum.
+   Les couleurs viennent exclusivement des variables globales du thème : aucun accent isolé. */
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-hero{
+  background-color:var(--accent2);
+  background-image:linear-gradient(112deg,rgba(255,255,255,.105) 0%,rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075) 100%);
+  border:1px solid var(--muted);
+  border-left:4px solid var(--accent3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox)
 }
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-eyebrow,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-hero-copy:before,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-summary-icon,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-section-mark{color:#C6A36B}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-hero h1,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-section-heading h2,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-member-name>a{color:#8EB9FA}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-summary{
-  background:color-mix(in srgb,var(--bg1) 94%,#8EB9FA);
-  border-color:color-mix(in srgb,#C6A36B 34%,var(--border))
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-hero h1,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-section-heading h2{
+  color:var(--accent3);
+  -webkit-text-fill-color:var(--accent3)
 }
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-section,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-pending{
-  background:var(--boxcol);
-  border-color:color-mix(in srgb,#C6A36B 24%,var(--border))
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-eyebrow,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-hero-copy:before,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-summary-icon,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-section-mark,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-info-item>span,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-admin-explain,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-add-member>label{
+  color:var(--accent3)
 }
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-table-wrap{
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-summary{
+  background:var(--mutedDark);
+  border:1px solid var(--muted)
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-section,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-pending{
+  background-color:var(--mutedDark);
+  background-image:linear-gradient(112deg,rgba(255,255,255,.095) 0%,rgba(255,255,255,.018) 25%,rgba(0,0,0,.075) 52%,rgba(255,255,255,.035) 78%,rgba(0,0,0,.065) 100%);
+  border:1px solid var(--muted);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.16),var(--shadowBox)
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-table-wrap{
+  background:var(--mutedDark);
+  border:1px solid var(--muted)
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-table thead th{
+  background:color-mix(in srgb,var(--accent2) 28%,var(--mutedDark));
+  color:var(--accent3)
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-table th,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-table td{
+  border-right-color:color-mix(in srgb,var(--muted) 72%,transparent)
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-table td{
+  border-top-color:color-mix(in srgb,var(--muted) 58%,transparent)
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-table .ttc-group-subheading th{
+  background:color-mix(in srgb,var(--accent3) 9%,var(--mutedDark));
+  color:var(--accent3);
+  border-top-color:color-mix(in srgb,var(--accent3) 65%,var(--muted));
+  border-bottom-color:color-mix(in srgb,var(--accent3) 32%,var(--muted))
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-table:not(.ttc-group-pending-table) tbody>.ttc-group-subheading:first-child th{
+  background:color-mix(in srgb,var(--accent1) 18%,var(--mutedDark));
+  color:var(--accent1);
+  border-top-color:var(--accent1);
+  border-bottom-color:color-mix(in srgb,var(--accent1) 48%,var(--muted))
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-table tbody tr:not(.ttc-group-subheading):hover{
+  background:color-mix(in srgb,var(--accent2) 16%,var(--mutedDark))
+}
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-admin,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-info-item{
+  background:var(--mutedDark);
+  border:1px solid var(--muted)
+}
+:root[data-color-scheme="dark"] .ttc-group-page input.button1,
+:root[data-color-scheme="dark"] .ttc-group-page input.button2{
+  border:1px solid var(--muted);
+  background:var(--accent1);
+  color:var(--textAccent2)
+}
+:root[data-color-scheme="dark"] .ttc-group-page input.button1:hover,
+:root[data-color-scheme="dark"] .ttc-group-page input.button2:hover{
+  background:var(--accent2);
+  border-color:var(--accent3);
+  color:var(--textAccent2)
+}
+:root[data-color-scheme="dark"] .ttc-group-page input.inputbox,
+:root[data-color-scheme="dark"] .ttc-group-page select{
   background:var(--bg2);
-  border-color:color-mix(in srgb,#C6A36B 38%,var(--border))
-}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-table thead th{
-  background:color-mix(in srgb,#8EB9FA 10%,var(--bg1));
-  color:#C6A36B
-}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-table th,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-table td{
-  border-right-color:color-mix(in srgb,#C6A36B 22%,var(--border))
-}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-table td{
-  border-top-color:color-mix(in srgb,#C6A36B 20%,var(--border))
-}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-table .ttc-group-subheading th{
-  background:color-mix(in srgb,#C6A36B 9%,var(--bg1));
-  color:#C6A36B;
-  border-top-color:color-mix(in srgb,#C6A36B 72%,var(--border));
-  border-bottom-color:color-mix(in srgb,#C6A36B 34%,var(--border))
-}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-table:not(.ttc-group-pending-table) tbody>.ttc-group-subheading:first-child th{
-  background:color-mix(in srgb,#8EB9FA 10%,var(--bg1));
-  color:#8EB9FA;
-  border-top-color:#8EB9FA;
-  border-bottom-color:color-mix(in srgb,#8EB9FA 38%,var(--border))
-}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-table tbody tr:not(.ttc-group-subheading):hover{
-  background:color-mix(in srgb,#8EB9FA 9%,var(--fond))
-}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-admin,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-info-item{
-  background:color-mix(in srgb,var(--bg1) 92%,#8EB9FA);
-  border-color:color-mix(in srgb,#C6A36B 27%,var(--border))
-}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-info-item>span,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-admin-explain,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-add-member>label{color:#C6A36B}
-[data-color-scheme="dark"] .ttc-group-page input.button1,
-[data-color-scheme="dark"] .ttc-group-page input.button2,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-pagination a,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-pagination span{
-  background:color-mix(in srgb,#8EB9FA 8%,var(--bg1));
-  border-color:color-mix(in srgb,#C6A36B 48%,var(--border));
+  border:1px solid var(--muted);
   color:var(--textColor)
 }
-[data-color-scheme="dark"] .ttc-group-page input.button1:hover,
-[data-color-scheme="dark"] .ttc-group-page input.button2:hover,
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-pagination a:hover{
-  background:color-mix(in srgb,#8EB9FA 18%,var(--bg1));
-  border-color:#8EB9FA;
-  color:#8EB9FA
+:root[data-color-scheme="dark"] .ttc-group-page input[type="checkbox"],
+:root[data-color-scheme="dark"] .ttc-group-page input[type="radio"]{
+  accent-color:var(--accent3)
 }
-[data-color-scheme="dark"] .ttc-group-page input.inputbox,
-[data-color-scheme="dark"] .ttc-group-page select{
-  background:var(--bg2);
-  border-color:color-mix(in srgb,#C6A36B 38%,var(--border));
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-pagination a,
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-pagination span{
+  background:var(--mutedDark);
+  border-color:var(--muted);
   color:var(--textColor)
 }
-[data-color-scheme="dark"] .ttc-group-page input[type="checkbox"],
-[data-color-scheme="dark"] .ttc-group-page input[type="radio"]{accent-color:#8EB9FA}
-[data-color-scheme="dark"] .ttc-group-page .ttc-group-pagination a:hover{color:#8EB9FA}
-
+:root[data-color-scheme="dark"] .ttc-group-page .ttc-group-pagination a:hover{
+  background:var(--accent2);
+  border-color:var(--accent3);
+  color:var(--textAccent2)
+}
