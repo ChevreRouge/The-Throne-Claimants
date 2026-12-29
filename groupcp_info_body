@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0efb37486535d267cd094f2f24ec0ab8e23aea6f/CSS%20externes/CSS%20pages%20de%20groupes.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@127cc071fa1d9027494bed33c2483667336196b8/CSS%20externes/CSS%20pages%20de%20groupes.css" />
 
 <div class="ttc-group-page">
 
@@ -69,7 +69,7 @@
               <td class="mobile-hidden">{member_row.POSTS}</td>
               <td class="mobile-hidden"><span class="ttc-group-location-value">{member_row.FROM}</span></td>
               <td class="ttc-group-contact"><div class="ttc-group-contact-stack"><div>{member_row.WWW_IMG}</div><div>{member_row.EMAIL_IMG}</div><div>{member_row.PM_IMG}</div></div></td>
-              <td class="ttc-group-select-cell"><!-- BEGIN switch_mod_option --><input type="checkbox" name="members[]" value="{member_row.USER_ID}" aria-label="{L_SELECT} {member_row.USERNAME}" /><!-- END switch_mod_option --></td>
+              <td class="ttc-group-select-cell"><!-- BEGIN switch_mod_option --><input type="checkbox" name="members[]" value="{member_row.USER_ID}" title="{L_SELECT}" /><!-- END switch_mod_option --></td>
             </tr>
             <!-- END member_row -->
 
