@@ -2127,3 +2127,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - La feuille CSS est une adaptation de la feuille validée Favoris, avec les mêmes largeurs de huit colonnes, l'en-tête métallique, les lignes, le panneau, le scroll et les styles de commandes.
 - Pins dans overall_header : CSS f6fc22d5e718c952ead56d366db7cb0780081b52 ; JS d4df7dbce039a441cb5c823d556ed17c536abb6d. Le template a été actualisé pour charger ces versions.
 - Vérifications : sélecteur exact du formulaire watchsearch, ciblage `#memberlist`, déplacement du thead sans recréer les cellules, déplacement du tableau de données sans cloner les lignes, maintien des cases et du bouton submit natifs, garde idempotente et pins présents. Le rendu live après déploiement reste à confirmer.
+
+12. CORRECTION — DOUBLON DES COMMANDES DE SÉLECTION (29/12/2026)
+- Sur la route /search?search_id=watchsearch, Forumactif fournit déjà les liens natifs « Tout sélectionner » et « Tout désélectionner ».
+- Le script ttc-profile-watchlist.js ne doit jamais recréer ces commandes ni cloner leurs liens. Il doit uniquement repérer les liens natifs présents dans le DOM, leur ajouter les classes de présentation nécessaires et préserver leurs comportements natifs.
+- La fonction ensureSelectionActions, qui fabriquait une seconde paire de liens, a été supprimée ainsi que ses appels. Le script ne crée désormais aucune commande de sélection.
+- Le pin CDN de ttc-profile-watchlist.js dans overall_header doit pointer vers le commit qui contient cette suppression.
+- Contrôles à effectuer après chaque évolution : rechercher toute création de liens « Tout sélectionner » / « Tout désélectionner » dans le script ; vérifier qu'une seule paire native est présente sur la page réelle et que les deux commandes fonctionnent.
