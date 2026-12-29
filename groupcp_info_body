@@ -101,6 +101,9 @@
             </div>
           </div>
         </div>
+        <div class="ttc-group-admin-footer">
+          <input class="button2 ttc-group-remove" type="submit" name="remove" value="{L_REMOVE_SELECTED}" />
+        </div>
         <div class="ttc-group-admin-type-row">
           <fieldset class="ttc-group-type">
             <legend>{L_GROUP_TYPE}</legend>
@@ -111,9 +114,6 @@
               <input class="button1" type="submit" name="groupstatus" value="{L_UPDATE}" />
             </div>
           </fieldset>
-        </div>
-        <div class="ttc-group-admin-footer">
-          <input class="button2 ttc-group-remove" type="submit" name="remove" value="{L_REMOVE_SELECTED}" />
         </div>
         {S_HIDDEN_FIELDS}
       </section>
