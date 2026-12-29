@@ -20,12 +20,12 @@
         colorSource = document.querySelector(selectors[i]);
         if (colorSource) break;
     }
-    if (!colorSource) return;
-
-    var groupColor = window.getComputedStyle(colorSource).color;
-    if (!groupColor || groupColor === 'rgba(0, 0, 0, 0)') return;
-
-    hero.style.setProperty('--ttc-group-banner-color', groupColor);
+    if (colorSource) {
+        var groupColor = window.getComputedStyle(colorSource).color;
+        if (groupColor && groupColor !== 'rgba(0, 0, 0, 0)') {
+            hero.style.setProperty('--ttc-group-banner-color', groupColor);
+        }
+    }
 
     
     /* Les quatre autres factions sont récupérées depuis leurs pages natives.
@@ -65,29 +65,35 @@
         return null;
     }
 
-    factions.filter(function (faction) {
+    var otherFactions = factions.filter(function (faction) {
         return faction.id !== currentGroupId;
-    }).forEach(function (faction) {
-        fetch(faction.url, { credentials: 'same-origin', cache: 'no-store' })
+    });
+
+    Promise.all(otherFactions.map(function (faction) {
+        return fetch(faction.url, { credentials: 'same-origin', cache: 'no-store' })
             .then(function (response) {
                 if (!response.ok) throw new Error('Page de groupe indisponible : ' + faction.name);
                 return response.text();
             })
             .then(function (html) {
                 var parsedPage = new DOMParser().parseFromString(html, 'text/html');
-                var factionColor = readGroupColor(parsedPage);
-                if (!factionColor) return;
-
-                var banner = document.createElement('span');
-                banner.className = 'ttc-group-other-banner';
-                banner.style.setProperty('--ttc-other-group-color', factionColor);
-                banner.setAttribute('role', 'img');
-                banner.setAttribute('aria-label', 'Couleur du groupe ' + faction.name);
-                banner.title = faction.name;
-                bannerContainer.appendChild(banner);
+                return { faction: faction, color: readGroupColor(parsedPage) };
             })
             .catch(function (error) {
                 if (window.console && console.warn) console.warn(error);
+                return null;
             });
+    })).then(function (results) {
+        results.forEach(function (result) {
+            if (!result || !result.color) return;
+
+            var banner = document.createElement('span');
+            banner.className = 'ttc-group-other-banner';
+            banner.style.setProperty('--ttc-other-group-color', result.color);
+            banner.setAttribute('role', 'img');
+            banner.setAttribute('aria-label', 'Couleur du groupe ' + result.faction.name);
+            banner.title = result.faction.name;
+            bannerContainer.appendChild(banner);
+        });
     });
 })();
