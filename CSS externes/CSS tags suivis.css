@@ -336,7 +336,7 @@ html:root body #main-content > .panel.row3:has(> .inner > #cp-main:has(> form[na
   margin: 0 auto 14px !important;
   padding: 20px 24px 22px !important;
   color: var(--textColor) !important;
-  background-color: var(--bg1) !important;
+  background-color: var(--accent2) !important;
   background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
   border: 1px solid var(--muted) !important;
   border-radius: 8px !important;

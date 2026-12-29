@@ -1797,3 +1797,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les titres secondaires internes à la page Brouillons, les panneaux, les formulaires, les données, les tableaux, les commandes, les interactions natives, les autres onglets et les deux palettes restent inchangés.
 - Les fichiers concernés sont ttc-profile-drafts.js, ttc-profile-settings.css et CSS externes/CSS tags suivis.css. Les références CDN correspondantes dans overall_footer_end et overall_header doivent être épinglées sur les commits exacts livrés.
 - Contrôler que le script crée bien un h1.page-title, qu'aucune règle locale de bandeau/pseudo-élément ne cible les deux titres, que la cascade globale métallique reste active, que les références CDN sont exactes et que les autres onglets ne sont pas affectés. Le rendu navigateur reste à valider sur le forum en thème clair et sombre.
+
+
+192. FOND PRINCIPAL DE L'ONGLET « TAGS » — HARMONISATION AVEC LES AUTRES ONGLETS DU PROFIL
+- Le grand panneau extérieur de la page Tags (#main-content > .panel.row3 qui contient #cp-main, addtag_form et tag_list) doit utiliser exactement la même couleur de base que les pages Profil déjà harmonisées : var(--accent2).
+- Le dégradé métallique, les bordures, les ombres, les dimensions, le titre, les panneaux internes « Ajouter un tag » et « Mes tags suivis », les lignes de tags, les boutons, les deux palettes et les comportements restent inchangés.
+- La règle de fond concerne uniquement le panneau extérieur principal de l'onglet Tags. Elle ne modifie pas le fond global du site ni les autres onglets.
+- La feuille externe « CSS externes/CSS tags suivis.css » est republiée et son URL CDN dans overall_header doit pointer vers le commit exact qui contient cette correction.
+- Vérifier le diff, l'unicité de la déclaration modifiée, la présence de var(--accent2), la conservation du dégradé et des sélecteurs ciblés. Le rendu clair/sombre doit être validé sur le forum réel.
