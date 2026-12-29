@@ -28,6 +28,7 @@
     var rows = Array.prototype.slice.call(form.querySelectorAll(".topicslist_row"));
     if (!rows.length) return;
 
+    document.documentElement.classList.add("ttc-watchlist-route");
     root.classList.add("ttc-watchlist-page");
     var header = form.querySelector(".ttc-watchlist-header");
     if (!header) {
