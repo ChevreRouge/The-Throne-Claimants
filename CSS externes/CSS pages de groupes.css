@@ -254,3 +254,9 @@
  .ttc-group-table{width:100%;min-width:0;table-layout:fixed}
 }
 
+
+
+/* Centrage uniforme de toutes les informations des tableaux, y compris les lignes de membres. */
+.ttc-group-table th,.ttc-group-table td{text-align:center;vertical-align:middle}
+.ttc-group-table .ttc-group-mobile-info,.ttc-group-table .ttc-group-mobile-info>div{text-align:center}
+.ttc-group-table .ttc-group-mobile-contact{justify-content:center}
