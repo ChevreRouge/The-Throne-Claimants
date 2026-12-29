@@ -2495,3 +2495,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Modification limitée au template groupcp_info_body : retrait des quatre éléments span décoratifs correspondants et du span .ttc-group-section-note contenant {L_USERNAME} dans le titre de section.
 - Le libellé « Nom d'utilisateur » dans l'en-tête de colonne du tableau des membres est conservé, ainsi que les autres titres, données, structures, styles et contrôles. Aucun CSS ni JavaScript modifié.
 - Contrôles : les quatre pictogrammes ciblés et le libellé secondaire sont absents ; le libellé de la colonne « Nom d'utilisateur » est toujours présent ; structure du tableau et sections d'administration conservées. Le rendu réel reste à vérifier après remplacement du template dans Forumactif.
+
+
+267. PAGE D'INFORMATION DES GROUPES — CLARIFICATION DU RÉCAPITULATIF
+- Demande utilisateur : présenter le statut et le nombre de membres sur deux lignes distinctes, avec le libellé au-dessus de la valeur. Le premier bloc affiche « Votre statut : » puis la valeur native {GROUP_DETAILS}. Le second affiche « Nombre de membres dans le groupe : » puis {GROUP_COUNT} suivi de « membres ».
+- Le bloc de comptage reste conditionné par switch_count_users_group, comme auparavant ; aucune valeur n'est inventée et le comportement natif Forumactif est conservé.
+- Le template groupcp_info_body est modifié uniquement dans le récapitulatif et son lien CSS est épinglé sur le nouveau commit de la feuille externe. La feuille « CSS externes/CSS pages de groupes.css » force les éléments du récapitulatif sur une seule colonne, avec le libellé au-dessus de la valeur et un alignement à gauche. Aucun autre composant, template, JavaScript ou palette n'est modifié.
+- groupcp_user_body n'est pas modifié. Les règles restent limitées à .ttc-group-page .ttc-group-summary-item et ne touchent pas les blocs d'informations des autres pages.
+- Contrôles : présence exacte des deux libellés, conservation de {GROUP_DETAILS}, affichage de {GROUP_COUNT} suivi de « membres », condition switch_count_users_group inchangée, nouveau pin CSS exact, sélecteurs limités au récapitulatif, syntaxe et structure du template conservées. Le rendu réel reste à confirmer sur Forumactif après remplacement du template.
