@@ -1,43 +1,18 @@
-<div class="forumbg forumbg-table">
-	<div class="inner"><span class="corners-top"><span></span></span>
-		<table class="table1" cellspacing="1">
-		<thead class="mobile-hidden">
-			<tr>
-				<th class="pm">{L_PM}</th>
-				<th class="name">{L_USERNAME}</th>
-				<th class="posts">{L_POSTS}</th>
-				<th class="website">{L_FROM}</th>
-				<th class="website">{L_EMAIL}</th>
-				<th class="website">{L_WEBSITE}</th>
-				<th>{L_SELECT}</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr class="row3">
-				<td colspan="8">{L_PENDING_MEMBERS}</td>
-			</tr>
-			<!-- BEGIN pending_members_row -->
-			<tr class="{pending_members_row.ROW_CLASS}">
-				<td>{pending_members_row.PM_IMG}</td>
-				<td><a href="{pending_members_row.U_VIEWPROFILE}">{pending_members_row.USERNAME}</a>
-					<div class="mobile-visible">
-						<div class="memberlist-info"><b>{L_POSTS}:</b> {pending_members_row.POSTS}</div>
-						<div class="memberlist-info"><b>{L_FROM}:</b> {pending_members_row.FROM}</div>
-						<div class="memberlist-info"><b>{L_EMAIL}:</b> {pending_members_row.EMAIL_IMG}</div>
-						<div class="memberlist-info"><b>{L_WEBSITE}:</b> {pending_members_row.WWW_IMG}</div>
-					</div>
-				</td>
-				<td class="mobile-hidden">{pending_members_row.POSTS}</td>
-				<td class="mobile-hidden">{pending_members_row.FROM}</td>
-				<td class="mobile-hidden">{pending_members_row.EMAIL_IMG}</td>
-				<td class="mobile-hidden">{pending_members_row.WWW_IMG}</td>
-				<td class="posts"><input type="checkbox" name="pending_members[]" value="{pending_members_row.USER_ID}" checked="checked" /></td>
-			</tr>
-			<!-- END pending_members_row -->
-		</tbody>
-		</table>
-		<br />
-		<p class="right-box"><input class="button2" type="submit" name="approve" value="{L_APPROVE_SELECTED}" />&nbsp;<input class="button2" type="submit" name="deny" value="{L_DENY_SELECTED}" /></p>
-		<div class="clear"></div>
-		<span class="corners-bottom"><span></span></span></div>
-</div>
+<section class="ttc-group-pending">
+  <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark">◷</span><h2>{L_PENDING_MEMBERS}</h2></div></div>
+  <div class="ttc-group-table-wrap"><table class="ttc-group-table ttc-group-pending-table" cellspacing="0">
+    <thead><tr><th>{L_PM}</th><th class="ttc-col-member">{L_USERNAME}</th><th>{L_POSTS}</th><th>{L_FROM}</th><th>{L_EMAIL}</th><th>{L_WEBSITE}</th><th>{L_SELECT}</th></tr></thead>
+    <tbody>
+      <!-- BEGIN pending_members_row -->
+      <tr class="ttc-group-member-row">
+        <td class="ttc-group-contact">{pending_members_row.PM_IMG}</td>
+        <td class="ttc-group-member-name"><a href="{pending_members_row.U_VIEWPROFILE}">{pending_members_row.USERNAME}</a></td>
+        <td data-label="{L_POSTS}">{pending_members_row.POSTS}</td><td data-label="{L_FROM}">{pending_members_row.FROM}</td>
+        <td data-label="{L_EMAIL}">{pending_members_row.EMAIL_IMG}</td><td data-label="{L_WEBSITE}">{pending_members_row.WWW_IMG}</td>
+        <td class="ttc-group-select-cell"><input type="checkbox" name="pending_members[]" value="{pending_members_row.USER_ID}" checked="checked" aria-label="{L_SELECT} {pending_members_row.USERNAME}" /></td>
+      </tr>
+      <!-- END pending_members_row -->
+    </tbody>
+  </table></div>
+  <div class="ttc-group-pending-actions"><input class="button1" type="submit" name="approve" value="{L_APPROVE_SELECTED}" /><input class="button2" type="submit" name="deny" value="{L_DENY_SELECTED}" /></div>
+</section>
