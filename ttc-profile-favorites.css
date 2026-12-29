@@ -3,8 +3,7 @@
    Seul le tableau défile ; les commandes natives gardent leur emplacement. */
 
 #main-content > .ttc-favorites-page {
-  display:flex !important;
-  flex-direction:column !important;
+  display:block !important;
   width:100% !important;
   max-width:1100px !important;
   height:auto !important;
@@ -25,9 +24,8 @@
 /* Tous les wrappers natifs entre le panneau et le formulaire forment une
    chaîne flex : le tableau peut être borné sans repousser les commandes. */
 #main-content > .ttc-favorites-page .ttc-favorites-flow {
-  display:flex !important;
-  flex:1 1 auto !important;
-  flex-direction:column !important;
+  display:block !important;
+  flex:none !important;
   width:100% !important;
   min-width:0 !important;
   min-height:0 !important;
@@ -39,10 +37,8 @@
   z-index:2 !important;
 }
 #main-content > .ttc-favorites-page form.ttc-favorites-form {
-  display:flex !important;
-  flex:1 1 auto !important;
-  flex-direction:column !important;
-  align-items:stretch !important;
+  display:block !important;
+  flex:none !important;
   width:100% !important;
   min-width:0 !important;
   min-height:0 !important;
