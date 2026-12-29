@@ -38,8 +38,10 @@
 .ttc-group-pagination a:hover{background:var(--categories);color:var(--accent1)}
 .ttc-group-admin{margin-top:20px;padding:17px;background:var(--fond);border:var(--border);border-radius:6px}
 .ttc-group-admin-explain{margin:0 0 12px;color:var(--mutedDarker)}
-.ttc-group-admin-actions{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:14px}
-.ttc-group-add-member{grid-column:1;grid-row:1;min-width:0}
+.ttc-group-admin-actions{display:block;margin:0}
+.ttc-group-add-member{min-width:0}
+.ttc-group-admin-type-row{display:block;margin-top:14px}
+.ttc-group-admin-footer{display:flex;justify-content:flex-end;margin-top:14px}
 .ttc-group-add-member>label,.ttc-group-type>legend{display:block;margin:0 0 8px;padding:0;color:var(--mutedDarker);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .ttc-group-add-member>div{display:flex;gap:7px;flex-wrap:wrap}
 .ttc-group-add-member .inputbox{flex:1;min-width:130px}
@@ -54,11 +56,11 @@
 .ttc-group-info-item>strong{color:var(--accent1)}
 .ttc-group-info-item>div{line-height:1.6}
 .ttc-group-info-item .button1,.ttc-group-info-item .button2{margin:7px 5px 0 0}
-.ttc-group-type{grid-column:1;grid-row:2;width:100%;min-width:0;margin:0;padding:12px 14px;border:var(--border);border-radius:5px;background:var(--bg1)}
+.ttc-group-type{display:block;width:100%;min-width:0;margin:0;padding:12px 14px;border:var(--border);border-radius:5px;background:var(--bg1)}
 .ttc-group-type label{display:inline-flex;align-items:center;gap:5px;margin:0 14px 7px 0}
 .ttc-group-type>legend{float:none;width:auto}
 .ttc-group-type input[type=radio]{accent-color:var(--accent1)}
-.ttc-group-remove{grid-column:1;grid-row:3;justify-self:end}
+.ttc-group-remove{justify-self:end}
 .ttc-group-jumpbox{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:15px 0;color:var(--mutedDarker);font-size:13px}
 .ttc-group-jumpbox select{max-width:260px}
 .ttc-group-pending{margin-top:18px;padding:16px}
@@ -87,7 +89,7 @@
  .ttc-group-mobile-info{display:block;margin-top:7px;color:var(--mutedDarker);font-size:12px;font-weight:400}
  .ttc-group-mobile-info>div{display:block;margin-top:2px}
  .ttc-group-table-footer{align-items:flex-start;flex-direction:column}
- .ttc-group-admin-actions,.ttc-group-add-member>div{align-items:stretch;flex-direction:column}
+ .ttc-group-add-member>div{align-items:stretch;flex-direction:column}
  .ttc-group-add-member>div>*{width:100%}
  .ttc-group-remove{width:100%}
  .ttc-group-pending-actions{flex-wrap:wrap}
