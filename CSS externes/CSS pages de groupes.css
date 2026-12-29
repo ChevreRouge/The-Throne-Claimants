@@ -104,3 +104,74 @@
  .ttc-group-summary{grid-template-columns:1fr}
  .ttc-group-pending-actions>*{flex:1}
 }
+
+
+/* ── Harmonisation visuelle TTC : pages des groupes ─────────────────────
+   Surfaces sobres, accents mauve/bronze en clair et rose poudré en sombre.
+   Les boutons restent des contrôles discrets : aucun aplat d'accent saturé. */
+.ttc-group-page{width:min(1160px,96%);margin:22px auto 40px}
+.ttc-group-hero{position:relative;grid-template-columns:minmax(0,1fr) minmax(220px,260px);gap:28px;min-height:188px;padding:28px 30px;background:linear-gradient(112deg,color-mix(in srgb,var(--boxcol) 92%,#241522),color-mix(in srgb,var(--fond) 78%,#57344f));border:1px solid color-mix(in srgb,var(--accent3) 52%,var(--muted));border-left:1px solid color-mix(in srgb,var(--accent3) 52%,var(--muted));border-radius:9px;box-shadow:var(--shadowBox),inset 0 0 0 4px color-mix(in srgb,var(--bg) 42%,transparent)}
+.ttc-group-hero-copy{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;align-items:center}
+.ttc-group-hero-copy:before{content:"♕";grid-column:1;grid-row:1/4;display:grid;place-items:center;align-self:stretch;min-height:112px;border-right:1px solid color-mix(in srgb,var(--accent3) 75%,transparent);color:var(--accent3);font:64px/1 Georgia,serif;text-shadow:0 1px 0 rgba(255,255,255,.16),0 0 16px color-mix(in srgb,var(--accent3) 20%,transparent)}
+.ttc-group-eyebrow{grid-column:2;margin:0 0 3px;color:var(--accent3);font-size:10px;letter-spacing:.16em}
+.ttc-group-hero h1{grid-column:2;margin:0 0 5px;color:var(--accent1);font:600 clamp(30px,4vw,42px)/1.08 var(--titlefont,Georgia,serif);background:none;-webkit-text-fill-color:currentColor}
+.ttc-group-description{grid-column:2;font-size:16px;font-style:italic}
+.ttc-group-summary{gap:9px;padding:14px 16px;background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid color-mix(in srgb,var(--accent3) 38%,var(--muted));border-radius:7px}
+.ttc-group-summary-item{grid-template-columns:25px minmax(0,1fr);font-size:14px}
+.ttc-group-summary-icon{color:var(--accent3)}
+.ttc-group-tabs{gap:8px;margin:14px 0 10px;padding:0 8px;border-bottom:1px solid color-mix(in srgb,var(--accent3) 50%,var(--muted))}
+.ttc-group-tabs a{padding:11px 17px;border-radius:6px 6px 0 0;color:var(--mutedDarker);font-size:15px}
+.ttc-group-tabs a:hover,.ttc-group-tabs a:focus-visible,.ttc-group-tabs a.is-active{background:color-mix(in srgb,var(--accent1) 13%,var(--boxcol));color:var(--accent1)}
+.ttc-group-tabs a.is-active{box-shadow:inset 0 -2px var(--accent1)}
+.ttc-group-section,.ttc-group-pending{padding:22px;background:color-mix(in srgb,var(--boxcol) 88%,var(--bg));border:1px solid color-mix(in srgb,var(--muted) 55%,var(--accent3));border-radius:9px;box-shadow:var(--shadowBox)}
+.ttc-group-section-heading{margin-bottom:17px}
+.ttc-group-section-heading h2{color:var(--accent1);font-size:20px}
+.ttc-group-section-mark{color:var(--accent1)}
+.ttc-group-table-wrap{border:1px solid color-mix(in srgb,var(--muted) 62%,transparent);border-radius:7px;background:color-mix(in srgb,var(--bg) 78%,var(--boxcol))}
+.ttc-group-table{font-size:15px}
+.ttc-group-table thead th{padding:12px 13px;background:color-mix(in srgb,var(--categories) 72%,var(--bg));color:var(--mutedDarker);font-weight:600}
+.ttc-group-table td{padding:12px 13px;border-top:1px solid color-mix(in srgb,var(--muted) 38%,transparent)}
+.ttc-group-table tbody tr:not(.ttc-group-subheading):hover{background:color-mix(in srgb,var(--accent1) 7%,var(--fond))}
+.ttc-group-table .ttc-group-subheading th{background:color-mix(in srgb,var(--bg1) 75%,var(--boxcol));color:var(--accent3);font-size:11px}
+.ttc-group-member-name>a{color:var(--accent1)}
+.ttc-group-role{padding:3px 9px;border-color:color-mix(in srgb,var(--muted) 65%,transparent);background:color-mix(in srgb,var(--muted) 14%,var(--bg1));color:var(--mutedDarker);font-size:12px}
+.ttc-group-role-mod{border-color:color-mix(in srgb,var(--accent1) 48%,var(--muted));background:color-mix(in srgb,var(--accent1) 12%,var(--bg1));color:var(--accent1)}
+.ttc-group-admin{padding:19px;background:color-mix(in srgb,var(--bg) 55%,var(--boxcol));border:1px solid color-mix(in srgb,var(--accent3) 35%,var(--muted))}
+.ttc-group-admin .ttc-group-section-heading h2{color:var(--accent1)}
+.ttc-group-page input.button1,.ttc-group-page input.button2{padding:9px 15px;border:1px solid color-mix(in srgb,var(--accent3) 52%,var(--muted));border-radius:5px;background:color-mix(in srgb,var(--accent1) 10%,var(--fond));color:var(--textColor);font:600 14px var(--font,Georgia,serif);box-shadow:inset 0 1px rgba(255,255,255,.12);transition:background .2s,border-color .2s,color .2s}
+.ttc-group-page input.button1{background:color-mix(in srgb,var(--accent1) 14%,var(--fond));color:var(--textColor)}
+.ttc-group-page input.button2{background:color-mix(in srgb,var(--accent3) 9%,var(--fond));color:var(--textColor)}
+.ttc-group-page input.button1:hover,.ttc-group-page input.button2:hover{filter:none;background:color-mix(in srgb,var(--accent1) 23%,var(--fond));border-color:var(--accent1);color:var(--textColor)}
+.ttc-group-page input.inputbox,.ttc-group-page select{background:var(--bg);border:1px solid color-mix(in srgb,var(--muted) 68%,var(--accent3));color:var(--textColor)}
+.ttc-group-info-item{background:color-mix(in srgb,var(--fond) 88%,var(--bg));border-color:color-mix(in srgb,var(--muted) 55%,var(--accent3))}
+.ttc-group-info-item>span{color:var(--accent3)}
+.ttc-group-pagination a,.ttc-group-pagination span{background:color-mix(in srgb,var(--fond) 88%,var(--bg));border-color:color-mix(in srgb,var(--muted) 62%,var(--accent3))}
+.ttc-group-pagination a:hover{background:color-mix(in srgb,var(--accent1) 13%,var(--fond));color:var(--accent1)}
+.ttc-group-jumpbox select{background:var(--bg)}
+
+/* Thème sombre : rose poudré et bronze, sans boutons verts ni aplats criards. */
+[data-color-scheme="dark"] .ttc-group-hero{background:linear-gradient(112deg,#160f17 0%,#281724 54%,#1b111b 100%);border-color:#57414f;box-shadow:var(--shadowBox),inset 0 0 0 4px rgba(0,0,0,.18)}
+[data-color-scheme="dark"] .ttc-group-hero h1,[data-color-scheme="dark"] .ttc-group-section-heading h2,[data-color-scheme="dark"] .ttc-group-tabs a.is-active,[data-color-scheme="dark"] .ttc-group-member-name>a{color:#D49AB2}
+[data-color-scheme="dark"] .ttc-group-hero-copy:before,[data-color-scheme="dark"] .ttc-group-summary-icon{color:#C5A276}
+[data-color-scheme="dark"] .ttc-group-summary{background:rgba(9,7,9,.56);border-color:#59434f}
+[data-color-scheme="dark"] .ttc-group-tabs{border-bottom-color:#59434f}
+[data-color-scheme="dark"] .ttc-group-tabs a:hover,[data-color-scheme="dark"] .ttc-group-tabs a:focus-visible,[data-color-scheme="dark"] .ttc-group-tabs a.is-active{background:rgba(146,82,112,.18);color:#D49AB2}
+[data-color-scheme="dark"] .ttc-group-section,[data-color-scheme="dark"] .ttc-group-pending{background:#171116;border-color:#463541}
+[data-color-scheme="dark"] .ttc-group-section-mark,[data-color-scheme="dark"] .ttc-group-section-heading h2{color:#D49AB2}
+[data-color-scheme="dark"] .ttc-group-table-wrap{background:#100d10;border-color:#40333d}
+[data-color-scheme="dark"] .ttc-group-table thead th{background:#211920;color:#C5B6C0}
+[data-color-scheme="dark"] .ttc-group-table td{border-top-color:#30252d}
+[data-color-scheme="dark"] .ttc-group-table tbody tr:not(.ttc-group-subheading):hover{background:#211820}
+[data-color-scheme="dark"] .ttc-group-table .ttc-group-subheading th{background:#211820;color:#C5A276}
+[data-color-scheme="dark"] .ttc-group-role{background:#30262e;border-color:#57434f;color:#E5DCE2}
+[data-color-scheme="dark"] .ttc-group-role-mod{background:rgba(212,154,178,.13);border-color:#8D6076;color:#E0A9C0}
+[data-color-scheme="dark"] .ttc-group-admin{background:#1b141a;border-color:#4A3844}
+[data-color-scheme="dark"] .ttc-group-page input.button1,[data-color-scheme="dark"] .ttc-group-page input.button2{background:#261c24;border-color:#66505D;color:#E8DDE4;box-shadow:inset 0 1px rgba(255,255,255,.04)}
+[data-color-scheme="dark"] .ttc-group-page input.button1:hover,[data-color-scheme="dark"] .ttc-group-page input.button2:hover{background:#382633;border-color:#B47C96;color:#FFF4F8}
+[data-color-scheme="dark"] .ttc-group-page input.inputbox,[data-color-scheme="dark"] .ttc-group-page select{background:#100d10;border-color:#57434f;color:#F2EEF7}
+[data-color-scheme="dark"] .ttc-group-info-item{background:#211820;border-color:#40333d}
+[data-color-scheme="dark"] .ttc-group-info-item>span,[data-color-scheme="dark"] .ttc-group-pagination a:hover{color:#C5A276}
+[data-color-scheme="dark"] .ttc-group-pagination a,[data-color-scheme="dark"] .ttc-group-pagination span{background:#211820;border-color:#51404B;color:#E8DDE4}
+[data-color-scheme="dark"] .ttc-group-pagination a:hover{background:#30212C}
+@media(max-width:760px){.ttc-group-hero-copy{grid-template-columns:66px minmax(0,1fr);column-gap:15px}.ttc-group-hero-copy:before{font-size:46px;min-height:85px}.ttc-group-hero{gap:18px}}
+@media(max-width:480px){.ttc-group-hero-copy{grid-template-columns:1fr}.ttc-group-hero-copy:before{display:none}.ttc-group-hero h1,.ttc-group-page-title h1{font-size:26px}}
