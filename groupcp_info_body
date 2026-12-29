@@ -11,11 +11,11 @@
       <div class="ttc-group-description">{GROUP_DESC}</div>
     </div>
     <nav class="ttc-group-other-banners" aria-label="Accéder aux quatre autres groupes">
-      <a class="ttc-group-other-banner ttc-group-other-banner--red" href="/g7-les-rouges" data-group-id="7" title="Groupe rouge" aria-label="Accéder au groupe rouge"></a>
-      <a class="ttc-group-other-banner ttc-group-other-banner--pink" href="/g10-les-roses" data-group-id="10" title="Groupe rose" aria-label="Accéder au groupe rose"></a>
-      <a class="ttc-group-other-banner ttc-group-other-banner--blue" href="/g2-les-bleu" data-group-id="2" title="Groupe bleu" aria-label="Accéder au groupe bleu"></a>
-      <a class="ttc-group-other-banner ttc-group-other-banner--purple" href="/g8-les-violets" data-group-id="8" title="Groupe violet" aria-label="Accéder au groupe violet"></a>
-      <a class="ttc-group-other-banner ttc-group-other-banner--green" href="/g3-les-verts" data-group-id="3" title="Groupe vert" aria-label="Accéder au groupe vert"></a>
+      <a class="ttc-group-other-banner ttc-group-other-banner--red" href="https://a-world-of-mist.forumactif.com/g7-le-peuple-libre" data-group-id="7" title="Groupe rouge" aria-label="Accéder au groupe rouge"></a>
+      <a class="ttc-group-other-banner ttc-group-other-banner--pink" href="https://a-world-of-mist.forumactif.com/g4-driwyth" data-group-id="4" title="Groupe rose" aria-label="Accéder au groupe rose"></a>
+      <a class="ttc-group-other-banner ttc-group-other-banner--blue" href="https://a-world-of-mist.forumactif.com/g3-scalcairn" data-group-id="3" title="Groupe bleu" aria-label="Accéder au groupe bleu"></a>
+      <a class="ttc-group-other-banner ttc-group-other-banner--purple" href="https://a-world-of-mist.forumactif.com/g5-lysara" data-group-id="5" title="Groupe violet" aria-label="Accéder au groupe violet"></a>
+      <a class="ttc-group-other-banner ttc-group-other-banner--green" href="https://a-world-of-mist.forumactif.com/g6-les-guildes" data-group-id="6" title="Groupe vert" aria-label="Accéder au groupe vert"></a>
     </nav>
     <div class="ttc-group-summary">
       <div class="ttc-group-summary-item"><span>Votre statut :</span><strong>{GROUP_DETAILS}</strong></div>
