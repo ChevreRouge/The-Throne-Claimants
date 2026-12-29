@@ -243,8 +243,8 @@
 .ttc-group-table th:last-child,.ttc-group-table td:last-child{border-right:0}
 .ttc-group-table thead th{white-space:normal;overflow-wrap:normal;word-break:normal;font-size:11px;line-height:1.25}
 .ttc-group-table td{font-size:13px;line-height:1.35}
-.ttc-group-table th:nth-child(1),.ttc-group-table td:nth-child(1){width:8%;text-align:center}
-.ttc-group-table th:nth-child(2),.ttc-group-table td:nth-child(2){width:20%}
+.ttc-group-table th:nth-child(1),.ttc-group-table td:nth-child(1){width:10%;text-align:center}
+.ttc-group-table th:nth-child(2),.ttc-group-table td:nth-child(2){width:18%}
 .ttc-group-table th:nth-child(3),.ttc-group-table td:nth-child(3){width:16%;text-align:center}
 .ttc-group-table th:nth-child(4),.ttc-group-table td:nth-child(4){width:18%}
 .ttc-group-table th:nth-child(5),.ttc-group-table td:nth-child(5){width:18%;text-align:center}
