@@ -2487,3 +2487,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le revers (::before), le filet intérieur (::after), la forme, la largeur, l'alignement horizontal, la couleur dynamique et les autres éléments de l'en-tête restent inchangés.
 - La feuille « CSS externes/CSS pages de groupes.css » est mise à jour et les templates groupcp_info_body et groupcp_user_body reçoivent le nouveau pin CDN exact : f597196fde56c9a98a4803da4f3edbd2d55da1bd.
 - Contrôles : valeurs top/height aux trois formats, vérification que le revers reste à top:8px/height:12px et que le filet intérieur conserve inset:23px 5px 11px ; pins CDN identiques ; syntaxe CSS et diff limités aux changements demandés. Le rendu visuel réel reste à confirmer sur Forumactif après intégration.
+
+
+
+266. PAGE D'INFORMATION DES GROUPES — SUPPRESSION DES PICTOGRAMMES ET DU LIBELLÉ SECONDAIRE
+- Demande utilisateur : supprimer les pictogrammes ♟, ◎, ♟ et ⚙ présents dans l'en-tête/récapitulatif et l'en-tête d'administration de la page d'information du groupe ; supprimer également le libellé « Nom d'utilisateur » affiché sur la même ligne que « Membres du groupe ».
+- Modification limitée au template groupcp_info_body : retrait des quatre éléments span décoratifs correspondants et du span .ttc-group-section-note contenant {L_USERNAME} dans le titre de section.
+- Le libellé « Nom d'utilisateur » dans l'en-tête de colonne du tableau des membres est conservé, ainsi que les autres titres, données, structures, styles et contrôles. Aucun CSS ni JavaScript modifié.
+- Contrôles : les quatre pictogrammes ciblés et le libellé secondaire sont absents ; le libellé de la colonne « Nom d'utilisateur » est toujours présent ; structure du tableau et sections d'administration conservées. Le rendu réel reste à vérifier après remplacement du template dans Forumactif.
