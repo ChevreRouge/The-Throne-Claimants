@@ -2358,6 +2358,15 @@ Complément — publication effective du correctif : le template `overall_footer
 - Retour utilisateur : la disposition précédente, malgré une grille CSS à une colonne, ne produit toujours pas le résultat attendu ; ne pas continuer à tenter de forcer les éléments avec grid-row.
 - Correction structurelle : le bloc « Ajouter le membre » reste dans .ttc-group-admin-actions ; le fieldset « Type de groupe » est désormais un conteneur frère, directement après ce bloc et toujours à l'intérieur de la section .ttc-group-admin ; la commande de suppression est placée dans un pied de bloc séparé.
 - Le placement vertical découle désormais de l'ordre réel des éléments HTML et non d'un placement CSS Grid. Le conteneur du type possède son propre espacement supérieur et conserve son fieldset visuel.
-- Les trois choix natifs, leurs variables Forumactif, les conditions switch_grp_admin et le bouton de mise à jour sont conservés. Le champ de suppression reste disponible.
+- Les trois choix natifs, leurs variables Forumactif et le bouton de mise à jour sont conservés. Le contrôle de visibilité de cette rangée était toutefois incorrect : switch_grp_admin ne concerne que le texte explicatif {L_ADMIN_GRP_EXPLAIN}, tandis que les commandes de modération du groupe relèvent de switch_mod_option. Cette anomalie est corrigée dans l'entrée 254.
 - La feuille CSS externe est épinglée au commit 94f3222e60b207200d355257e6ae49a2e0416dc6 dans les deux templates de pages de groupes.
 - Contrôles à effectuer : structure HTML, présence des trois options, ordre des trois espaces, pins CDN identiques, accolades CSS équilibrées. Le rendu Forumactif reste à valider après intégration.
+
+
+254. PAGES DES GROUPES — CORRECTION DE LA CONDITION D'AFFICHAGE DU TYPE
+- Audit du template ModernBB de référence : le bloc contenant les choix de type (Ouvert, Fermé, Caché) est placé sous switch_mod_option. switch_grp_admin n'encadre que le texte explicatif {L_ADMIN_GRP_EXPLAIN}.
+- Cause racine : dans groupcp_info_body, la rangée .ttc-group-admin-type-row était à tort conditionnée par switch_grp_admin. Elle pouvait donc être absente alors que le bloc d'administration et « Ajouter un membre » étaient affichés.
+- Correction minimale : retrait des balises BEGIN/END switch_grp_admin autour du fieldset « Type de groupe ». Le fieldset hérite désormais de la condition switch_mod_option déjà appliquée à toute la section « Options d'administration » ; il reste placé immédiatement après « Ajouter un membre », dans cette même section et dans le même formulaire.
+- Aucun changement CSS, aucune modification des trois valeurs radio, des libellés, du bouton de mise à jour, des champs d'ajout/suppression ou de la condition switch_grp_admin autour du texte explicatif.
+- Seul template Forumactif à remplacer : groupcp_info_body. La feuille CSS existante reste inchangée et son pin CDN reste identique dans les deux templates.
+- Contrôles : présence d'un seul bloc type, trois radios, un bouton groupstatus, aucun switch_grp_admin autour du fieldset, switch_mod_option parent de la section, balises conditionnelles équilibrées. Le rendu et l'action de mise à jour restent à confirmer sur le forum réel.
