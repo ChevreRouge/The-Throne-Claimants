@@ -272,7 +272,7 @@
 
 
 /* Localisation : texte légèrement réduit et limité à trois lignes avec ellipse si nécessaire. */
-.ttc-group-location-value{display:-webkit-box;max-width:100%;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;font-size:12px;line-height:1.35;overflow-wrap:normal;word-break:normal}
+.ttc-group-location-value{display:-webkit-box;max-width:100%;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;font-size:12.5px;line-height:1.35;overflow-wrap:normal;word-break:normal}
 
 
 /* Contacts : masquer les emplacements sans icône pour centrer verticalement les boutons réellement disponibles. */
