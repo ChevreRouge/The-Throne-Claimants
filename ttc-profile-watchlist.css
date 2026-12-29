@@ -1,6 +1,6 @@
 /* TTC — Sujets surveillés : interface alignée sur Favoris.
    Ciblage exclusif à la route watchsearch via .ttc-watchlist-page. */
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page {
+html.ttc-watchlist-route #main-content .ttc-watchlist-page {
   display:block !important; width:100% !important; max-width:1100px !important;
   height:auto !important; min-height:0 !important; max-height:none !important;
   box-sizing:border-box !important; margin:0 auto 14px !important;
@@ -10,74 +10,75 @@ html.ttc-watchlist-route #main-content > .ttc-watchlist-page {
   border:1px solid var(--muted) !important; border-radius:8px !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox) !important;
 }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page > .page-title {
+html.ttc-watchlist-route #main-content .ttc-watchlist-page > .page-title {
   display:table !important; width:max-content !important; max-width:100% !important;
   margin:0 auto 12px !important; padding:5px 12px !important;
   background:var(--titleGradient) !important; background-clip:text !important;
   -webkit-background-clip:text !important; color:transparent !important;
   -webkit-text-fill-color:transparent !important;
 }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page form { display:block !important; width:100% !important; min-width:0 !important; margin:0 !important; padding:0 !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-header,
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist_row {
-  display:grid !important; grid-template-columns:52px minmax(0,2.1fr) minmax(105px,.8fr) minmax(100px,1fr) 30px !important;
+html.ttc-watchlist-route #main-content .ttc-watchlist-page form { display:block !important; width:100% !important; min-width:0 !important; margin:0 !important; padding:0 !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header,
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_row {
+  display:grid !important; grid-template-columns:52px minmax(0,2fr) minmax(70px,.8fr) minmax(100px,1fr) !important;
   align-items:center !important; column-gap:10px !important; box-sizing:border-box !important; width:100% !important;
 }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-header {
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header {
   min-height:54px !important; margin:0 0 6px !important; padding:9px 10px !important;
   color:var(--textColor) !important; background-color:var(--mutedDark) !important;
   background-image:linear-gradient(112deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 25%,rgba(0,0,0,.12) 52%,rgba(255,255,255,.07) 78%,rgba(0,0,0,.10)) !important;
   border:1px solid var(--muted) !important; border-radius:5px !important;
   font-family:var(--font) !important; font-size:12px !important; font-weight:700 !important; text-align:center !important;
 }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-header span { min-width:0 !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-header span:first-child { grid-column:1 / 3 !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-header span:last-child { grid-column:5 !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-rows-scroll {
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header span { min-width:0 !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header span:first-child { grid-column:1 / 3 !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header span:nth-child(2) { grid-column:3 !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header span:last-child { grid-column:4 !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-rows-scroll {
   display:block !important; width:100% !important; min-width:0 !important; max-width:100% !important;
   box-sizing:border-box !important; overflow-x:hidden !important; overflow-y:auto !important;
   overscroll-behavior:contain !important; scrollbar-gutter:stable !important;
   scrollbar-width:thin !important; scrollbar-color:var(--accent3) var(--accent2) !important;
 }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-rows-scroll::-webkit-scrollbar { width:8px !important; height:0 !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-rows-scroll::-webkit-scrollbar-track { background:var(--accent2) !important; border-radius:6px !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-rows-scroll::-webkit-scrollbar-thumb { background:var(--accent3) !important; border:2px solid var(--accent2) !important; border-radius:6px !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist_row {
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-rows-scroll::-webkit-scrollbar { width:8px !important; height:0 !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-rows-scroll::-webkit-scrollbar-track { background:var(--accent2) !important; border-radius:6px !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-rows-scroll::-webkit-scrollbar-thumb { background:var(--accent3) !important; border:2px solid var(--accent2) !important; border-radius:6px !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_row {
   min-height:82px !important; margin:0 0 6px !important; padding:9px 10px !important;
   color:var(--textColor) !important; background-color:var(--mutedDark) !important;
   background-image:linear-gradient(112deg,rgba(255,255,255,.095),rgba(255,255,255,.018) 25%,rgba(0,0,0,.075) 52%,rgba(255,255,255,.035) 78%,rgba(0,0,0,.065)) !important;
   border:1px solid color-mix(in srgb,var(--muted) 72%,transparent) !important; border-radius:5px !important;
 }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-img { display:flex !important; align-items:center !important; justify-content:center !important; min-width:0 !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-img img { display:block !important; width:50px !important; height:50px !important; max-width:100% !important; object-fit:cover !important; border-radius:50% !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist_infos { min-width:0 !important; color:var(--textColor) !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist_infos a.topictitle {
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-img { display:flex !important; align-items:center !important; justify-content:center !important; min-width:0 !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-img img { display:block !important; width:50px !important; height:50px !important; max-width:100% !important; object-fit:cover !important; border-radius:50% !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_infos { min-width:0 !important; color:var(--textColor) !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_infos a.topictitle {
   display:inline !important; color:var(--accent3) !important; -webkit-text-fill-color:var(--accent3) !important;
   font-family:var(--font) !important; font-size:14px !important; font-weight:700 !important;
   line-height:1.3 !important; white-space:normal !important; overflow-wrap:anywhere !important; text-decoration:none !important;
 }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist_infos a.topictitle:hover,
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist_infos a.topictitle:focus-visible { text-decoration:underline !important; text-underline-offset:2px !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topic-author { display:block !important; margin-top:5px !important; font-size:12px !important; line-height:1.3 !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-stats { min-width:0 !important; text-align:center !important; font-size:12px !important; line-height:1.5 !important; color:var(--textColor) !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-lastpost { min-width:0 !important; text-align:center !important; font-size:12px !important; line-height:1.35 !important; color:var(--textColor) !important; overflow-wrap:anywhere !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-lastpost a { display:inline-block !important; max-width:100% !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist_row input[type="checkbox"] { justify-self:center !important; accent-color:var(--accent3) !important; }
-html.ttc-watchlist-route #main-content > .ttc-watchlist-page .pagination { margin:10px 0 0 !important; text-align:center !important; }
-html:not([data-color-scheme="dark"]) html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-header { color:#000 !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_infos a.topictitle:hover,
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_infos a.topictitle:focus-visible { text-decoration:underline !important; text-underline-offset:2px !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topic-author { display:block !important; margin-top:5px !important; font-size:12px !important; line-height:1.3 !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-stats { min-width:0 !important; text-align:center !important; font-size:12px !important; line-height:1.5 !important; color:var(--textColor) !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-lastpost { min-width:0 !important; text-align:center !important; font-size:12px !important; line-height:1.35 !important; color:var(--textColor) !important; overflow-wrap:anywhere !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-lastpost a { display:inline-block !important; max-width:100% !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_row input[type="checkbox"] { justify-self:center !important; accent-color:var(--accent3) !important; }
+html.ttc-watchlist-route #main-content .ttc-watchlist-page .pagination { margin:10px 0 0 !important; text-align:center !important; }
+html:not([data-color-scheme="dark"]) html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header { color:#000 !important; }
 @media (max-width:760px) {
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page { padding:14px 12px !important; }
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-header,
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist_row { grid-template-columns:42px minmax(0,1.7fr) minmax(76px,.7fr) minmax(82px,1fr) 26px !important; column-gap:6px !important; padding:8px 6px !important; }
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-img img { width:40px !important; height:40px !important; }
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-lastpost { font-size:11px !important; }
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page { padding:14px 12px !important; }
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header,
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_row { grid-template-columns:42px minmax(0,1.7fr) minmax(64px,.7fr) minmax(82px,1fr) !important; column-gap:6px !important; padding:8px 6px !important; }
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-img img { width:40px !important; height:40px !important; }
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-lastpost { font-size:11px !important; }
 }
 @media (max-width:520px) {
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page { padding:12px 8px !important; }
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-header,
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist_row { grid-template-columns:34px minmax(0,1fr) 64px 78px 22px !important; column-gap:4px !important; padding:7px 4px !important; }
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-img img { width:32px !important; height:32px !important; }
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-stats,
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .topicslist-lastpost { font-size:10px !important; }
-  html.ttc-watchlist-route #main-content > .ttc-watchlist-page .ttc-watchlist-header { font-size:10px !important; }
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page { padding:12px 8px !important; }
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header,
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist_row { grid-template-columns:34px minmax(0,1fr) 58px 72px !important; column-gap:4px !important; padding:7px 4px !important; }
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-img img { width:32px !important; height:32px !important; }
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-stats,
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .topicslist-lastpost { font-size:10px !important; }
+  html.ttc-watchlist-route #main-content .ttc-watchlist-page .ttc-watchlist-header { font-size:10px !important; }
 }
