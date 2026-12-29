@@ -100,6 +100,17 @@
               <input class="button2" type="button" id="find_user" value="{L_FIND_USERNAME}" />
             </div>
           </div>
+          <!-- BEGIN switch_grp_admin -->
+          <fieldset class="ttc-group-type">
+            <legend>{L_GROUP_TYPE}</legend>
+            <div class="ttc-group-type-options">
+              <label><input type="radio" name="group_type" value="{S_GROUP_OPEN_TYPE}" {S_GROUP_OPEN_CHECKED} {S_GROUP_OPEN_DISABLED} />{L_GROUP_OPEN}</label>
+              <label><input type="radio" name="group_type" value="{S_GROUP_CLOSED_TYPE}" {S_GROUP_CLOSED_CHECKED} />{L_GROUP_CLOSED}</label>
+              <label><input type="radio" name="group_type" value="{S_GROUP_HIDDEN_TYPE}" {S_GROUP_HIDDEN_CHECKED} />{L_GROUP_HIDDEN}</label>
+              <input class="button1" type="submit" name="groupstatus" value="{L_UPDATE}" />
+            </div>
+          </fieldset>
+          <!-- END switch_grp_admin -->
           <input class="button2 ttc-group-remove" type="submit" name="remove" value="{L_REMOVE_SELECTED}" />
         </div>
         {S_HIDDEN_FIELDS}
@@ -110,28 +121,6 @@
     </form>
   </section>
 
-  <section class="ttc-group-section ttc-group-information" id="group-information">
-    <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark" aria-hidden="true">ⓘ</span><h2>{L_GROUP_INFORMATION}</h2></div></div>
-    <form action="{S_GROUPCP_ACTION}" method="post">
-      <div class="ttc-group-info-grid">
-        <div class="ttc-group-info-item"><span>{L_GROUP_NAME}</span><strong>{GROUP_NAME}</strong></div>
-        <div class="ttc-group-info-item"><span>{L_GROUP_DESC}</span><div>{GROUP_DESC}</div></div>
-        <div class="ttc-group-info-item"><span>{L_GROUP_MEMBERSHIP}</span><div>{GROUP_DETAILS}
-          <!-- BEGIN switch_subscribe_group_input --><input class="button1" type="submit" name="joingroup" value="{L_JOIN_GROUP}" /><!-- END switch_subscribe_group_input -->
-          <!-- BEGIN switch_unsubscribe_group_input --><input class="button2" type="submit" name="unsub" value="{L_UNSUBSCRIBE_GROUP}" /><!-- END switch_unsubscribe_group_input -->
-        </div></div>
-        <!-- BEGIN switch_mod_option -->
-        <div class="ttc-group-info-item ttc-group-type"><span>{L_GROUP_TYPE}</span><div>
-          <label><input type="radio" name="group_type" value="{S_GROUP_OPEN_TYPE}" {S_GROUP_OPEN_CHECKED} {S_GROUP_OPEN_DISABLED} />{L_GROUP_OPEN}</label>
-          <label><input type="radio" name="group_type" value="{S_GROUP_CLOSED_TYPE}" {S_GROUP_CLOSED_CHECKED} />{L_GROUP_CLOSED}</label>
-          <label><input type="radio" name="group_type" value="{S_GROUP_HIDDEN_TYPE}" {S_GROUP_HIDDEN_CHECKED} />{L_GROUP_HIDDEN}</label>
-          <input class="button1" type="submit" name="groupstatus" value="{L_UPDATE}" />
-        </div></div>
-        <!-- END switch_mod_option -->
-      </div>
-      {S_HIDDEN_FIELDS}
-    </form>
-  </section>
 
   <form class="ttc-group-jumpbox" action="{S_JUMPBOX_ACTION}" method="get" name="jumpbox" onsubmit="if(document.jumpbox.f.value == -1){return false;}">
     <label>{L_JUMP_TO}</label>{S_JUMPBOX_SELECT}<input class="button2" type="submit" value="{L_GO}" />
