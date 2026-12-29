@@ -101,7 +101,6 @@
             </div>
           </div>
         </div>
-        <!-- BEGIN switch_grp_admin -->
         <div class="ttc-group-admin-type-row">
           <fieldset class="ttc-group-type">
             <legend>{L_GROUP_TYPE}</legend>
@@ -113,7 +112,6 @@
             </div>
           </fieldset>
         </div>
-        <!-- END switch_grp_admin -->
         <div class="ttc-group-admin-footer">
           <input class="button2 ttc-group-remove" type="submit" name="remove" value="{L_REMOVE_SELECTED}" />
         </div>
