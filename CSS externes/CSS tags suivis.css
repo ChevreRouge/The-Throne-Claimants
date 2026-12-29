@@ -432,3 +432,43 @@ html:root body #cp-main:has(> form[name="addtag_form"]):has(> form[name="tag_lis
     padding: 8px 10px !important;
   }
 }
+
+
+/* Liste des tags : quatre lignes visibles, puis défilement interne.
+   Le tbody seul défile ; .right-box reste en dessous, toujours accessible. */
+#cp-main form[name="tag_list"] #checkboxes > tbody {
+  display: block !important;
+  width: 100% !important;
+  max-height: 144px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-gutter: stable !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: var(--ttc-tags-border) var(--ttc-tags-panel) !important;
+}
+
+#cp-main form[name="tag_list"] #checkboxes > tbody > tr {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+
+#cp-main form[name="tag_list"] #checkboxes > tbody::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+#cp-main form[name="tag_list"] #checkboxes > tbody::-webkit-scrollbar-track {
+  background: var(--ttc-tags-panel) !important;
+  border-radius: 6px !important;
+}
+
+#cp-main form[name="tag_list"] #checkboxes > tbody::-webkit-scrollbar-thumb {
+  background: var(--ttc-tags-border) !important;
+  border: 2px solid var(--ttc-tags-panel) !important;
+  border-radius: 6px !important;
+}
+
+#cp-main form[name="tag_list"] #checkboxes > tbody::-webkit-scrollbar-thumb:hover {
+  background: var(--accent3) !important;
+}

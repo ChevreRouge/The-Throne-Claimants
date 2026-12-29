@@ -1896,3 +1896,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le fallback reste limité à la phrase complète normalisée et au panneau .panel.
 - Templates à remplacer : overall_header (chargement du script déplacé) et overall_footer_end (ancienne balise retirée). La feuille CSS n'a pas été modifiée.
 - Vérifier le chargement effectif du script dans la liste document.scripts, la présence des classes sur body/panel/title/message/boutons, la correspondance des classes CSS, la conservation du formulaire natif, les pins CDN et la syntaxe JS.
+
+
+202. ONGLET « MES TAGS SUIVIS » — LISTE DÉFILANTE ET COMMANDES TOUJOURS VISIBLES
+- Dans le formulaire natif form[name="tag_list"], limiter uniquement la zone des lignes de tags du tableau #checkboxes à une hauteur correspondant à quatre tags visibles simultanément. Les tags suivants restent accessibles dans une scrollbar verticale interne à cette zone.
+- La scrollbar est portée par tbody, et non par le formulaire, le panneau .panel, .inner ou l'ensemble du bloc : les commandes groupées .right-box restent hors de la zone défilante, visibles en permanence sous la liste.
+- Les commandes « Tout sélectionner », « Tout désélectionner » et « Supprimer » conservent leur position, leur style, leurs liens/contrôles et leur fonctionnement natif. Aucune commande ne doit être déplacée dans le tbody ou masquée par le défilement.
+- Conserver le tableau natif, les cases à cocher, les lignes, les colonnes, les couleurs des deux thèmes, les interactions de survol, le responsive et les autres éléments de la page. Aucun JavaScript ou template n'est nécessaire : la limitation est isolée dans CSS externes/CSS tags suivis.css.
+- Le défilement doit rester vertical, avec largeur de tableau et colonnes conservées ; sur mobile, les commandes continuent de pouvoir se répartir sur plusieurs lignes sous la liste.
+- Contrôler que seuls tbody et ses rangées reçoivent les propriétés de défilement, que .right-box demeure un élément frère hors de cette zone, que les quatre lignes sont visibles dans la hauteur définie, que les deux thèmes et les media queries existants restent actifs, et que overall_header référence le commit CSS exact. Le rendu réel est à valider sur Forumactif.
