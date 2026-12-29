@@ -11,17 +11,16 @@
       <div class="ttc-group-description">{GROUP_DESC}</div>
     </div>
     <div class="ttc-group-summary">
-      <div class="ttc-group-summary-item"><span class="ttc-group-summary-icon" aria-hidden="true">♟</span><span>{L_GROUP_MEMBERSHIP}</span><strong>{GROUP_DETAILS}</strong></div>
+      <div class="ttc-group-summary-item"><span>{L_GROUP_MEMBERSHIP}</span><strong>{GROUP_DETAILS}</strong></div>
       <!-- BEGIN switch_count_users_group -->
-      <div class="ttc-group-summary-item"><span class="ttc-group-summary-icon" aria-hidden="true">◎</span><span>{switch_count_users_group.L_GROUP_COUNT}</span><strong>{switch_count_users_group.GROUP_COUNT}</strong></div>
+      <div class="ttc-group-summary-item"><span>{switch_count_users_group.L_GROUP_COUNT}</span><strong>{switch_count_users_group.GROUP_COUNT}</strong></div>
       <!-- END switch_count_users_group -->
     </div>
   </header>
 
   <section class="ttc-group-section" id="group-members">
     <div class="ttc-group-section-heading">
-      <div><span class="ttc-group-section-mark" aria-hidden="true">♟</span><h2>{L_GROUP_MEMBERS}</h2></div>
-      <span class="ttc-group-section-note">{L_USERNAME}</span>
+      <div><h2>{L_GROUP_MEMBERS}</h2></div>
     </div>
 
     <form action="{S_GROUPCP_ACTION}" method="post" name="post">
@@ -90,7 +89,7 @@
 
       <!-- BEGIN switch_mod_option -->
       <section class="ttc-group-admin" id="group-admin">
-        <div class="ttc-group-section-heading"><div><span class="ttc-group-section-mark" aria-hidden="true">⚙</span><h2>Options d'administration</h2></div></div>
+        <div class="ttc-group-section-heading"><div><h2>Options d'administration</h2></div></div>
         <!-- BEGIN switch_grp_admin --><p class="ttc-group-admin-explain">{L_ADMIN_GRP_EXPLAIN}</p><!-- END switch_grp_admin -->
         <div class="ttc-group-admin-actions">
           <div class="ttc-group-add-member">
