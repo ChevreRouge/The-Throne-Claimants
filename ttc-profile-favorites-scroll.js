@@ -45,21 +45,20 @@
 
   function measureRows(scroll, table, headerRow, dataRows) {
     var visibleRows = dataRows.slice(0, MAX_VISIBLE_ROWS);
-    var height = headerRow.getBoundingClientRect().height;
-
-    visibleRows.forEach(function (row) {
-      height += row.getBoundingClientRect().height;
-    });
-
-    // Border-spacing vertical : 6px entre les rangées, plus les bords du tableau.
-    height += 6 * (visibleRows.length + 1) + 2;
+    var lastVisibleRow = visibleRows.length
+      ? visibleRows[visibleRows.length - 1]
+      : headerRow;
+    var tableTop = table.getBoundingClientRect().top;
+    // Mesure réelle depuis le haut du tableau jusqu'au bas de la 3e ligne :
+    // les espacements de cellules sont ainsi comptés sans approximation.
+    var height = lastVisibleRow.getBoundingClientRect().bottom - tableTop + 1;
 
     if (dataRows.length > MAX_VISIBLE_ROWS) {
       var target = Math.ceil(height);
       scroll.style.setProperty("height", target + "px", "important");
       scroll.style.setProperty("min-height", "0", "important");
       scroll.style.setProperty("max-height", target + "px", "important");
-      scroll.style.setProperty("overflow-y", "auto", "important");
+      scroll.style.setProperty("overflow-y", "scroll", "important");
     } else {
       scroll.style.setProperty("height", "auto", "important");
       scroll.style.setProperty("min-height", "0", "important");
