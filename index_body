@@ -170,6 +170,8 @@
   </main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@6e577c573d1250506815b620606488fd1e355394/ttc-qeel-group-counts.js" defer></script>
+
 <!-- Changement de texte des informations du QEEL -->
 <script type="text/javascript">
   $("#qeel_posts").html($("#qeel_posts").html().replace("Nos membres ont posté un total de", "").replace("message", "aventure"));
