@@ -2268,3 +2268,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Aucun membre, contenu, colonne, largeur, alignement, séparateur vertical, thème ou comportement mobile n'est modifié.
 - Pin CSS actualisé vers 1d99ae473cea0a4e961b9c78dad12d438851eff7 dans groupcp_info_body et groupcp_user_body.
 - Contrôles : vérifier les deux styles distincts dans le tableau principal, le style générique du tableau des membres en attente, l'équilibre des accolades CSS et les deux pins CDN. Le rendu effectif reste à confirmer après remplacement des templates sur le forum.
+
+
+244. Centrage explicite des colonnes « Avatar » et « Localisation »
+- Demande : les colonnes Avatar et Localisation n'étaient pas visuellement centrées dans leurs cellules respectives.
+- Audit : les règles génériques de centrage étaient moins spécifiques que la règle d'en-tête « .ttc-group-table thead th » (alignement à gauche). Les deux colonnes n'avaient pas non plus de règle de centrage dédiée.
+- Correction minimale : ajout d'un sélecteur explicite ciblant les en-têtes et les cellules de données des colonnes 1 (Avatar) et 4 (Localisation), sans toucher aux autres colonnes ni à la structure HTML.
+- Dépendance CSS publiée et épinglée sur le commit : 7a4de07ad6a7014136a3084dc5094e6ccbbaef35.
+- Templates consommateurs mis à jour : groupcp_info_body et groupcp_user_body.
+- Contrôles : vérification de la présence du nouveau sélecteur, des deux URL CDN identiques et de la syntaxe CSS (accolades équilibrées). Le rendu réel desktop/mobile et clair/sombre reste à confirmer sur le forum après intégration.
