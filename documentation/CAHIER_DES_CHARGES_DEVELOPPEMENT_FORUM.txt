@@ -1815,3 +1815,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les deux formulaires, leurs panneaux internes, les lignes, les boutons, le titre, les palettes, les dimensions générales et les comportements restent inchangés.
 - La règle mobile conserve une marge de 10px et un padding compact.
 - Vérifier le diff, l'unicité du sélecteur fonctionnel, la référence CDN et le fait que les styles Favoris/Sujets surveillés servent bien de référence. Rendu final à valider sur le forum réel.
+
+
+194. CONFIRMATION DE SUPPRESSION DES BROUILLONS — HARMONISATION VISUELLE
+- La page Forumactif « Informations » affichant « Êtes-vous sûr de vouloir supprimer tous les brouillons sélectionnés ? » doit reprendre le composant de confirmation déjà utilisé après l'enregistrement d'un brouillon et les autres confirmations d'information.
+- Le script ttc-info-confirmation.js identifie cette phrase sans dépendre de l'accentuation, puis applique la classe commune de page, la carte, le titre métallique et le style de message.
+- Les contrôles natifs de confirmation (Oui/Non ou équivalents) reçoivent les classes visuelles d'action primaire/secondaire. Leurs types, valeurs, formulaire parent, actions et soumission restent natifs : aucun clic n'est intercepté et aucune suppression n'est exécutée automatiquement.
+- La feuille ttc-info-confirmation.css réutilise les dégradés, bordures, ombres et palettes déjà définis pour les pages d'information, en thème clair comme en thème sombre.
+- Les autres confirmations et notifications restent inchangées ; la détection est strictement limitée à la phrase de suppression des brouillons.
+- Les références CDN dans overall_header et overall_footer_end doivent pointer vers les versions exactes des deux fichiers modifiés.
+- Contrôler le sélecteur textuel, la détection du titre et du message, la préservation des contrôles natifs, la syntaxe JS/CSS, le diff et les références CDN. Le comportement réel de validation/annulation reste à tester sur Forumactif.

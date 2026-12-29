@@ -130,6 +130,74 @@
     return true;
   }
 
+
+  function normalizeForMatch(value) {
+    return normalize(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+  }
+
+  function decorateDraftDeletionConfirmation() {
+    var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
+      .find(function (element) {
+        return normalize(element.textContent) === "informations";
+      });
+    if (!title) return false;
+
+    var phrase = "etes-vous sur de vouloir supprimer tous les brouillons selectionnes";
+    var status = Array.from(document.querySelectorAll("p, div, span, td, strong"))
+      .filter(function (element) {
+        var content = normalizeForMatch(element.textContent);
+        var childAlreadyMatches = Array.from(element.children).some(function (child) {
+          return normalizeForMatch(child.textContent).indexOf(phrase) !== -1;
+        });
+        return content.indexOf(phrase) !== -1 && !childAlreadyMatches;
+      })
+      .sort(function (a, b) {
+        return a.textContent.length - b.textContent.length;
+      })[0];
+    if (!status) return false;
+
+    var card = status;
+    while (card && card !== document.body &&
+      (!card.contains(title) || card === title)) {
+      card = card.parentElement;
+    }
+    if (!card || card === document.body || card === document.documentElement) return false;
+
+    document.body.classList.add("ttc-info-confirmation-page");
+    card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--draft-delete");
+    title.classList.add("ttc-info-confirmation-title");
+    wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
+    status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--draft-delete");
+
+    var controls = Array.from(card.querySelectorAll(
+      'input[type="submit"], input[type="button"], button[type="submit"], button:not([type]), a'
+    )).filter(function (control) {
+      return control.offsetParent !== null || control.type === "submit" || control.type === "button";
+    });
+
+    var primaryAssigned = false;
+    controls.forEach(function (control) {
+      var label = normalizeForMatch(
+        control.value || control.textContent || control.getAttribute("aria-label") || ""
+      );
+      var isCancel = /^(non|annuler|retour|cancel)\\b/.test(label);
+      var isConfirm = /^(oui|confirmer|supprimer|valider)\\b/.test(label);
+
+      control.classList.add("ttc-info-confirmation-action");
+      if (isCancel) {
+        control.classList.add("ttc-info-confirmation-action--secondary");
+      } else if (isConfirm || !primaryAssigned) {
+        control.classList.add("ttc-info-confirmation-action--primary");
+        primaryAssigned = true;
+      } else {
+        control.classList.add("ttc-info-confirmation-action--secondary");
+      }
+    });
+
+    card.setAttribute("role", "group");
+    return true;
+  }
+
   function decorateConfirmationPage() {
     if (decorateDraftConfirmation()) return;
     var links = Array.from(document.querySelectorAll("a"));
