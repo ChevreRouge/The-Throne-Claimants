@@ -46,7 +46,8 @@
           var count = match[0].replace(/\D/g, "");
           if (!count) return;
 
-          target.textContent = String(parseInt(count, 10));
+          var numericCount = parseInt(count, 10);
+          target.textContent = numericCount < 10 ? "0" + numericCount : String(numericCount);
           updated++;
         });
 
