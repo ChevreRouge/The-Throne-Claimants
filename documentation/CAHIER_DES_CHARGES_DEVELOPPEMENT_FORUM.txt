@@ -2243,3 +2243,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - Correction minimale dans ttc-qeel.css, thème sombre uniquement : le lien .ttc-qeel-title reçoit le fond rgba(0, 0, 0, 0.12) avec background-clip:padding-box, image de fond neutralisée et filtre/ombre neutralisés. Le dégradé métallique or et son relief sont appliqués au seul span .ttc-qeel-title-text avec background-clip:text. Le fond et les encadrements des quatre blocs d'activité restent inchangés ; le thème clair n'est pas modifié.
 - Le pin CSS dans index_body est actualisé vers 9aaae622c3f0f43a2874158e2816712f48efb5e9. Le template intégrable à remplacer reste Affichage > Templates > Général > index_body.
 - Contrôles attendus : vérifier le clipping séparé du lien et du span, le dégradé métallique intérieur, le ciblage exclusivement sombre, l'équilibre des accolades, le pin CDN unique et exact, et l'absence de changement du thème clair ou des fonds/contours des blocs. Le rendu visuel réel doit être confirmé après intégration.
+
+
+234. PAGES DES GROUPES — LISIBILITÉ ET SÉPARATION DES COLONNES
+- Dans les tableaux des membres et des membres en attente, chaque colonne doit être visuellement séparée par une bordure verticale discrète afin que les cellules restent clairement identifiables.
+- Aucun mot ne doit être coupé au milieu par un retour à la ligne. Les cellules conservent les mots entiers sur une même ligne ; si la largeur disponible est insuffisante, le tableau peut défiler horizontalement plutôt que comprimer ou casser les mots.
+- Les seuls retours à la ligne forcés dans les en-têtes sont ceux demandés explicitement : « Nom / d'utilisateur » et « Site web / E-mail / MP ». Les autres libellés restent sur une seule ligne.
+- Conserver les six colonnes, leurs contenus, les deux thèmes et la disposition responsive mobile existante.
