@@ -220,3 +220,17 @@
  .ttc-group-table th:nth-child(5),.ttc-group-table td:nth-child(5){width:auto}
  .ttc-group-table tbody tr:not(.ttc-group-subheading) td.ttc-group-avatar{display:none}
 }
+
+
+/* Lisibilité des tableaux de groupes : cellules séparées et mots jamais coupés. */
+.ttc-group-table-wrap{overflow-x:auto}
+.ttc-group-table{width:max-content;min-width:100%;table-layout:auto}
+.ttc-group-table th,.ttc-group-table td{white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;border-right:1px solid var(--muted)}
+.ttc-group-table th:last-child,.ttc-group-table td:last-child{border-right:0}
+.ttc-group-table thead th{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.ttc-group-table thead th.ttc-group-member-name{white-space:normal}
+@media(max-width:760px){
+ .ttc-group-table{width:100%;min-width:0;table-layout:fixed}
+ .ttc-group-table th,.ttc-group-table td{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
+ .ttc-group-table thead th.ttc-group-member-name{white-space:normal}
+}
