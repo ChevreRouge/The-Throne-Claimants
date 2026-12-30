@@ -3345,10 +3345,19 @@ Complément section 327 — adaptation aux écrans étroits :
 
 359. PROFIL — HARMONISATION DE LA PALETTE CLAIRE DE L'ONGLET INFORMATIONS (30/12/2026)
 - Demande utilisateur : les couleurs de la page « Profil > Informations » en thème clair doivent respecter la palette de la page d'accueil.
-- Dans ttc-profile-settings.css, limiter les changements de palette à .ttc-profile-information : titres de section en violet uni #6F2B87 ; panneaux en lavande #E1BBF2 ; champs de saisie en #F3E5FA ; texte en #312B36 ; contours et séparateurs subtils en bronze #A87945.
-- Neutraliser uniquement sur ces titres les traitements métalliques globaux afin de retrouver le rendu uni des titres internes de la PA.
+- Dans ttc-profile-settings.css, limiter les changements de palette à .ttc-profile-information : panneaux en lavande #E1BBF2 ; champs de saisie en #F3E5FA ; texte en #312B36 ; contours et séparateurs subtils en bronze #A87945.
+- Les titres h1.page-title « Enregistrement », « Profil personnalisé », « Champs de contact » et « Export de données » doivent impérativement conserver la finition bronze métallique globale (dégradé, relief et ombrage). Ne pas leur appliquer de couleur unie ni neutraliser leurs effets métalliques.
 - Ne pas ajouter de grand fond ou de nouveau conteneur, ne pas modifier la géométrie, les espacements ou les dimensions de la page.
 - Ne pas modifier le thème sombre, la navigation commune des onglets du profil, les autres onglets, les boutons d'export ou les autres composants validés.
 - Les boutons « Enregistrer » et « Réinitialiser » conservent le vert clair #98C189 ; leur dégradé et leur relief en thème clair reprennent ceux des boutons de sous-forums. En thème sombre, ils conservent le bleu piloté par var(--accent2).
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : sélecteurs limités à .ttc-profile-information en thème clair ; couleurs exactes de la palette PA ; thème sombre et autres onglets non ciblés ; boutons toujours ciblés uniquement dans Informations ; accolades CSS équilibrées ; URL CDN exacte dans overall_header. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
+
+
+360. PROFIL — RESTAURATION DES TITRES BRONZE MÉTALLIQUES DE L'ONGLET INFORMATIONS (30/12/2026)
+- Correction demandée : les titres « Enregistrement », « Profil personnalisé », « Champs de contact » et « Export de données » doivent garder leur couleur bronze et leur finition métallique globale.
+- Dans ttc-profile-settings.css, supprimer la surcharge claire qui recolorait .ttc-profile-information > .page-title en violet et neutralisait le dégradé / relief.
+- Ne pas modifier le reste de l'harmonisation de palette claire : panneaux lavande #E1BBF2, champs #F3E5FA, texte #312B36, contours/séparateurs bronze #A87945, boutons verts et dégradé inspiré des sous-forums.
+- Ne modifier ni le thème sombre, ni les autres onglets, ni la géométrie.
+- Mettre à jour le pin CDN dans overall_header vers le commit exact de ttc-profile-settings.css.
+- Contrôles : aucune règle locale ne recolore ou ne neutralise les h1.page-title de .ttc-profile-information ; traitement global ttc-title-metallic.css intact ; accolades CSS équilibrées ; URL CDN exacte. Le rendu visuel réel reste à valider par l'utilisateur après intégration Forumactif.
