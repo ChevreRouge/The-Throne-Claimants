@@ -3221,3 +3221,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Mettre à jour le pin CDN de `ttc-switcheroo-banner.css` dans `overall_header` vers le commit exact de la feuille.
 - Fichiers modifiés : `ttc-switcheroo-banner.css`, `overall_header` et le présent cahier des charges.
 - Contrôles : dimensions et coordonnées de la surcouche identiques à la bannière ; clip-path strictement identique ; fond rouge uni et croix blanche ; bouton toujours natif et cliquable ; sélecteur limité à la bannière active ; pin CDN exact ; accolades CSS équilibrées. La validation visuelle et fonctionnelle réelle reste à effectuer par l'utilisateur après intégration Forumactif.
+
+
+346. BANNIÈRE DU COMPTE ACTIF — FEUILLE ROUGE EN SECOND PLAN (30/12/2026)
+- Précision de l'utilisateur : la suppression ne doit pas recouvrir la bannière/avatar avec un aplat rouge. L'effet recherché est celui de deux feuilles superposées : la bannière portant l'avatar reste au premier plan, tandis qu'une feuille rouge placée derrière glisse légèrement sur le côté au survol et découvre une croix blanche en son centre.
+- Conserver le portrait et sa bannière au premier plan, sans modifier leur taille, leur silhouette, leur position ni leur apparence au repos.
+- Réutiliser le bouton natif `.switcheroo__delete` comme feuille rouge en second plan : fond rouge uni #c62828, silhouette en fanion, dimensions légèrement plus larges que la bannière pour que la partie décalée soit visible.
+- Au survol de la bannière active, faire apparaître la feuille derrière le portrait et la décaler horizontalement de 18px vers la droite. La croix blanche doit être centrée dans la partie rouge découverte, et non au centre de la bannière/avatar.
+- Le bouton natif reste la surface cliquable de suppression. Remplacer uniquement son rendu visuel ; ne pas modifier son événement, sa fonction, les confirmations ni le JavaScript.
+- Préserver les interactions de suppression, la navigation, le reste de Switcheroo et les deux thèmes. Ne modifier ni JavaScript ni CSS principal.
+- Mettre à jour le pin CDN de `ttc-switcheroo-banner.css` dans `overall_header` vers le commit exact de la feuille.
+- Contrôles : feuille rouge derrière l'avatar (z-index inférieur), décalage horizontal au survol, croix blanche positionnée dans la zone découverte, aucun aplat rouge au-dessus du portrait, contrôle natif toujours cliquable, pin CDN exact, accolades CSS équilibrées. La validation visuelle et fonctionnelle réelle reste à effectuer par l'utilisateur après intégration Forumactif.
