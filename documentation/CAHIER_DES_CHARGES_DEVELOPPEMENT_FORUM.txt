@@ -3361,3 +3361,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni le thème sombre, ni les autres onglets, ni la géométrie.
 - Mettre à jour le pin CDN dans overall_header vers le commit exact de ttc-profile-settings.css.
 - Contrôles : aucune règle locale ne recolore ou ne neutralise les h1.page-title de .ttc-profile-information ; traitement global ttc-title-metallic.css intact ; accolades CSS équilibrées ; URL CDN exacte. Le rendu visuel réel reste à valider par l'utilisateur après intégration Forumactif.
+
+
+361. PROFIL — HARMONISATION DE L'ONGLET PRÉFÉRENCES (30/12/2026)
+- Demande utilisateur : appliquer à « Profil > Préférences » le même travail que pour « Profil > Informations » : boutons Enregistrer/Réinitialiser verts en thème clair et bleus en thème sombre, puis harmonisation de toute la palette claire en conservant les titres bronze métalliques.
+- Dans ttc-profile-settings.css, limiter les styles de palette claire au panneau natif .panel.profil_preferences : surface lavande #E1BBF2 ; champs de saisie #F3E5FA ; textes #312B36 ; contours et séparateurs bronze #A87945. Les contrôles radio/checkbox conservent leur fonctionnement natif et utilisent l'accent bronze en thème clair.
+- Le titre principal h1.page-title précédant .profil_preferences doit conserver intégralement la finition bronze métallique globale (dégradé, reflets et ombrages). Ne pas lui appliquer de couleur unie ni neutraliser ses effets.
+- Cibler exclusivement les boutons input[name="submit"] et input[name="reset"] du fieldset.submit-buttons lorsque #ucp contient .profil_preferences. Réutiliser var(--accent2) : vert #98C189 en thème clair et bleu #192A43 en thème sombre. Reprendre le dégradé, le relief, les états hover/focus, le focus visible et le respect de prefers-reduced-motion déjà établis pour l'onglet Informations.
+- Préserver les espacements et la géométrie déjà définis pour .profil_preferences, les autres onglets, les autres formulaires, la navigation commune et les composants validés. Ne modifier ni le CSS principal, ni le template Forumactif, ni la feuille globale des titres métalliques.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : palette claire limitée à .profil_preferences ; aucune surcharge de h1.page-title ; boutons limités aux deux champs de l'onglet Préférences ; variables de thème utilisées pour les deux couleurs de boutons ; règles hover/focus et reduced-motion présentes ; accolades CSS équilibrées ; URL CDN identique au commit CSS. Le rendu réel clair/sombre reste à valider par l'utilisateur après intégration Forumactif.
