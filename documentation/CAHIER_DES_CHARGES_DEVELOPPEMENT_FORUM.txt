@@ -3485,3 +3485,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier aucun autre style, sélecteur, thème, bandeau, bordure, bouton ou onglet. Les règles du thème sombre restent strictement inchangées.
 - Mettre à jour le pin CDN dans overall_header vers le commit exact de ttc-profile-settings.css.
 - Contrôles : vérifier uniquement l'échange des deux valeurs, le ciblage clair inchangé, l'absence de changement dans les règles sombres, l'équilibre des accolades et la concordance du pin CDN.
+
+376. PROFIL — NOTIFICATIONS : CIBLER EXPLICITEMENT « LES DEMANDES D'AMITIÉ » (31/12/2026)
+- Retour utilisateur : la première ligne de données du tableau est « Les demandes d'amitié » et elle doit être traitée explicitement, sans être oubliée par les sélecteurs d'alternance.
+- Dans ttc-profile-settings.css, ajouter une règle claire ciblant table#checkboxes tr:first-child:has(td) > td et lui appliquer #F3E5FA. Le test :has(td) distingue une première ligne de données d'une éventuelle ligne d'en-tête composée de th.
+- Conserver les règles existantes d'alternance pour les autres lignes et ne modifier aucun autre style, thème, bouton, bordure ou onglet.
+- Mettre à jour le pin CDN dans overall_header vers le commit exact de ttc-profile-settings.css.
+- Contrôles : vérifier la présence de la règle dédiée à la première ligne contenant des td, la couleur #F3E5FA, l'alternance des lignes suivantes inchangée, l'équilibre CSS et le pin CDN exact.
