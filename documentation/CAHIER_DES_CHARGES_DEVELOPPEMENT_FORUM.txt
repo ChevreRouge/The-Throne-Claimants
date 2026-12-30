@@ -3100,3 +3100,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver la flèche séparée et son comportement, les couleurs, la finition métallique, le panneau, les interactions natives et les deux thèmes. Ne pas modifier le CSS principal.
 - Fichiers modifiés : ttc-switcheroo-toggle.css, ttc-switcheroo-toggle.js, overall_header (pin CSS), overall_footer_end (pin JS) et le présent cahier des charges.
 - Contrôles attendus : rotation positive de 90 degrés ; libellé positionné à 50%/50% avec translation de centrage ; police 16px desktop et 14,5px mobile ; absence de spans par caractère ; pins CDN alignés sur les commits exacts. La validation visuelle et fonctionnelle réelle reste à effectuer par l'utilisateur après intégration et propagation CDN.
+
+333. CORRECTION — FLÈCHE ANCRÉE EN BAS DU BOUTON MULTI-COMPTES (30/12/2026)
+- Retour utilisateur : après le changement de sens et le recentrage/agrandissement du libellé, la flèche n'apparaît plus en bas du bouton.
+- Dans ttc-switcheroo-toggle.css, sortir la flèche du flux flex et la positionner indépendamment en bas du bouton : position:absolute, bottom:9px, left:50%, centrage horizontal par translateX(-50%). Supprimer la marge supérieure qui la plaçait dans le flux.
+- Préserver le libellé centré géométriquement à 50%/50%, sa rotation positive de 90 degrés, sa taille desktop/mobile, ainsi que l'orientation et l'animation de la flèche à l'ouverture. La rotation de l'état ouvert doit conserver le translateX(-50%) afin que la flèche reste centrée.
+- Ne modifier ni les dimensions/ancrages du bouton, ni le panneau, ni les interactions Switcheroo, ni les thèmes, ni le CSS principal. Mettre à jour le pin CDN de la feuille CSS dans overall_header.
+- Fichiers modifiés : ttc-switcheroo-toggle.css et overall_header ; présent cahier des charges. JavaScript et overall_footer_end inchangés.
+- Contrôles : vérifier le positionnement absolu en bas et le centrage horizontal de la flèche dans les deux états ; vérifier que le libellé reste centré et lisible ; vérifier le pin CDN exact et la syntaxe CSS. Validation visuelle réelle après intégration Forumactif et propagation CDN.
