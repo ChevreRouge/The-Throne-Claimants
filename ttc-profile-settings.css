@@ -2744,3 +2744,16 @@ html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-cont
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* TTC — Notifications : alternance des lignes de données en thème sombre.
+   La première ligne « Les demandes d'amitié » est ciblée explicitement ;
+   les suivantes alternent sans toucher au bandeau d'en-tête. */
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:first-child:has(td) > td {
+  background: #243B50 !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(even):not(:first-child) > td {
+  background: #1B3045 !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
+  background: #243B50 !important;
+}
