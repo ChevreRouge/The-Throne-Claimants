@@ -3232,3 +3232,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Préserver les interactions de suppression, la navigation, le reste de Switcheroo et les deux thèmes. Ne modifier ni JavaScript ni CSS principal.
 - Mettre à jour le pin CDN de `ttc-switcheroo-banner.css` dans `overall_header` vers le commit exact de la feuille.
 - Contrôles : feuille rouge derrière l'avatar (z-index inférieur), décalage horizontal au survol, croix blanche positionnée dans la zone découverte, aucun aplat rouge au-dessus du portrait, contrôle natif toujours cliquable, pin CDN exact, accolades CSS équilibrées. La validation visuelle et fonctionnelle réelle reste à effectuer par l'utilisateur après intégration Forumactif.
+
+
+347. BANNIÈRE DU COMPTE ACTIF — FEUILLE ROUGE DERRIÈRE LE FANION DE FACTION (30/12/2026)
+- Retour utilisateur sur la première version : l'apparition donnait une impression d'agrandissement et la feuille rouge se trouvait entre l'avatar et la bannière. Ce n'est pas l'effet souhaité.
+- La bannière de faction (couleur du groupe du membre) doit rester entièrement au premier plan, devant la feuille rouge. L'avatar et le tissu coloré doivent masquer la feuille au repos ; la feuille ne doit jamais s'intercaler entre les deux.
+- Placer le bouton natif `.switcheroo__delete` derrière toute la bannière, avec un niveau d'empilement inférieur au pseudo-élément `::before` de la bannière. Conserver le clic natif de suppression.
+- L'effet doit évoquer une feuille posée sur un bureau : aucun agrandissement, aucune mise à l'échelle. Au survol, effectuer uniquement un glissement horizontal de 18px vers la droite accompagné d'une légère rotation de 3,5°. Le point de rotation est au bord gauche de la feuille.
+- La feuille rouge conserve le fond #c62828 et la silhouette en fanion. Sa largeur est supérieure à celle de la bannière pour laisser apparaître une partie suffisante sur le côté droit ; la croix blanche est centrée dans cette partie visible.
+- Préserver les dimensions et le rendu au repos de la bannière de faction et de l'avatar, les couleurs des groupes, les interactions natives et les deux thèmes. Ne modifier ni JavaScript ni CSS principal.
+- Mettre à jour le pin CDN de `ttc-switcheroo-banner.css` dans `overall_header` vers le commit exact de la feuille.
+- Contrôles : z-index de la feuille inférieur à celui du tissu de bannière ; aucune transformation scale ; translation de 18px et rotation de 3,5° au survol ; croix dans le pan visible ; pin CDN exact ; accolades CSS équilibrées. La validation visuelle et fonctionnelle réelle reste à effectuer par l'utilisateur après intégration Forumactif.
