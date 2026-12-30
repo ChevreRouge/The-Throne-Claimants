@@ -1,0 +1,68 @@
+/* TTC — Commande d'ouverture/fermeture du portefeuille Switcheroo. */
+#switcheroo .switcheroo__squircles > :not(.active) {
+  display: none !important;
+}
+
+#switcheroo.ttc-switcheroo-open .switcheroo__squircles > :not(.active) {
+  display: flex !important;
+}
+
+/* Le bouton est placé immédiatement sous la bannière du compte actif. */
+.ttc-switcheroo-toggle {
+  position: relative;
+  z-index: 610;
+  display: block;
+  box-sizing: border-box;
+  min-width: 116px;
+  margin: 9px 0 0;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 0;
+  background: var(--accent2);
+  background-image: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, .12) 0%,
+    rgba(255, 255, 255, .025) 28%,
+    rgba(0, 0, 0, .10) 58%,
+    rgba(255, 255, 255, .04) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 2px 5px rgba(0, 0, 0, .20);
+  color: #fff !important;
+  font-family: var(--font, Georgia, serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .035em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+
+.ttc-switcheroo-toggle:hover,
+.ttc-switcheroo-toggle:focus-visible {
+  background-color: var(--mutedDark);
+  color: #fff !important;
+  outline: 2px solid rgba(255, 255, 255, .55);
+  outline-offset: 2px;
+}
+
+.ttc-switcheroo-toggle[aria-expanded="true"] {
+  background-color: var(--mutedDark);
+}
+
+@media (max-width: 900px) {
+  .ttc-switcheroo-toggle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttc-switcheroo-toggle {
+    transition: none;
+  }
+}
