@@ -255,8 +255,8 @@ html:not([data-color-scheme="dark"]) form.ttc-advanced-search > .panel {
   box-shadow: none !important;
 }
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search h2.h3 {
-  color: #66875C !important;
-  -webkit-text-fill-color: #66875C !important;
+  color: #6F2B87 !important;
+  -webkit-text-fill-color: #6F2B87 !important;
   background: #E1BBF2 !important;
   border-bottom: 1px solid #A87945 !important;
   text-shadow: none !important;
@@ -306,8 +306,8 @@ html:root[data-color-scheme="dark"] form.ttc-advanced-search > .panel {
   box-shadow: none !important;
 }
 html:root[data-color-scheme="dark"] form.ttc-advanced-search h2.h3 {
-  color: #8EB9FA !important;
-  -webkit-text-fill-color: #8EB9FA !important;
+  color: #FF5E5E !important;
+  -webkit-text-fill-color: #FF5E5E !important;
   background: transparent !important;
   border-bottom: 1px solid #C6A36B !important;
   text-shadow: none !important;
