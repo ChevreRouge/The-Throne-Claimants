@@ -2718,3 +2718,13 @@ Complément — publication effective du correctif : le template `overall_footer
 - La répartition initiale des champs, les compteurs positionnels, les champs IRL, le champ « Groupe », l'inventaire et le tableau RPG ne sont pas modifiés.
 - Fichiers modifiés : `overall_footer_end` (template à remplacer en entier dans Forumactif) et le présent cahier des charges. Aucun changement de `profile_view_body`, CSS, script externe, pin CDN ou donnée Forumactif.
 - Contrôles statiques : comparaison exacte après suppression des accents, espaces insécables, espaces superflus, deux-points et astérisque final ; champ « Image de Maison » toujours distinct ; seule la fonction de normalisation du classement IG est modifiée. Le parsing JavaScript et le diff complet sont vérifiés avant publication. Le déplacement réel de « Maison » reste à confirmer dans la fenêtre Wombat après remplacement du template.
+
+
+291. FENÊTRE DE PROFIL — PLACEMENT DES CHAMPS « SEXE » ET « MAISONS » DANS IG
+- Demande utilisateur : déplacer les champs « Sexe » et « Maisons » dans l'onglet IG. Ne pas classer « Sexe » dans IRL.
+- Le classement initial par position (10 champs IG, 8 IRL, 5 RPG) est conservé. Après cette répartition, la fonction `initWombatProfileTabs()` déplace explicitement vers la liste IG les champs dont le libellé normalisé correspond exactement à « groupe », « sexe », « maison » ou « maisons ».
+- La reconnaissance couvre les libellés « Maison » et « Maisons » sans correspondance partielle : le champ distinct « Image de Maison » n'est donc jamais déplacé par cette règle et conserve son traitement dédié dans le médaillon du profil.
+- La normalisation conserve les corrections de la section 290 : accents, espaces insécables, espaces superflus, deux-points et astérisque final sont neutralisés avant comparaison.
+- Aucun autre champ n'est reclassé par cette modification. Les règles existantes pour la date d'inscription et la dernière visite en IRL, ainsi que les champs RPG, restent inchangées.
+- Fichiers modifiés : `overall_footer_end` (template à remplacer en entier dans Forumactif) et le présent cahier des charges. Aucun changement de `profile_view_body`, CSS ou script externe.
+- Contrôles statiques : vérification du bloc de reclassement, des correspondances exactes « sexe » / « maison » / « maisons », de l'exclusion implicite de « image de maison », et parsing JavaScript. Le résultat réel doit être vérifié dans la fenêtre Wombat après remplacement du template.
