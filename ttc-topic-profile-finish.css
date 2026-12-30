@@ -33,6 +33,11 @@
   scrollbar-color: var(--accent3) transparent;
 }
 
+/* Thème clair : intérieur mauve un peu plus sombre et saturé que la surface extérieure. */
+:root:not([data-color-scheme="dark"]) #main-content .ttc-topic-page .post_profile .ttc-post-irl-text-scroll {
+  background: #C9AAD5;
+}
+
 #main-content .ttc-topic-page .post_profile .ttc-post-irl-text-scroll::-webkit-scrollbar {
   width: 6px;
 }
