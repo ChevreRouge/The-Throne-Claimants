@@ -1338,8 +1338,8 @@ body:has(.wombat-aside.open) .sidebar_bottom {
     flex: 0 0 auto !important;
   }
 
-  /* L'unique zone défilante : barre toujours visible, même si le contenu
-     sélectionné est momentanément plus court que la zone disponible. */
+  /* Zone de défilement générale de l'onglet ; l'inventaire possède aussi
+     sa propre zone interne lorsque son contenu dépasse cinq lignes. */
   .wombat-aside #wombat .wombat-profile-tabs-content {
     display: block !important;
     flex: 1 1 0 !important;
@@ -1379,7 +1379,7 @@ body:has(.wombat-aside.open) .sidebar_bottom {
 
 
 /* FINITION — dégager le bas de la fenêtre sans rogner les commandes.
-   Les onglets gardent leur hauteur utile (364px) et leur scrollbar unique ;
+   Les onglets gardent leur hauteur utile (364px) et leur zone de défilement générale ;
    14px de respiration sont ajoutés sous la grille, dans le cadre modal. */
 @media (min-width: 641px) {
   .wombat-aside #wombat .user_profile {
