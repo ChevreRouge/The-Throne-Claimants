@@ -789,7 +789,11 @@ new Wombat({
                     var hasColon = /[:：]\s*$/.test(label.textContent);
                     label.textContent = item.label + (hasColon ? ' :' : '');
                 }
-                field.hidden = false;
+                if (item.label === 'Triggers' || item.label === 'Warnings') {
+                var textContent = field.querySelector('.field_content');
+                if (textContent) textContent.classList.add('ttc-post-irl-text-scroll');
+            }
+            field.hidden = false;
                 field.style.removeProperty('display');
                 selected.add(field);
                 target.appendChild(field);
