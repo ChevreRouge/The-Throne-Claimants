@@ -3165,3 +3165,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le bouton natif « + », le JavaScript, le CSS principal, le panneau ou les autres composants.
 - Fichiers modifiés : ttc-switcheroo-toggle.css, overall_header (pin CDN CSS exact) et présent cahier des charges.
 - Contrôles : bordure de base neutre ; bordure hover/focus neutre ; anneau hover neutre ; relief et pseudo-élément de reflet conservés ; avatar et dimensions inchangés ; pin CDN aligné sur le commit CSS ; aucune modification JavaScript ni CSS principal. Validation visuelle réelle après intégration Forumactif.
+
+
+340. CASES MULTI-COMPTES — FINITION MODERNE SANS CONTOUR (30/12/2026)
+- Retour utilisateur : le bouton natif « + » conservait un contour visible et les cases de comptes ne ressemblaient pas encore suffisamment à des icônes d'applications modernes.
+- Supprimer complètement les bordures des cases de comptes ET de la case native « + » ; ne pas conserver de bordure neutre, colorée ou en pointillés. Aucun anneau de contour ne doit réapparaître au survol/focus.
+- Moderniser les cases de comptes par des angles plus arrondis, une profondeur construite avec des ombres diffuses et internes, et un reflet de surface discret sans bordure dessinée. L'avatar remplit toujours la case, avec un recadrage cover et des coins arrondis cohérents.
+- Le survol doit renforcer la lumière et la profondeur, sans dessiner de contour ni déplacer la case. Garder la couleur du compte uniquement dans le fond subtil déjà existant, jamais en contour.
+- La case « + » reste clairement identifiable par son signe, avec un fond et un relief sobres ; supprimer son contour pointillé et tout contour au repos.
+- Préserver dimensions, grille, espacements, animation d'apparition, interaction native, deux thèmes, panneau, onglet et autres composants.
+- Ne modifier ni JavaScript ni CSS principal. Mettre à jour le pin CDN CSS exact dans overall_header.
+- Contrôles : bordures à zéro sur comptes et bouton « + » ; aucune déclaration de bordure au hover ; relief et reflet conservés sans traits de contour ; avatars en pleine surface ; pin CDN exact ; accolades CSS équilibrées. Validation visuelle réelle après intégration Forumactif.
