@@ -678,14 +678,14 @@ function ensureWombatProfileAvatarActions(aside) {
     }
 
     function normalize(value) {
-        return String(value || '').replace(/\\u00a0/g, ' ').normalize('NFD')
-            .replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr')
-            .replace(/\\s+/g, ' ').trim();
+        return String(value || '').replace(/\u00a0/g, ' ').normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr')
+            .replace(/\s+/g, ' ').trim();
     }
     function safeUrl(value) {
         var raw = String(value || '').trim();
         if (!raw) return '';
-        if (/^www\\./i.test(raw)) raw = 'https://' + raw;
+        if (/^www\./i.test(raw)) raw = 'https://' + raw;
         try {
             var url = new URL(raw, document.baseURI);
             return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
