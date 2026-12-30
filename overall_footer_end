@@ -574,14 +574,14 @@ function initWombatProfileTabs(aside) {
         return true;
     }
     [
-        { key: 'website', label: 'Site web', aliases: ['site web', 'website'] },
-        { key: 'facebook', label: 'Facebook', aliases: ['facebook'] },
-        { key: 'x', label: 'X', aliases: ['x', 'twitter'] },
-        { key: 'pinterest', label: 'Pinterest', aliases: ['pinterest'] },
-        { key: 'skype', label: 'Skype', aliases: ['skype'] }
+        { key: 'website', label: 'Site web', aliases: ['site web', 'website'], icon: 'bi-globe2' },
+        { key: 'facebook', label: 'Facebook', aliases: ['facebook'], icon: 'bi-facebook' },
+        { key: 'x', label: 'X', aliases: ['x', 'twitter'], icon: 'bi-twitter-x' },
+        { key: 'pinterest', label: 'Pinterest', aliases: ['pinterest'], icon: 'bi-pinterest' },
+        { key: 'skype', label: 'Skype', aliases: ['skype'], icon: 'bi-skype' }
     ].forEach(function(item) {
         if (item.key === 'website' && websiteAdded) return;
-        if (addProfileFieldLink(item.aliases, item.label, 'bi-globe2')) return;
+        if (addProfileFieldLink(item.aliases, item.label, item.icon)) return;
         addContactLink(item.key, item.label);
     });
 
