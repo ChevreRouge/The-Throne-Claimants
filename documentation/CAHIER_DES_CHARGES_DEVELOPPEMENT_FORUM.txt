@@ -3450,3 +3450,9 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le titre « Options » conserve son traitement métallique et reçoit sa propre surface unie #E1BBF2 sur ::before, avec contour vert et ombre portée ; les espaces autour du titre restent transparents et révèlent le fond vert du panneau extérieur #DCE8D8.
 - Le bloc extérieur, les couleurs du tableau alterné, le bandeau Type de notification, les boutons, le thème sombre et les autres onglets restent inchangés.
 - Mettre à jour le pin CDN exact dans overall_header. Contrôler le ciblage du seul panneau contenant table#checkboxes, la transparence de #cp-main, le fond autonome du titre, l'équilibre CSS et le pin.
+
+371. PROFIL — NOTIFICATIONS : SUPPRIMER LE BANDEAU DU TITRE ET LES OMBRES DES PANNEAUX (31/12/2026)
+- Le titre « Options » doit rester strictement sans bandeau : aucun fond, contour, pseudo-élément ::before, relief ou ombre autour du titre. Le traitement métallique du texte sur .ttc-metallic-title-text reste conservé.
+- Supprimer les ombres portées extérieures sur le grand panneau Notifications, son .inner, #cp-main, le panneau intérieur contenant le tableau et son .inner. Il ne doit rester aucune ombre de panneau autour du contenu ni de ligne d'ombre entre la zone du titre, le contenu et les boutons de validation.
+- Conserver les ombres propres aux boutons, leur relief, leurs états hover/focus, les contours et fonds de panneaux, les couleurs du tableau et les deux palettes.
+- Règles strictement limitées à l'onglet Notifications. Mettre à jour le pin CDN exact et vérifier l'absence de fond/pseudo-élément du titre, les box-shadow:none ciblés, l'équilibre CSS et l'intégrité des autres règles.
