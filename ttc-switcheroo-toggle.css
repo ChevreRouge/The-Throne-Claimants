@@ -85,8 +85,13 @@
 
 /* Panneau indépendant : hauteur bornée et défilement interne pour les grandes listes. */
 .ttc-switcheroo-menu {
+  position: fixed;
+  z-index: 619;
+  top: 127px;
+  left: clamp(150px, calc((100vw - 900px) / 2 - 180px), 360px);
   box-sizing: border-box;
-  width: 100%;
+  width: 250px;
+  max-width: calc(100vw - 145px);
   max-height: min(62vh, 570px);
   margin-top: 9px;
   padding: 9px;
@@ -285,7 +290,7 @@
   position: fixed;
   z-index: 610;
   top: 162px;
-  left: 0;
+  left: 16px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -365,6 +370,11 @@
 
 @media (max-width: 760px) {
   .ttc-switcheroo-control {
+    left: 125px;
+    width: min(230px, calc(100vw - 140px));
+  }
+  .ttc-switcheroo-menu {
+    top: 127px;
     left: 125px;
     width: min(230px, calc(100vw - 140px));
   }
