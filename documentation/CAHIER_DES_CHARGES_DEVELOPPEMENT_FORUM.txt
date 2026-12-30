@@ -3433,3 +3433,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Les lignes de données du tableau alternent : première ligne de données (impaire) #F3E5FA, deuxième (paire) #E4C7F2, puis alternance régulière.
 - Les commandes Enregistrer/Réinitialiser de cette page reprennent le relief et la palette des autres onglets du profil : vert clair en thème clair et bleu nuit en thème sombre.
 - Les règles sont strictement limitées à l'onglet Notifications ; le thème sombre du panneau et du tableau reste inchangé.
+
+369. PROFIL — NOTIFICATIONS : SÉPARER LE TITRE DU BLOC INTÉRIEUR (31/12/2026)
+- Correction après retour visuel : le bloc intérieur mauve ne doit pas englober le titre « Options ».
+- En thème clair, le fond du conteneur .inner redevient transparent. La surface de contenu #E1BBF2 commence sous la zone du titre ; la première zone verticale est réservée au titre.
+- Le titre « Options » reçoit lui-même une surface unie #E1BBF2 sur son pseudo-élément, avec contour vert discret #98A98F et ombre portée. Son texte conserve intégralement le traitement métallique existant.
+- Le bandeau d'en-tête du tableau et l'alternance des lignes conservent les couleurs de la section 368.
+- En thème sombre, conserver le fond intérieur bleu, le titre sans bandeau et les styles existants.
+- Ne modifier aucun autre onglet, le CSS principal, la structure Forumactif ou la géométrie générale. Mettre à jour le pin CDN exact et vérifier les sélecteurs, l'équilibre CSS et le ciblage clair/sombre.
