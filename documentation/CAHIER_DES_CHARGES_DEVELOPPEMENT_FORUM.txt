@@ -3464,3 +3464,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Neutraliser box-shadow sur le panneau réel contenant table#checkboxes et son .inner, en ciblage limité à #main-content de l'onglet Notifications. Ne pas cibler les boutons : leurs ombres et reliefs sont préservés.
 - Conserver les ombres de la bannière, de la navigation et des autres composants ; ne pas modifier les autres onglets ni le CSS principal.
 - Mettre à jour le pin CDN exact et vérifier l'absence de toute règle tardive qui réintroduit le bandeau, les valeurs CSS des pseudo-éléments, le ciblage du .panel, les ombres des boutons et l'équilibre CSS.
+
+373. PROFIL — NOTIFICATIONS : INVERSER L'ALTERNANCE DES COULEURS DU TABLEAU (31/12/2026)
+- Demande utilisateur : inverser les couleurs des lignes paires et impaires du tableau Notifications en thème clair, sans changer les deux couleurs utilisées.
+- Dans ttc-profile-settings.css, première ligne de données (première ligne après l'en-tête) : #E4C7F2 ; deuxième ligne de données : #F3E5FA ; poursuivre l'alternance.
+- Conserver les sélecteurs d'alternance existants et les règles du thème sombre, le bandeau d'en-tête, les bordures, les cases à cocher, les boutons et tous les autres onglets.
+- Mettre à jour le pin CDN exact dans overall_header.
+- Contrôles : vérifier les deux déclarations CSS inversées, que la première ligne de données correspond bien au sélecteur tr:nth-child(even) lorsque l'en-tête est tr:first-child, que la seconde ligne utilise tr:nth-child(odd), que le thème sombre n'a pas changé, que les accolades sont équilibrées et que le pin CDN pointe vers le commit CSS.
