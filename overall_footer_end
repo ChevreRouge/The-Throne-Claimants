@@ -450,6 +450,145 @@ function initWombatProfileTabs(aside) {
             });
     }
 
+    /* IRL : Genre et Commentaires ferment la liste des champs classiques. */
+    function findProfileField(labels) {
+        return Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'))
+            .find(function(field) { return labels.indexOf(normalizedProfileLabel(field)) !== -1; }) || null;
+    }
+    function safeProfileUrl(value) {
+        var raw = String(value || '').trim();
+        if (!raw) return '';
+        if (/^www\./i.test(raw)) raw = 'https://' + raw;
+        try {
+            var url = new URL(raw, document.baseURI);
+            return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '';
+        } catch (error) {
+            return '';
+        }
+    }
+    function profileFieldUrl(field) {
+        if (!field) return '';
+        var content = field.querySelector('field') || field;
+        var link = content.querySelector('a[href]');
+        if (link) {
+            var href = safeProfileUrl(link.getAttribute('href'));
+            if (href) return href;
+        }
+        var text = (content.textContent || '').trim();
+        var match = text.match(/(?:https?:\/\/|www\.)[^\s<>"']+/i);
+        return match ? safeProfileUrl(match[0].replace(/[),.;]+$/, '')) : '';
+    }
+    function createProfileLinkRow(label, href, iconClass, existingAnchor) {
+        if (!irlPanel || !href) return false;
+        if (!linksContainer) {
+            linksContainer = document.createElement('div');
+            linksContainer.className = 'ttc-wombat-profile-links';
+            linksContainer.setAttribute('aria-label', 'Liens du membre');
+        }
+        var row = document.createElement('div');
+        row.className = 'ttc-wombat-profile-link-row';
+        var caption = document.createElement('span');
+        caption.className = 'ttc-wombat-profile-link-label';
+        caption.textContent = label;
+        var button = existingAnchor || document.createElement('a');
+        button.classList.add('ttc-wombat-profile-link-button');
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        if (!existingAnchor) {
+            button.href = href;
+            button.target = '_blank';
+            button.rel = 'noopener noreferrer';
+            var icon = document.createElement('i');
+            icon.className = 'bi ' + iconClass;
+            icon.setAttribute('aria-hidden', 'true');
+            button.appendChild(icon);
+        } else {
+            if (!button.hasAttribute('target')) button.target = '_blank';
+            button.rel = 'noopener noreferrer';
+        }
+        row.appendChild(caption);
+        row.appendChild(button);
+        linksContainer.appendChild(row);
+        return true;
+    }
+    function addProfileFieldLink(labels, displayLabel, iconClass) {
+        var field = findProfileField(labels);
+        if (!field) return false;
+        var href = profileFieldUrl(field);
+        if (!href) return false;
+        if (!createProfileLinkRow(displayLabel, href, iconClass, null)) return false;
+        field.remove();
+        return true;
+    }
+    var irlPanel = tabs.querySelector('#wombat-profile-content-irl');
+    var linksContainer = null;
+    if (irlList) {
+        var genreField = findProfileField(['genre']);
+        var commentsField = findProfileField(['commentaires', 'commentaire']);
+        if (genreField) irlList.appendChild(genreField);
+        if (commentsField) irlList.appendChild(commentsField);
+    }
+
+    /* Les deux liens éditoriaux sont des champs de profil ; ils deviennent
+       des boutons dédiés placés sous « Commentaires ». */
+    addProfileFieldLink(['lien de la fiche de presentation', 'lien fiche de presentation'],
+        'Lien de la fiche de présentation', 'bi-file-earmark-person-fill');
+    addProfileFieldLink(['lien du journal', 'journal'],
+        'Lien du journal', 'bi-journal-bookmark-fill');
+
+    /* Le Site web peut être un champ de profil ou un contact natif Forumactif. */
+    var websiteAdded = addProfileFieldLink(['site web', 'website'], 'Site web', 'bi-globe2');
+
+    /* Les réseaux sociaux peuvent être des champs de profil ou les icônes
+       natives du formulaire de contact. On conserve leurs véritables URL
+       et les images de logo fournies par Forumactif. */
+    var contactForm = root.querySelector('form.profile_contact');
+    function contactPlatform(wrapper) {
+        var link = wrapper.querySelector('a[href]');
+        if (!link) return '';
+        var image = link.querySelector('img');
+        var metadata = [
+            wrapper.getAttribute('title'), wrapper.getAttribute('aria-label'),
+            link.getAttribute('title'), link.getAttribute('aria-label'),
+            image && image.getAttribute('alt'), image && image.getAttribute('title'),
+            image && image.getAttribute('src'), link.getAttribute('href')
+        ].filter(Boolean).join(' ').normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr');
+        if (/facebook|facebook\.com|\bfb\b/.test(metadata)) return 'facebook';
+        if (/pinterest|pinterest\./.test(metadata)) return 'pinterest';
+        if (/skype|skype:/.test(metadata)) return 'skype';
+        if (/twitter|x\.com|twitter\.com|twitter-x/.test(metadata)) return 'x';
+        if (/site.?web|website|homepage|icon_contact_www|contact_www|\bwww\b/.test(metadata)) return 'website';
+        return '';
+    }
+    function addContactLink(platform, displayLabel) {
+        if (!contactForm) return false;
+        var wrapper = Array.from(contactForm.querySelectorAll(':scope > div[id^="field_id"]'))
+            .find(function(item) { return contactPlatform(item) === platform; });
+        if (!wrapper) return false;
+        var link = wrapper.querySelector('a[href]');
+        var href = link && link.getAttribute('href');
+        if (!href || (!/^https?:\/\//i.test(href) && !/^skype:/i.test(href))) return false;
+        if (!createProfileLinkRow(displayLabel, href, '', link)) return false;
+        wrapper.remove();
+        return true;
+    }
+    [
+        { key: 'website', label: 'Site web', aliases: ['site web', 'website'] },
+        { key: 'facebook', label: 'Facebook', aliases: ['facebook'] },
+        { key: 'x', label: 'X', aliases: ['x', 'twitter'] },
+        { key: 'pinterest', label: 'Pinterest', aliases: ['pinterest'] },
+        { key: 'skype', label: 'Skype', aliases: ['skype'] }
+    ].forEach(function(item) {
+        if (item.key === 'website' && websiteAdded) return;
+        if (addProfileFieldLink(item.aliases, item.label, 'bi-globe2')) return;
+        addContactLink(item.key, item.label);
+    });
+
+    if (irlPanel && linksContainer && linksContainer.children.length) {
+        irlPanel.appendChild(linksContainer);
+    }
+
     /* Le champ Inventaire de la feuille RPG devient le grand espace dédié,
        comme dans l'onglet RPG du profil affiché dans les sujets. */
     var inventory = tabs.querySelector('.wombat-rpg-inventory-content');
