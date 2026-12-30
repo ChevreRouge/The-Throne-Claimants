@@ -3287,3 +3287,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - La feuille ttc-search-popup.css est chargée après ttc-advanced-search.css dans overall_header afin de garantir la priorité de ses règles sur les styles précédents. Le JavaScript, la structure, les dimensions, le positionnement et le comportement de la fenêtre restent inchangés.
 - Ne pas modifier le CSS principal, la PA, les catégories ni le QEEL.
 - Contrôles à effectuer : sélecteurs explicites des deux thèmes présents ; valeurs issues des palettes actives ; surfaces extérieures et internes couvertes ; hover des boutons couvert ; lien CDN exact et placé après ttc-advanced-search.css ; accolades équilibrées. Le rendu réel clair/sombre reste à valider par l'utilisateur.
+
+
+353. FENÊTRE « RECHERCHER » — ALIGNEMENT RENFORCÉ SUR LA PA EN THÈME CLAIR (30/12/2026)
+- Retour utilisateur : la fenêtre était jugée trop éloignée de l'identité de la page principale en thème clair ; les tons mauves sourds précédents ne reprenaient pas assez la palette réellement visible de la PA.
+- Reprendre la hiérarchie chromatique finale de la PA claire : enveloppe extérieure violet soutenu #B871DE ; surface principale du panneau #E1BBF2 ; surface intérieure/champ #F3E5FA ; texte #312B36 ; titres de panneau verts #66875C ; liens violets #6F2B87 ; contours et séparateurs bronze #A87945.
+- Conserver le bouton mauve #8957A1 et son survol vert #98C189, cohérents avec les accents de navigation et de la palette claire.
+- Appliquer ces couleurs explicitement à #search_menu, .overview, .title-overview, au champ de recherche, aux liens et aux boutons. Ne pas modifier le thème sombre.
+- Préserver structure, dimensions, position, responsive, champs/options natifs, JavaScript et ordre de chargement. Ne modifier ni CSS principal, ni PA, ni catégories, ni QEEL.
+- Mettre à jour le pin CDN de ttc-search-popup.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : couleurs claires alignées sur les surfaces PA finales présentes dans ttc-light-palette.css ; sélecteurs du thème sombre inchangés ; structure et responsive conservés ; pin CDN exact ; accolades CSS équilibrées. Le rendu réel doit être vérifié par l'utilisateur après intégration Forumactif.
