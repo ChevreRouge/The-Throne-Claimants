@@ -3176,3 +3176,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Préserver dimensions, grille, espacements, animation d'apparition, interaction native, deux thèmes, panneau, onglet et autres composants.
 - Ne modifier ni JavaScript ni CSS principal. Mettre à jour le pin CDN CSS exact dans overall_header.
 - Contrôles : bordures à zéro sur comptes et bouton « + » ; aucune déclaration de bordure au hover ; relief et reflet conservés sans traits de contour ; avatars en pleine surface ; pin CDN exact ; accolades CSS équilibrées. Validation visuelle réelle après intégration Forumactif.
+
+341. PANNEAU MULTI-COMPTES — FOND HARMONISÉ AVEC LES CASES (30/12/2026)
+- Demande utilisateur : appliquer au bloc de fond qui contient les cases carrées la même esthétique sobre et moderne que les cases elles-mêmes, sans contour coloré.
+- Adoucir le fond du panneau `.ttc-switcheroo-menu` : réduire le contraste et l'intensité des dégradés, conserver des tons neutres pilotés par les variables du thème et une légère variation de surface cohérente avec les cases.
+- Remplacer les ombres trop marquées par un relief plus diffus, avec de faibles ombres internes et une ombre extérieure douce. Ne pas ajouter de bordure, d'anneau ni de trait coloré au repos ou au survol.
+- Conserver les quatre angles arrondis, les dimensions, la position, les limites de hauteur, le défilement interne, les animations, la grille, les cases et toutes les interactions natives.
+- Préserver le fonctionnement et la lisibilité en thème clair et sombre. Ne modifier ni JavaScript ni CSS principal.
+- Mettre à jour le pin CDN de `ttc-switcheroo-toggle.css` dans `overall_header` vers le commit exact qui contient la modification.
+- Contrôles : bordure du panneau toujours nulle ; fond et ombres adoucis ; aucun contour/anneau coloré ajouté ; dimensions, rayon, overflow et états d'ouverture inchangés ; pin CDN exact ; accolades CSS équilibrées. Validation visuelle réelle après intégration Forumactif.
