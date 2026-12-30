@@ -3116,3 +3116,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Mettre à jour le pin CDN CSS dans overall_header vers le commit exact de la feuille.
 - Fichiers modifiés : ttc-switcheroo-toggle.css, overall_header et présent cahier des charges.
 - Contrôles : rotation -90deg ; centrage du libellé conservé ; flèche toujours ancrée en bas et centrée ; tailles desktop/mobile inchangées ; pin CDN exact ; aucun changement JS.
+
+
+335. PANNEAU MULTI-COMPTES — ARRONDI DES QUATRE ANGLES
+- Le panneau global qui s'ouvre au clic sur l'onglet « MULTI-COMPTES » doit présenter quatre coins arrondis de manière cohérente.
+- Ne pas conserver de coin supérieur gauche carré : utiliser un rayon identique sur les quatre coins du conteneur `.ttc-switcheroo-menu`.
+- Cette correction ne doit modifier ni la disposition des avatars, ni les dimensions/position du panneau, ni les animations ou interactions.
+- Toute modification de `ttc-switcheroo-toggle.css` doit être épinglée sur le commit exact dans `overall_header`.
