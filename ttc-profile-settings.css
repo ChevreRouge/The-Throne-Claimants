@@ -1445,16 +1445,20 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
   background-color: #315B78 !important;
   border-color: #6386A0 !important;
 }
-/* Le panneau intérieur reçoit la surface mauve, sans modifier le titre Options. */
-body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
-  background: #E1BBF2 !important;
-  background-color: #E1BBF2 !important;
+/* Le fond mauve du contenu commence sous le titre ; le titre garde sa
+   propre surface et son ombre portée. Le dégradé réserve la première zone au titre. */
+html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
+  background: transparent !important;
+  background-color: transparent !important;
   color: #312B36 !important;
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
   background: #315B78 !important;
   background-color: #315B78 !important;
   color: #F1F3F5 !important;
+}
+html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) #cp-main:has(table#checkboxes) {
+  background: linear-gradient(to bottom, transparent 0, transparent 58px, #E1BBF2 58px, #E1BBF2 100%) !important;
 }
 /* Titres Notifications : le bandeau et les glyphes sont deux couches distinctes.
    Le texte est enveloppé par le script dans un span intrinsèque ; le parent ne
@@ -2681,10 +2685,32 @@ html:root:not([data-color-scheme="dark"]) body #ucp:has(.profil_editavatar) fiel
   }
 }
 
-/* TTC — Notifications : le titre « Options » reste sans bandeau,
-   comme les titres des autres onglets du profil. La finition métallique
-   du texte est conservée sur son span dédié. */
-body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title {
+/* TTC — Notifications : surface mauve propre au titre Options.
+   Le texte conserve son traitement métallique ; le pseudo-élément porte
+   uniquement le fond uni et l'ombre portée du bandeau. */
+html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title {
+  position: relative !important;
+  isolation: isolate !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  margin: 0 0 14px !important;
+  padding: 10px 16px !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background: #E1BBF2 !important;
+  border: 1px solid #98A98F !important;
+  border-radius: 6px !important;
+  box-shadow: var(--shadowBox) !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title {
   margin: 0 0 14px !important;
   padding: 0 !important;
   border: 0 !important;
@@ -2692,7 +2718,7 @@ body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-no
   background: none !important;
   box-shadow: none !important;
 }
-body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title::before {
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title::before {
   content: none !important;
   display: none !important;
 }
