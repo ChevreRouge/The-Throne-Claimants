@@ -3323,3 +3323,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier les titres de la PA ni ses feuilles de style ; ne pas modifier le CSS principal.
 - Mettre à jour le pin CDN de ttc-advanced-search.css dans overall_header vers le commit exact de la feuille corrigée.
 - Contrôles : couleurs des h2.h3 identiques à ttc-pa-title-colors.css (#6F2B87 clair, #FF5E5E sombre) ; aucune règle h1.page-title dans la feuille de recherche avancée ; cadres supprimés et séparateurs conservés ; accolades CSS équilibrées ; URL CDN exacte dans overall_header. Le rendu réel clair/sombre reste à valider par l'utilisateur après intégration Forumactif.
+
+
+357. RECHERCHE AVANCÉE — SUPPRESSION DU CONTOUR DES BOUTONS (30/12/2026)
+- Demande utilisateur : retirer le contour des deux boutons de la page de recherche avancée.
+- Dans ttc-advanced-search.css, supprimer uniquement la bordure des boutons de validation et de recherche Google ciblés par les règles input.button1, input[type="submit"] et input.button2, en posant border: 0 !important dans la règle commune et dans les deux blocs de thème.
+- Conserver les fonds/dégradés, couleurs du texte, dimensions, rayons, ombres, typographie, survol et transitions des boutons.
+- Ne pas modifier les bordures des champs de saisie, listes déroulantes, séparateurs ou autres composants.
+- Mettre à jour le pin CDN de ttc-advanced-search.css dans overall_header vers le commit exact de la feuille corrigée.
+- Contrôles : bordure nulle dans la règle commune, thème clair et thème sombre ; bordures des champs conservées ; dégradés et effets de survol inchangés ; accolades CSS équilibrées ; URL CDN exacte. Le rendu réel des deux thèmes reste à valider par l'utilisateur après intégration Forumactif.
