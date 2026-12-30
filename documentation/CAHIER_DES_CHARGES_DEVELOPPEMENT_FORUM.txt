@@ -3492,3 +3492,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver les règles existantes d'alternance pour les autres lignes et ne modifier aucun autre style, thème, bouton, bordure ou onglet.
 - Mettre à jour le pin CDN dans overall_header vers le commit exact de ttc-profile-settings.css.
 - Contrôles : vérifier la présence de la règle dédiée à la première ligne contenant des td, la couleur #F3E5FA, l'alternance des lignes suivantes inchangée, l'équilibre CSS et le pin CDN exact.
+
+377. PROFIL — NOTIFICATIONS : HARMONISATION DU THÈME SOMBRE (31/12/2026)
+- Demande utilisateur : reprendre en thème sombre le même travail de finition que celui réalisé en thème clair pour l'onglet Profil > Notifications, en adaptant les surfaces et les couleurs à la palette sombre.
+- Conserver les fonds extérieurs et intérieurs déjà définis pour cette page en sombre (#315B78), le bandeau d'en-tête métallique bleu, le titre « Options » sans bandeau, les panneaux sans ombre et les boutons de validation bleus via --accent2 (#192A43). Le texte reste lisible en clair sur les surfaces sombres.
+- Dans ttc-profile-settings.css, compléter explicitement l'alternance des lignes de données du tableau en thème sombre, sans toucher à la ligne d'en-tête : première ligne « Les demandes d'amitié » #243B50 ; lignes suivantes alternées #1B3045 puis #243B50. Cibler la première ligne de données par tr:first-child:has(td), puis les autres lignes par nth-child(even/odd):not(:first-child).
+- Limiter les règles à table#checkboxes sur la page Notifications et exclure form[name="tag_list"]. Ne modifier ni le thème clair, ni les autres onglets, ni les actions natives, ni les dimensions ou la structure du tableau.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : vérifier les trois règles sombres et leurs valeurs, l'en-tête métallique inchangé, les boutons toujours pilotés par --accent2, les ombres de panneaux toujours neutralisées, les règles claires inchangées, l'équilibre CSS et la concordance du pin CDN. Le rendu réel clair/sombre reste à valider par l'utilisateur après intégration Forumactif.
