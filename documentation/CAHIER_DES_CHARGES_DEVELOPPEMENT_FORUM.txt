@@ -3332,3 +3332,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier les bordures des champs de saisie, listes déroulantes, séparateurs ou autres composants.
 - Mettre à jour le pin CDN de ttc-advanced-search.css dans overall_header vers le commit exact de la feuille corrigée.
 - Contrôles : bordure nulle dans la règle commune, thème clair et thème sombre ; bordures des champs conservées ; dégradés et effets de survol inchangés ; accolades CSS équilibrées ; URL CDN exacte. Le rendu réel des deux thèmes reste à valider par l'utilisateur après intégration Forumactif.
+
+358. PROFIL — BOUTONS « ENREGISTRER » ET « RÉINITIALISER » DE L'ONGLET INFORMATIONS (30/12/2026)
+- Demande utilisateur : colorer les deux boutons de validation et de réinitialisation de l'onglet « Profil > Informations » en vert pour le thème clair et en bleu pour le thème sombre, en respectant l'identité visuelle du thème et le style des boutons de sous-forums des catégories de la page principale.
+- Dans ttc-profile-settings.css, cibler exclusivement les champs input name="submit" et name="reset" du fieldset.submit-buttons du formulaire #ucp lorsque celui-ci contient .ttc-profile-information. Les autres onglets du profil, les autres formulaires et les boutons de la page ne doivent pas être affectés.
+- Réutiliser var(--accent2), qui correspond au vert du thème clair (#98C189) et au bleu nuit du thème sombre (#192A43). Appliquer le dégradé, le contour, le relief intérieur et l'effet de survol inspirés des boutons de sous-forums. Conserver la forme, les dimensions, les espacements et le fonctionnement natif des deux boutons.
+- Garder le texte lisible via var(--textColor), fournir un focus visible et respecter prefers-reduced-motion.
+- Ne pas modifier le template profile_add_body, le CSS principal, les autres onglets ou les composants validés.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : ciblage limité au formulaire Informations et aux deux noms de champs ; couleurs issues de la variable accent2 du thème ; styles de base/survol/focus présents ; règle reduced-motion présente ; accolades CSS équilibrées ; URL CDN exacte dans overall_header. Le rendu réel clair/sombre reste à valider par l'utilisateur après intégration Forumactif.
