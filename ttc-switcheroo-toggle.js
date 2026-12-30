@@ -23,7 +23,7 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-controls", "ttc-switcheroo-menu");
     toggle.setAttribute("aria-label", "Afficher les comptes associés");
-    toggle.innerHTML = '<span class="ttc-switcheroo-toggle-icon" aria-hidden="true"><i class="bi bi-people-fill"></i></span><span class="ttc-switcheroo-toggle-label">Multi-comptes</span><span class="ttc-switcheroo-toggle-chevron" aria-hidden="true">⌄</span>';
+    toggle.innerHTML = '<span class="ttc-switcheroo-toggle-label">Multi-comptes</span>';
 
     var menu = document.createElement("div");
     menu.className = "ttc-switcheroo-menu";
@@ -86,7 +86,6 @@
     function setToggleState(isOpen) {
       toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
       toggle.querySelector(".ttc-switcheroo-toggle-label").textContent = isOpen ? "Fermer" : "Multi-comptes";
-      toggle.querySelector(".ttc-switcheroo-toggle-chevron").textContent = isOpen ? "⌃" : "⌄";
       toggle.setAttribute("aria-label", isOpen ? "Fermer la liste des comptes" : "Afficher les comptes associés");
 
       if (isOpen) {
