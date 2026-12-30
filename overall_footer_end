@@ -593,7 +593,7 @@ function initWombatProfileTabs(aside) {
         if (!field) return;
         var label = field.querySelector('label, .field_label, .label, dt');
         if (label) {
-            var hasColon = /[:：]\\s*$/.test(label.textContent);
+            var hasColon = /[:：]\s*$/.test(label.textContent);
             label.textContent = item.label + (hasColon ? ' :' : '');
         }
         selectedIgFields.push(field);
@@ -772,12 +772,12 @@ new Wombat({
 
     function normalizePostFieldLabel(field) {
         var label = field && field.querySelector('.field_label, label, .label, dt');
-        return label ? label.textContent.replace(/\\u00a0/g, ' ').normalize('NFD')
-            .replace(/[\\u0300-\\u036f]/g, '')
+        return label ? label.textContent.replace(/\u00a0/g, ' ').normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
             .toLocaleLowerCase('fr')
-            .replace(/\\s+/g, ' ')
-            .replace(/\\s*[:：]\\s*$/, '')
-            .replace(/\\s*\\*$/, '')
+            .replace(/\s+/g, ' ')
+            .replace(/\s*[:：]\s*$/, '')
+            .replace(/\s*\*$/, '')
             .trim() : '';
     }
 
@@ -795,7 +795,7 @@ new Wombat({
 
             var label = field.querySelector('.field_label, label, .label, dt');
             if (label) {
-                var hasColon = /[:：]\\s*$/.test(label.textContent);
+                var hasColon = /[:：]\s*$/.test(label.textContent);
                 label.textContent = item.label + (hasColon ? ' :' : '');
             }
             used.add(field);
