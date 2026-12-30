@@ -51,7 +51,7 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1894a8a42853fc126132b6ef09ca69d0b11d409f/ttc-username-finder-popup.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@394573f3df4e42d3437ccf44c264c6a0fe04f403/ttc-advanced-search.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d2fe74a09279a4d7735b87711537dc28f0eb9019/ttc-search-popup.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@34faf10740c349d0efdc2acf697b6872cc8b3fe2/ttc-search-popup.css">
 
     <!-- Couleur du losange décoratif des onglets de sous-forums -->
     <style id="ttc-forum-subforum-diamond-colors">
