@@ -435,6 +435,19 @@ function initWombatProfileTabs(aside) {
     var inventory = tabs.querySelector('.wombat-rpg-inventory-content');
     var table = tabs.querySelector('.wombat-rpg-stats');
     if (table && inventory) {
+        /* Retire uniquement la caractéristique « Dc » de la feuille RPG du profil. */
+        var dcRow = Array.from(table.querySelectorAll('tbody tr')).find(function(row) {
+            var heading = row.querySelector('th, td');
+            return heading && heading.textContent
+                .normalize('NFD')
+                .replace(/[\\u0300-\\u036f]/g, '')
+                .toLocaleLowerCase('fr')
+                .replace(/\\s+/g, ' ')
+                .replace(/\\s*:\\s*$/, '')
+                .trim() === 'dc';
+        });
+        if (dcRow) dcRow.remove();
+
         var inventoryRow = Array.from(table.querySelectorAll('tbody tr')).find(function(row) {
             var heading = row.querySelector('th, td');
             return heading && heading.textContent
