@@ -3400,3 +3400,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - La barre d'outils doit être en couleur unie #E1BBF2, sans dégradé. Conserver les bordures, les états hover/actif, les icônes et le fonctionnement des commandes.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille corrigée.
 - Contrôles : barre d'outils et groupes en #E1BBF2 sans image de fond ; bloc smileys, zone d'écriture et iframe en #F3E5FA ; sélecteurs limités à Signature ; éditeur de publication inchangé ; accolades CSS équilibrées ; URL CDN exacte. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
+
+
+365. PROFIL — HARMONISATION DE L'ONGLET AVATAR (30/12/2026)
+- Demande utilisateur : corriger la surface mauve de l'onglet « Profil > Avatar » en thème clair et harmoniser les boutons avec les palettes habituelles des deux thèmes.
+- Le diagnostic navigateur fourni confirme la structure réelle : formulaire #ucp, panneau .panel.profil_editavatar, bouton de galerie input.button1, puis fieldset.submit-buttons avec input[name="submit"] et input[name="reset"].
+- Dans ttc-profile-settings.css, limiter tous les sélecteurs à #ucp:has(.profil_editavatar). En thème clair, remplacer le fond mauve du panneau Avatar par le vert #DCE8D8, avec contour #98A98F et texte #312B36. Les champs texte/fichier conservent une surface claire #F3E5FA et un contour bronze #A87945 ; les séparateurs restent discrets et verts.
+- Les trois boutons de cette page (« Montrer la galerie », « Enregistrer » et « Réinitialiser ») utilisent var(--accent2) : vert #98C189 en thème clair et bleu nuit #192A43 en thème sombre. En clair, reprendre le dégradé, le relief et le survol des boutons de sous-forums ; conserver les états hover/focus, un focus visible et le respect de prefers-reduced-motion.
+- Ne pas modifier le titre principal h1.page-title, qui conserve le traitement bronze métallique global ; ne pas modifier la structure Forumactif, les dimensions, le fonctionnement de l'envoi/suppression d'avatar, les autres onglets, le CSS principal ou les composants validés.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : palette claire limitée à .profil_editavatar ; les trois boutons uniquement sont ciblés sur cette page ; boutons pilotés par --accent2 pour les deux thèmes ; focus et reduced-motion présents ; accolades CSS équilibrées ; URL CDN identique au commit CSS. Le rendu réel clair/sombre et les actions natives de l'avatar restent à valider par l'utilisateur après intégration Forumactif.
