@@ -3082,3 +3082,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le calcul du corridor vertical, la bannière active, les cases d'avatars, les interactions natives Switcheroo, les thèmes, les commandes inférieures ou CSS principal.
 - Fichiers modifiés : ttc-switcheroo-toggle.css, ttc-switcheroo-toggle.js, overall_header (pin CSS), overall_footer_end (pin JS) et le présent cahier des charges.
 - Contrôles statiques : contrôle fixé à left:0 ; largeur JS synchronisée avec les largeurs CSS desktop/mobile ; position du panneau calculée à partir de la largeur du bouton ; hauteur maximale 260px mais limitée au corridor ; tailles de police adaptées ; transformations d'ouverture/fermeture cohérentes ; syntaxe JS/CSS ; pins CDN exacts. La validation visuelle finale reste à effectuer par l'utilisateur après intégration et propagation CDN.
+
+
+331. AJUSTEMENT — LIBELLÉ MULTI-COMPTES TOURNÉ POUR LA LECTURE DEPUIS LE BORD GAUCHE (30/12/2026)
+- Retour utilisateur : le mot « MULTI-COMPTES » empilé lettre par lettre est difficile à lire. Le libellé doit désormais être écrit normalement sur une seule ligne, puis tourné de 90 degrés, pour une lecture latérale depuis le bord gauche de l'écran.
+- Dans ttc-switcheroo-toggle.css, le libellé redevient un bloc horizontal nowrap, avec rotation CSS de -90 degrés autour de son centre. Supprimer l'empilement vertical lettre par lettre ; ne pas utiliser writing-mode ni faire tourner chaque caractère individuellement.
+- Conserver la taille du bouton, son ancrage affleurant à gauche, son centrage dans le corridor, les couleurs, la finition métallique, le panneau et les interactions. La taille de police reste 12px desktop et 10,5px mobile.
+- Fichiers modifiés : ttc-switcheroo-toggle.css, overall_header (pin CSS) et le présent cahier des charges. JavaScript inchangé.
+- Contrôles statiques : transform rotate(-90deg) appliqué au libellé entier ; white-space:nowrap ; largeur intrinsèque ; ancien style flex-column/lettres empilées supprimé ; tailles desktop/mobile conservées ; pin CDN CSS exact ; aucun changement JS ni CSS principal. Validation visuelle finale après intégration Forumactif.
