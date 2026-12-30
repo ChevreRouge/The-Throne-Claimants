@@ -81,7 +81,9 @@
       var count = accountItems.filter(function (item) {
         return item.classList.contains("ttc-switcheroo-account");
       }).length;
-      var avatarSize = count <= 3 ? 54 : count <= 6 ? 48 : count <= 9 ? 42 : count <= 12 ? 37 : count <= 15 ? 33 : 29;
+      var countBasedSize = count <= 3 ? 54 : count <= 6 ? 48 : count <= 9 ? 42 : count <= 12 ? 37 : count <= 15 ? 33 : 29;
+      var widthBasedSize = Math.max(24, Math.floor((panelWidth - 34) / 3 - 10));
+      var avatarSize = Math.min(countBasedSize, widthBasedSize);
       document.documentElement.style.setProperty("--ttc-switcheroo-tab-left", (rect.right - 1) + "px");
       document.documentElement.style.setProperty("--ttc-switcheroo-tab-top", top + "px");
       document.documentElement.style.setProperty("--ttc-switcheroo-menu-left", (rect.right + tabWidth + gap) + "px");
