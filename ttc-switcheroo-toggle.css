@@ -20,7 +20,7 @@
   position: fixed;
   z-index: 620;
   top: 72px;
-  left: clamp(150px, calc((100vw - 900px) / 2 - 180px), 360px);
+  left: 132px;
   width: 250px;
 }
 
@@ -88,7 +88,7 @@
   position: fixed;
   z-index: 619;
   top: 127px;
-  left: clamp(150px, calc((100vw - 900px) / 2 - 180px), 360px);
+  left: 132px;
   box-sizing: border-box;
   width: 250px;
   max-width: calc(100vw - 145px);
