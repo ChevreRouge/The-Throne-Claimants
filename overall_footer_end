@@ -496,9 +496,8 @@ function initWombatProfileTabs(aside) {
         var field = findProfileField(labels);
         if (!field) return false;
         var href = profileFieldUrl(field);
-        if (!href) return false;
+        if (!href || !createProfileLinkRow(displayLabel, href, iconClass)) return false;
         if (avatarLabel) createAvatarAction(avatarLabel, href);
-        if (!createProfileLinkRow(displayLabel, href, iconClass)) return false;
         field.hidden = true;
         field.style.setProperty('display', 'none', 'important');
         return true;
