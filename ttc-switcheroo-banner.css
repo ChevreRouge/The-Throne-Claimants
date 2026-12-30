@@ -131,7 +131,7 @@
 #switcheroo .switcheroo__squircle.active:hover .switcheroo__delete,
 #switcheroo .switcheroo__squircle.active:focus-within .switcheroo__delete {
   opacity: 1;
-  transform: translateY(28px) !important;
+  transform: translateY(33px) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   #switcheroo .switcheroo__squircle.active,
