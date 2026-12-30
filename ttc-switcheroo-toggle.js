@@ -5,8 +5,12 @@
     var switcheroo = document.querySelector("#switcheroo");
     if (!switcheroo || switcheroo.dataset.ttcToggleReady === "1") return false;
 
-    var sidebarTop = switcheroo.parentElement;
-    if (!sidebarTop) return false;
+    var squircles = switcheroo.querySelector(".switcheroo__squircles");
+    var active = squircles && squircles.querySelector(":scope > .switcheroo__squircle.active");
+    if (!squircles || !active) return false;
+
+    var item = document.createElement("li");
+    item.className = "ttc-switcheroo-toggle-item";
 
     var button = document.createElement("button");
     button.type = "button";
@@ -16,8 +20,16 @@
     button.setAttribute("aria-expanded", "false");
     button.setAttribute("aria-label", "Afficher les comptes associés");
 
-    switcheroo.insertAdjacentElement("afterend", button);
+    item.appendChild(button);
+    active.insertAdjacentElement("afterend", item);
     switcheroo.dataset.ttcToggleReady = "1";
+
+    function closeAccounts() {
+      switcheroo.classList.remove("ttc-switcheroo-open");
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "Multi-comptes";
+      button.setAttribute("aria-label", "Afficher les comptes associés");
+    }
 
     button.addEventListener("click", function () {
       var isOpen = switcheroo.classList.toggle("ttc-switcheroo-open");
@@ -30,11 +42,9 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape" || !switcheroo.classList.contains("ttc-switcheroo-open")) return;
-      switcheroo.classList.remove("ttc-switcheroo-open");
-      button.setAttribute("aria-expanded", "false");
-      button.textContent = "Multi-comptes";
-      button.setAttribute("aria-label", "Afficher les comptes associés");
+      if (event.key === "Escape" && switcheroo.classList.contains("ttc-switcheroo-open")) {
+        closeAccounts();
+      }
     });
 
     return true;
