@@ -3194,3 +3194,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver les ombres et le relief diffus existants, l'absence de bordure, les quatre coins arrondis, les dimensions, la position, les limites de hauteur, le défilement, la grille, les animations et les interactions.
 - Ne modifier ni JavaScript ni CSS principal. Mettre à jour le pin CDN de `ttc-switcheroo-toggle.css` dans `overall_header` vers le commit exact de la feuille.
 - Contrôles : les deux sélecteurs ciblent les bonnes couleurs hexadécimales ; règles de thème suffisamment spécifiques pour prévaloir sur le fond générique ; bordure toujours nulle ; ombres/rayon/overflow inchangés ; pin CDN exact ; accolades CSS équilibrées. Validation visuelle réelle après intégration Forumactif.
+
+343. BOUTON MULTI-COMPTES — COULEURS DES CATÉGORIES PAR THÈME (30/12/2026)
+- Demande utilisateur : répercuter sur le bouton vertical « MULTI-COMPTES » les couleurs de fond appliquées au panneau qui s'ouvre au clic.
+- En thème sombre, appliquer exactement #182941 au fond de .ttc-switcheroo-toggle.
+- En thème clair, appliquer exactement #95bd86 au fond de .ttc-switcheroo-toggle.
+- Utiliser les sélecteurs de thème du projet : :root[data-color-scheme="dark"] et :root:not([data-color-scheme="dark"]). Le fond du bouton doit être uni, sans conserver les dégradés précédents qui altéreraient les couleurs demandées.
+- Conserver le contour et son arrondi, les ombres, le texte et sa lisibilité, les dimensions et l'ancrage du bouton, la typographie, la rotation du libellé, la flèche et son animation, les états hover/focus et les interactions.
+- Ne modifier ni JavaScript, ni CSS principal, ni le panneau .ttc-switcheroo-menu. Mettre à jour le pin CDN de ttc-switcheroo-toggle.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : couleurs exactes dans les deux thèmes ; fond uni ; règles de thème suffisamment spécifiques ; contour, ombres, texte, flèche, dimensions et états interactifs préservés ; pin CDN exact ; accolades CSS équilibrées. Validation visuelle réelle après intégration Forumactif.
