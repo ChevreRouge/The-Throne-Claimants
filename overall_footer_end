@@ -180,6 +180,12 @@ function relocateProfileActions(aside) {
         if (mpWrapper && mpWrapper !== actionRow && mpWrapper.matches('div[id^="field_id"]') && !mpWrapper.children.length && !mpWrapper.textContent.trim()) {
             mpWrapper.remove();
         }
+    } else if (mpLink) {
+        var hiddenMpWrapper = mpLink.closest('div[id^="field_id"]');
+        if (hiddenMpWrapper) {
+            hiddenMpWrapper.hidden = true;
+            hiddenMpWrapper.style.setProperty('display', 'none', 'important');
+        }
     }
 
     var editLink = admin && admin.querySelector('a.view-full-profile');
