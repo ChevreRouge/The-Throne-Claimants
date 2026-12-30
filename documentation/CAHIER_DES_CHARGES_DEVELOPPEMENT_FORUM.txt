@@ -3478,3 +3478,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le bandeau d'en-tête, les autres couleurs, le thème sombre, les boutons, les bordures, les ombres ou les autres onglets.
 - Mettre à jour le pin CDN exact dans overall_header.
 - Contrôles : vérifier les deux sélecteurs et leurs valeurs, le ciblage clair uniquement, les règles sombres inchangées, l'équilibre CSS et la concordance du pin CDN avec le commit CSS.
+
+375. PROFIL — NOTIFICATIONS : INVERSER LES COULEURS DES LIGNES PAIRES ET IMPAIRES (31/12/2026)
+- Demande utilisateur : échanger simplement les deux couleurs déjà utilisées pour l'alternance des lignes du tableau Notifications en thème clair.
+- Dans ttc-profile-settings.css, conserver exactement les sélecteurs existants et affecter #E4C7F2 aux lignes tr:nth-child(even):not(:first-child), et #F3E5FA aux lignes tr:nth-child(odd):not(:first-child).
+- Ne modifier aucun autre style, sélecteur, thème, bandeau, bordure, bouton ou onglet. Les règles du thème sombre restent strictement inchangées.
+- Mettre à jour le pin CDN dans overall_header vers le commit exact de ttc-profile-settings.css.
+- Contrôles : vérifier uniquement l'échange des deux valeurs, le ciblage clair inchangé, l'absence de changement dans les règles sombres, l'équilibre des accolades et la concordance du pin CDN.
