@@ -3441,3 +3441,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le bandeau d'en-tête du tableau et l'alternance des lignes conservent les couleurs de la section 368.
 - En thème sombre, conserver le fond intérieur bleu, le titre sans bandeau et les styles existants.
 - Ne modifier aucun autre onglet, le CSS principal, la structure Forumactif ou la géométrie générale. Mettre à jour le pin CDN exact et vérifier les sélecteurs, l'équilibre CSS et le ciblage clair/sombre.
+
+370. PROFIL — NOTIFICATIONS : LIMITER LE MAUVE AU BLOC DE CONTENU (31/12/2026)
+- Retour utilisateur sur le rendu : les bandes horizontales mauves situées derrière le titre « Options » et derrière le bouton « Enregistrer » ne doivent pas exister.
+- Cause identifiée : le dégradé appliqué à #cp-main colorait toute sa surface, y compris les espaces hors du panneau de contenu.
+- Dans ttc-profile-settings.css, retirer ce fond étendu et laisser #cp-main transparent en thème clair.
+- Appliquer #E1BBF2 uniquement à #cp-main > .panel:has(table#checkboxes) > .inner, c'est-à-dire au panneau intérieur qui contient le tableau et les actions groupées, sans le titre principal placé avant ce panneau ni la zone de validation placée après.
+- Le titre « Options » conserve son traitement métallique et reçoit sa propre surface unie #E1BBF2 sur ::before, avec contour vert et ombre portée ; les espaces autour du titre restent transparents et révèlent le fond vert du panneau extérieur #DCE8D8.
+- Le bloc extérieur, les couleurs du tableau alterné, le bandeau Type de notification, les boutons, le thème sombre et les autres onglets restent inchangés.
+- Mettre à jour le pin CDN exact dans overall_header. Contrôler le ciblage du seul panneau contenant table#checkboxes, la transparence de #cp-main, le fond autonome du titre, l'équilibre CSS et le pin.
