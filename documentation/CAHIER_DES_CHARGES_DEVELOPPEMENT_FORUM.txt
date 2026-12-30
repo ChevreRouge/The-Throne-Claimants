@@ -3456,3 +3456,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Supprimer les ombres portées extérieures sur le grand panneau Notifications, son .inner, #cp-main, le panneau intérieur contenant le tableau et son .inner. Il ne doit rester aucune ombre de panneau autour du contenu ni de ligne d'ombre entre la zone du titre, le contenu et les boutons de validation.
 - Conserver les ombres propres aux boutons, leur relief, leurs états hover/focus, les contours et fonds de panneaux, les couleurs du tableau et les deux palettes.
 - Règles strictement limitées à l'onglet Notifications. Mettre à jour le pin CDN exact et vérifier l'absence de fond/pseudo-élément du titre, les box-shadow:none ciblés, l'équilibre CSS et l'intégrité des autres règles.
+
+372. PROFIL — NOTIFICATIONS : CORRECTION DES SOURCES D'OMBRES IDENTIFIÉES PAR DIAGNOSTIC (31/12/2026)
+- Le diagnostic F12 a identifié précisément deux sources restantes : le pseudo-élément h1.page-title.ttc-notifications-title::before (ombre diffuse de 20px et fond mauve), et un élément div.panel de 850 × 668 px (ombre rgba(0,0,0,.06) 0 1px 6px).
+- Cause du bandeau persistant : un ancien bloc en fin de ttc-profile-settings.css recréait explicitement le pseudo-élément du titre avec content:"", fond #E1BBF2 et box-shadow:var(--shadowBox), malgré les règles antérieures qui le masquaient. Ce bloc fautif est remplacé par une règle de suppression.
+- Le titre Options ne porte plus de bandeau, fond, contour ni ombre sur ses pseudo-éléments ; le texte .ttc-metallic-title-text conserve son traitement métallique.
+- Neutraliser box-shadow sur le panneau réel contenant table#checkboxes et son .inner, en ciblage limité à #main-content de l'onglet Notifications. Ne pas cibler les boutons : leurs ombres et reliefs sont préservés.
+- Conserver les ombres de la bannière, de la navigation et des autres composants ; ne pas modifier les autres onglets ni le CSS principal.
+- Mettre à jour le pin CDN exact et vérifier l'absence de toute règle tardive qui réintroduit le bandeau, les valeurs CSS des pseudo-éléments, le ciblage du .panel, les ombres des boutons et l'équilibre CSS.
