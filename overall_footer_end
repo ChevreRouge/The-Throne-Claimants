@@ -159,31 +159,39 @@ function relocateProfileActions(aside) {
 
     var profile = root.querySelector('.user_profile');
     var avatar = profile && profile.querySelector('.profile_avatar');
-    var contact = root.querySelector('.profile_contact');
-    var actions = root.querySelector('.profile_admin');
+    var contact = root.querySelector('form.profile_contact');
+    var admin = root.querySelector('.profile_admin');
     if (!profile || !avatar || !contact) return;
 
-    /* Identifie uniquement le lien de messagerie privée, sans toucher aux actions Profil. */
-    var contactLinks = Array.from(contact.querySelectorAll('a')).filter(function(link) {
-        return !link.closest('.profile_admin');
-    });
-    var mpLink = contactLinks.find(function(link) {
-        var href = link.getAttribute('href') || '';
-        var label = [
-            link.getAttribute('title'),
-            link.getAttribute('aria-label'),
-            link.querySelector('img') && link.querySelector('img').getAttribute('alt')
-        ].filter(Boolean).join(' ');
-        return /privmsg|mode=post|folder=inbox/i.test(href) ||
-            /message\s+prive|private\s+message|mp/i.test(label);
-    });
-    if (!mpLink && contactLinks.length === 1) mpLink = contactLinks[0];
-    if (mpLink) mpLink.classList.add('wombat-mp-button');
-
-    /* Le formulaire devient le second élément de la colonne avatar. */
-    if (actions && !actions.closest('form.profile_contact')) {
-        contact.insertBefore(actions, contact.firstChild);
+    var actionRow = contact.querySelector('.ttc-wombat-avatar-actions');
+    if (!actionRow) {
+        actionRow = document.createElement('div');
+        actionRow.className = 'ttc-wombat-avatar-actions';
+        actionRow.setAttribute('aria-label', 'Actions du profil');
     }
+
+    var mpLink = contact.querySelector('a.wombat-mp-button');
+    if (mpLink && !mpLink.hidden && mpLink.getAttribute('aria-hidden') !== 'true') {
+        mpLink.textContent = 'MP';
+        mpLink.setAttribute('aria-label', 'Envoyer un message privé');
+        mpLink.setAttribute('title', 'MP');
+        actionRow.appendChild(mpLink);
+        var mpWrapper = mpLink.parentElement;
+        if (mpWrapper && mpWrapper !== actionRow && mpWrapper.matches('div[id^="field_id"]') && !mpWrapper.children.length && !mpWrapper.textContent.trim()) {
+            mpWrapper.remove();
+        }
+    }
+
+    var editLink = admin && admin.querySelector('a.view-full-profile');
+    if (editLink && !editLink.hidden && editLink.getAttribute('aria-hidden') !== 'true') {
+        editLink.textContent = 'Modifier';
+        editLink.setAttribute('aria-label', 'Modifier le profil');
+        editLink.setAttribute('title', 'Modifier');
+        actionRow.appendChild(editLink);
+    }
+    if (admin) admin.remove();
+
+    if (actionRow.children.length) contact.appendChild(actionRow);
     avatar.insertAdjacentElement('afterend', contact);
     root.dataset.profileActionsMoved = '1';
 }
@@ -338,53 +346,29 @@ function initWombatProfileStatus(aside) {
     var root = aside && aside.querySelector('#wombat');
     if (!root) return;
     var status = root.querySelector('.wombat-profile-status');
-    if (!status || status.dataset.statusReady === '1') return;
+    var avatar = root.querySelector('.profile_avatar');
+    if (!status || !avatar || status.dataset.statusReady === '1') return;
+
     var statusImage = status.querySelector('img');
     var statusText = [status.textContent, status.getAttribute('title'), status.getAttribute('aria-label'),
         statusImage && statusImage.getAttribute('alt'), statusImage && statusImage.getAttribute('title')]
-        .filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr');
-    var online = /en ligne|online/.test(statusText) || !!status.querySelector('.online, .is-online, [class*="online"]');
+        .filter(Boolean).join(' ').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr');
+    var online = /en ligne|online/.test(statusText) ||
+        !!status.querySelector('.online, .is-online, [class*="online"]');
     var state = online ? 'online' : 'offline';
-    var background = online ? '#347b42' : '#a63b3b';
-    var border = online ? '#286536' : '#862b2b';
+    var label = online ? 'En ligne' : 'Hors ligne';
 
     status.dataset.status = state;
+    status.dataset.statusLabel = label;
     status.dataset.statusReady = '1';
-    status.setAttribute('aria-label', online ? 'En ligne' : 'Hors ligne');
-    status.setAttribute('aria-disabled', 'true');
-
-    /* Couleur appliquée directement au badge après son insertion dans le profil Wombat.
-       Ne dépend ni du CSS chargé dans le thème, ni d'un style initial du template. */
-    status.style.setProperty('display', 'inline-flex', 'important');
-    status.style.setProperty('align-items', 'center', 'important');
-    status.style.setProperty('justify-content', 'center', 'important');
-    status.style.setProperty('box-sizing', 'border-box', 'important');
-    status.style.setProperty('min-width', '76px', 'important');
-    status.style.setProperty('min-height', '32px', 'important');
-    status.style.setProperty('padding', '5px 12px', 'important');
-    status.style.setProperty('border', '1px solid ' + border, 'important');
-    status.style.setProperty('border-radius', '5px', 'important');
-    status.style.setProperty('background', background, 'important');
-    status.style.setProperty('background-color', background, 'important');
-    status.style.setProperty('color', '#fff', 'important');
-    status.style.setProperty('-webkit-text-fill-color', '#fff', 'important');
-    status.style.setProperty('font-weight', '700', 'important');
-    status.style.setProperty('font-size', '11px', 'important');
-    status.style.setProperty('line-height', '1.15', 'important');
-    status.style.setProperty('letter-spacing', '.04em', 'important');
-    status.style.setProperty('text-align', 'center', 'important');
-    status.style.setProperty('text-transform', 'uppercase', 'important');
-    status.style.setProperty('pointer-events', 'none', 'important');
-    status.style.setProperty('cursor', 'default', 'important');
-    status.style.setProperty('user-select', 'none', 'important');
-
-    status.querySelectorAll('a, button').forEach(function(control) {
-        control.removeAttribute('href');
-        control.removeAttribute('onclick');
-        control.setAttribute('tabindex', '-1');
-    });
+    status.classList.add('wombat-profile-status');
+    status.setAttribute('aria-label', label);
+    status.setAttribute('title', label);
+    status.setAttribute('role', 'img');
+    status.setAttribute('tabindex', '0');
+    status.replaceChildren();
+    avatar.appendChild(status);
 }
-
 function initWombatProfileTabs(aside) {
     var root = aside && aside.querySelector('#wombat');
     if (!root || root.dataset.profileTabsReady === '1') return;
@@ -488,11 +472,27 @@ function initWombatProfileTabs(aside) {
         linksContainer.appendChild(row);
         return true;
     }
-    function addProfileFieldLink(labels, displayLabel, iconClass) {
+    function createAvatarAction(label, href) {
+        var actionRow = root.querySelector('.ttc-wombat-avatar-actions');
+        if (!actionRow || !href) return false;
+        var button = document.createElement('a');
+        button.className = 'ttc-wombat-avatar-action';
+        button.href = href;
+        button.target = '_blank';
+        button.rel = 'noopener noreferrer';
+        button.textContent = label;
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        actionRow.appendChild(button);
+        return true;
+    }
+    function addProfileFieldLink(labels, displayLabel, iconClass, avatarLabel) {
         var field = findProfileField(labels);
         if (!field) return false;
         var href = profileFieldUrl(field);
-        if (!href || !createProfileLinkRow(displayLabel, href, iconClass)) return false;
+        if (!href) return false;
+        if (avatarLabel) createAvatarAction(avatarLabel, href);
+        if (!createProfileLinkRow(displayLabel, href, iconClass)) return false;
         field.hidden = true;
         field.style.setProperty('display', 'none', 'important');
         return true;
@@ -501,8 +501,8 @@ function initWombatProfileTabs(aside) {
     var irlPanel = tabs.querySelector('#wombat-profile-content-irl');
     var linksContainer = null;
     addProfileFieldLink(['lien de la fiche de presentation', 'lien fiche de presentation'],
-        'Lien de la fiche de présentation', 'bi-file-earmark-person-fill');
-    addProfileFieldLink(['lien du journal'], 'Lien du journal', 'bi-journal-bookmark-fill');
+        'Lien de la fiche de présentation', 'bi-file-earmark-person-fill', 'Fiche');
+    addProfileFieldLink(['lien du journal'], 'Lien du journal', 'bi-journal-bookmark-fill', 'Journal');
     if (irlPanel && linksContainer && linksContainer.children.length) irlPanel.appendChild(linksContainer);
 
     /* Listes fermées : les autres champs restent conservés dans le DOM, masqués.
