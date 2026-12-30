@@ -2824,3 +2824,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Périmètre : uniquement la règle .ttc-post-irl-text-scroll de ttc-topic-profile-finish.css, toujours limitée aux contenus des champs Triggers et Warnings du profil latéral des messages sur les pages sujet.
 - Fichiers modifiés : ttc-topic-profile-finish.css (feuille CSS externe) et overall_header (template Forumactif à remplacer en entier pour actualiser le pin CDN). overall_footer_end reste inchangé.
 - Contrôles statiques : vérifier max-height calc(5.2em + 7px), padding 3.5px 7px, line-height 1.3, overflow-y:auto et text-align:justify ; vérifier le pin CDN et l'équilibre des accolades CSS. La réduction réelle du rendu reste à confirmer sur le forum après remplacement du template et propagation du CDN.
+
+
+302. AJUSTEMENT — RÉDUCTION SUPPLÉMENTAIRE DES BLOCS TRIGGERS ET WARNINGS (30/12/2026)
+- Demande utilisateur : réduire encore de 2 px la hauteur des blocs Triggers et Warnings du profil latéral des messages.
+- Règle CSS ciblée : .ttc-post-irl-text-scroll dans ttc-topic-profile-finish.css. La hauteur extérieure maximale passe de calc(5.2em + 7px) à calc(5.2em + 5px), soit exactement 2 px de moins.
+- Pour conserver une zone de texte intérieure de 5.2em (quatre lignes à line-height:1.3), le padding vertical passe simultanément de 3.5 px à 2.5 px par côté ; le padding horizontal reste à 7 px.
+- La scrollbar automatique, la justification, le fond, les couleurs et le périmètre des champs ciblés restent inchangés. Aucun changement à overall_footer_end.
+- Le template overall_header est mis à jour pour pointer vers le commit exact de la nouvelle feuille CSS.
+- Contrôles attendus : valeurs max-height calc(5.2em + 5px), padding 2.5px 7px, line-height 1.3, overflow-y:auto et text-align:justify ; pin CDN exact ; syntaxe CSS et diff limités à ces changements. Le rendu réel reste à confirmer sur le forum après remplacement du template et propagation CDN.
