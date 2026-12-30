@@ -1,98 +1,388 @@
-/* TTC — Portefeuille Switcheroo : le bouton reste dans la liste native. */
-/* Le conteneur conserve exactement la largeur de la bannière active.
-   Le bouton ne doit jamais élargir .sidebar_top ni recentrer le portrait. */
+/* TTC — Sélecteur multi-comptes central et aperçu du personnage.
+   La bannière active reste dans son emplacement Switcheroo d'origine. */
+
 #switcheroo {
-  box-sizing: border-box !important;
   width: 78px !important;
   min-width: 78px !important;
   max-width: 78px !important;
   flex: 0 0 78px !important;
-  align-self: flex-start !important;
 }
 
 #switcheroo .switcheroo__squircles {
-  box-sizing: border-box !important;
   width: 78px !important;
   min-width: 78px !important;
   max-width: 78px !important;
 }
 
-/* Seuls les comptes secondaires et les commandes natives sont repliés.
-   Le bouton TTC reste visible entre la bannière active et les comptes. */
-#switcheroo .switcheroo__squircles > .switcheroo__squircle:not(.active) {
-  display: none !important;
+/* Le bouton et le panneau flottent dans l'espace libre entre la bannière et le forum.
+   Ils ne participent jamais au calcul de largeur/position de la sidebar. */
+.ttc-switcheroo-control {
+  position: fixed;
+  z-index: 620;
+  top: 72px;
+  left: clamp(150px, calc((100vw - 900px) / 2 - 180px), 360px);
+  width: 250px;
 }
 
-#switcheroo.ttc-switcheroo-open .switcheroo__squircles > .switcheroo__squircle:not(.active) {
-  display: flex !important;
-}
-
-/* Emplacement réservé au bouton dans la liste : largeur fixe de 78px.
-   Le bouton déborde volontairement vers la droite sans élargir la liste. */
-.ttc-switcheroo-toggle-item {
-  box-sizing: border-box;
+.ttc-switcheroo-toggle {
   display: flex;
-  flex: 0 0 auto;
-  align-items: flex-start;
-  justify-content: flex-start;
-  width: 78px;
-  min-width: 78px;
-  max-width: 78px;
-  order: 0 !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent1) 76%, #e8c477);
+  border-radius: 999px;
+  background:
+    linear-gradient(115deg, rgba(255,255,255,.13), transparent 34%, rgba(0,0,0,.18)),
+    linear-gradient(180deg, var(--mutedDark), var(--accent2));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -2px 0 rgba(0,0,0,.22),
+    0 4px 12px rgba(0,0,0,.30);
+  color: var(--textAccent2) !important;
+  font-family: var(--font, Georgia, serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  line-height: 1.15;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  cursor: pointer;
+  transition: filter .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.ttc-switcheroo-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  color: #f0cc7c;
+}
+
+.ttc-switcheroo-toggle-chevron {
+  font-size: 20px;
+  line-height: .8;
+  color: #f0cc7c;
+  transition: transform .24s ease;
+}
+
+.ttc-switcheroo-toggle[aria-expanded="true"] .ttc-switcheroo-toggle-chevron {
+  transform: translateY(-1px);
+}
+
+.ttc-switcheroo-toggle:hover,
+.ttc-switcheroo-toggle:focus-visible {
+  filter: brightness(1.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    0 0 0 2px rgba(205,166,91,.22),
+    0 6px 16px rgba(0,0,0,.35);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* Panneau indépendant : hauteur bornée et défilement interne pour les grandes listes. */
+.ttc-switcheroo-menu {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: min(62vh, 570px);
+  margin-top: 9px;
+  padding: 9px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(194,157,91,.76);
+  border-radius: 15px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.07), transparent 30%),
+    linear-gradient(180deg, color-mix(in srgb, var(--fond) 86%, #101a28), var(--fond));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 8px 24px rgba(0,0,0,.42);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-9px) scale(.985);
+  transform-origin: top center;
+  transition:
+    opacity .24s ease,
+    transform .30s cubic-bezier(.2,.75,.25,1),
+    visibility 0s linear .30s;
+}
+
+.ttc-switcheroo-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition-delay: 0s;
+}
+
+.ttc-switcheroo-menu.is-closing {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  transform: translateY(-7px) scale(.99);
+  transition-delay: 0s;
+}
+
+.ttc-switcheroo-account-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.ttc-switcheroo-toggle {
-  position: relative;
-  z-index: 610;
-  display: block;
-  box-sizing: border-box;
-  width: 116px;
-  min-width: 116px;
-  margin: 0;
-  padding: 7px 12px;
-  border: 1px solid rgba(255, 255, 255, .24);
-  border-radius: 0;
-  background: var(--accent2);
-  background-image: linear-gradient(
-    112deg,
-    rgba(255, 255, 255, .12) 0%,
-    rgba(255, 255, 255, .025) 28%,
-    rgba(0, 0, 0, .10) 58%,
-    rgba(255, 255, 255, .04) 100%
-  );
+/* Les entrées natives restent les éléments cliquables/triables de Switcheroo. */
+.ttc-switcheroo-account-list > .ttc-switcheroo-account {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  order: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 5px 30px 5px 7px !important;
+  gap: 10px !important;
+  border: 1px solid color-mix(in srgb, var(--ttc-account-color, #b58b50) 78%, transparent) !important;
+  border-radius: 999px !important;
+  outline: 0 !important;
+  background:
+    linear-gradient(110deg, rgba(255,255,255,.09), transparent 38%, rgba(0,0,0,.18)),
+    linear-gradient(180deg, color-mix(in srgb, var(--fond) 82%, var(--ttc-account-color, #b58b50)), var(--fond)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 5px rgba(0,0,0,.22) !important;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-11px);
+  transition:
+    opacity .20s ease,
+    transform .28s cubic-bezier(.2,.75,.25,1),
+    border-color .18s ease,
+    box-shadow .18s ease,
+    filter .18s ease;
+  transition-delay: 0s;
+}
+
+.ttc-switcheroo-menu.is-open .ttc-switcheroo-account-list > .ttc-switcheroo-account {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(min(var(--ttc-account-index, 0), 8) * 28ms);
+}
+
+.ttc-switcheroo-account-list > .ttc-switcheroo-account:hover,
+.ttc-switcheroo-account-list > .ttc-switcheroo-account:focus-visible {
+  border-color: var(--ttc-account-color, #e1b969) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .16),
-    0 2px 5px rgba(0, 0, 0, .20);
-  color: #fff !important;
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 0 0 1px color-mix(in srgb, var(--ttc-account-color, #e1b969) 45%, transparent),
+    0 4px 12px rgba(0,0,0,.30) !important;
+  filter: brightness(1.12);
+  outline: none;
+}
+
+/* Portrait circulaire dans un petit médaillon métallique. */
+.ttc-switcheroo-account-list > .ttc-switcheroo-account .switcheroo__avatar {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  aspect-ratio: 1 !important;
+  overflow: hidden !important;
+  border: 2px solid color-mix(in srgb, var(--ttc-account-color, #b58b50) 82%, #f0d9a1) !important;
+  border-radius: 50% !important;
+  background: #101923 !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.4) !important;
+}
+
+.ttc-switcheroo-account-list > .ttc-switcheroo-account .switcheroo__avatar img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+
+.ttc-switcheroo-account-list > .ttc-switcheroo-account .switcheroo__popper {
+  position: static !important;
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ttc-account-color, var(--textColor)) !important;
   font-family: var(--font, Georgia, serif);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: .035em;
+  line-height: 1.15;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: none;
+}
+
+.ttc-switcheroo-account-list > .ttc-switcheroo-account .switcheroo__popper::before {
+  display: none !important;
+}
+
+.ttc-switcheroo-account-list > .ttc-switcheroo-account .switcheroo__delete {
+  top: 50% !important;
+  right: 7px !important;
+  transform: translateY(-50%) scale(.75) !important;
+  opacity: 0 !important;
+}
+
+.ttc-switcheroo-account-list > .ttc-switcheroo-account:hover .switcheroo__delete,
+.ttc-switcheroo-account-list > .ttc-switcheroo-account:focus-within .switcheroo__delete {
+  transform: translateY(-50%) scale(1) !important;
+  opacity: 1 !important;
+}
+
+/* L'action native d'association reste disponible dans le panneau. */
+.ttc-switcheroo-account-list > .ttc-switcheroo-add-account {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  order: 1 !important;
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  margin: 2px 0 0 !important;
+  border: 1px dashed rgba(190,157,99,.58) !important;
+  border-radius: 999px !important;
+  background: rgba(120,105,82,.10) !important;
+  color: var(--textColor) !important;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .20s ease, transform .28s ease;
+}
+
+.ttc-switcheroo-menu.is-open .ttc-switcheroo-account-list > .ttc-switcheroo-add-account {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 240ms;
+}
+
+.ttc-switcheroo-account-list > .ttc-switcheroo-add-account .switcheroo__popper {
+  display: none !important;
+}
+
+/* Fiche de personnage sous la bannière active, centrée sur son axe. */
+.ttc-switcheroo-preview {
+  position: fixed;
+  z-index: 610;
+  top: 162px;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 118px;
+  min-height: 150px;
+  padding: 9px 7px 11px;
+  border: 1px solid color-mix(in srgb, var(--ttc-account-color, #b58b50) 72%, #d7c08f);
+  border-radius: 9px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.08), transparent 35%),
+    linear-gradient(180deg, var(--mutedDark), var(--fond));
+  box-shadow: 0 5px 18px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(7px);
+  transition: opacity .18s ease, transform .22s ease, visibility 0s linear .22s;
+}
+
+.ttc-switcheroo-preview.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+.ttc-switcheroo-preview-portrait-wrap {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  padding: 3px;
+  border: 1px solid var(--ttc-account-color, #b58b50);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d9b96f, #4a3825 70%, #151d29);
+  box-shadow: 0 2px 7px rgba(0,0,0,.4);
+}
+
+.ttc-switcheroo-preview-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ttc-switcheroo-preview-name {
+  width: 100%;
+  margin-top: 8px;
+  color: var(--ttc-account-color, var(--textAccent2));
+  font-family: var(--titlefont, Georgia, serif);
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.2;
   text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color .2s ease, box-shadow .2s ease, color .2s ease;
+  overflow-wrap: anywhere;
 }
 
-.ttc-switcheroo-toggle:hover,
-.ttc-switcheroo-toggle:focus-visible {
-  background-color: var(--mutedDark);
-  color: #fff !important;
-  outline: 2px solid rgba(255, 255, 255, .55);
-  outline-offset: 2px;
+.ttc-switcheroo-preview-rank {
+  width: 100%;
+  margin-top: 4px;
+  color: var(--textColor);
+  font-family: var(--font, Georgia, serif);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.ttc-switcheroo-toggle[aria-expanded="true"] {
-  background-color: var(--mutedDark);
+.ttc-switcheroo-preview-rank[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .ttc-switcheroo-control {
+    left: 125px;
+    width: min(230px, calc(100vw - 140px));
+  }
+  .ttc-switcheroo-preview {
+    width: 108px;
+  }
+  .ttc-switcheroo-preview-portrait-wrap {
+    width: 78px;
+    height: 78px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ttc-switcheroo-toggle {
-    transition: none;
+  .ttc-switcheroo-toggle,
+  .ttc-switcheroo-menu,
+  .ttc-switcheroo-account-list > .ttc-switcheroo-account,
+  .ttc-switcheroo-account-list > .ttc-switcheroo-add-account,
+  .ttc-switcheroo-preview {
+    transition: none !important;
   }
 }
