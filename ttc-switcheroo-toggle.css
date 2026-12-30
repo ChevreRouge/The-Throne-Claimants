@@ -28,11 +28,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0;
+  gap: 12px;
   box-sizing: border-box;
   width: 100%;
   min-height: 46px;
-  padding: 9px 16px;
+  padding: 9px 20px;
   border: 1px solid color-mix(in srgb, var(--accent1) 76%, #e8c477);
   border-radius: 999px;
   background:
@@ -44,13 +44,36 @@
     0 4px 12px rgba(0,0,0,.30);
   color: var(--textAccent2) !important;
   font-family: var(--font, Georgia, serif);
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: .025em;
+  letter-spacing: .13em;
   line-height: 1.15;
+  text-transform: uppercase;
   text-shadow: 0 1px 2px rgba(0,0,0,.35);
   cursor: pointer;
   transition: filter .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.ttc-switcheroo-toggle::before,
+.ttc-switcheroo-toggle::after {
+  content: "";
+  display: block;
+  flex: 1 1 24px;
+  max-width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8c477 48%, rgba(232,196,119,.28));
+  box-shadow: 0 0 3px rgba(232,196,119,.28);
+}
+
+.ttc-switcheroo-toggle::after {
+  transform: scaleX(-1);
+}
+
+.ttc-switcheroo-toggle-label {
+  display: block;
+  flex: 0 0 auto;
+  color: inherit;
+  white-space: nowrap;
 }
 
 .ttc-switcheroo-toggle:hover,
