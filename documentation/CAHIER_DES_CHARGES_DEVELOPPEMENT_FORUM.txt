@@ -3507,3 +3507,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Première ligne de données « Les demandes d'amitié » et toutes les lignes impaires : #590606. Lignes paires : #3a0000. Conserver les couleurs de texte claires, les bordures, les boutons, les panneaux, les ombres déjà supprimées et l'intégralité du thème clair.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : vérifier que le bandeau sombre ne contient ni gradient ni ombre, que ses cellules d'en-tête sont transparentes, que les trois couleurs exactes sont appliquées aux bons éléments, que le ciblage reste limité à Notifications, que le thème clair et les autres composants restent inchangés, que les accolades sont équilibrées et que le pin CDN correspond au commit CSS. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
+
+379. PROFIL — NOTIFICATIONS : FOND BLEU ET CONTOURS DES ACTIONS (31/12/2026)
+- Demande utilisateur : en thème sombre, remplacer le fond bleu actuel du panneau Notifications par #2d3d4c ; remplacer le contour doré des deux actions globales par le contour bleu nuit fin du bouton « Enregistrer ».
+- Dans ttc-profile-settings.css, appliquer #2d3d4c au fond du panneau extérieur Notifications et à son .inner sombre, sans modifier les bordures, le tableau rouge, le bandeau, les textes ni le thème clair.
+- Pour les deux liens d'action .ttc-notification-bulk-action (« Marquer comme lu » et « Tout supprimer »), reprendre exactement le contour du bouton « Enregistrer » : border-color: color-mix(in srgb, var(--accent2) 78%, black) au repos, et border-color: var(--accent2) au survol/focus. Conserver le fond, le relief, les dimensions, les couleurs de texte et les interactions des deux boutons.
+- Ne pas modifier les autres pages, les autres boutons du profil, le CSS principal ou les scripts.
+- Mettre à jour le pin CDN exact dans overall_header vers le commit de ttc-profile-settings.css.
+- Contrôles : vérifier les deux surfaces #2d3d4c en sombre, les deux états du contour des actions alignés sur le bouton Enregistrer, l'absence de changement en thème clair, les sélecteurs limités aux actions Notifications, l'équilibre CSS et la concordance du pin CDN. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
