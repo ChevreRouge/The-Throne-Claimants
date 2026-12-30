@@ -2358,8 +2358,9 @@ html:root:not([data-color-scheme="dark"]) body:has(#parent_editor_simple) #paren
 
 html:root:not([data-color-scheme="dark"]) body:has(#parent_editor_simple) #parent_editor_simple #message-box .sceditor-toolbar,
 html:root:not([data-color-scheme="dark"]) body:has(#parent_editor_simple) #parent_editor_simple #message-box .sceditor-toolbar .sceditor-group {
-  background: linear-gradient(180deg, #E8D5F0 0%, #D7BFE3 52%, #C9AED8 100%) !important;
-  background-color: #D7BFE3 !important;
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
+  background-image: none !important;
   border-color: #A87945 !important;
 }
 
