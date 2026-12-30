@@ -1,0 +1,80 @@
+/* THE THRONE CLAIMANTS — Liens de la fenêtre de profil Wombat.
+   Les boutons reprennent le petit format carré métallisé des commandes de contact. */
+.wombat-aside #wombat .ttc-wombat-profile-links {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+.wombat-aside #wombat .ttc-wombat-profile-link-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 28%) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+  padding: 9px 7px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent3) 35%, transparent);
+  box-sizing: border-box;
+}
+.wombat-aside #wombat .ttc-wombat-profile-link-label {
+  color: var(--accent3);
+  font-weight: 700;
+}
+.wombat-aside #wombat .ttc-wombat-profile-link-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: 34px;
+  min-width: 34px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, #D8B563 48%, var(--accent2)) !important;
+  border-radius: 5px;
+  background-color: var(--accent2) !important;
+  background-image: linear-gradient(112deg, rgba(255,255,255,.19) 0%, rgba(255,255,255,.055) 24%, rgba(0,0,0,.085) 51%, rgba(255,255,255,.075) 76%, rgba(0,0,0,.10) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 -1px 0 rgba(0,0,0,.16), 0 2px 4px rgba(0,0,0,.16);
+  color: var(--textAccent2) !important;
+  text-decoration: none !important;
+  transition: filter .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.wombat-aside #wombat .ttc-wombat-profile-link-button i {
+  font-size: 16px;
+  line-height: 1;
+}
+.wombat-aside #wombat .ttc-wombat-profile-link-button img {
+  display: block;
+  width: auto !important;
+  height: auto !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  margin: 0 !important;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.28));
+}
+.wombat-aside #wombat .ttc-wombat-profile-link-button:hover,
+.wombat-aside #wombat .ttc-wombat-profile-link-button:focus-visible {
+  border-color: #D8B563 !important;
+  filter: brightness(1.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 0 0 1px rgba(216,181,99,.20), 0 3px 8px rgba(0,0,0,.22) !important;
+  transform: translateY(-1px);
+}
+.wombat-aside #wombat .ttc-wombat-profile-link-button:active {
+  filter: brightness(.96);
+  transform: translateY(0);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.22) !important;
+}
+.wombat-aside #wombat .ttc-wombat-profile-link-button:focus-visible {
+  outline: 2px solid #D8B563 !important;
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .wombat-aside #wombat .ttc-wombat-profile-link-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wombat-aside #wombat .ttc-wombat-profile-link-button { transition: none; }
+}
