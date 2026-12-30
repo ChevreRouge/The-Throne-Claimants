@@ -2737,3 +2737,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Une feuille dédiée ttc-wombat-profile-links.css définit les rangées, le bouton carré métallisé et le comportement responsive. Elle est chargée après ttc-wombat-profile.css par overall_header, avec un pin jsDelivr vers le commit exact de la feuille. Le CSS principal n'est pas modifié.
 - Fichiers modifiés : overall_footer_end (template à remplacer en entier dans Forumactif), overall_header (template à remplacer en entier pour charger la feuille dédiée), ttc-wombat-profile-links.css (dépendance CSS externe) et le présent cahier des charges. profile_view_body, ttc-wombat-profile.css, les données de profil et les autres onglets ne sont pas modifiés.
 - Contrôles statiques : parsing JavaScript de la fonction initWombatProfileTabs() ; vérification des libellés et de l'ordre Genre/Commentaires ; contrôle des sept libellés de liens et des classes de boutons ; validation de l'équilibre des accolades CSS ; contrôle du pin CDN exact et de l'ordre de chargement après ttc-wombat-profile.css. Le rendu réel et la reconnaissance des icônes natives de contact doivent être confirmés sur Forumactif après remplacement des deux templates. Si un contact n'est pas reconnu à partir de ses métadonnées/URL réelles, il restera sous l'avatar au lieu d'être déplacé à tort.
+
+
+293. STYLISATION GÉNÉRIQUE DES PAGES « INFORMATIONS »
+- Toutes les pages natives Forumactif dont le titre est exactement « Informations » doivent reprendre l'identité visuelle des confirmations d'envoi de message et d'enregistrement du profil.
+- Cette règle inclut les messages d'erreur, les avertissements de permission et les erreurs de validation (par exemple profil non modifiable ou adresse e-mail déjà utilisée), même si leur texte n'est pas connu à l'avance.
+- Conserver les traitements spécialisés déjà présents pour les confirmations identifiées ; utiliser le traitement générique comme solution de repli.
+- Le traitement générique ne modifie ni le texte ni le fonctionnement des liens et formulaires. Il applique uniquement les classes de présentation à la carte, au titre, au message et aux actions présentes.
+- La présentation doit rester cohérente en thème clair, thème sombre et sur mobile. Les fenêtres d'alerte natives du navigateur ne sont pas concernées.
+- Implémentation : ttc-info-confirmation.js et ttc-info-confirmation.css, chargés depuis overall_header avec une URL CDN épinglée sur le commit CSS livré.
