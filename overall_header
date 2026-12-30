@@ -48,9 +48,10 @@
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@669da3bf1f2e860120ccb329c95ad8b292888c2f/ttc-group-usernames.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f91ae542665c966c62c009a379c7a8982902b0a1/ttc-info-confirmation.css">
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@79e9f291edc8f38f32e31e2631cb6f545b8d7455/ttc-info-confirmation.js" defer></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d7310d5d45ee60f71556d0b398ecb7f8458f5f7f/ttc-search-popup.css">
+
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1894a8a42853fc126132b6ef09ca69d0b11d409f/ttc-username-finder-popup.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@394573f3df4e42d3437ccf44c264c6a0fe04f403/ttc-advanced-search.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d2fe74a09279a4d7735b87711537dc28f0eb9019/ttc-search-popup.css">
 
     <!-- Couleur du losange décoratif des onglets de sous-forums -->
     <style id="ttc-forum-subforum-diamond-colors">
