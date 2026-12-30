@@ -1,4 +1,6 @@
 /* TTC — Commande d'ouverture/fermeture du portefeuille Switcheroo. */
+/* L'avatar actif est conservé ; toutes les autres entrées restent réellement masquées
+   tant que le conteneur ne porte pas la classe d'ouverture. */
 #switcheroo .switcheroo__squircles > :not(.active) {
   display: none !important;
 }
@@ -7,7 +9,7 @@
   display: flex !important;
 }
 
-/* Le bouton est placé immédiatement sous la bannière du compte actif. */
+/* Le bouton est placé immédiatement sous le bloc de bannière existant. */
 .ttc-switcheroo-toggle {
   position: relative;
   z-index: 610;
