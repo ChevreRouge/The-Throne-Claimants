@@ -3108,3 +3108,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni les dimensions/ancrages du bouton, ni le panneau, ni les interactions Switcheroo, ni les thèmes, ni le CSS principal. Mettre à jour le pin CDN de la feuille CSS dans overall_header.
 - Fichiers modifiés : ttc-switcheroo-toggle.css et overall_header ; présent cahier des charges. JavaScript et overall_footer_end inchangés.
 - Contrôles : vérifier le positionnement absolu en bas et le centrage horizontal de la flèche dans les deux états ; vérifier que le libellé reste centré et lisible ; vérifier le pin CDN exact et la syntaxe CSS. Validation visuelle réelle après intégration Forumactif et propagation CDN.
+
+334. AJUSTEMENT — INVERSION DU SENS DE ROTATION DU LIBELLÉ MULTI-COMPTES (30/12/2026)
+- Demande utilisateur : tourner le texte dans l'autre sens, en conservant le centrage, la taille et la flèche déjà corrigés.
+- Dans ttc-switcheroo-toggle.css, remplacer uniquement la rotation du libellé complet par rotate(-90deg), en conservant translate(-50%, -50%) avant la rotation et transform-origin:center.
+- Ne modifier ni la position absolue de la flèche en bas du bouton, ni son centrage/animation, ni les dimensions, couleurs, typographies, panneau ou interactions. Ne pas modifier le JavaScript ni le CSS principal.
+- Mettre à jour le pin CDN CSS dans overall_header vers le commit exact de la feuille.
+- Fichiers modifiés : ttc-switcheroo-toggle.css, overall_header et présent cahier des charges.
+- Contrôles : rotation -90deg ; centrage du libellé conservé ; flèche toujours ancrée en bas et centrée ; tailles desktop/mobile inchangées ; pin CDN exact ; aucun changement JS.
