@@ -70,17 +70,16 @@
 
 .ttc-switcheroo-toggle-arrow {
   display: block;
-  width: 9px;
+  width: 12px;
   height: 9px;
   margin-top: 5px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(-45deg);
+  background: currentColor;
+  clip-path: polygon(0 36%, 58% 36%, 58% 0, 100% 50%, 58% 100%, 58% 64%, 0 64%);
   transition: transform .2s ease;
 }
 
 .ttc-switcheroo-toggle[aria-expanded="true"] .ttc-switcheroo-toggle-arrow {
-  transform: rotate(135deg);
+  transform: rotate(180deg);
 }
 
 .ttc-switcheroo-toggle:hover,
