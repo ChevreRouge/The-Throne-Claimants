@@ -2982,3 +2982,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - Correction : positionner .ttc-switcheroo-menu en fixed, juste sous le bouton, avec la même coordonnée horizontale et une largeur identique ; conserver son défilement interne. En vue étroite, appliquer le même ancrage horizontal responsive que le bouton. Recentrer la fiche de survol sous l'axe de la bannière en tenant compte du décalage historique de #switcheroo.
 - Aucun changement au HTML/CSS/JS de la bannière, à la barre de navigation, à la structure native de Switcheroo, ni à CSS principal. Seuls ttc-switcheroo-toggle.css et l'URL CDN de cette feuille dans overall_header sont modifiés.
 - Contrôles statiques : panneau fixed et hors flux ; coordonnées horizontales alignées entre bouton et panneau en desktop et mobile ; preview alignée sous la bannière ; lien CDN épinglé sur le commit CSS exact. La validation visuelle reste à faire sur le forum après propagation CDN.
+
+
+320. AJUSTEMENT — RAPPROCHER LE BOUTON MULTI-COMPTES DE LA BANNIÈRE (30/12/2026)
+- Retour utilisateur : le bouton « Multi-comptes » est trop centré dans la zone libre et doit être rapproché de la bannière du compte actif, sans empiéter sur celle-ci.
+- Correction CSS : ancrage horizontal desktop du bouton et du panneau aligné à 132px depuis le bord gauche du viewport, au lieu du calcul adaptatif qui le repoussait vers le centre sur les grands écrans. Le panneau conserve exactement le même axe que le bouton. En largeur réduite, l'ancrage responsive existant à 125px reste en place.
+- Aucun changement au portrait/bannière active, à la barre de navigation, au comportement JavaScript ou à CSS principal. Seule la feuille externe ttc-switcheroo-toggle.css est modifiée et son URL CDN est repinnée dans overall_header.
+- Contrôles statiques : les deux éléments ont le même ancrage desktop de 132px ; le breakpoint mobile conserve 125px ; l'URL CDN pointe vers le commit exact.
