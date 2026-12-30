@@ -3257,3 +3257,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - La feuille est centrée horizontalement et verticalement derrière la bannière au repos. Elle conserve sa silhouette de fanion et son glissement vertical rectiligne de 28 px au survol/focus ; aucun déplacement latéral, aucune rotation et aucun changement d'échelle pendant l'animation.
 - La croix blanche reste centrée dans la partie basse de la feuille rouge. Préserver la bannière et l'avatar, leur taille, leur position, leur empilement et les interactions natives Switcheroo.
 - Seule la feuille rouge est redimensionnée ; ne pas modifier les autres tuiles de comptes ni le CSS principal.
+
+
+350. FEUILLE ROUGE DE SUPPRESSION — DESCENTE SUPPLÉMENTAIRE DE 5 PX (30/12/2026)
+- Demande utilisateur : faire descendre légèrement plus la feuille rouge au survol afin que la croix blanche soit davantage visible et reste séparée de la bannière située au-dessus.
+- Porter uniquement la translation verticale au survol/focus de 28 px à 33 px (+5 px).
+- Conserver la feuille à 66,3 × 127,5 px, son centrage au repos, son placement derrière la bannière, sa silhouette, sa couleur, la position de la croix dans la feuille, la durée/courbe de transition et le comportement natif de suppression.
+- Aucun déplacement horizontal, aucune rotation, aucun changement d'échelle ; ne modifier ni JavaScript, ni CSS principal, ni les autres tuiles.
+- Mettre à jour le pin CDN de ttc-switcheroo-banner.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : seule la translation passe à 33 px ; dimensions et centrage inchangés ; aucun autre effet transform ajouté ; pin CDN exact ; accolades CSS équilibrées. La validation visuelle réelle reste à effectuer par l'utilisateur après intégration Forumactif.
