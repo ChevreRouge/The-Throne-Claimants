@@ -159,7 +159,7 @@
   min-width: 0 !important;
   min-height: 0 !important;
   margin: 0 !important;
-  padding: 4px !important;
+  padding: 0 !important;
   border: 1px solid color-mix(in srgb, var(--ttc-account-color, #b58b50) 78%, #d7bd83) !important;
   border-radius: 7px !important;
   outline: 0 !important;
@@ -202,14 +202,15 @@
 .ttc-switcheroo-account-list > .ttc-switcheroo-account .switcheroo__avatar {
   display: block !important;
   flex: 0 0 auto !important;
-  width: var(--ttc-switcheroo-avatar-size, 42px) !important;
-  height: var(--ttc-switcheroo-avatar-size, 42px) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
   aspect-ratio: 1 !important;
   overflow: hidden !important;
-  border: 2px solid color-mix(in srgb, var(--ttc-account-color, #b58b50) 82%, #f0d9a1) !important;
-  border-radius: 50% !important;
+  border: 0 !important;
+  border-radius: 5px !important;
   background: #101923 !important;
-  box-shadow: 0 1px 4px rgba(0,0,0,.4) !important;
+  box-shadow: none !important;
 }
 
 .ttc-switcheroo-account-list > .ttc-switcheroo-account .switcheroo__avatar img {
