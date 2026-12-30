@@ -431,6 +431,20 @@ function initWombatProfileTabs(aside) {
         return Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'))
             .find(function(field) { return labels.indexOf(normalizedProfileLabel(field)) !== -1; }) || null;
     }
+    function normalizeContactLabel(value) {
+        return String(value || '').replace(/\u00a0/g, ' ').normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr')
+            .replace(/\s+/g, ' ').trim();
+    }
+    function findContactField(labels) {
+        var contactForm = root.querySelector('form.profile_contact');
+        if (!contactForm) return null;
+        return Array.from(contactForm.querySelectorAll(':scope > div[id^="field_id"]'))
+            .find(function(wrapper) {
+                var label = wrapper.querySelector('.field_uneditable a, .field_uneditable');
+                return label && labels.indexOf(normalizeContactLabel(label.textContent)) !== -1;
+            }) || null;
+    }
     function safeProfileUrl(value) {
         var raw = String(value || '').trim();
         if (!raw) return '';
@@ -447,6 +461,11 @@ function initWombatProfileTabs(aside) {
         if (link) {
             var href = safeProfileUrl(link.getAttribute('href'));
             if (href) return href;
+        }
+        var input = content.querySelector('input[type="url"], input[type="text"]');
+        if (input) {
+            var inputUrl = safeProfileUrl(input.value || input.getAttribute('value'));
+            if (inputUrl) return inputUrl;
         }
         var text = (content.textContent || '').trim();
         var match = text.match(/(?:https?:\/\/|www\.)[^\s<>"']+/i);
@@ -503,13 +522,19 @@ function initWombatProfileTabs(aside) {
         return true;
     }
     function addProfileFieldLink(labels, displayLabel, iconClass, avatarLabel) {
+        /* Les champs Fiche/Journal sont des champs de contact Forumactif,
+           et non des .profile_field distribués dans les onglets Wombat. */
         var field = findProfileField(labels);
-        if (!field) return false;
-        var href = profileFieldUrl(field);
+        var contactField = field ? null : findContactField(labels);
+        var sourceField = field || contactField;
+        if (!sourceField) return false;
+        var href = profileFieldUrl(sourceField);
         if (!href || !createProfileLinkRow(displayLabel, href, iconClass)) return false;
         if (avatarLabel) createAvatarAction(avatarLabel, href);
-        field.hidden = true;
-        field.style.setProperty('display', 'none', 'important');
+        if (field) {
+            field.hidden = true;
+            field.style.setProperty('display', 'none', 'important');
+        }
         return true;
     }
 
