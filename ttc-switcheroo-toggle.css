@@ -90,6 +90,15 @@
   outline-offset: 2px;
 }
 
+/* Couleur de surface du panneau alignée sur les bandeaux de catégories des deux thèmes. */
+:root[data-color-scheme="dark"] .ttc-switcheroo-menu {
+  background: #182941;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-switcheroo-menu {
+  background: #95bd86;
+}
+
 /* Inventaire : panneau à hauteur plafonnée, ouvert depuis le côté droit de l'ornement. */
 .ttc-switcheroo-menu {
   position: fixed;
@@ -108,9 +117,7 @@
   overscroll-behavior: contain;
   border: 0;
   border-radius: 11px;
-  background:
-    linear-gradient(145deg, rgba(255,255,255,.10), transparent 42%, rgba(0,0,0,.14)),
-    linear-gradient(180deg, color-mix(in srgb, var(--mutedDark) 48%, var(--fond)), color-mix(in srgb, var(--fond) 88%, #000));
+  background: #182941;
   box-shadow:
     inset 0 1px 1px rgba(255,255,255,.12),
     inset 0 -2px 5px rgba(0,0,0,.14),
