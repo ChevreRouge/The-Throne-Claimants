@@ -466,28 +466,3 @@ body.ttc-info-confirmation-page .ttc-info-confirmation-card--favorites-delete bu
     margin:10px 0 !important;
   }
 }
-
-
-/* Toutes les pages natives « Informations » non couvertes par un scénario
-   spécialisé réutilisent la carte, le titre et les actions métallisés. */
-body.ttc-info-confirmation-page .ttc-info-confirmation-card--generic > .inner,
-body.ttc-info-confirmation-page .ttc-info-confirmation-card--generic .inner {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-body.ttc-info-confirmation-page .ttc-info-confirmation-status--generic {
-  display: block !important;
-  max-width: 680px !important;
-  margin: 0 auto 25px !important;
-  padding: 0 !important;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  font-family: var(--bodyfont, "Crimson Text", serif) !important;
-  font-size: 19px !important;
-  line-height: 1.6 !important;
-  text-align: center !important;
-}
