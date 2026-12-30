@@ -434,7 +434,7 @@ function initWombatProfileTabs(aside) {
         if (registrationField && registrationField.parentElement !== irlList) irlList.appendChild(registrationField);
     }
 
-    /* « Groupe » et « Maison » sont des informations de jeu :
+    /* « Groupe », « Sexe » et « Maisons » sont des informations de jeu :
        elles appartiennent toujours à IG, indépendamment de leur ordre
        dans la liste des champs renvoyée par Forumactif. */
     var igList = tabs.querySelector('#wombat-profile-content-ig .wombat-profile-field-list');
@@ -442,7 +442,8 @@ function initWombatProfileTabs(aside) {
         Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'))
             .filter(function(field) {
                 var label = normalizedProfileLabel(field);
-                return label === 'groupe' || label === 'maison';
+                return label === 'groupe' || label === 'sexe' ||
+                    label === 'maison' || label === 'maisons';
             })
             .forEach(function(field) {
                 if (field.parentElement !== igList) igList.appendChild(field);
