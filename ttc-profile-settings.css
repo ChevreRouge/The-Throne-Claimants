@@ -1457,8 +1457,17 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
   background-color: #315B78 !important;
   color: #F1F3F5 !important;
 }
+/* La surface mauve est portée uniquement par le panneau de contenu qui
+   contient le tableau. #cp-main reste transparent : les marges au-dessus
+   du titre et sous le panneau retrouvent le fond vert du bloc extérieur. */
+html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) #cp-main > .panel:has(table#checkboxes) > .inner {
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
+  color: #312B36 !important;
+}
 html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) #cp-main:has(table#checkboxes) {
-  background: linear-gradient(to bottom, transparent 0, transparent 58px, #E1BBF2 58px, #E1BBF2 100%) !important;
+  background: transparent !important;
+  background-color: transparent !important;
 }
 /* Titres Notifications : le bandeau et les glyphes sont deux couches distinctes.
    Le texte est enveloppé par le script dans un span intrinsèque ; le parent ne
@@ -1496,14 +1505,8 @@ body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-no
   position: absolute !important;
   inset: 0 !important;
   z-index: -1 !important;
-  background-color: #DCE8D8 !important;
-  background-image: linear-gradient(115deg,
-    rgba(255,255,255,.30) 0%,
-    rgba(255,255,255,.08) 18%,
-    rgba(75,95,72,.10) 38%,
-    rgba(255,255,255,.24) 52%,
-    rgba(75,95,72,.12) 72%,
-    rgba(255,255,255,.18) 100%) !important;
+  background-color: #E1BBF2 !important;
+  background-image: none !important;
   background-repeat: no-repeat !important;
   background-size: 100% 100% !important;
   border: 1px solid #98A98F !important;
