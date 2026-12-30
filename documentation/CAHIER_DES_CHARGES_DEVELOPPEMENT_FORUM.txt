@@ -3243,3 +3243,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Préserver les dimensions et le rendu au repos de la bannière de faction et de l'avatar, les couleurs des groupes, les interactions natives et les deux thèmes. Ne modifier ni JavaScript ni CSS principal.
 - Mettre à jour le pin CDN de `ttc-switcheroo-banner.css` dans `overall_header` vers le commit exact de la feuille.
 - Contrôles : z-index de la feuille inférieur à celui du tissu de bannière ; aucune transformation scale ; translation de 18px et rotation de 3,5° au survol ; croix dans le pan visible ; pin CDN exact ; accolades CSS équilibrées. La validation visuelle et fonctionnelle réelle reste à effectuer par l'utilisateur après intégration Forumactif.
+
+348. FEUILLE ROUGE DE SUPPRESSION — GLISSEMENT VERTICAL
+- La feuille rouge de suppression du compte actif reste placée derrière toute la bannière de faction ; au repos, elle est masquée.
+- Au survol ou au focus clavier, elle glisse verticalement vers le bas en ligne parfaitement droite. Aucun déplacement latéral, aucune rotation et aucun changement d'échelle.
+- La feuille conserve la largeur et la silhouette du fanion de faction. Son déplacement vers le bas fait apparaître sa partie inférieure sous la bannière.
+- La croix blanche est centrée horizontalement dans la partie basse visible de la feuille rouge, au niveau de sa pointe inférieure.
+- Préserver la bannière colorée, l'avatar, leurs dimensions et leur empilement ; ne modifier ni le comportement natif Switcheroo ni les autres tuiles de comptes.
+- Conserver le respect de prefers-reduced-motion. Le style reste isolé dans ttc-switcheroo-banner.css, chargé depuis overall_header avec une URL CDN épinglée sur le commit exact de la feuille.
