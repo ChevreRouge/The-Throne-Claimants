@@ -96,7 +96,7 @@
   overflow: visible !important;
 }
 
-.wombat-aside #wombat form.profile_contact > .ttc-wombat-avatar-actions {
+.wombat-aside #wombat form.profile_contact > div.ttc-wombat-avatar-actions {
   display: grid !important;
   box-sizing: border-box !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -104,8 +104,8 @@
   justify-content: stretch !important;
   gap: 8px !important;
   width: 100% !important;
-  min-width: 200px !important;
-  max-width: 200px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -113,7 +113,7 @@
   box-shadow: none !important;
 }
 
-.wombat-aside #wombat .ttc-wombat-avatar-actions > a {
+.wombat-aside #wombat form.profile_contact > div.ttc-wombat-avatar-actions > a.ttc-wombat-avatar-action {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -175,5 +175,13 @@ html[data-color-scheme="dark"] .wombat-aside #wombat .ttc-wombat-avatar-actions 
   .wombat-aside #wombat .profile_avatar > .wombat-profile-status::after,
   .wombat-aside #wombat .ttc-wombat-avatar-actions > a {
     transition: none !important;
+  }
+}
+
+
+/* Sur mobile, l'avatar et sa rangée restent centrés ensemble. */
+@media (max-width: 640px) {
+  .wombat-aside #wombat form.profile_contact {
+    justify-self: center !important;
   }
 }
