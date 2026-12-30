@@ -80,19 +80,17 @@
         : sidebarBottom
           ? sidebarBottom.getBoundingClientRect()
           : { top: window.innerHeight - 70 };
-      var sideLeft = backToTop
-        ? backToTop.getBoundingClientRect().left
-        : sidebarBottom
-          ? sidebarBottom.getBoundingClientRect().left
-          : 20;
+      /* Le déclencheur est affleurant au bord gauche du viewport ;
+         le panneau démarre à droite de sa largeur réelle. */
+      var sideLeft = 0;
 
       /* L'ornement occupe le vide vertical entre la bannière active et
          le bouton de retour en haut, dans la colonne latérale gauche. */
       var corridorTop = Math.max(8, activeRect.bottom + 10);
       var corridorBottom = Math.min(window.innerHeight - 8, bottomRect.top - 10);
       var corridorHeight = Math.max(0, corridorBottom - corridorTop);
-      var tabWidth = 34;
-      var tabHeight = Math.min(144, corridorHeight);
+      var tabWidth = window.innerWidth <= 760 ? 38 : 42;
+      var tabHeight = Math.min(260, corridorHeight);
       var gap = 8;
       var tabTop = corridorTop + Math.max(0, (corridorHeight - tabHeight) / 2);
       var menuLeft = sideLeft + tabWidth + gap;
