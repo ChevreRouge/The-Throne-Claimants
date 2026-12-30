@@ -2521,8 +2521,8 @@ html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main
 /* TTC — Onglet Avatar : surface verte claire et boutons harmonisés aux autres onglets.
    Ciblage strict sur le panneau natif .profil_editavatar et le formulaire qui le contient. */
 html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .panel.profil_editavatar {
-  background: #DCE8D8 !important;
-  background-color: #DCE8D8 !important;
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
   border-color: #98A98F !important;
   color: #312B36 !important;
 }
