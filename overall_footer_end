@@ -614,7 +614,7 @@ function initWombatProfileTabs(aside) {
         });
     }
 
-    /* Le champ Inventaire de la feuille RPG devient le grand espace dédié, de la feuille RPG devient le grand espace dédié,
+    /* Le champ Inventaire de la feuille RPG devient le grand espace dédié,
        comme dans l'onglet RPG du profil affiché dans les sujets. */
     var inventory = tabs.querySelector('.wombat-rpg-inventory-content');
     var table = tabs.querySelector('.wombat-rpg-stats');
