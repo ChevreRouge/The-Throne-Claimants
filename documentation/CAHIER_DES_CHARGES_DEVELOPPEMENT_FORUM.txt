@@ -3266,3 +3266,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Aucun déplacement horizontal, aucune rotation, aucun changement d'échelle ; ne modifier ni JavaScript, ni CSS principal, ni les autres tuiles.
 - Mettre à jour le pin CDN de ttc-switcheroo-banner.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : seule la translation passe à 33 px ; dimensions et centrage inchangés ; aucun autre effet transform ajouté ; pin CDN exact ; accolades CSS équilibrées. La validation visuelle réelle reste à effectuer par l'utilisateur après intégration Forumactif.
+
+
+351. FENÊTRE « RECHERCHER » — HARMONISATION AVEC LA PA (30/12/2026)
+- Demande utilisateur : harmoniser les couleurs de la fenêtre qui s'ouvre depuis le bouton « Rechercher » de la barre de navigation avec les palettes claire et sombre déjà validées sur la page d'accueil (PA, catégories et QEEL).
+- La fenêtre conserve sa structure native Forumactif, ses dimensions, sa position, ses champs, ses options, ses liens, son bouton de validation, ses états focus/hover, son responsive et son JavaScript de déplacement sous body.
+- Dans ttc-search-popup.css, supprimer les anciennes couleurs codées séparément (panneau mauve/vert en clair et lie-de-vin en sombre) et réutiliser les variables de thème déjà portées par la PA : --bg2 pour le fond principal, --bg1 pour le champ de saisie, --textColor pour les textes, --accent2 pour le bandeau de titre, --accent1 pour le bouton et --accent3 pour les contours/accents. Les variables changent avec le thème actif et suivent donc les palettes existantes sans créer une troisième palette.
+- Conserver les couleurs de texte et de fond de saisie contrastées, le placeholder lisible, les ombres discrètes et le focus visible.
+- Mettre à jour dans overall_header l'URL CDN de ttc-search-popup.css en l'épinglant sur le commit exact de la feuille.
+- Ne modifier ni le CSS principal, ni la PA, ni les catégories, ni le QEEL, ni le JavaScript de la fenêtre.
+- Contrôles : anciennes valeurs de couleur spécifiques à la popup absentes de la section palette ; toutes les surfaces/textes/accents reposent sur les variables de thème ; règles structurelles et responsive préservées ; URL CDN identique au commit CSS ; syntaxe CSS et accolades vérifiées. Le rendu visuel réel en clair et sombre reste à valider après intégration Forumactif.
