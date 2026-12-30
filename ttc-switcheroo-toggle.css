@@ -19,8 +19,8 @@
 .ttc-switcheroo-control {
   position: fixed;
   z-index: 620;
-  top: 72px;
-  left: 132px;
+  top: 55px;
+  left: 162px;
   width: 250px;
 }
 
@@ -87,8 +87,8 @@
 .ttc-switcheroo-menu {
   position: fixed;
   z-index: 619;
-  top: 127px;
-  left: 132px;
+  top: 110px;
+  left: 162px;
   box-sizing: border-box;
   width: 250px;
   max-width: calc(100vw - 145px);
@@ -370,13 +370,13 @@
 
 @media (max-width: 760px) {
   .ttc-switcheroo-control {
-    left: 125px;
-    width: min(230px, calc(100vw - 140px));
+    left: 155px;
+    width: min(230px, calc(100vw - 170px));
   }
   .ttc-switcheroo-menu {
-    top: 127px;
-    left: 125px;
-    width: min(230px, calc(100vw - 140px));
+    top: 110px;
+    left: 155px;
+    width: min(230px, calc(100vw - 170px));
   }
   .ttc-switcheroo-preview {
     width: 108px;
