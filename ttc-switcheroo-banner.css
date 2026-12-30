@@ -82,10 +82,28 @@
 }
 
 
-/* Le bouton de suppression du compte actif est abaissé pour rester accessible au bord supérieur de la page. */
+/* Au survol, le contrôle natif de suppression devient une surcouche rouge
+   reprenant exactement la silhouette de la bannière ; le clic reste natif. */
 #switcheroo .switcheroo__squircle.active .switcheroo__delete {
-  top: 11px !important;
-  right: -17px !important;
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  top: 0 !important;
+  right: 0 !important;
+  width: 78px !important;
+  height: 150px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c62828 !important;
+  clip-path: polygon(0 0, 100% 0, 100% 83%, 50% 100%, 0 83%);
+  color: #fff !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 34px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  z-index: 4 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
