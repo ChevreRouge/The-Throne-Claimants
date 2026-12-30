@@ -3276,3 +3276,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Mettre à jour dans overall_header l'URL CDN de ttc-search-popup.css en l'épinglant sur le commit exact de la feuille.
 - Ne modifier ni le CSS principal, ni la PA, ni les catégories, ni le QEEL, ni le JavaScript de la fenêtre.
 - Contrôles : anciennes valeurs de couleur spécifiques à la popup absentes de la section palette ; toutes les surfaces/textes/accents reposent sur les variables de thème ; règles structurelles et responsive préservées ; URL CDN identique au commit CSS ; syntaxe CSS et accolades vérifiées. Le rendu visuel réel en clair et sombre reste à valider après intégration Forumactif.
+
+
+352. FENÊTRE « RECHERCHER » — CORRECTION APRÈS RETOUR UTILISATEUR (30/12/2026)
+- Le premier essai basé sur les variables génériques n'a produit aucun changement visible selon le retour utilisateur. Ne pas considérer cette première livraison comme validée.
+- Diagnostic : les variables génériques ne garantissaient pas à elles seules la correspondance avec les surfaces réellement employées par la PA, et la feuille popup était chargée avant la feuille de recherche avancée. La nouvelle version utilise des sélecteurs explicites par thème et des valeurs directement relevées dans les palettes actives du dépôt.
+- Thème clair : panneau #D7C6E0, surface de saisie #D2B8DC, texte #312B36, bandeau en dégradé #D2B8DC vers #C8B2D2, contours bronze #A87945, bouton mauve #8957A1 avec survol vert #98C189.
+- Thème sombre : panneau rouge profond #3A0000, surface de saisie #2E0000, texte #F1EDF0, bandeau rouge profond #2E0000 vers #1A0000 avec titre or #C6A36B, contours or #C6A36B, bouton rouge #A60000 avec survol bleu #192A43.
+- Les surfaces de .overview sont désormais explicitement colorées également, pour éviter qu'une surface interne opaque masque le fond du panneau.
+- La feuille ttc-search-popup.css est chargée après ttc-advanced-search.css dans overall_header afin de garantir la priorité de ses règles sur les styles précédents. Le JavaScript, la structure, les dimensions, le positionnement et le comportement de la fenêtre restent inchangés.
+- Ne pas modifier le CSS principal, la PA, les catégories ni le QEEL.
+- Contrôles à effectuer : sélecteurs explicites des deux thèmes présents ; valeurs issues des palettes actives ; surfaces extérieures et internes couvertes ; hover des boutons couvert ; lien CDN exact et placé après ttc-advanced-search.css ; accolades équilibrées. Le rendu réel clair/sombre reste à valider par l'utilisateur.
