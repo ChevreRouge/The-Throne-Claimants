@@ -3251,3 +3251,9 @@ Complément section 327 — adaptation aux écrans étroits :
 - La croix blanche est centrée horizontalement dans la partie basse visible de la feuille rouge, au niveau de sa pointe inférieure.
 - Préserver la bannière colorée, l'avatar, leurs dimensions et leur empilement ; ne modifier ni le comportement natif Switcheroo ni les autres tuiles de comptes.
 - Conserver le respect de prefers-reduced-motion. Le style reste isolé dans ttc-switcheroo-banner.css, chargé depuis overall_header avec une URL CDN épinglée sur le commit exact de la feuille.
+
+349. DIMENSIONS DE LA FEUILLE ROUGE — RÉDUCTION DE 15 %
+- La feuille rouge de suppression doit être environ 15 % plus petite que la bannière de faction active, en largeur comme en hauteur : 66,3 × 127,5 px pour une bannière de 78 × 150 px.
+- La feuille est centrée horizontalement et verticalement derrière la bannière au repos. Elle conserve sa silhouette de fanion et son glissement vertical rectiligne de 28 px au survol/focus ; aucun déplacement latéral, aucune rotation et aucun changement d'échelle pendant l'animation.
+- La croix blanche reste centrée dans la partie basse de la feuille rouge. Préserver la bannière et l'avatar, leur taille, leur position, leur empilement et les interactions natives Switcheroo.
+- Seule la feuille rouge est redimensionnée ; ne pas modifier les autres tuiles de comptes ni le CSS principal.
