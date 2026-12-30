@@ -19,11 +19,8 @@
     toggle.setAttribute("aria-controls", "ttc-switcheroo-menu");
     toggle.setAttribute("aria-label", "Afficher les comptes associés");
     toggle.innerHTML =
-      '<span class="ttc-switcheroo-toggle-label" aria-hidden="true">' +
-      "MULTI-COMPTES".split("").map(function (letter) {
-        return "<span>" + letter + "</span>";
-      }).join("") +
-      '</span><span class="ttc-switcheroo-toggle-arrow" aria-hidden="true"></span>';
+      '<span class="ttc-switcheroo-toggle-label" aria-hidden="true">MULTI-COMPTES</span>' +
+      '<span class="ttc-switcheroo-toggle-arrow" aria-hidden="true"></span>';
 
     var menu = document.createElement("div");
     menu.className = "ttc-switcheroo-menu";
