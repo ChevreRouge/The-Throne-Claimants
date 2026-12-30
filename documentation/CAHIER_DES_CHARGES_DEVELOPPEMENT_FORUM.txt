@@ -3006,3 +3006,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le défilement interne, la hauteur maximale, la position fixe, l'ancrage et le comportement d'ouverture/fermeture sont conservés. Le bouton et la bannière active ne sont pas modifiés.
 - Seule la feuille externe ttc-switcheroo-toggle.css est modifiée, avec mise à jour de son URL CDN dans overall_header. CSS principal et JavaScript inchangés.
 - Contrôles statiques : règle du menu sans bordure/fond/ombre/padding ; styles des badges individuels préservés ; pin CDN exact ; accolades CSS équilibrées.
+
+
+323. CORRECTION — RESTAURATION DU SURVOL DU BOUTON « + » (30/12/2026)
+- Retour utilisateur : l'effet de survol de la case d'ajout de compte (« + ») a été perdu après la personnalisation du menu.
+- Cause : les styles spécifiques .ttc-switcheroo-add-account (border-radius, fond et couleur avec !important) prenaient le dessus sur les règles natives .switcheroo__squircle:hover et .switcheroo__squircle--button:hover.
+- Correction ciblée dans ttc-switcheroo-toggle.css : ajout d'états :hover et :focus-visible sur la case d'ajout, restaurant l'accent de fond, le changement de couleur, l'arrondi carré caractéristique, le contour et l'élévation. Aucun changement sur les autres badges, le conteneur transparent, la bannière, la navigation ou CSS principal.
+- URL CDN de la feuille mise à jour dans overall_header. Contrôles statiques : règles hover/focus présentes et URL épinglée sur le commit CSS exact.
