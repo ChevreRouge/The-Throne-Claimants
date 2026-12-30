@@ -3123,3 +3123,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas conserver de coin supérieur gauche carré : utiliser un rayon identique sur les quatre coins du conteneur `.ttc-switcheroo-menu`.
 - Cette correction ne doit modifier ni la disposition des avatars, ni les dimensions/position du panneau, ni les animations ou interactions.
 - Toute modification de `ttc-switcheroo-toggle.css` doit être épinglée sur le commit exact dans `overall_header`.
+
+
+336. CASES AVATARS MULTI-COMPTES — IMAGE PLEINE SURFACE
+- Dans chaque case correspondant à un compte secondaire, l'avatar doit occuper toute la surface intérieure du bouton carré ; ne plus afficher l'avatar sous forme de petit cercle centré dans une case plus grande.
+- Supprimer le padding intérieur de la case et faire remplir à `.switcheroo__avatar` toute la zone intérieure disponible (largeur et hauteur à 100 %), avec une découpe carrée aux coins légèrement arrondis cohérente avec la case.
+- Supprimer la bordure circulaire et l'ombre propres à l'ancien avatar rond. Conserver la bordure extérieure de la case, ses dimensions calculées, son contour coloré, ses effets de survol/focus et les interactions natives de changement de compte.
+- La case native « + » doit conserver son apparence et son effet de survol ; la règle de remplissage de l'avatar ne doit cibler que les cases `.ttc-switcheroo-account`.
+- Fichiers modifiés : `ttc-switcheroo-toggle.css`, `overall_header` (pin CDN CSS exact) et le présent cahier des charges. JavaScript et CSS principal inchangés.
+- Contrôles : padding de la case avatar à zéro ; avatar dimensionné à 100 % en largeur/hauteur, border-radius non circulaire, aucune bordure/ombre circulaire résiduelle ; styles de la case « + » inchangés ; pin CDN exact ; diff limité au style des cases et avatars. Validation visuelle réelle après intégration Forumactif.
