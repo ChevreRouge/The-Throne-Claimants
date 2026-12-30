@@ -434,7 +434,7 @@ function initWombatProfileTabs(aside) {
         if (registrationField && registrationField.parentElement !== irlList) irlList.appendChild(registrationField);
     }
 
-    /* IRL : Genre et Commentaires ferment la liste des champs classiques. */
+    /* Les liens éditoriaux Fiche et Journal restent des boutons dédiés dans IRL. */
     function findProfileField(labels) {
         return Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'))
             .find(function(field) { return labels.indexOf(normalizedProfileLabel(field)) !== -1; }) || null;
@@ -446,9 +446,7 @@ function initWombatProfileTabs(aside) {
         try {
             var url = new URL(raw, document.baseURI);
             return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '';
-        } catch (error) {
-            return '';
-        }
+        } catch (error) { return ''; }
     }
     function profileFieldUrl(field) {
         if (!field) return '';
@@ -462,7 +460,7 @@ function initWombatProfileTabs(aside) {
         var match = text.match(/(?:https?:\/\/|www\.)[^\s<>"']+/i);
         return match ? safeProfileUrl(match[0].replace(/[),.;]+$/, '')) : '';
     }
-    function createProfileLinkRow(label, href, iconClass, existingAnchor) {
+    function createProfileLinkRow(label, href, iconClass) {
         if (!irlPanel || !href) return false;
         if (!linksContainer) {
             linksContainer = document.createElement('div');
@@ -474,22 +472,17 @@ function initWombatProfileTabs(aside) {
         var caption = document.createElement('span');
         caption.className = 'ttc-wombat-profile-link-label';
         caption.textContent = label;
-        var button = existingAnchor || document.createElement('a');
-        button.classList.add('ttc-wombat-profile-link-button');
+        var button = document.createElement('a');
+        button.className = 'ttc-wombat-profile-link-button';
+        button.href = href;
+        button.target = '_blank';
+        button.rel = 'noopener noreferrer';
         button.setAttribute('aria-label', label);
         button.title = label;
-        if (!existingAnchor) {
-            button.href = href;
-            button.target = '_blank';
-            button.rel = 'noopener noreferrer';
-            var icon = document.createElement('i');
-            icon.className = 'bi ' + iconClass;
-            icon.setAttribute('aria-hidden', 'true');
-            button.appendChild(icon);
-        } else {
-            if (!button.hasAttribute('target')) button.target = '_blank';
-            button.rel = 'noopener noreferrer';
-        }
+        var icon = document.createElement('i');
+        icon.className = 'bi ' + iconClass;
+        icon.setAttribute('aria-hidden', 'true');
+        button.appendChild(icon);
         row.appendChild(caption);
         row.appendChild(button);
         linksContainer.appendChild(row);
@@ -499,118 +492,83 @@ function initWombatProfileTabs(aside) {
         var field = findProfileField(labels);
         if (!field) return false;
         var href = profileFieldUrl(field);
-        if (!href) return false;
-        if (!createProfileLinkRow(displayLabel, href, iconClass, null)) return false;
-        field.remove();
+        if (!href || !createProfileLinkRow(displayLabel, href, iconClass)) return false;
+        field.hidden = true;
+        field.style.setProperty('display', 'none', 'important');
         return true;
     }
+
     var irlPanel = tabs.querySelector('#wombat-profile-content-irl');
     var linksContainer = null;
-    if (irlList) {
-        var genreField = findProfileField(['genre']);
-        var commentsField = findProfileField(['commentaires', 'commentaire']);
-        if (genreField) irlList.appendChild(genreField);
-        if (commentsField) irlList.appendChild(commentsField);
-    }
-
-    /* Les deux liens éditoriaux sont des champs de profil ; ils deviennent
-       des boutons dédiés placés sous « Commentaires ». */
     addProfileFieldLink(['lien de la fiche de presentation', 'lien fiche de presentation'],
         'Lien de la fiche de présentation', 'bi-file-earmark-person-fill');
-    addProfileFieldLink(['lien du journal'],
-        'Lien du journal', 'bi-journal-bookmark-fill');
+    addProfileFieldLink(['lien du journal'], 'Lien du journal', 'bi-journal-bookmark-fill');
+    if (irlPanel && linksContainer && linksContainer.children.length) irlPanel.appendChild(linksContainer);
 
-    /* Le Site web peut être un champ de profil ou un contact natif Forumactif. */
-    var websiteAdded = addProfileFieldLink(['site web', 'website'], 'Site web', 'bi-globe2');
-
-    /* Les réseaux sociaux peuvent être des champs de profil ou les icônes
-       natives du formulaire de contact. On conserve leurs véritables URL
-       et les images de logo fournies par Forumactif. */
-    var contactForm = root.querySelector('form.profile_contact');
-    function contactPlatform(wrapper) {
-        var link = wrapper.querySelector('a[href]');
-        if (!link) return '';
-        var image = link.querySelector('img');
-        var metadata = [
-            wrapper.getAttribute('title'), wrapper.getAttribute('aria-label'),
-            link.getAttribute('title'), link.getAttribute('aria-label'),
-            image && image.getAttribute('alt'), image && image.getAttribute('title'),
-            image && image.getAttribute('src'), link.getAttribute('href')
-        ].filter(Boolean).join(' ').normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr');
-        if (/facebook|facebook\.com|\bfb\b/.test(metadata)) return 'facebook';
-        if (/pinterest|pinterest\./.test(metadata)) return 'pinterest';
-        if (/skype|skype:/.test(metadata)) return 'skype';
-        if (/twitter|x\.com|twitter\.com|twitter-x/.test(metadata)) return 'x';
-        if (/site.?web|website|homepage|icon_contact_www|contact_www|\bwww\b/.test(metadata)) return 'website';
-        return '';
-    }
-    function addContactLink(platform, displayLabel) {
-        if (!contactForm) return false;
-        var wrapper = Array.from(contactForm.querySelectorAll(':scope > div[id^="field_id"]'))
-            .find(function(item) { return contactPlatform(item) === platform; });
-        if (!wrapper) return false;
-        var link = wrapper.querySelector('a[href]');
-        var href = link && link.getAttribute('href');
-        if (!href || (!/^https?:\/\//i.test(href) && !/^skype:/i.test(href))) return false;
-        if (!createProfileLinkRow(displayLabel, href, '', link)) return false;
-        wrapper.remove();
-        return true;
-    }
-    [
-        { key: 'website', label: 'Site web', aliases: ['site web', 'website'], icon: 'bi-globe2' },
-        { key: 'facebook', label: 'Facebook', aliases: ['facebook'], icon: 'bi-facebook' },
-        { key: 'x', label: 'X', aliases: ['x', 'twitter'], icon: 'bi-twitter-x' },
-        { key: 'pinterest', label: 'Pinterest', aliases: ['pinterest'], icon: 'bi-pinterest' },
-        { key: 'skype', label: 'Skype', aliases: ['skype'], icon: 'bi-skype' }
-    ].forEach(function(item) {
-        if (item.key === 'website' && websiteAdded) return;
-        if (addProfileFieldLink(item.aliases, item.label, item.icon)) return;
-        addContactLink(item.key, item.label);
-    });
-
-    if (irlPanel && linksContainer && linksContainer.children.length) {
-        irlPanel.appendChild(linksContainer);
-    }
-
-    /* IG : liste explicite et ordonnée des dix champs demandés. */
+    /* Listes fermées : les autres champs restent conservés dans le DOM, masqués.
+       Le tableau et l'inventaire de l'onglet RPG ne sont pas modifiés. */
     var igList = tabs.querySelector('#wombat-profile-content-ig .wombat-profile-field-list');
-    var profileIgOrder = [
+    var irlList = tabs.querySelector('#wombat-profile-content-irl .wombat-profile-field-list');
+    var igOrder = [
         { label: 'Âge', aliases: ['age'] },
-        { label: 'Lieu de vie', aliases: ['lieu de vie', 'localisation'] },
+        { label: 'Lieu de vie', aliases: ['lieu de vie'] },
+        { label: 'Statut marital', aliases: ['statut marital'] },
         { label: 'Don', aliases: ['don'] },
         { label: 'Pièces du trône', aliases: ['pieces du trone'] },
-        { label: 'Statut marital', aliases: ['statut marital'] },
+        { label: 'Métier/Titre', aliases: ['metier/titre'] },
         { label: 'Allégeance', aliases: ['allegeance'] },
-        { label: 'Apparence', aliases: ['apparence', 'moi'] },
-        { label: 'Aesthétics', aliases: ['aesthetics'] },
-        { label: 'Pseudo', aliases: ['pseudo'] },
+        { label: 'Aesthetics', aliases: ['aesthetics'] },
         { label: 'Messages', aliases: ['messages'] }
     ];
-    var selectedIgFields = [];
-    profileIgOrder.forEach(function(item) {
-        var field = findProfileField(item.aliases);
-        if (!field) return;
-        var label = field.querySelector('label, .field_label, .label, dt');
-        if (label) {
-            var hasColon = /[:：]\s*$/.test(label.textContent);
-            label.textContent = item.label + (hasColon ? ' :' : '');
-        }
-        selectedIgFields.push(field);
+    var irlOrder = [
+        { label: 'Pseudo', aliases: ['pseudo'] },
+        { label: 'Faceclaim', aliases: ['faceclaim'] },
+        { label: 'Disponibilité RP', aliases: ['disponibilite rp'] },
+        { label: 'Code couleur', aliases: ['code couleur'] },
+        { label: 'Trigger Warnings', aliases: ['trigger warnings'] },
+        { label: 'Écriture', aliases: ['ecriture'] },
+        { label: 'Rose', aliases: ['rose'] },
+        { label: 'Crédits', aliases: ['credits'] },
+        { label: "Date d'inscription", aliases: ["date d'inscription", 'date inscription'] }
+    ];
+    var allProfileFields = Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'));
+    var selectedProfileFields = new Set();
+
+    function placeProfileFields(order, target) {
+        if (!target) return;
+        order.forEach(function(item) {
+            var field = allProfileFields.find(function(candidate) {
+                return !selectedProfileFields.has(candidate) &&
+                    item.aliases.indexOf(normalizedProfileLabel(candidate)) !== -1;
+            });
+            if (!field) return;
+            var label = field.querySelector('label, .field_label, .label, dt');
+            if (label) {
+                var hasColon = /[:：]\s*$/.test(label.textContent);
+                label.textContent = item.label + (hasColon ? ' :' : '');
+            }
+            field.hidden = false;
+            field.style.removeProperty('display');
+            selectedProfileFields.add(field);
+            target.appendChild(field);
+        });
+    }
+    placeProfileFields(igOrder, igList);
+    placeProfileFields(irlOrder, irlList);
+
+    allProfileFields.forEach(function(field) {
+        if (selectedProfileFields.has(field)) return;
+        field.hidden = true;
+        field.style.setProperty('display', 'none', 'important');
     });
 
-    /* L'onglet IG ne conserve aucun champ supplémentaire.
-       Les autres champs précédemment présents dans IG restent accessibles
-       dans IRL, avant Genre et Commentaires. */
-    var selectedIgSet = new Set(selectedIgFields);
-    if (igList && irlList) {
-        Array.from(igList.children).forEach(function(field) {
-            if (!selectedIgSet.has(field)) {
-                irlList.insertBefore(field, genreField || commentsField || null);
-            }
-        });
-        selectedIgFields.forEach(function(field) {
-            igList.appendChild(field);
+    /* Les contacts sociaux non demandés sont masqués ; le bouton MP reste intact. */
+    var profileContactForm = root.querySelector('form.profile_contact');
+    if (profileContactForm) {
+        Array.from(profileContactForm.querySelectorAll(':scope > div[id^="field_id"]')).forEach(function(wrapper) {
+            if (wrapper.querySelector('.wombat-mp-button')) return;
+            wrapper.hidden = true;
+            wrapper.style.setProperty('display', 'none', 'important');
         });
     }
 
@@ -759,15 +717,25 @@ new Wombat({
   document.addEventListener('DOMContentLoaded', function() {
     var igOrder = [
         { label: 'Âge', aliases: ['age'] },
-        { label: 'Lieu de vie', aliases: ['lieu de vie', 'localisation'] },
+        { label: 'Lieu de vie', aliases: ['lieu de vie'] },
+        { label: 'Statut marital', aliases: ['statut marital'] },
         { label: 'Don', aliases: ['don'] },
         { label: 'Pièces du trône', aliases: ['pieces du trone'] },
-        { label: 'Statut marital', aliases: ['statut marital'] },
+        { label: 'Métier/Titre', aliases: ['metier/titre'] },
         { label: 'Allégeance', aliases: ['allegeance'] },
-        { label: 'Apparence', aliases: ['apparence', 'moi'] },
-        { label: 'Aesthétics', aliases: ['aesthetics'] },
-        { label: 'Pseudo', aliases: ['pseudo'] },
+        { label: 'Aesthetics', aliases: ['aesthetics'] },
         { label: 'Messages', aliases: ['messages'] }
+    ];
+    var irlOrder = [
+        { label: 'Pseudo', aliases: ['pseudo'] },
+        { label: 'Faceclaim', aliases: ['faceclaim'] },
+        { label: 'Disponibilité RP', aliases: ['disponibilite rp'] },
+        { label: 'Code couleur', aliases: ['code couleur'] },
+        { label: 'Trigger Warnings', aliases: ['trigger warnings'] },
+        { label: 'Écriture', aliases: ['ecriture'] },
+        { label: 'Rose', aliases: ['rose'] },
+        { label: 'Crédits', aliases: ['credits'] },
+        { label: "Date d'inscription", aliases: ["date d'inscription", 'date inscription'] }
     ];
 
     function normalizePostFieldLabel(field) {
@@ -781,37 +749,64 @@ new Wombat({
             .trim() : '';
     }
 
-    document.querySelectorAll('.post_userinfo').forEach(function(sourceDiv) {
-        var postId = sourceDiv.id.replace('fields-', '');
+    document.querySelectorAll('.post_profile').forEach(function(profile) {
+        var sourceDiv = profile.querySelector('.post_userinfo');
+        if (!sourceDiv) return;
         var fields = Array.from(sourceDiv.querySelectorAll('.user_field'));
-        var used = new Set();
-        var igContainer = document.getElementById('content1-' + postId);
-
-        igOrder.forEach(function(item) {
-            var field = fields.find(function(candidate) {
-                return !used.has(candidate) && item.aliases.indexOf(normalizePostFieldLabel(candidate)) !== -1;
-            });
-            if (!field) return;
-
-            var label = field.querySelector('.field_label, label, .label, dt');
-            if (label) {
-                var hasColon = /[:：]\s*$/.test(label.textContent);
-                label.textContent = item.label + (hasColon ? ' :' : '');
-            }
-            used.add(field);
-            if (igContainer) igContainer.appendChild(field);
+        var igContainer = profile.querySelector('.post_tabs_content [id^="content1-"]');
+        var irlContainer = profile.querySelector('.post_tabs_content [id^="content2-"]');
+        var appearanceTarget = profile.querySelector('.post_moi');
+        var appearanceField = fields.find(function(field) {
+            return normalizePostFieldLabel(field) === 'apparence';
+        });
+        var houseField = fields.find(function(field) {
+            return normalizePostFieldLabel(field) === 'image de maison';
         });
 
-        var remaining = fields.filter(function(field) { return !used.has(field); });
-        var remainingIndex = 0;
-        var counts = [8, 5];
-
-        for (var tab = 2; tab <= 3; tab++) {
-            var container = document.getElementById('content' + tab + '-' + postId);
-            if (!container) continue;
-            for (var i = 0; i < counts[tab - 2] && remainingIndex < remaining.length; i++, remainingIndex++) {
-                container.appendChild(remaining[remainingIndex]);
+        /* Le GIF Apparence conserve son emplacement dédié, hors des onglets. */
+        if (appearanceField && appearanceTarget && !appearanceTarget.dataset.appearanceReady) {
+            var appearanceContent = appearanceField.querySelector('.field_content');
+            if (appearanceContent) {
+                appearanceTarget.replaceChildren(appearanceContent.cloneNode(true));
+                appearanceTarget.dataset.appearanceReady = '1';
+                appearanceField.hidden = true;
+                appearanceField.style.setProperty('display', 'none', 'important');
             }
+        }
+
+        var selected = new Set();
+        function placeFields(order, target) {
+            if (!target) return;
+            order.forEach(function(item) {
+                var field = fields.find(function(candidate) {
+                    return !selected.has(candidate) &&
+                        item.aliases.indexOf(normalizePostFieldLabel(candidate)) !== -1;
+                });
+                if (!field) return;
+                var label = field.querySelector('.field_label, label, .label, dt');
+                if (label) {
+                    var hasColon = /[:：]\s*$/.test(label.textContent);
+                    label.textContent = item.label + (hasColon ? ' :' : '');
+                }
+                field.hidden = false;
+                field.style.removeProperty('display');
+                selected.add(field);
+                target.appendChild(field);
+            });
+        }
+        placeFields(igOrder, igContainer);
+        placeFields(irlOrder, irlContainer);
+
+        /* Les autres champs restent conservés mais masqués ; le médaillon Maison
+           et le GIF Apparence conservent leurs emplacements dédiés. */
+        fields.forEach(function(field) {
+            if (selected.has(field) || field === appearanceField || field === houseField) return;
+            field.hidden = true;
+            field.style.setProperty('display', 'none', 'important');
+        });
+        if (houseField) {
+            houseField.hidden = true;
+            houseField.style.setProperty('display', 'none', 'important');
         }
     });
 });
