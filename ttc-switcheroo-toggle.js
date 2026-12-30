@@ -3,6 +3,8 @@
 
   var previewTimer = null;
   var profileCache = new Map();
+  var currentPreviewId = null;
+  var currentPreviewItem = null;
 
   function initSwitcherooMenu() {
     var switcheroo = document.querySelector("#switcheroo");
@@ -123,6 +125,8 @@
       var username = nameNode ? nameNode.textContent.replace(/\s+/g, " ").trim() : "";
       var id = item.dataset.id;
       if (!image || !username) return;
+      currentPreviewId = id;
+      currentPreviewItem = item;
 
       var portrait = preview.querySelector(".ttc-switcheroo-preview-portrait");
       var name = preview.querySelector(".ttc-switcheroo-preview-name");
@@ -168,10 +172,11 @@
     }
 
     function applyProfilePreview(data, id, target) {
-      if (!target.classList.contains("is-visible")) return;
+      if (!target.classList.contains("is-visible") || currentPreviewId !== id) return;
       var rank = target.querySelector(".ttc-switcheroo-preview-rank");
       if (data.color && window.CSS && CSS.supports("color", data.color)) {
         target.style.setProperty("--ttc-account-color", data.color);
+        if (currentPreviewItem) currentPreviewItem.style.setProperty("--ttc-account-color", data.color);
       }
       rank.textContent = data.title || "";
       rank.hidden = !data.title;
