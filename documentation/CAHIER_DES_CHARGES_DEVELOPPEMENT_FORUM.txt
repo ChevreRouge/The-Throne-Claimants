@@ -3143,3 +3143,15 @@ Complément section 327 — adaptation aux écrans étroits :
 - JavaScript et CSS principal inchangés.
 - Contrôles attendus : aucune valeur de rayon circulaire sur l'image de l'avatar ; rayon de 5px sur l'image ; dimensions 100% × 100% et `object-fit: cover` conservés ; pin CDN exact ; diff limité à cette correction et à sa documentation.
 - Le rendu réel reste à valider après intégration dans Forumactif.
+
+
+338. CASES AVATARS MULTI-COMPTES — RELIEF D'ICÔNES D'APPLICATION
+- Demande utilisateur : donner aux cases carrées contenant les avatars un volume et un relief évoquant des icônes d'applications mobiles.
+- Conserver l'avatar carré occupant toute la surface intérieure, son recadrage cover, les dimensions de la grille, les espacements et la disposition des comptes.
+- Renforcer le relief du bouton avec une bordure légèrement plus lumineuse, un reflet supérieur discret, des ombres internes hautes/basses et une ombre portée en plusieurs niveaux donnant une épaisseur sous la case.
+- Ajouter sur les seules cases de comptes une couche de reflet décorative en pseudo-élément ::after, avec pointer-events:none pour ne jamais gêner le clic ni le changement de compte. Ne pas appliquer cette couche à la case native « + ».
+- Au survol/focus, renforcer légèrement la lumière et l'ombre pour faire ressortir l'icône sans déplacer la case ni modifier son animation d'apparition.
+- Garder un rendu sobre et compatible avec les deux thèmes ; les teintes restent pilotées par les variables existantes du thème et la couleur propre au compte.
+- Ne modifier ni JavaScript, ni CSS principal, ni le panneau, ni les interactions natives.
+- Fichiers modifiés : ttc-switcheroo-toggle.css, overall_header (pin CDN CSS exact) et présent cahier des charges.
+- Contrôles : pseudo-élément décoratif non interactif ; effet réservé aux cases comptes ; bouton « + » non ciblé par la couche ; dimensions/avatar 100 % conservés ; pin CDN exact ; diff limité au relief des cases. Validation visuelle réelle après intégration Forumactif.
