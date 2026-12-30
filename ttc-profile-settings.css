@@ -1433,8 +1433,8 @@ html[data-color-scheme="dark"] body:has(#ucp) #ucp .panel.profil_editavatar fiel
 /* TTC — Onglet Notifications : panneau, tableau et bandeaux.
    Style compact et hiérarchie visuelle cohérente avec les autres onglets UCP. */
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
-  background: #98C189 !important;
-  background-color: #98C189 !important;
+  background: #DCE8D8 !important;
+  background-color: #DCE8D8 !important;
   border: 1px solid #66875C !important;
   border-radius: 8px !important;
   padding: 22px 24px !important;
@@ -1444,6 +1444,17 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
   background: #315B78 !important;
   background-color: #315B78 !important;
   border-color: #6386A0 !important;
+}
+/* Le panneau intérieur reçoit la surface mauve, sans modifier le titre Options. */
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
+  color: #312B36 !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
+  background: #315B78 !important;
+  background-color: #315B78 !important;
+  color: #F1F3F5 !important;
 }
 /* Titres Notifications : le bandeau et les glyphes sont deux couches distinctes.
    Le texte est enveloppé par le script dans un span intrinsèque ; le parent ne
@@ -1555,17 +1566,9 @@ body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes td 
 }
 /* Un seul bandeau métallique continu sur toute la ligne des trois en-têtes. */
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:first-child {
-  background-color: #DCE8D8 !important;
-  background-image: linear-gradient(115deg,
-    rgba(255,255,255,.30) 0%,
-    rgba(255,255,255,.08) 18%,
-    rgba(75,95,72,.10) 38%,
-    rgba(255,255,255,.24) 52%,
-    rgba(75,95,72,.12) 72%,
-    rgba(255,255,255,.18) 100%) !important;
-  background-repeat: no-repeat !important;
-  background-size: 100% 100% !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(45,65,43,.22) !important;
+  background-color: #E1BBF2 !important;
+  background-image: none !important;
+  box-shadow: none !important;
 }
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes th {
   font-size: 13px !important;
@@ -1577,7 +1580,14 @@ body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes th 
 }
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes td {
   color: #312B36 !important;
-  background: var(--bg2) !important;
+  background: transparent !important;
+}
+/* Alternance calculée sur les lignes de données : première ligne de contenu en impair. */
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(even):not(:first-child) > td {
+  background: #F3E5FA !important;
+}
+body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
+  background: #E4C7F2 !important;
 }
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr > td:first-child {
   text-align: left !important;
@@ -1685,6 +1695,39 @@ html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favourite
   }
   body:has(table#checkboxes):not(:has(form[name="tag_list"])) #cp-main:has(table#checkboxes) {
     overflow-x: auto !important;
+  }
+}
+
+
+/* TTC — Boutons de l'onglet Notifications : même relief et palette que les autres
+   commandes du profil (vert clair, bleu nuit en thème sombre). */
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content :is(input.button1, input.button2, fieldset.submit-buttons input[name="submit"], fieldset.submit-buttons input[name="reset"]) {
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 76%, white), var(--accent2)) !important;
+  border: 1px solid color-mix(in srgb, var(--accent2) 78%, black) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.20) !important;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content :is(input.button1, input.button2, fieldset.submit-buttons input[name="submit"], fieldset.submit-buttons input[name="reset"]):hover,
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content :is(input.button1, input.button2, fieldset.submit-buttons input[name="submit"], fieldset.submit-buttons input[name="reset"]):focus-visible {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 62%, white), var(--accent2)) !important;
+  border-color: var(--accent2) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 3px 6px rgba(0,0,0,.2) !important;
+  transform: translateY(-1px) !important;
+}
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content :is(input.button1, input.button2, fieldset.submit-buttons input[name="submit"], fieldset.submit-buttons input[name="reset"]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent3) 70%, transparent) !important;
+  outline-offset: 2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content :is(input.button1, input.button2, fieldset.submit-buttons input[name="submit"], fieldset.submit-buttons input[name="reset"]) {
+    transition: none !important;
+  }
+  html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content :is(input.button1, input.button2, fieldset.submit-buttons input[name="submit"], fieldset.submit-buttons input[name="reset"]):hover,
+  html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content :is(input.button1, input.button2, fieldset.submit-buttons input[name="submit"], fieldset.submit-buttons input[name="reset"]):focus-visible {
+    transform: none !important;
   }
 }
 
