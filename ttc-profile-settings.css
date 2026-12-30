@@ -1583,10 +1583,10 @@ body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes td 
   background: transparent !important;
 }
 /* Alternance calculée sur les lignes de données : première ligne de contenu en impair. */
-body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(even):not(:first-child) > td {
+html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(even):not(:first-child) > td {
   background: #F3E5FA !important;
 }
-body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
+html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
   background: #E4C7F2 !important;
 }
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr > td:first-child {
@@ -1612,6 +1612,7 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes td {
   color: #F1F3F5 !important;
+  background: var(--bg2) !important;
   border-bottom-color: rgba(224,122,122,.58) !important;
 }
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes input[type="checkbox"] {
