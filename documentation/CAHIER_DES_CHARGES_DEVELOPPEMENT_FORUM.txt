@@ -2905,3 +2905,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les boutons « Fiche » et « Journal » sous l’avatar sont alimentés par les champs de contact Forumactif correspondants (« Lien de la fiche de présentation » et « lien du journal »).
 - Leur création dans la rangée `.ttc-wombat-avatar-actions` doit être indépendante de leur éventuel affichage complémentaire dans l’onglet IRL. Un échec de rendu des liens IRL ne doit jamais empêcher la création des actions sous l’avatar.
 - La création doit être idempotente : ne pas ajouter de doublon si une action existe déjà ; mettre à jour son URL si nécessaire.
+
+311. CRÉATION DES BOUTONS FICHE/JOURNAL À CHAQUE OUVERTURE DU PROFIL WOMBAT (30/12/2026)
+- Cause identifiée après le retour d'échec : la création de secours des boutons était imbriquée dans initWombatProfileTabs, dont le garde-fou profileTabsReady peut empêcher toute nouvelle exécution lorsque les champs de contact deviennent disponibles après l'initialisation des onglets.
+- Correction : déplacer la création des actions Fiche et Journal dans une fonction indépendante des onglets, appelée à chaque afterLoad Wombat après le traitement des champs de contact. La fonction retrouve les champs par leurs libellés, récupère leur URL HTTP(S), crée ou met à jour les deux boutons dans la rangée existante sous l'avatar et évite les doublons.
+- Les boutons Modifier et MP, la pastille de présence, le CSS, les onglets et les liens IRL restent inchangés. Aucun lien n'est codé en dur ; les destinations proviennent des champs de contact renseignés.
+- Fichiers modifiés : overall_footer_end et le présent cahier des charges. Aucun CSS ni autre template modifié.
+- Contrôles à effectuer avant intégration : vérifier que la fonction est déclarée hors de initWombatProfileTabs, qu'elle est appelée après customContactField_inProfile dans afterLoad, qu'elle crée/actualise Fiche puis Journal sans doublons, et que le JavaScript reste syntaxiquement valide. Le test visuel réel reste à effectuer sur le forum après remplacement du template.
