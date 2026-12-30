@@ -832,6 +832,26 @@ document.addEventListener('change', function(e) {
         setActiveTab(e.target);
     }
 });
+
+/* Navigation du profil membre : masquer les deux rubriques non utilisées.
+   Les pages et leurs données restent intactes ; seuls les liens de navigation disparaissent. */
+document.addEventListener('DOMContentLoaded', function() {
+    var hiddenProfileTabs = ['mes biens', 'mes liens'];
+    document.querySelectorAll('#tabs li a').forEach(function(link) {
+        var label = (link.textContent || '').replace(/\u00a0/g, ' ').normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .toLocaleLowerCase('fr');
+        if (hiddenProfileTabs.indexOf(label) === -1) return;
+        var item = link.closest('li');
+        if (!item) return;
+        item.hidden = true;
+        item.style.setProperty('display', 'none', 'important');
+        link.setAttribute('aria-hidden', 'true');
+        link.setAttribute('tabindex', '-1');
+    });
+});
 </script>
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b32b351c7c47dc2d1291037a365934758bb43a4c/ttc-house-image.js" defer></script>
 
