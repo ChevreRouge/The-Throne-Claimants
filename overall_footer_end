@@ -787,7 +787,7 @@ new Wombat({
 </script>
 
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@3ea775906ba5607f2d435237d4dd562de8e99cdc/ttc-switcheroo-banner.js" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@cce135580c4b215178e8d49b9b1c4b29568a4404/ttc-switcheroo-toggle.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c27bdda78bfa9a6cf007d353e9cd7449d9d24849/ttc-switcheroo-toggle.js" defer></script>
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@bef9b504776612ecaf71eb13a2ac154a94156dd6/ttc-profile-awards.js"></script>
 
 <!-- EDISON plugin : https://blankthemerpg.forumactif.com/t77-edison -->
