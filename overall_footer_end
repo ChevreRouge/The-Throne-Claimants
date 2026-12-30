@@ -434,22 +434,6 @@ function initWombatProfileTabs(aside) {
         if (registrationField && registrationField.parentElement !== irlList) irlList.appendChild(registrationField);
     }
 
-    /* « Groupe », « Sexe » et « Maisons » sont des informations de jeu :
-       elles appartiennent toujours à IG, indépendamment de leur ordre
-       dans la liste des champs renvoyée par Forumactif. */
-    var igList = tabs.querySelector('#wombat-profile-content-ig .wombat-profile-field-list');
-    if (igList) {
-        Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'))
-            .filter(function(field) {
-                var label = normalizedProfileLabel(field);
-                return label === 'groupe' || label === 'sexe' ||
-                    label === 'maison' || label === 'maisons';
-            })
-            .forEach(function(field) {
-                if (field.parentElement !== igList) igList.appendChild(field);
-            });
-    }
-
     /* IRL : Genre et Commentaires ferment la liste des champs classiques. */
     function findProfileField(labels) {
         return Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'))
@@ -589,7 +573,48 @@ function initWombatProfileTabs(aside) {
         irlPanel.appendChild(linksContainer);
     }
 
-    /* Le champ Inventaire de la feuille RPG devient le grand espace dédié,
+    /* IG : liste explicite et ordonnée des dix champs demandés. */
+    var igList = tabs.querySelector('#wombat-profile-content-ig .wombat-profile-field-list');
+    var profileIgOrder = [
+        { label: 'Âge', aliases: ['age'] },
+        { label: 'Lieu de vie', aliases: ['lieu de vie', 'localisation'] },
+        { label: 'Don', aliases: ['don'] },
+        { label: 'Pièces du trône', aliases: ['pieces du trone'] },
+        { label: 'Statut marital', aliases: ['statut marital'] },
+        { label: 'Allégeance', aliases: ['allegeance'] },
+        { label: 'Apparence', aliases: ['apparence', 'moi'] },
+        { label: 'Aesthétics', aliases: ['aesthetics'] },
+        { label: 'Pseudo', aliases: ['pseudo'] },
+        { label: 'Messages', aliases: ['messages'] }
+    ];
+    var selectedIgFields = [];
+    profileIgOrder.forEach(function(item) {
+        var field = findProfileField(item.aliases);
+        if (!field) return;
+        var label = field.querySelector('label, .field_label, .label, dt');
+        if (label) {
+            var hasColon = /[:：]\\s*$/.test(label.textContent);
+            label.textContent = item.label + (hasColon ? ' :' : '');
+        }
+        selectedIgFields.push(field);
+    });
+
+    /* L'onglet IG ne conserve aucun champ supplémentaire.
+       Les autres champs précédemment présents dans IG restent accessibles
+       dans IRL, avant Genre et Commentaires. */
+    var selectedIgSet = new Set(selectedIgFields);
+    if (igList && irlList) {
+        Array.from(igList.children).forEach(function(field) {
+            if (!selectedIgSet.has(field)) {
+                irlList.insertBefore(field, genreField || commentsField || null);
+            }
+        });
+        selectedIgFields.forEach(function(field) {
+            igList.appendChild(field);
+        });
+    }
+
+    /* Le champ Inventaire de la feuille RPG devient le grand espace dédié, de la feuille RPG devient le grand espace dédié,
        comme dans l'onglet RPG du profil affiché dans les sujets. */
     var inventory = tabs.querySelector('.wombat-rpg-inventory-content');
     var table = tabs.querySelector('.wombat-rpg-stats');
@@ -732,19 +757,60 @@ new Wombat({
   
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    var counts = [10, 8, 5];
+    var igOrder = [
+        { label: 'Âge', aliases: ['age'] },
+        { label: 'Lieu de vie', aliases: ['lieu de vie', 'localisation'] },
+        { label: 'Don', aliases: ['don'] },
+        { label: 'Pièces du trône', aliases: ['pieces du trone'] },
+        { label: 'Statut marital', aliases: ['statut marital'] },
+        { label: 'Allégeance', aliases: ['allegeance'] },
+        { label: 'Apparence', aliases: ['apparence', 'moi'] },
+        { label: 'Aesthétics', aliases: ['aesthetics'] },
+        { label: 'Pseudo', aliases: ['pseudo'] },
+        { label: 'Messages', aliases: ['messages'] }
+    ];
+
+    function normalizePostFieldLabel(field) {
+        var label = field && field.querySelector('.field_label, label, .label, dt');
+        return label ? label.textContent.replace(/\\u00a0/g, ' ').normalize('NFD')
+            .replace(/[\\u0300-\\u036f]/g, '')
+            .toLocaleLowerCase('fr')
+            .replace(/\\s+/g, ' ')
+            .replace(/\\s*[:：]\\s*$/, '')
+            .replace(/\\s*\\*$/, '')
+            .trim() : '';
+    }
 
     document.querySelectorAll('.post_userinfo').forEach(function(sourceDiv) {
         var postId = sourceDiv.id.replace('fields-', '');
-        var fields = sourceDiv.querySelectorAll('.user_field');
-        var index = 0;
+        var fields = Array.from(sourceDiv.querySelectorAll('.user_field'));
+        var used = new Set();
+        var igContainer = document.getElementById('content1-' + postId);
 
-        for (var tab = 1; tab <= counts.length; tab++) {
+        igOrder.forEach(function(item) {
+            var field = fields.find(function(candidate) {
+                return !used.has(candidate) && item.aliases.indexOf(normalizePostFieldLabel(candidate)) !== -1;
+            });
+            if (!field) return;
+
+            var label = field.querySelector('.field_label, label, .label, dt');
+            if (label) {
+                var hasColon = /[:：]\\s*$/.test(label.textContent);
+                label.textContent = item.label + (hasColon ? ' :' : '');
+            }
+            used.add(field);
+            if (igContainer) igContainer.appendChild(field);
+        });
+
+        var remaining = fields.filter(function(field) { return !used.has(field); });
+        var remainingIndex = 0;
+        var counts = [8, 5];
+
+        for (var tab = 2; tab <= 3; tab++) {
             var container = document.getElementById('content' + tab + '-' + postId);
             if (!container) continue;
-
-            for (var i = 0; i < counts[tab - 1] && index < fields.length; i++, index++) {
-                container.appendChild(fields[index]);
+            for (var i = 0; i < counts[tab - 2] && remainingIndex < remaining.length; i++, remainingIndex++) {
+                container.appendChild(remaining[remainingIndex]);
             }
         }
     });
