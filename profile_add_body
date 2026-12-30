@@ -5,33 +5,6 @@
 <!-- BEGIN switch_display_menu -->
 	{UCP_TABS}
 
-    <script type="text/javascript">
-    (function() {
-        /* Masquage immédiat des deux entrées de navigation, juste après leur génération. */
-        var hiddenLabels = ['mes biens', 'mes liens'];
-        var normalizeLabel = function(value) {
-            return (value || '').replace(/\u00a0/g, ' ').normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/\s+/g, ' ')
-                .trim()
-                .toLocaleLowerCase('fr');
-        };
-
-        document.querySelectorAll('#tabs li').forEach(function(item) {
-            var link = item.querySelector('a');
-            if (!link) return;
-            var label = normalizeLabel(link.textContent || link.getAttribute('aria-label') || link.title);
-            var shouldHide = hiddenLabels.some(function(target) {
-                return label === target || label.indexOf(target + ' ') === 0 || label.indexOf(target + '(') === 0;
-            });
-            if (!shouldHide) return;
-            item.hidden = true;
-            item.style.setProperty('display', 'none', 'important');
-            link.setAttribute('aria-hidden', 'true');
-            link.setAttribute('tabindex', '-1');
-        });
-    })();
-    </script>
 <!-- END switch_display_menu -->
 
 
@@ -449,6 +422,29 @@
           
           
         </form>
+
+        <script type="text/javascript">
+        (function() {
+            /* Masque uniquement les champs « Mes Biens » et « Mes Liens » dans la page Informations. */
+            var hiddenLabels = new Set(['mes biens', 'mes liens']);
+
+            function normalizeFieldLabel(value) {
+                return (value || '').replace(/\u00a0/g, ' ').normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .replace(/\s*:\s*$/, '')
+                    .trim()
+                    .toLocaleLowerCase('fr');
+            }
+
+            document.querySelectorAll('#cp-main dl').forEach(function(field) {
+                var label = field.querySelector(':scope > dt') || field.querySelector('dt');
+                if (!label || !hiddenLabels.has(normalizeFieldLabel(label.textContent))) return;
+                field.hidden = true;
+                field.style.setProperty('display', 'none', 'important');
+            });
+        })();
+        </script>
     </div>
     <div class="clear"></div>
 </div>
