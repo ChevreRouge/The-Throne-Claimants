@@ -3392,3 +3392,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni le CSS principal, ni le template profile_edit_signature, ni la feuille globale des titres métalliques, ni les autres onglets/éditeurs.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : sélecteurs limités à Signature ; fonds extérieurs clairs #DCE8D8 et sombres #2D4052 ; contours #98A98F et #6386A0 ; texte sombre #F1F3F5 ; aucune modification des surfaces internes, boutons ou titres ; accolades CSS équilibrées ; URL CDN exacte. Le rendu réel clair/sombre reste à valider par l'utilisateur après intégration Forumactif.
+
+364. PROFIL — AJUSTEMENT DES MAUVES INTERNES DE L'ÉDITEUR DE SIGNATURE (30/12/2026)
+- Précision utilisateur : dans l'onglet « Profil > Signature », la barre d'outils qui contient les commandes Bold, Italic, etc. doit avoir le mauve #E1BBF2.
+- Le fond du bloc des smileys, le fond de la zone où l'on écrit dans l'éditeur et le fond intérieur de son iframe doivent rester en mauve très clair #F3E5FA.
+- Limiter ces couleurs à l'éditeur de Signature identifié par #parent_editor_simple. Ne pas modifier l'éditeur de publication, les autres onglets, les menus déroulants, les boutons, les panneaux extérieurs, le thème sombre ou la géométrie.
+- La barre d'outils doit être en couleur unie #E1BBF2, sans dégradé. Conserver les bordures, les états hover/actif, les icônes et le fonctionnement des commandes.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille corrigée.
+- Contrôles : barre d'outils et groupes en #E1BBF2 sans image de fond ; bloc smileys, zone d'écriture et iframe en #F3E5FA ; sélecteurs limités à Signature ; éditeur de publication inchangé ; accolades CSS équilibrées ; URL CDN exacte. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
