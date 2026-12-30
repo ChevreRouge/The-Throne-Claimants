@@ -2989,3 +2989,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Correction CSS : ancrage horizontal desktop du bouton et du panneau aligné à 132px depuis le bord gauche du viewport, au lieu du calcul adaptatif qui le repoussait vers le centre sur les grands écrans. Le panneau conserve exactement le même axe que le bouton. En largeur réduite, l'ancrage responsive existant à 125px reste en place.
 - Aucun changement au portrait/bannière active, à la barre de navigation, au comportement JavaScript ou à CSS principal. Seule la feuille externe ttc-switcheroo-toggle.css est modifiée et son URL CDN est repinnée dans overall_header.
 - Contrôles statiques : les deux éléments ont le même ancrage desktop de 132px ; le breakpoint mobile conserve 125px ; l'URL CDN pointe vers le commit exact.
+
+
+321. AJUSTEMENT — ALIGNEMENT VERTICAL SUR NOTIFICATIONS ET DÉCALAGE HORIZONTAL (30/12/2026)
+- Demande utilisateur : aligner la marge verticale entre le bouton Multi-comptes et la barre de navigation sur celle du bouton « Notifications », et décaler Multi-comptes d'environ 30px vers la droite.
+- Référence mesurée dans CSS principal (ne pas modifier ce fichier) : #notiffi_button est positionné en fixed avec top:55px.
+- Le conteneur du bouton Multi-comptes passe de top:72px/left:132px à top:55px/left:162px. Il partage ainsi la même coordonnée verticale que Notifications et est décalé de 30px vers la droite.
+- Le panneau déroulant suit le bouton : top:110px/left:162px, conservant son écart visuel sous le bouton. Au breakpoint max-width:760px, les deux ancrages horizontaux passent de 125px à 155px et les largeurs disponibles sont recalculées ; le panneau mobile passe également à top:110px.
+- Aucun changement au CSS principal, à la barre de navigation, à la bannière active, au JavaScript Switcheroo ou à la fiche de survol. Seule ttc-switcheroo-toggle.css et son URL CDN dans overall_header sont modifiées.
+- Contrôles statiques : top du bouton égal à top de #notiffi_button (55px) ; décalage horizontal desktop exactement +30px ; panneau aligné sur le bouton ; règles responsive cohérentes ; pin CDN exact ; accolades CSS équilibrées.
