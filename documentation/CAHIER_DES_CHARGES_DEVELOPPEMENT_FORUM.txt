@@ -3155,3 +3155,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni JavaScript, ni CSS principal, ni le panneau, ni les interactions natives.
 - Fichiers modifiés : ttc-switcheroo-toggle.css, overall_header (pin CDN CSS exact) et présent cahier des charges.
 - Contrôles : pseudo-élément décoratif non interactif ; effet réservé aux cases comptes ; bouton « + » non ciblé par la couche ; dimensions/avatar 100 % conservés ; pin CDN exact ; diff limité au relief des cases. Validation visuelle réelle après intégration Forumactif.
+
+
+339. CASES AVATARS MULTI-COMPTES — CONTOUR NEUTRE ET SUPPRESSION DE L'ACCENT COLORÉ
+- Demande utilisateur : retirer le contour coloré autour des boutons de comptes, car il nuit à leur aspect réaliste et professionnel d'icônes d'application.
+- Remplacer la bordure teintée par la couleur du compte par un contour neutre, discret et légèrement translucide. Au survol/focus, éclaircir ce contour en gris clair neutre, sans réintroduire de teinte liée au compte ou à la palette d'accent.
+- Remplacer également l'anneau de survol coloré par un anneau neutre très discret.
+- Conserver les ombres, le relief, les reflets, les dimensions, les avatars carrés, le cadrage, la grille, les animations et les interactions natives. La couleur de chaque compte peut continuer à intervenir dans le fond du bouton, mais pas dans son contour.
+- Ne pas modifier le bouton natif « + », le JavaScript, le CSS principal, le panneau ou les autres composants.
+- Fichiers modifiés : ttc-switcheroo-toggle.css, overall_header (pin CDN CSS exact) et présent cahier des charges.
+- Contrôles : bordure de base neutre ; bordure hover/focus neutre ; anneau hover neutre ; relief et pseudo-élément de reflet conservés ; avatar et dimensions inchangés ; pin CDN aligné sur le commit CSS ; aucune modification JavaScript ni CSS principal. Validation visuelle réelle après intégration Forumactif.
