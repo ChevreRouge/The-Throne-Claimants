@@ -46,6 +46,15 @@
   transition: filter .2s ease, box-shadow .2s ease;
 }
 
+/* Surface du bouton Multi-comptes alignée sur le panneau, dans les deux thèmes. */
+:root[data-color-scheme="dark"] .ttc-switcheroo-toggle {
+  background: #182941 !important;
+}
+
+:root:not([data-color-scheme="dark"]) .ttc-switcheroo-toggle {
+  background: #95bd86 !important;
+}
+
 .ttc-switcheroo-toggle-label {
   position: absolute;
   top: 50%;
