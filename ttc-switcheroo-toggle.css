@@ -65,17 +65,21 @@
 }
 
 .ttc-switcheroo-toggle-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
   display: block;
   width: 12px;
   height: 9px;
-  margin-top: 5px;
+  margin: 0;
   background: currentColor;
   clip-path: polygon(0 36%, 58% 36%, 58% 0, 100% 50%, 58% 100%, 58% 64%, 0 64%);
+  transform: translateX(-50%);
   transition: transform .2s ease;
 }
 
 .ttc-switcheroo-toggle[aria-expanded="true"] .ttc-switcheroo-toggle-arrow {
-  transform: rotate(180deg);
+  transform: translateX(-50%) rotate(180deg);
 }
 
 .ttc-switcheroo-toggle:hover,
