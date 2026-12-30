@@ -1595,10 +1595,10 @@ body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes td 
 }
 /* Alternance calculée sur les lignes de données : première ligne de contenu en impair. */
 html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(even):not(:first-child) > td {
-  background: #E4C7F2 !important;
+  background: #F3E5FA !important;
 }
 html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
-  background: #F3E5FA !important;
+  background: #E4C7F2 !important;
 }
 body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr > td:first-child {
   text-align: left !important;
