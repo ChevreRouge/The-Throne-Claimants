@@ -47,26 +47,19 @@
 }
 
 .ttc-switcheroo-toggle-label {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
+  display: block;
+  flex: 0 0 auto;
+  width: max-content;
+  white-space: nowrap;
   color: inherit;
   font-family: var(--font, Georgia, serif);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: .025em;
-  line-height: 1.02;
+  letter-spacing: .075em;
+  line-height: 1;
   text-shadow: 0 1px 2px rgba(0,0,0,.4);
-}
-
-.ttc-switcheroo-toggle-label > span {
-  display: block;
-  width: 1em;
-  height: 1.02em;
-  text-align: center;
+  transform: rotate(-90deg);
+  transform-origin: center;
 }
 
 .ttc-switcheroo-toggle-arrow {
