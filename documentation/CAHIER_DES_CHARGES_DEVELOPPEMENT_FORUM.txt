@@ -3090,3 +3090,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver la taille du bouton, son ancrage affleurant à gauche, son centrage dans le corridor, les couleurs, la finition métallique, le panneau et les interactions. La taille de police reste 12px desktop et 10,5px mobile.
 - Fichiers modifiés : ttc-switcheroo-toggle.css, overall_header (pin CSS) et le présent cahier des charges. JavaScript inchangé.
 - Contrôles statiques : transform rotate(-90deg) appliqué au libellé entier ; white-space:nowrap ; largeur intrinsèque ; ancien style flex-column/lettres empilées supprimé ; tailles desktop/mobile conservées ; pin CDN CSS exact ; aucun changement JS ni CSS principal. Validation visuelle finale après intégration Forumactif.
+
+
+332. AJUSTEMENT — SENS, CENTRAGE ET TAILLE DU LIBELLÉ MULTI-COMPTES (30/12/2026)
+- Retour utilisateur : le sens de rotation précédent était inversé, et le texte n'était pas centré dans le bouton. L'utilisateur demande l'autre sens de lecture et une augmentation supplémentaire de 3 à 4 px.
+- Dans ttc-switcheroo-toggle.css, appliquer une rotation de +90 degrés au libellé complet (et non -90 degrés). Positionner le libellé en absolu à 50%/50% du bouton, avec translate(-50%, -50%) avant la rotation, afin que son centre géométrique soit exactement celui du bouton. Le bouton conserve son ancrage et ses dimensions.
+- Taille du libellé : 16px sur desktop (12px précédemment, +4px) et 14,5px sur mobile (10,5px précédemment, +4px). Conserver le texte horizontal sur une seule ligne avant rotation.
+- Dans ttc-switcheroo-toggle.js, générer « MULTI-COMPTES » comme un seul texte dans le span du libellé, sans créer un span par caractère ; cela évite que des éléments internes influencent l'alignement et la rotation.
+- Conserver la flèche séparée et son comportement, les couleurs, la finition métallique, le panneau, les interactions natives et les deux thèmes. Ne pas modifier le CSS principal.
+- Fichiers modifiés : ttc-switcheroo-toggle.css, ttc-switcheroo-toggle.js, overall_header (pin CSS), overall_footer_end (pin JS) et le présent cahier des charges.
+- Contrôles attendus : rotation positive de 90 degrés ; libellé positionné à 50%/50% avec translation de centrage ; police 16px desktop et 14,5px mobile ; absence de spans par caractère ; pins CDN alignés sur les commits exacts. La validation visuelle et fonctionnelle réelle reste à effectuer par l'utilisateur après intégration et propagation CDN.
