@@ -34,8 +34,7 @@
   height: 100%;
   min-height: 0;
   padding: 0 5px;
-  border: 1px solid color-mix(in srgb, var(--accent1) 76%, #e8c477);
-  border-left: 0;
+  border: 0;
   border-radius: 0 7px 7px 0;
   background:
     linear-gradient(110deg, rgba(255,255,255,.14), transparent 42%, rgba(0,0,0,.2)),
@@ -95,8 +94,7 @@
 .ttc-switcheroo-toggle:focus-visible {
   filter: brightness(1.14);
   box-shadow: 2px 3px 12px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.25);
-  outline: 2px solid color-mix(in srgb, var(--accent1) 55%, transparent);
-  outline-offset: 2px;
+  outline: 0;
 }
 
 /* Couleur de surface du panneau alignée sur les bandeaux de catégories des deux thèmes. */
