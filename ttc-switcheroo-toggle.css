@@ -107,7 +107,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid color-mix(in srgb, var(--accent1) 76%, #d7bd83);
-  border-radius: 0 9px 9px 9px;
+  border-radius: 9px;
   background:
     linear-gradient(135deg, rgba(255,255,255,.09), transparent 38%, rgba(0,0,0,.18)),
     linear-gradient(180deg, color-mix(in srgb, var(--mutedDark) 82%, var(--fond)), var(--fond));
