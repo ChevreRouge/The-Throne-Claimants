@@ -3211,3 +3211,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver les fonds unis par thème (#182941 sombre, #95bd86 clair), les ombres, le rayon des angles, les dimensions, le placement, le texte vertical, la flèche et son animation, ainsi que les interactions.
 - Ne modifier ni JavaScript ni CSS principal. Mettre à jour le pin CDN de ttc-switcheroo-toggle.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : border: 0 et outline: 0 dans les règles concernées ; fonds de thème inchangés ; ombres et effets hover conservés ; pin CDN exact ; accolades CSS équilibrées. Validation visuelle réelle après intégration Forumactif.
+
+345. BANNIÈRE DU COMPTE ACTIF — SURCOUCHE ROUGE DE SUPPRESSION (30/12/2026)
+- Demande utilisateur : au survol de la bannière du membre connecté, remplacer la petite croix rouge isolée par un bloc rouge complet reprenant exactement la silhouette de la bannière, avec une croix blanche.
+- Réutiliser le bouton natif `.switcheroo__delete` de Switcheroo : seule son apparence change. Ne pas modifier son événement, sa fonction de suppression, les confirmations ni le JavaScript.
+- Dans `ttc-switcheroo-banner.css`, dimensionner le bouton sur la bannière active (78 × 150 px), l'aligner exactement sur son origine (top: 0, right: 0) et reprendre exactement son `clip-path: polygon(0 0, 100% 0, 100% 83%, 50% 100%, 0 83%)`.
+- Donner à la surcouche un fond rouge uni (#c62828), afficher la croix native en blanc, la centrer et la placer au-dessus du portrait et du fond de bannière. Conserver l'apparition au survol gérée par le mécanisme natif existant.
+- Préserver intégralement la bannière au repos, le portrait, les dimensions, le positionnement, les couleurs de faction, la navigation et les interactions Switcheroo. Ne modifier ni JavaScript ni CSS principal.
+- Mettre à jour le pin CDN de `ttc-switcheroo-banner.css` dans `overall_header` vers le commit exact de la feuille.
+- Fichiers modifiés : `ttc-switcheroo-banner.css`, `overall_header` et le présent cahier des charges.
+- Contrôles : dimensions et coordonnées de la surcouche identiques à la bannière ; clip-path strictement identique ; fond rouge uni et croix blanche ; bouton toujours natif et cliquable ; sélecteur limité à la bannière active ; pin CDN exact ; accolades CSS équilibrées. La validation visuelle et fonctionnelle réelle reste à effectuer par l'utilisateur après intégration Forumactif.
