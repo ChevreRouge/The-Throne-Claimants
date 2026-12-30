@@ -2912,3 +2912,9 @@ Complément — publication effective du correctif : le template `overall_footer
 - Les boutons Modifier et MP, la pastille de présence, le CSS, les onglets et les liens IRL restent inchangés. Aucun lien n'est codé en dur ; les destinations proviennent des champs de contact renseignés.
 - Fichiers modifiés : overall_footer_end et le présent cahier des charges. Aucun CSS ni autre template modifié.
 - Contrôles à effectuer avant intégration : vérifier que la fonction est déclarée hors de initWombatProfileTabs, qu'elle est appelée après customContactField_inProfile dans afterLoad, qu'elle crée/actualise Fiche puis Journal sans doublons, et que le JavaScript reste syntaxiquement valide. Le test visuel réel reste à effectuer sur le forum après remplacement du template.
+
+312. ALIGNEMENT DES TROIS BOUTONS SOUS L’AVATAR WOMBAT (30/12/2026)
+- La rangée des actions Fiche, Journal et Modifier/MP doit avoir exactement la largeur de l’avatar (200 px dans la mise en page actuelle), sans marge extérieure horizontale.
+- Les trois boutons utilisent une grille de trois colonnes égales avec un espacement interne uniforme de 8 px. Le premier bouton commence au bord gauche de l’avatar et le troisième se termine au bord droit de l’avatar.
+- Le formulaire `.profile_contact` est calé sur la largeur et le bord gauche de l’avatar en affichage desktop ; la rangée interne occupe 100 % de cette largeur. En mobile, conserver le centrage du bloc avatar/actions déjà prévu par les règles responsive existantes.
+- Styles dans `ttc-wombat-profile-actions.css`, chargés via le CDN épinglé dans `overall_header`. Aucun changement du JavaScript, des liens, des dimensions de l’avatar, ni des styles des thèmes clair/sombre.
