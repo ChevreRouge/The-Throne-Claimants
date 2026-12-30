@@ -296,16 +296,18 @@
   transform: translateY(-8px);
   transition:
     opacity .20s ease,
-    transform .28s ease,
+    transform .28s cubic-bezier(.2,.75,.25,1),
     border-color .18s ease,
     box-shadow .18s ease,
     filter .18s ease;
+  transition-delay: 0s, 0s, 0s, 0s, 0s;
 }
 
 .ttc-switcheroo-menu.is-open .ttc-switcheroo-account-list > .ttc-switcheroo-add-account {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: 240ms;
+  /* Le délai ne concerne que l'apparition, jamais la surbrillance au survol. */
+  transition-delay: 240ms, 240ms, 0s, 0s, 0s;
 }
 
 /* Même surbrillance que les comptes, avec la couleur d'accent du bouton +.
