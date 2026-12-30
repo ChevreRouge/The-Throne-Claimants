@@ -84,6 +84,7 @@
 /* Les trois commandes occupent toute la largeur disponible sous l’avatar. */
 .wombat-aside #wombat form.profile_contact {
   display: block !important;
+  box-sizing: border-box !important;
   width: 200px !important;
   min-width: 200px !important;
   max-width: 200px !important;
@@ -91,16 +92,18 @@
   height: auto !important;
   margin: 0 !important;
   padding: 0 !important;
+  justify-self: start !important;
   overflow: visible !important;
 }
 
 .wombat-aside #wombat form.profile_contact > .ttc-wombat-avatar-actions {
   display: grid !important;
+  box-sizing: border-box !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   align-items: stretch !important;
   justify-content: stretch !important;
-  gap: 6px !important;
-  width: 200px !important;
+  gap: 8px !important;
+  width: 100% !important;
   min-width: 200px !important;
   max-width: 200px !important;
   margin: 0 !important;
