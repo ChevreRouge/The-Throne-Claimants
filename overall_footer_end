@@ -533,7 +533,7 @@ function initWombatProfileTabs(aside) {
        des boutons dédiés placés sous « Commentaires ». */
     addProfileFieldLink(['lien de la fiche de presentation', 'lien fiche de presentation'],
         'Lien de la fiche de présentation', 'bi-file-earmark-person-fill');
-    addProfileFieldLink(['lien du journal', 'journal'],
+    addProfileFieldLink(['lien du journal'],
         'Lien du journal', 'bi-journal-bookmark-fill');
 
     /* Le Site web peut être un champ de profil ou un contact natif Forumactif. */
