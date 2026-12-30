@@ -37,7 +37,7 @@
     menu.appendChild(list);
 
     control.appendChild(toggle);
-    switcheroo.appendChild(control);
+    document.body.appendChild(control);
     document.body.appendChild(menu);
 
     var accountItems = Array.from(
@@ -72,24 +72,50 @@
     });
 
     function updateLayout() {
-      var rect = active.getBoundingClientRect();
+      var activeRect = active.getBoundingClientRect();
+      var backToTop = document.querySelector(".sidebar_bottom > a[href='#top']");
+      var sidebarBottom = document.querySelector(".sidebar_bottom");
+      var bottomRect = backToTop
+        ? backToTop.getBoundingClientRect()
+        : sidebarBottom
+          ? sidebarBottom.getBoundingClientRect()
+          : { top: window.innerHeight - 70 };
+      var sideLeft = backToTop
+        ? backToTop.getBoundingClientRect().left
+        : sidebarBottom
+          ? sidebarBottom.getBoundingClientRect().left
+          : 20;
+
+      /* L'ornement occupe le vide vertical entre la bannière active et
+         le bouton de retour en haut, dans la colonne latérale gauche. */
+      var corridorTop = Math.max(8, activeRect.bottom + 10);
+      var corridorBottom = Math.min(window.innerHeight - 8, bottomRect.top - 10);
+      var corridorHeight = Math.max(0, corridorBottom - corridorTop);
       var tabWidth = 34;
+      var tabHeight = Math.min(144, corridorHeight);
       var gap = 8;
-      var panelWidth = Math.min(228, Math.max(174, window.innerWidth - rect.right - tabWidth - gap - 12));
-      var top = Math.max(8, Math.min(rect.top + 2, window.innerHeight - 190));
-      var availableHeight = Math.max(180, window.innerHeight - top - 18);
+      var tabTop = corridorTop + Math.max(0, (corridorHeight - tabHeight) / 2);
+      var menuLeft = sideLeft + tabWidth + gap;
+      var panelWidth = Math.max(120, Math.min(228, window.innerWidth - menuLeft - 12));
+      var menuHeight = Math.min(corridorHeight, Math.round(window.innerHeight * .62), 460);
+      var menuTop = corridorTop + Math.max(0, (corridorHeight - menuHeight) / 2);
+
       var count = accountItems.filter(function (item) {
         return item.classList.contains("ttc-switcheroo-account");
       }).length;
       var countBasedSize = count <= 3 ? 54 : count <= 6 ? 48 : count <= 9 ? 42 : count <= 12 ? 37 : count <= 15 ? 33 : 29;
-      var widthBasedSize = Math.max(24, Math.floor((panelWidth - 34) / 3 - 10));
+      var widthBasedSize = Math.max(20, Math.floor((panelWidth - 34) / 3 - 10));
       var avatarSize = Math.min(countBasedSize, widthBasedSize);
-      document.documentElement.style.setProperty("--ttc-switcheroo-tab-left", (rect.right - 1) + "px");
-      document.documentElement.style.setProperty("--ttc-switcheroo-tab-top", top + "px");
-      document.documentElement.style.setProperty("--ttc-switcheroo-menu-left", (rect.right + tabWidth + gap) + "px");
-      document.documentElement.style.setProperty("--ttc-switcheroo-menu-top", top + "px");
+
+      control.style.height = tabHeight + "px";
+      control.style.display = corridorHeight > 0 ? "block" : "none";
+      document.documentElement.style.setProperty("--ttc-switcheroo-tab-left", sideLeft + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-tab-top", tabTop + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-tab-height", tabHeight + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-menu-left", menuLeft + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-menu-top", menuTop + "px");
       document.documentElement.style.setProperty("--ttc-switcheroo-menu-width", panelWidth + "px");
-      document.documentElement.style.setProperty("--ttc-switcheroo-menu-height", Math.min(availableHeight, Math.round(window.innerHeight * .62), 460) + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-menu-height", menuHeight + "px");
       document.documentElement.style.setProperty("--ttc-switcheroo-avatar-size", avatarSize + "px");
     }
 
