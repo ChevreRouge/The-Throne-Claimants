@@ -277,6 +277,17 @@
   transition-delay: 240ms;
 }
 
+/* Restaure l'effet de survol natif du bouton + après son déplacement dans le menu. */
+.ttc-switcheroo-account-list > .ttc-switcheroo-add-account:hover,
+.ttc-switcheroo-account-list > .ttc-switcheroo-add-account:focus-visible {
+  border-radius: 8px !important;
+  outline: 5px solid var(--accent2) !important;
+  background: var(--accent2) !important;
+  color: var(--fond) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent2) 45%, transparent), 0 4px 12px rgba(0,0,0,.28) !important;
+  filter: brightness(1.08);
+}
+
 .ttc-switcheroo-account-list > .ttc-switcheroo-add-account .switcheroo__popper {
   display: none !important;
 }
