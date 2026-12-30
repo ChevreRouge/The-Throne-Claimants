@@ -3425,3 +3425,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni le panneau principal des notifications, ni les tableaux, les contrôles, les actions groupées, le thème sombre/clair en dehors du bandeau, ni les autres onglets.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille corrigée.
 - Contrôles : pseudo-élément du bandeau neutralisé ; titre toujours présent et métallisé ; règle strictement limitée à Notifications ; accolades CSS équilibrées ; URL CDN exacte. Le rendu réel reste à valider après intégration Forumactif.
+
+368. PROFIL — NOTIFICATIONS : HARMONISATION DES SURFACES ET DES BOUTONS (31/12/2026)
+- En thème clair, le grand bloc de fond de la page Notifications utilise #DCE8D8.
+- Le bloc intérieur qui entoure le contenu, sans inclure le titre « Options », utilise #E1BBF2.
+- Le bandeau d'en-tête « Type de notification » utilise également #E1BBF2, sans réintroduire de bandeau derrière le titre « Options ».
+- Les lignes de données du tableau alternent : première ligne de données (impaire) #F3E5FA, deuxième (paire) #E4C7F2, puis alternance régulière.
+- Les commandes Enregistrer/Réinitialiser de cette page reprennent le relief et la palette des autres onglets du profil : vert clair en thème clair et bleu nuit en thème sombre.
+- Les règles sont strictement limitées à l'onglet Notifications ; le thème sombre du panneau et du tableau reste inchangé.
