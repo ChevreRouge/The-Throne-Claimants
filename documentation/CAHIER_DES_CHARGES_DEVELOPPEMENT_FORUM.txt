@@ -3306,3 +3306,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Préserver la structure Forumactif, les contrôles, les dimensions, le responsive, les fonds, les interactions, le JavaScript et les autres pages. Ne modifier ni le CSS principal, ni la PA, ni les catégories, ni le QEEL.
 - Le style reste isolé dans ttc-advanced-search.css, chargé depuis overall_header avec une URL CDN épinglée sur le commit exact de la feuille.
 - Contrôles : bordures du formulaire et des panneaux absentes dans les deux thèmes ; séparateurs des champs et barre sous les titres présents ; couleurs des titres alignées sur les titres de panneaux de la PA ; bordures des champs et boutons conservées ; accolades CSS équilibrées ; URL CDN identique au commit CSS. Le rendu visuel réel clair/sombre reste à valider par l'utilisateur après intégration Forumactif.
+
+355. RECHERCHE AVANCÉE — RESTAURATION DU TITRE PRINCIPAL MÉTALLISÉ (30/12/2026)
+- Précision de l'utilisateur : le titre principal « Recherche avancée » ne doit pas reprendre la couleur des titres intérieurs. Il doit conserver son apparence dorée/bronze métallisée d'origine.
+- Supprimer les deux surcharges CSS ajoutées en section 354 qui recoloraient h1.page-title en vert clair et bleu clair. Ne définir aucune nouvelle couleur ni aucun nouvel effet sur ce titre : laisser les styles généraux du forum lui restituer son traitement métallisé initial.
+- Les petits titres h2.h3 à l'intérieur des blocs reprennent seuls les couleurs des titres de panneaux de la PA : vert uni #66875C en thème clair et bleu clair #8EB9FA en thème sombre.
+- La suppression des cadres du formulaire et des panneaux, ainsi que la conservation des séparateurs horizontaux et de la barre sous les titres, restent inchangées.
+- Contrôles : aucune règle ciblant h1.page-title dans ttc-advanced-search.css ; h2.h3 vert #66875C en clair et bleu #8EB9FA en sombre ; cadres toujours absents ; séparateurs conservés ; accolades CSS équilibrées ; URL CDN mise à jour vers le commit exact de la feuille. Le rendu métallisé réel reste à vérifier par l'utilisateur après intégration Forumactif.
