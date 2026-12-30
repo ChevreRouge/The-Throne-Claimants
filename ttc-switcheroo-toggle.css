@@ -1,24 +1,57 @@
-/* TTC — Commande d'ouverture/fermeture du portefeuille Switcheroo. */
-/* L'avatar actif est conservé ; toutes les autres entrées restent réellement masquées
-   tant que le conteneur ne porte pas la classe d'ouverture. */
-#switcheroo .switcheroo__squircles > :not(.active) {
-  visibility: hidden !important;
-  pointer-events: none !important;
+/* TTC — Portefeuille Switcheroo : le bouton reste dans la liste native. */
+/* Le conteneur conserve exactement la largeur de la bannière active.
+   Le bouton ne doit jamais élargir .sidebar_top ni recentrer le portrait. */
+#switcheroo {
+  box-sizing: border-box !important;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  flex: 0 0 78px !important;
+  align-self: flex-start !important;
 }
 
-#switcheroo.ttc-switcheroo-open .switcheroo__squircles > :not(.active) {
-  visibility: visible !important;
-  pointer-events: auto !important;
+#switcheroo .switcheroo__squircles {
+  box-sizing: border-box !important;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
 }
 
-/* Le bouton est placé immédiatement sous le bloc de bannière existant. */
+/* Seuls les comptes secondaires et les commandes natives sont repliés.
+   Le bouton TTC reste visible entre la bannière active et les comptes. */
+#switcheroo .switcheroo__squircles > .switcheroo__squircle:not(.active) {
+  display: none !important;
+}
+
+#switcheroo.ttc-switcheroo-open .switcheroo__squircles > .switcheroo__squircle:not(.active) {
+  display: flex !important;
+}
+
+/* Emplacement réservé au bouton dans la liste : largeur fixe de 78px.
+   Le bouton déborde volontairement vers la droite sans élargir la liste. */
+.ttc-switcheroo-toggle-item {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 78px;
+  min-width: 78px;
+  max-width: 78px;
+  order: 0 !important;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .ttc-switcheroo-toggle {
   position: relative;
   z-index: 610;
   display: block;
   box-sizing: border-box;
+  width: 116px;
   min-width: 116px;
-  margin: 9px 0 0;
+  margin: 0;
   padding: 7px 12px;
   border: 1px solid rgba(255, 255, 255, .24);
   border-radius: 0;
@@ -56,13 +89,6 @@
 
 .ttc-switcheroo-toggle[aria-expanded="true"] {
   background-color: var(--mutedDark);
-}
-
-@media (max-width: 900px) {
-  .ttc-switcheroo-toggle {
-    margin-left: auto;
-    margin-right: auto;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
