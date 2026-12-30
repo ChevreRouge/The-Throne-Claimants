@@ -2,11 +2,13 @@
 /* L'avatar actif est conservé ; toutes les autres entrées restent réellement masquées
    tant que le conteneur ne porte pas la classe d'ouverture. */
 #switcheroo .switcheroo__squircles > :not(.active) {
-  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 #switcheroo.ttc-switcheroo-open .switcheroo__squircles > :not(.active) {
-  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
 
 /* Le bouton est placé immédiatement sous le bloc de bannière existant. */
