@@ -2489,3 +2489,29 @@ html:root:not([data-color-scheme="dark"]) body:has(#parent_editor_simple) #paren
     transform: none !important;
   }
 }
+
+
+/* TTC — Signature : rétablissement des fonds verts/bleus des panneaux.
+   Les surfaces intérieures de l'éditeur restent claires ; le titre garde son bronze. */
+html:root:not([data-color-scheme="dark"]) body:has(#parent_editor_simple) #cp-main.ucp-main > .page-title::before,
+html:root:not([data-color-scheme="dark"]) body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main),
+html:root:not([data-color-scheme="dark"]) body:has(#parent_editor_simple) #cp-main.ucp-main .panel.row2.sig {
+  background: #DCE8D8 !important;
+  background-color: #DCE8D8 !important;
+  border-color: #98A98F !important;
+}
+
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main > .page-title::before,
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main),
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main .panel.row2.sig {
+  background: #2D4052 !important;
+  background-color: #2D4052 !important;
+  border-color: #6386A0 !important;
+}
+
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main),
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(#cp-main.ucp-main) > .inner,
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #cp-main.ucp-main .panel.row2.sig {
+  color: #F1F3F5 !important;
+  -webkit-text-fill-color: #F1F3F5 !important;
+}
