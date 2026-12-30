@@ -2998,3 +2998,11 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le panneau déroulant suit le bouton : top:110px/left:162px, conservant son écart visuel sous le bouton. Au breakpoint max-width:760px, les deux ancrages horizontaux passent de 125px à 155px et les largeurs disponibles sont recalculées ; le panneau mobile passe également à top:110px.
 - Aucun changement au CSS principal, à la barre de navigation, à la bannière active, au JavaScript Switcheroo ou à la fiche de survol. Seule ttc-switcheroo-toggle.css et son URL CDN dans overall_header sont modifiées.
 - Contrôles statiques : top du bouton égal à top de #notiffi_button (55px) ; décalage horizontal desktop exactement +30px ; panneau aligné sur le bouton ; règles responsive cohérentes ; pin CDN exact ; accolades CSS équilibrées.
+
+
+322. AJUSTEMENT — SUPPRESSION DU BLOC EXTÉRIEUR DU MENU MULTI-COMPTES (30/12/2026)
+- Demande utilisateur : ne conserver que les cases individuelles de chaque compte, sans cadre/panneau extérieur qui les rassemble.
+- Dans .ttc-switcheroo-menu, suppression de la bordure, du fond, de l'ombre et des arrondis du conteneur ; padding remis à zéro. Les badges individuels .ttc-switcheroo-account gardent leur apparence, leur bordure, leur fond, leur ombre, leur animation et leurs interactions.
+- Le défilement interne, la hauteur maximale, la position fixe, l'ancrage et le comportement d'ouverture/fermeture sont conservés. Le bouton et la bannière active ne sont pas modifiés.
+- Seule la feuille externe ttc-switcheroo-toggle.css est modifiée, avec mise à jour de son URL CDN dans overall_header. CSS principal et JavaScript inchangés.
+- Contrôles statiques : règle du menu sans bordure/fond/ombre/padding ; styles des badges individuels préservés ; pin CDN exact ; accolades CSS équilibrées.
