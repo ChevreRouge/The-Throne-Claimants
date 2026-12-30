@@ -240,17 +240,6 @@ form.ttc-advanced-search .ttc-search-google input[type="text"] {
 }
 
 /* PALETTE : valeurs issues directement des variables du thème du forum. */
-/* Titre de page : même accent que les titres de panneaux de la PA claire. */
-html:root:not([data-color-scheme="dark"]) body:has(form.ttc-advanced-search) h1.page-title {
-  color: #66875C !important;
-  -webkit-text-fill-color: #66875C !important;
-  background: none !important;
-  background-image: none !important;
-  background-clip: border-box !important;
-  -webkit-background-clip: border-box !important;
-  text-shadow: none !important;
-}
-
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search {
   padding: 14px !important;
   border: 0 !important;
@@ -302,17 +291,6 @@ html:not([data-color-scheme="dark"]) form.ttc-advanced-search input.button2 {
 /* Thème sombre — mêmes fonds et variables que la page d'accueil.
    Fond extérieur = --bg2 ; panneaux = --bg1 assombri par un voile noir ;
    accents = bleu clair et or, comme les titres et séparateurs de la PA. */
-/* Titre de page : même bleu que les titres de panneaux de la PA sombre. */
-html:root[data-color-scheme="dark"] body:has(form.ttc-advanced-search) h1.page-title {
-  color: #8EB9FA !important;
-  -webkit-text-fill-color: #8EB9FA !important;
-  background: none !important;
-  background-image: none !important;
-  background-clip: border-box !important;
-  -webkit-background-clip: border-box !important;
-  text-shadow: none !important;
-}
-
 html:root[data-color-scheme="dark"] form.ttc-advanced-search {
   padding: 14px !important;
   border: 0 !important;
