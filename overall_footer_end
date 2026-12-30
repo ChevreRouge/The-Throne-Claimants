@@ -548,6 +548,10 @@ function initWombatProfileTabs(aside) {
                 var hasColon = /[:：]\s*$/.test(label.textContent);
                 label.textContent = item.label + (hasColon ? ' :' : '');
             }
+            if (item.label === 'Triggers' || item.label === 'Warnings') {
+                var fieldValue = field.querySelector('field');
+                if (fieldValue) fieldValue.classList.add('ttc-wombat-irl-text-scroll');
+            }
             field.hidden = false;
             field.style.removeProperty('display');
             selectedProfileFields.add(field);
