@@ -18,8 +18,8 @@
   position: fixed;
   z-index: 1001;
   top: var(--ttc-switcheroo-tab-top, 8px);
-  left: var(--ttc-switcheroo-tab-left, 77px);
-  width: 34px;
+  left: 0;
+  width: 42px;
   height: var(--ttc-switcheroo-tab-height, 144px);
 }
 
@@ -30,10 +30,10 @@
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  width: 34px;
+  width: 42px;
   height: 100%;
   min-height: 0;
-  padding: 9px 5px 8px;
+  padding: 13px 5px 11px;
   border: 1px solid color-mix(in srgb, var(--accent1) 76%, #e8c477);
   border-left: 0;
   border-radius: 0 7px 7px 0;
@@ -55,7 +55,7 @@
   gap: 0;
   color: inherit;
   font-family: var(--font, Georgia, serif);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .025em;
   line-height: 1.02;
@@ -116,7 +116,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateX(-8px);
+  transform: translateX(-26px);
   transform-origin: left center;
   transition: opacity .22s ease, transform .28s cubic-bezier(.2,.75,.25,1), visibility 0s linear .28s;
 }
@@ -133,7 +133,7 @@
   opacity: 0;
   visibility: visible;
   pointer-events: none;
-  transform: translateX(-6px);
+  transform: translateX(-20px);
   transition-delay: 0s;
 }
 
@@ -256,13 +256,13 @@
 
 @media (max-width: 760px) {
   .ttc-switcheroo-control {
-    width: 30px;
+    width: 38px;
   }
   .ttc-switcheroo-toggle {
-    width: 30px;
+    width: 38px;
   }
   .ttc-switcheroo-toggle-label {
-    font-size: 9px;
+    font-size: 10.5px;
   }
   .ttc-switcheroo-menu {
     padding: 8px;
