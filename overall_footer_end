@@ -440,10 +440,10 @@ function initWombatProfileTabs(aside) {
             var heading = row.querySelector('th, td');
             return heading && heading.textContent
                 .normalize('NFD')
-                .replace(/[\\u0300-\\u036f]/g, '')
+                .replace(/[\u0300-\u036f]/g, '')
                 .toLocaleLowerCase('fr')
-                .replace(/\\s+/g, ' ')
-                .replace(/\\s*:\\s*$/, '')
+                .replace(/\s+/g, ' ')
+                .replace(/\s*:\s*$/, '')
                 .trim() === 'dc';
         });
         if (dcRow) dcRow.remove();
