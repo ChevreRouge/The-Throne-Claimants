@@ -252,6 +252,32 @@
   opacity: 1 !important;
 }
 
+/* Le + est rendu explicitement : le texte brut de Switcheroo ne doit pas dépendre
+   de l'héritage typographique du menu déplacé. */
+.ttc-switcheroo-account-list > .ttc-switcheroo-add-account {
+  position: relative !important;
+  font-size: 0 !important;
+}
+
+.ttc-switcheroo-account-list > .ttc-switcheroo-add-account::before {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--textColor);
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.ttc-switcheroo-account-list > .ttc-switcheroo-add-account:hover::before,
+.ttc-switcheroo-account-list > .ttc-switcheroo-add-account:focus-visible::before {
+  color: var(--fond);
+}
+
 /* L'action native d'association reste disponible dans le panneau. */
 .ttc-switcheroo-account-list > .ttc-switcheroo-add-account {
   display: flex !important;
@@ -283,6 +309,7 @@
 .ttc-switcheroo-account-list > .ttc-switcheroo-add-account:focus-visible {
   border-radius: 8px !important;
   outline-color: var(--accent2) !important;
+  outline-offset: -5px !important;
   color: var(--fond) !important;
 }
 
