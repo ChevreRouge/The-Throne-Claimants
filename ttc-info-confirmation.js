@@ -328,49 +328,6 @@
     return true;
   }
 
-  /* Repli générique : toutes les pages Forumactif dont le titre est
-     exactement « Informations » reçoivent la même présentation, même si
-     leur message est une erreur ou un avertissement non listé ci-dessus. */
-  function decorateGenericInformationPage(title) {
-    if (!title) return false;
-
-    var card = title.closest(".panel");
-    if (!card) {
-      card = title.parentElement;
-      while (card && card !== document.body && card.children.length > 12) {
-        card = card.parentElement;
-      }
-    }
-    if (!card || card === document.body || card === document.documentElement) return false;
-
-    document.body.classList.add("ttc-info-confirmation-page");
-    card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--generic");
-    title.classList.add("ttc-info-confirmation-title");
-    wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
-
-    var status = Array.from(card.querySelectorAll("p, .message, .error, .content, td"))
-      .filter(function (element) {
-        return element !== title && !element.contains(title) &&
-          normalize(element.textContent) !== "" &&
-          !element.querySelector("a, input, button, select, textarea");
-      })
-      .sort(function (a, b) {
-        return a.textContent.length - b.textContent.length;
-      })[0];
-
-    if (status) status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--generic");
-
-    Array.from(card.querySelectorAll(
-      'a, input[type="submit"], input[type="button"], button[type="submit"], button:not([type])'
-    )).forEach(function (control) {
-      if (control === title || control.classList.contains("ttc-info-confirmation-action")) return;
-      control.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
-    });
-
-    card.setAttribute("role", "status");
-    return true;
-  }
-
   function decorateConfirmationPage() {
     if (decorateFavoritesRemovalConfirmation()) return;
     if (decorateWatchlistRemovalConfirmation()) return;
@@ -434,10 +391,7 @@
     var hasTagFollow = !!(status && statusText.indexOf("vous suivez désormais le tag") !== -1);
     var hasTagDeletionSuccess = !!(status &&
       statusTextForMatch.indexOf("suppression effectuee avec succes") !== -1);
-    if (!hasActionLinks && !hasProfileUpdate && !hasTagFollow && !hasTagDeletionSuccess) {
-      decorateGenericInformationPage(title);
-      return;
-    }
+    if (!hasActionLinks && !hasProfileUpdate && !hasTagFollow && !hasTagDeletionSuccess) return;
 
     var card = hasActionLinks ? primaryLink.parentElement : title.parentElement;
     while (card && card !== document.body &&
