@@ -88,11 +88,11 @@
   display: grid !important;
   place-items: center !important;
   box-sizing: border-box !important;
-  top: 0 !important;
-  left: 0 !important;
+  top: 11.25px !important;
+  left: 5.85px !important;
   right: auto !important;
-  width: 78px !important;
-  height: 150px !important;
+  width: 66.3px !important;
+  height: 127.5px !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
