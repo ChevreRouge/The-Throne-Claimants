@@ -1441,8 +1441,8 @@ body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .pan
   box-shadow: none !important;
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
-  background: #315B78 !important;
-  background-color: #315B78 !important;
+  background: #2d3d4c !important;
+  background-color: #2d3d4c !important;
   border-color: #6386A0 !important;
 }
 /* Le fond mauve du contenu commence sous le titre ; le titre garde sa
@@ -1453,8 +1453,8 @@ html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[na
   color: #312B36 !important;
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
-  background: #315B78 !important;
-  background-color: #315B78 !important;
+  background: #2d3d4c !important;
+  background-color: #2d3d4c !important;
   color: #F1F3F5 !important;
 }
 /* La surface mauve est portée uniquement par le panneau de contenu qui
@@ -1682,7 +1682,7 @@ body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notifi
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) a.ttc-notification-bulk-action,
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=watchsearch"]) #cp-main a.ttc-notification-bulk-action,
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notification-bulk-action {
-  border-color: #A58A50 !important;
+  border-color: color-mix(in srgb, var(--accent2) 78%, black) !important;
   background: linear-gradient(180deg, #637D8F 0%, #405B70 50%, #293F53 100%) !important;
   color: #FFF7E6 !important;
   -webkit-text-fill-color: #FFF7E6 !important;
@@ -1695,7 +1695,7 @@ html[data-color-scheme="dark"] body:has(form[action="/search?search_id=watchsear
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=watchsearch"]) #cp-main a.ttc-notification-bulk-action:focus-visible,
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notification-bulk-action:hover,
 html[data-color-scheme="dark"] body:has(form[action="/search?search_id=favouritesearch"]) #cp-main a.ttc-notification-bulk-action:focus-visible {
-  border-color: #D0B36F !important;
+  border-color: var(--accent2) !important;
   background: linear-gradient(180deg, #7892A2 0%, #506D82 50%, #344E64 100%) !important;
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
