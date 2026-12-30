@@ -3471,3 +3471,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver les sélecteurs d'alternance existants et les règles du thème sombre, le bandeau d'en-tête, les bordures, les cases à cocher, les boutons et tous les autres onglets.
 - Mettre à jour le pin CDN exact dans overall_header.
 - Contrôles : vérifier les deux déclarations CSS inversées, que la première ligne de données correspond bien au sélecteur tr:nth-child(even) lorsque l'en-tête est tr:first-child, que la seconde ligne utilise tr:nth-child(odd), que le thème sombre n'a pas changé, que les accolades sont équilibrées et que le pin CDN pointe vers le commit CSS.
+
+374. PROFIL — NOTIFICATIONS : PREMIÈRE LIGNE DE DONNÉES EN MAUVE CLAIR (31/12/2026)
+- Précision utilisateur après inversion : la première ligne de données, intitulée « Les demandes d'amitié », doit être la ligne claire #F3E5FA.
+- Dans ttc-profile-settings.css, la première ligne de données (tr:nth-child(even), après la ligne d'en-tête tr:first-child) utilise #F3E5FA ; la deuxième ligne de données utilise #E4C7F2 via tr:nth-child(odd), puis alternance régulière.
+- Ne pas modifier le bandeau d'en-tête, les autres couleurs, le thème sombre, les boutons, les bordures, les ombres ou les autres onglets.
+- Mettre à jour le pin CDN exact dans overall_header.
+- Contrôles : vérifier les deux sélecteurs et leurs valeurs, le ciblage clair uniquement, les règles sombres inchangées, l'équilibre CSS et la concordance du pin CDN avec le commit CSS.
