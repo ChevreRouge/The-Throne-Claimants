@@ -418,16 +418,34 @@ function initWombatProfileTabs(aside) {
     /* Dernière visite et date d'inscription : toujours dans l'onglet IRL. */
     var irlList = tabs.querySelector('#wombat-profile-content-irl .wombat-profile-field-list');
     function normalizedProfileLabel(field) {
-        var label = field && field.querySelector('label');
-        return label ? label.textContent.normalize('NFD')
+        var label = field && field.querySelector('label, .field_label, .label, dt');
+        return label ? label.textContent.replace(/\u00a0/g, ' ').normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '')
-            .toLocaleLowerCase('fr').replace(/\s+/g, ' ').trim() : '';
+            .toLocaleLowerCase('fr')
+            .replace(/\s+/g, ' ')
+            .replace(/\s*[:：]\s*$/, '')
+            .trim() : '';
     }
     if (irlList && lastVisitField) irlList.appendChild(lastVisitField);
     if (irlList) {
         var registrationField = Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'))
             .find(function(field) { return /inscription|inscrit/.test(normalizedProfileLabel(field)); });
         if (registrationField && registrationField.parentElement !== irlList) irlList.appendChild(registrationField);
+    }
+
+    /* « Groupe » et « Maison » sont des informations de jeu :
+       elles appartiennent toujours à IG, indépendamment de leur ordre
+       dans la liste des champs renvoyée par Forumactif. */
+    var igList = tabs.querySelector('#wombat-profile-content-ig .wombat-profile-field-list');
+    if (igList) {
+        Array.from(tabs.querySelectorAll('.wombat-profile-field-list > .profile_field'))
+            .filter(function(field) {
+                var label = normalizedProfileLabel(field);
+                return label === 'groupe' || label === 'maison';
+            })
+            .forEach(function(field) {
+                if (field.parentElement !== igList) igList.appendChild(field);
+            });
     }
 
     /* Le champ Inventaire de la feuille RPG devient le grand espace dédié,
