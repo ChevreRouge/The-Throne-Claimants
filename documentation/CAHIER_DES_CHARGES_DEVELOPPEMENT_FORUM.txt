@@ -3297,3 +3297,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Préserver structure, dimensions, position, responsive, champs/options natifs, JavaScript et ordre de chargement. Ne modifier ni CSS principal, ni PA, ni catégories, ni QEEL.
 - Mettre à jour le pin CDN de ttc-search-popup.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : couleurs claires alignées sur les surfaces PA finales présentes dans ttc-light-palette.css ; sélecteurs du thème sombre inchangés ; structure et responsive conservés ; pin CDN exact ; accolades CSS équilibrées. Le rendu réel doit être vérifié par l'utilisateur après intégration Forumactif.
+
+354. RECHERCHE AVANCÉE — TITRES ALIGNÉS SUR LA PA ET CADRES ALLÉGÉS (30/12/2026)
+- Demande utilisateur : reprendre la palette de la page d'accueil pour les titres de la page de recherche avancée et alléger visuellement les blocs en supprimant leurs fins contours.
+- Le titre principal de la page reprend les couleurs unies des titres de panneaux de la PA : #66875C en thème clair et #8EB9FA en thème sombre. Les titres internes des panneaux conservent ces mêmes couleurs, déjà alignées sur la PA.
+- Supprimer les bordures qui encadrent le formulaire global et chacun des panneaux de recherche, en thème clair comme en thème sombre. Les fonds, rayons, espacements et ombres discrètes existantes ne sont pas modifiés par cette suppression.
+- Conserver impérativement les séparateurs horizontaux entre les champs et la bordure inférieure qui sépare le bandeau de titre du contenu de chaque panneau. Ne pas supprimer les bordures propres aux champs de saisie, listes déroulantes ou boutons : elles ne constituent pas les cadres des blocs.
+- Préserver la structure Forumactif, les contrôles, les dimensions, le responsive, les fonds, les interactions, le JavaScript et les autres pages. Ne modifier ni le CSS principal, ni la PA, ni les catégories, ni le QEEL.
+- Le style reste isolé dans ttc-advanced-search.css, chargé depuis overall_header avec une URL CDN épinglée sur le commit exact de la feuille.
+- Contrôles : bordures du formulaire et des panneaux absentes dans les deux thèmes ; séparateurs des champs et barre sous les titres présents ; couleurs des titres alignées sur les titres de panneaux de la PA ; bordures des champs et boutons conservées ; accolades CSS équilibrées ; URL CDN identique au commit CSS. Le rendu visuel réel clair/sombre reste à valider par l'utilisateur après intégration Forumactif.
