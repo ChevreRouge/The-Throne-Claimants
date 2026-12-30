@@ -2900,3 +2900,8 @@ Complément — publication effective du correctif : le template `overall_footer
 - Périmètre : uniquement la récupération des deux liens dans la fenêtre Wombat. Aucun changement de CSS, de overall_header, de profile_view_body, de l'ordre des onglets, des autres champs, des boutons MP/Modifier ou de la configuration Forumactif.
 - Fichiers modifiés : overall_footer_end (template Forumactif à remplacer intégralement) et le présent cahier des charges. Aucun CSS externe à remplacer.
 - Contrôles : vérifier les correspondances des libellés sans accents, la priorité aux champs d'onglet si ceux-ci existent, le recours aux champs de contact sinon, l'extraction sûre des URL HTTP(S), la création des liens IRL et des boutons sous l'avatar, ainsi que l'absence de changement dans les règles de masquage des contacts. La syntaxe JavaScript et le diff doivent être contrôlés avant livraison. Le test réel reste à effectuer après remplacement du template.
+
+12. ACTIONS FICHE ET JOURNAL SOUS L’AVATAR — PROFIL WOMBAT
+- Les boutons « Fiche » et « Journal » sous l’avatar sont alimentés par les champs de contact Forumactif correspondants (« Lien de la fiche de présentation » et « lien du journal »).
+- Leur création dans la rangée `.ttc-wombat-avatar-actions` doit être indépendante de leur éventuel affichage complémentaire dans l’onglet IRL. Un échec de rendu des liens IRL ne doit jamais empêcher la création des actions sous l’avatar.
+- La création doit être idempotente : ne pas ajouter de doublon si une action existe déjà ; mettre à jour son URL si nécessaire.
