@@ -175,8 +175,8 @@ function relocateProfileActions(aside) {
         mpLink.textContent = 'MP';
         mpLink.setAttribute('aria-label', 'Envoyer un message privé');
         mpLink.setAttribute('title', 'MP');
-        actionRow.appendChild(mpLink);
         var mpWrapper = mpLink.parentElement;
+        actionRow.appendChild(mpLink);
         if (mpWrapper && mpWrapper !== actionRow && mpWrapper.matches('div[id^="field_id"]') && !mpWrapper.children.length && !mpWrapper.textContent.trim()) {
             mpWrapper.remove();
         }
