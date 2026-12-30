@@ -197,7 +197,9 @@ function relocateProfileActions(aside) {
     }
     if (admin) admin.remove();
 
-    if (actionRow.children.length) contact.appendChild(actionRow);
+    /* La rangée doit exister même si le lien natif MP/Modifier est absent :
+       initWombatProfileTabs y ajoutera ensuite Fiche et Journal. */
+    if (!actionRow.isConnected || actionRow.parentElement !== contact) contact.appendChild(actionRow);
     avatar.insertAdjacentElement('afterend', contact);
     root.dataset.profileActionsMoved = '1';
 }
@@ -479,8 +481,16 @@ function initWombatProfileTabs(aside) {
         return true;
     }
     function createAvatarAction(label, href) {
+        if (!href) return false;
         var actionRow = root.querySelector('.ttc-wombat-avatar-actions');
-        if (!actionRow || !href) return false;
+        if (!actionRow) {
+            var contactForm = root.querySelector('form.profile_contact');
+            if (!contactForm) return false;
+            actionRow = document.createElement('div');
+            actionRow.className = 'ttc-wombat-avatar-actions';
+            actionRow.setAttribute('aria-label', 'Actions du profil');
+            contactForm.appendChild(actionRow);
+        }
         var button = document.createElement('a');
         button.className = 'ttc-wombat-avatar-action';
         button.href = href;
