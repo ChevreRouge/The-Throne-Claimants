@@ -3203,3 +3203,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver le contour et son arrondi, les ombres, le texte et sa lisibilité, les dimensions et l'ancrage du bouton, la typographie, la rotation du libellé, la flèche et son animation, les états hover/focus et les interactions.
 - Ne modifier ni JavaScript, ni CSS principal, ni le panneau .ttc-switcheroo-menu. Mettre à jour le pin CDN de ttc-switcheroo-toggle.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : couleurs exactes dans les deux thèmes ; fond uni ; règles de thème suffisamment spécifiques ; contour, ombres, texte, flèche, dimensions et états interactifs préservés ; pin CDN exact ; accolades CSS équilibrées. Validation visuelle réelle après intégration Forumactif.
+
+344. BOUTON MULTI-COMPTES — SUPPRESSION DU CONTOUR (30/12/2026)
+- Demande utilisateur : retirer une nouvelle fois le contour du bouton vertical « MULTI-COMPTES ».
+- Le bouton .ttc-switcheroo-toggle ne doit avoir aucune bordure : border: 0.
+- Retirer également le contour coloré affiché au survol ou au focus : outline: 0. Le retour visuel au survol reste assuré par l'ombre et le filtre de luminosité déjà présents.
+- Conserver les fonds unis par thème (#182941 sombre, #95bd86 clair), les ombres, le rayon des angles, les dimensions, le placement, le texte vertical, la flèche et son animation, ainsi que les interactions.
+- Ne modifier ni JavaScript ni CSS principal. Mettre à jour le pin CDN de ttc-switcheroo-toggle.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : border: 0 et outline: 0 dans les règles concernées ; fonds de thème inchangés ; ombres et effets hover conservés ; pin CDN exact ; accolades CSS équilibrées. Validation visuelle réelle après intégration Forumactif.
