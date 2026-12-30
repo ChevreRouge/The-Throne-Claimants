@@ -3410,3 +3410,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le titre principal h1.page-title, qui conserve le traitement bronze métallique global ; ne pas modifier la structure Forumactif, les dimensions, le fonctionnement de l'envoi/suppression d'avatar, les autres onglets, le CSS principal ou les composants validés.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : palette claire limitée à .profil_editavatar ; les trois boutons uniquement sont ciblés sur cette page ; boutons pilotés par --accent2 pour les deux thèmes ; focus et reduced-motion présents ; accolades CSS équilibrées ; URL CDN identique au commit CSS. Le rendu réel clair/sombre et les actions natives de l'avatar restent à valider par l'utilisateur après intégration Forumactif.
+
+366. PROFIL — CORRECTION DE LA SURFACE INTÉRIEURE DE L'ONGLET AVATAR (30/12/2026)
+- Correction demandée après l'harmonisation initiale : le fond intérieur du panneau principal Avatar en thème clair doit être mauve #E1BBF2, et non vert.
+- Dans ttc-profile-settings.css, pour le seul panneau #ucp .panel.profil_editavatar en thème clair, appliquer background et background-color #E1BBF2 ; conserver impérativement son contour vert #98A98F et le texte #312B36.
+- Le vert reste réservé au contour du panneau. Ne pas modifier les champs #F3E5FA, leurs contours bronze #A87945, les séparateurs, les trois boutons, leurs dégradés/états, le thème sombre, le titre métallique, la structure, les dimensions ou les autres onglets.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille corrigée.
+- Contrôles : fond intérieur #E1BBF2 ; contour toujours #98A98F ; aucun changement des champs, boutons ou thème sombre ; accolades CSS équilibrées ; URL CDN identique au commit CSS. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
