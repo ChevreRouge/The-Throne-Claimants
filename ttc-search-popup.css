@@ -139,98 +139,54 @@
   text-underline-offset: 3px !important;
 }
 
-/* Thème clair — panneau mauve, bronze et vert sauge */
-html:not([data-color-scheme="dark"]) #search_menu {
-  color: #312B36 !important;
-  background: linear-gradient(145deg, #E8DFEA 0%, #D8C9DE 100%) !important;
-  border: 1px solid #A87945 !important;
+/* Palette partagée avec la PA — les variables suivent automatiquement le thème actif.
+   Les surfaces, le texte et les accents sont repris des fondations du forum. */
+#search_menu {
+  color: var(--textColor, #332B36) !important;
+  background: var(--bg2, #FBF8FA) !important;
+  border: 1px solid var(--accent3, #967253) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.72),
-    0 8px 24px rgba(37,25,42,.28),
-    0 2px 5px rgba(50,32,55,.18) !important;
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 9px 26px rgba(0,0,0,.32),
+    0 2px 5px rgba(0,0,0,.18) !important;
 }
 
-html:not([data-color-scheme="dark"]) #search_menu .title-overview {
-  color: #FFF9EF !important;
-  background: linear-gradient(180deg, #789875 0%, #557451 48%, #3E593D 100%) !important;
-  border-bottom: 1px solid #A87945 !important;
-  text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.24) !important;
+#search_menu .title-overview {
+  color: var(--textColor, #332B36) !important;
+  background: var(--accent2, #66866A) !important;
+  border-bottom: 1px solid var(--accent3, #967253) !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.18) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2) !important;
 }
 
-html:not([data-color-scheme="dark"]) #search_menu input[name="search_keywords"] {
-  color: #312B36 !important;
-  background: #F4EFF5 !important;
-  border: 1px solid #A98DAD !important;
-  box-shadow: inset 0 1px 3px rgba(48,35,52,.12) !important;
+#search_menu input[name="search_keywords"] {
+  color: var(--textColor, #332B36) !important;
+  background: var(--bg1, #EDE5EE) !important;
+  border: 1px solid var(--accent3, #967253) !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.14) !important;
 }
 
-html:not([data-color-scheme="dark"]) #search_menu input[name="search_keywords"]::placeholder {
-  color: #756A79 !important;
+#search_menu input[name="search_keywords"]::placeholder {
+  color: var(--neutralDarker, #756B79) !important;
+  opacity: 1 !important;
 }
 
-html:not([data-color-scheme="dark"]) #search_menu input.button1,
-html:not([data-color-scheme="dark"]) #search_menu input[type="submit"] {
-  color: #FFFDF7 !important;
-  background: linear-gradient(180deg, #91B184 0%, #66875E 52%, #496746 100%) !important;
-  border: 1px solid #A87945 !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 2px 4px rgba(43,54,38,.2) !important;
+#search_menu input.button1,
+#search_menu input[type="submit"],
+#search_menu .overview .input-wrap button[type="submit"] {
+  color: #FFFFFF !important;
+  background: var(--accent1, #A967AA) !important;
+  border: 1px solid var(--accent3, #967253) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 4px rgba(0,0,0,.24) !important;
 }
 
-html:not([data-color-scheme="dark"]) #search_menu label {
-  color: #3D3542 !important;
+#search_menu label {
+  color: var(--textColor, #332B36) !important;
 }
 
-html:not([data-color-scheme="dark"]) #search_menu a,
-html:not([data-color-scheme="dark"]) #search_menu a:visited {
-  color: #70451F !important;
-}
-
-/* Thème sombre — panneau lie-de-vin, bronze et texte ivoire */
-html[data-color-scheme="dark"] #search_menu {
-  color: #E8DCCB !important;
-  background: linear-gradient(145deg, #292024 0%, #1B1519 100%) !important;
-  border: 1px solid #9A7045 !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.09),
-    0 9px 26px rgba(0,0,0,.58),
-    0 2px 5px rgba(0,0,0,.36) !important;
-}
-
-html[data-color-scheme="dark"] #search_menu .title-overview {
-  color: #F4E5CE !important;
-  background: linear-gradient(180deg, #652C34 0%, #451B23 52%, #2C1118 100%) !important;
-  border-bottom: 1px solid #A87945 !important;
-  text-shadow: 0 1px 2px rgba(0,0,0,.65) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important;
-}
-
-html[data-color-scheme="dark"] #search_menu input[name="search_keywords"] {
-  color: #F0E7DC !important;
-  background: #171316 !important;
-  border: 1px solid #73533D !important;
-  box-shadow: inset 0 1px 4px rgba(0,0,0,.55) !important;
-}
-
-html[data-color-scheme="dark"] #search_menu input[name="search_keywords"]::placeholder {
-  color: #B5A69A !important;
-}
-
-html[data-color-scheme="dark"] #search_menu input.button1,
-html[data-color-scheme="dark"] #search_menu input[type="submit"] {
-  color: #FFF5E7 !important;
-  background: linear-gradient(180deg, #87424A 0%, #642C35 52%, #451C25 100%) !important;
-  border: 1px solid #A87945 !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 2px 4px rgba(0,0,0,.4) !important;
-}
-
-html[data-color-scheme="dark"] #search_menu label {
-  color: #E8DCCB !important;
-}
-
-html[data-color-scheme="dark"] #search_menu a,
-html[data-color-scheme="dark"] #search_menu a:visited {
-  color: #D8B27C !important;
+#search_menu a,
+#search_menu a:visited {
+  color: var(--accent3, #967253) !important;
 }
 
 /* Petit écran : conserve un panneau centré et lisible */
