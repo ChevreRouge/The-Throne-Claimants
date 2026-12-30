@@ -3021,3 +3021,10 @@ Complément — publication effective du correctif : le template `overall_footer
 - La forme, le fond, les dimensions, la couleur d'accent, le JavaScript, la bannière active, la navigation et CSS principal restent inchangés.
 - Fichiers modifiés : ttc-switcheroo-toggle.css et overall_header uniquement pour repinner son URL CDN ; présent cahier des charges.
 - Contrôles statiques : vérifier l'ordre des cinq délais correspondant aux cinq transitions ; délai nul pour bordure/ombre/filtre ; délai d'entrée de 240 ms limité à opacité/déplacement ; courbe de déplacement identique à celle des badges ; URL CDN épinglée sur le commit CSS exact ; absence de modification du JavaScript et de CSS principal. La validation visuelle finale reste à effectuer sur le forum après intégration et propagation CDN.
+
+325. BOUTON MULTI-COMPTES — INTÉRIEUR ÉPURÉ (30/12/2026)
+- Demande utilisateur : le logo de personnes et la flèche des boutons « Multi-comptes » / « Fermer » sont jugés inesthétiques.
+- Direction retenue : conserver strictement la coque métallique existante (dimensions, forme, couleurs, emplacement, typographie et survol) et supprimer le logo ainsi que la flèche. Le bouton affiche uniquement son libellé, centré : « Multi-comptes » au repos et « Fermer » lorsqu'il est ouvert.
+- Ne pas remplacer ces décorations par d'autres icônes ou symboles ; ne pas modifier la présentation du menu ni des cases de comptes.
+- Fichiers modifiés : ttc-switcheroo-toggle.js, ttc-switcheroo-toggle.css ; overall_header repinné sur le commit CSS exact ; présent cahier des charges.
+- Contrôles : vérifier le balisage JS sans logo/flèche, la suppression des règles CSS devenues inutiles, le centrage du libellé par flex, la conservation des styles externes du bouton, l'URL CDN épinglée, et l'absence de changement du menu / JavaScript de gestion des comptes. Validation visuelle finale sur le forum après intégration et propagation CDN.
