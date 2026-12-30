@@ -2692,30 +2692,25 @@ html:root:not([data-color-scheme="dark"]) body #ucp:has(.profil_editavatar) fiel
   }
 }
 
-/* TTC — Notifications : surface mauve propre au titre Options.
-   Le texte conserve son traitement métallique ; le pseudo-élément porte
-   uniquement le fond uni et l'ombre portée du bandeau. */
-html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title {
+/* TTC — Notifications : titre sans bandeau. Le texte garde son effet
+   métallique, mais aucun pseudo-élément ne doit créer de fond ou d'ombre. */
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content h1.page-title.ttc-notifications-title {
   position: relative !important;
-  isolation: isolate !important;
-  display: block !important;
-  box-sizing: border-box !important;
+  isolation: auto !important;
   margin: 0 0 14px !important;
-  padding: 10px 16px !important;
-  border: 1px solid transparent !important;
-  border-radius: 6px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: none !important;
   box-shadow: none !important;
 }
-html:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: -1 !important;
-  background: #E1BBF2 !important;
-  border: 1px solid #98A98F !important;
-  border-radius: 6px !important;
-  box-shadow: var(--shadowBox) !important;
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content h1.page-title.ttc-notifications-title::before,
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content h1.page-title.ttc-notifications-title::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title {
   margin: 0 0 14px !important;
@@ -2728,4 +2723,21 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) h1.page-title.ttc-notifications-title::before {
   content: none !important;
   display: none !important;
+}
+
+
+/* Ciblage final des deux ombres identifiées par le diagnostic navigateur :
+   le pseudo-élément du titre et le .panel natif de 850 × 668 px.
+   Les boutons ne sont volontairement pas inclus dans ces sélecteurs. */
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content .panel:has(table#checkboxes),
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content .panel:has(table#checkboxes) > .inner {
+  box-shadow: none !important;
+}
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content h1.page-title.ttc-notifications-title::before,
+html:root body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content h1.page-title.ttc-notifications-title::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
