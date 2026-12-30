@@ -3132,3 +3132,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - La case native « + » doit conserver son apparence et son effet de survol ; la règle de remplissage de l'avatar ne doit cibler que les cases `.ttc-switcheroo-account`.
 - Fichiers modifiés : `ttc-switcheroo-toggle.css`, `overall_header` (pin CDN CSS exact) et le présent cahier des charges. JavaScript et CSS principal inchangés.
 - Contrôles : padding de la case avatar à zéro ; avatar dimensionné à 100 % en largeur/hauteur, border-radius non circulaire, aucune bordure/ombre circulaire résiduelle ; styles de la case « + » inchangés ; pin CDN exact ; diff limité au style des cases et avatars. Validation visuelle réelle après intégration Forumactif.
+
+
+337. AVATARS MULTI-COMPTES — SUPPRESSION DU MASQUE CIRCULAIRE DE L'IMAGE
+- Le retour utilisateur a confirmé que l'image des avatars restait ronde malgré le conteneur carré.
+- Cause identifiée dans `ttc-switcheroo-toggle.css` : la règle `.ttc-switcheroo-account-list > .ttc-switcheroo-account .switcheroo__avatar img` conservait `border-radius: 50% !important`, ce qui imposait une découpe circulaire à l'image elle-même.
+- Remplacer cette valeur par `border-radius: 5px !important`, cohérente avec l'arrondi carré du conteneur `.switcheroo__avatar` et de la case du compte.
+- Conserver `width: 100%`, `height: 100%`, `object-fit: cover`, le remplissage intégral, les dimensions des cases et tous les effets/interactions existants.
+- Mettre à jour le pin CDN de `ttc-switcheroo-toggle.css` dans `overall_header` vers le commit exact qui contient cette correction.
+- JavaScript et CSS principal inchangés.
+- Contrôles attendus : aucune valeur de rayon circulaire sur l'image de l'avatar ; rayon de 5px sur l'image ; dimensions 100% × 100% et `object-fit: cover` conservés ; pin CDN exact ; diff limité à cette correction et à sa documentation.
+- Le rendu réel reste à valider après intégration dans Forumactif.
