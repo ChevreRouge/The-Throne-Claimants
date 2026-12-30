@@ -62,6 +62,13 @@
 
       if (item.matches('[data-action="switcheroo"]')) {
         item.classList.add("ttc-switcheroo-account");
+        item.tabIndex = 0;
+        item.addEventListener("keydown", function (event) {
+          if ((event.key === "Enter" || event.key === " ") && !event.target.closest(".switcheroo__delete")) {
+            event.preventDefault();
+            item.click();
+          }
+        });
         item.addEventListener("mouseenter", function () { showPreview(item); });
         item.addEventListener("mouseleave", schedulePreviewHide);
         item.addEventListener("focusin", function () { showPreview(item); });
@@ -146,7 +153,7 @@
         var usernameNode = doc.querySelector(".profile-username");
         var color = "";
         if (usernameNode) {
-          var inlineColor = (usernameNode.getAttribute("style") || "").match(/(?:^|;)\\s*color\\s*:\\s*([^;]+)/i);
+          var inlineColor = (usernameNode.getAttribute("style") || "").match(/(?:^|;)\s*color\s*:\s*([^;]+)/i);
           if (inlineColor) color = inlineColor[1].trim();
         }
         var data = {
