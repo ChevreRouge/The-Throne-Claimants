@@ -523,9 +523,10 @@ function initWombatProfileTabs(aside) {
     var irlOrder = [
         { label: 'Pseudo', aliases: ['pseudo'] },
         { label: 'Faceclaim', aliases: ['faceclaim'] },
-        { label: 'Disponibilité RP', aliases: ['disponibilite rp'] },
+        { label: 'Disponibilité RP', aliases: ['disponibilite rp', 'disponibilie rp'] },
         { label: 'Code couleur', aliases: ['code couleur'] },
-        { label: 'Trigger Warnings', aliases: ['trigger warnings'] },
+        { label: 'Triggers', aliases: ['triggers'] },
+        { label: 'Warnings', aliases: ['warnings'] },
         { label: 'Écriture', aliases: ['ecriture'] },
         { label: 'Rose', aliases: ['rose'] },
         { label: 'Crédits', aliases: ['credits'] },
