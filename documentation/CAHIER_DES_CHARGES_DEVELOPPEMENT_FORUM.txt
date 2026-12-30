@@ -3417,3 +3417,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le vert reste réservé au contour du panneau. Ne pas modifier les champs #F3E5FA, leurs contours bronze #A87945, les séparateurs, les trois boutons, leurs dégradés/états, le thème sombre, le titre métallique, la structure, les dimensions ou les autres onglets.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille corrigée.
 - Contrôles : fond intérieur #E1BBF2 ; contour toujours #98A98F ; aucun changement des champs, boutons ou thème sombre ; accolades CSS équilibrées ; URL CDN identique au commit CSS. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
+
+367. PROFIL — NOTIFICATIONS : SUPPRESSION DU BANDEAU DU TITRE « OPTIONS » (30/12/2026)
+- Demande utilisateur : retirer le bandeau de fond derrière le titre « Options » de l'onglet Profil > Notifications, car les titres des autres onglets ne possèdent pas de bandeau.
+- Dans ttc-profile-settings.css, cibler uniquement h1.page-title.ttc-notifications-title sur la page identifiée par table#checkboxes, en excluant la page de gestion des tags.
+- Supprimer le fond, le pseudo-élément ::before, le contour, le rayon, l'ombre et le padding qui formaient le bandeau. Conserver le titre, sa typographie, sa finition métallique appliquée au span dédié, ainsi que sa marge inférieure.
+- Ne modifier ni le panneau principal des notifications, ni les tableaux, les contrôles, les actions groupées, le thème sombre/clair en dehors du bandeau, ni les autres onglets.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille corrigée.
+- Contrôles : pseudo-élément du bandeau neutralisé ; titre toujours présent et métallisé ; règle strictement limitée à Notifications ; accolades CSS équilibrées ; URL CDN exacte. Le rendu réel reste à valider après intégration Forumactif.
