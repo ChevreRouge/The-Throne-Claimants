@@ -1,5 +1,5 @@
-/* TTC — Inventaire multi-comptes latéral, ancré à l'extrémité droite de la bannière active.
-   La bannière reste intacte ; le panneau s'ouvre exclusivement vers la droite. */
+/* TTC — Ornement multi-comptes dans le vide de la colonne latérale gauche,
+   entre la bannière active et les commandes fixes du bas de page. */
 
 #switcheroo {
   width: 78px !important;
@@ -20,7 +20,7 @@
   top: var(--ttc-switcheroo-tab-top, 8px);
   left: var(--ttc-switcheroo-tab-left, 77px);
   width: 34px;
-  height: 144px;
+  height: var(--ttc-switcheroo-tab-height, 144px);
 }
 
 .ttc-switcheroo-toggle {
