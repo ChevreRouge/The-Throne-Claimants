@@ -82,30 +82,59 @@
 }
 
 
-/* Au survol, le contrôle natif de suppression devient une surcouche rouge
-   reprenant exactement la silhouette de la bannière ; le clic reste natif. */
+/* La suppression fonctionne comme une seconde feuille placée derrière le portrait.
+   Au survol, elle glisse vers la droite ; seule sa partie découverte reste visible.
+   Le contrôle natif conserve le clic, mais son pictogramme est remplacé par une croix blanche. */
 #switcheroo .switcheroo__squircle.active .switcheroo__delete {
   display: grid !important;
   place-items: center !important;
   box-sizing: border-box !important;
   top: 0 !important;
-  right: 0 !important;
-  width: 78px !important;
+  left: 0 !important;
+  right: auto !important;
+  width: 96px !important;
   height: 150px !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: #c62828 !important;
   clip-path: polygon(0 0, 100% 0, 100% 83%, 50% 100%, 0 83%);
-  color: #fff !important;
-  font-family: Arial, sans-serif !important;
-  font-size: 34px !important;
-  font-weight: 400 !important;
-  line-height: 1 !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
-  z-index: 4 !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  opacity: 0;
+  transform: translateX(0) scale(0) !important;
+  transform-origin: left center !important;
+  transition: transform .28s cubic-bezier(.2,.75,.25,1), opacity .16s ease !important;
+  z-index: 1 !important;
+  cursor: pointer;
 }
 
+/* La croix se place au centre de la portion rouge découverte par le glissement. */
+#switcheroo .switcheroo__squircle.active .switcheroo__delete::after {
+  content: "×";
+  position: absolute;
+  left: 76px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Le portrait reste au premier plan ; la feuille rouge apparaît derrière lui. */
+#switcheroo .switcheroo__squircle.active:hover .switcheroo__delete,
+#switcheroo .switcheroo__squircle.active:focus-within .switcheroo__delete {
+  opacity: 1;
+  transform: translateX(18px) scale(1) !important;
+}
 @media (prefers-reduced-motion: reduce) {
   #switcheroo .switcheroo__squircle.active,
   #switcheroo .switcheroo__squircle.active .switcheroo__avatar,
