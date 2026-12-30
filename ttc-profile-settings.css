@@ -2150,18 +2150,9 @@ html:root body #ucp:has(.ttc-profile-information) fieldset.submit-buttons input[
   }
 }
 
-/* TTC — Harmonisation de l'onglet Informations avec la palette claire de la PA.
-   Les panneaux reprennent le mauve lavande, les champs le fond très clair,
-   et les titres le violet uni. Le thème sombre reste inchangé. */
-html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .ttc-profile-information > .page-title {
-  color: #6F2B87 !important;
-  -webkit-text-fill-color: #6F2B87 !important;
-  background: none !important;
-  background-image: none !important;
-  background-clip: border-box !important;
-  -webkit-background-clip: border-box !important;
-  text-shadow: none !important;
-}
+/* TTC — Harmonisation de la palette claire de l'onglet Informations.
+   Les titres h1.page-title conservent volontairement leur finition bronze métallique
+   globale ; seules les surfaces, les champs et les séparateurs sont harmonisés. */
 
 html:root:not([data-color-scheme="dark"]) body:has(#ucp) #ucp .ttc-profile-information > .panel {
   background: #E1BBF2 !important;
