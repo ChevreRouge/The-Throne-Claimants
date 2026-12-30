@@ -2680,3 +2680,12 @@ Complément — publication effective du correctif : le template `overall_footer
 - Le template `TEMPLATE QEEL` charge le script externe via un pin jsDelivr correspondant au commit exact du script. Les liens, descriptions, styles, structure et autres fonctions du QEEL ne sont pas modifiés.
 - Fichiers modifiés : `ttc-qeel-group-counts.js` (dépendance externe) et `TEMPLATE QEEL` (template à intégrer dans Forumactif), ainsi que le présent cahier des charges.
 - Contrôles à effectuer : correspondance des cinq chemins avec les liens du template `groupcp_info_body`, lecture du compteur via le résumé natif, mise à jour des cinq IDs, chargement du script par le pin exact, syntaxe JavaScript. Le fonctionnement réel reste à confirmer après remplacement du template QEEL sur le forum de test.
+
+
+287. FENÊTRE DE PROFIL — SUPPRESSION DE LA CARACTÉRISTIQUE « DC » DANS L’ONGLET RPG
+- Demande utilisateur : retirer le champ affiché sous la forme « Dc : - » dans l’onglet RPG de la fenêtre de profil ouverte en cliquant sur le nom d’un membre. Le rendu visuel général et les autres onglets doivent rester inchangés.
+- Diagnostic : dans `profile_view_body`, les caractéristiques de la feuille RPG sont générées dans le tableau `.wombat-rpg-stats` via les variables natives `{switch_rpg.rpg_fields.F_NAME}` et `{switch_rpg.rpg_fields.F_VALUE_NEW}`. Le tableau est traité dans `initWombatProfileTabs()` de `overall_footer_end`. Le champ « Dc » est donc une ligne du tableau RPG, et non un champ de la liste de profil répartie entre les onglets.
+- Correction minimale : dans le traitement du tableau RPG de la fenêtre de profil, rechercher uniquement une ligne dont le premier en-tête, normalisé sans accents, espaces superflus et deux-points final, est exactement « dc », puis supprimer cette ligne. Aucun autre champ ni aucune autre ligne n'est modifié.
+- Le template `profile_view_body`, les styles de la fenêtre, les données RPG du membre, l'éditeur de feuille RPG et le tableau RPG des messages ne sont pas modifiés. Le filtrage est limité au tableau de la fenêtre de profil.
+- Fichier à remplacer dans Forumactif : `overall_footer_end`. Aucun nouveau fichier externe ni changement de pin CDN.
+- Contrôles statiques : sélecteur limité à `.wombat-rpg-stats tbody tr` dans la fenêtre Wombat ; comparaison exacte du libellé normalisé « dc » ; suppression de la seule ligne correspondante ; conservation du traitement existant de l’inventaire et des autres caractéristiques. Le rendu réel reste à vérifier dans la fenêtre de profil sur le forum après intégration.
