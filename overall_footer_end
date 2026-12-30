@@ -543,6 +543,44 @@ function initWombatProfileTabs(aside) {
     addProfileFieldLink(['lien de la fiche de presentation', 'lien fiche de presentation'],
         'Lien de la fiche de présentation', 'bi-file-earmark-person-fill', 'Fiche');
     addProfileFieldLink(['lien du journal'], 'Lien du journal', 'bi-journal-bookmark-fill', 'Journal');
+
+    /* Sécurise les actions sous l’avatar indépendamment du rendu des liens IRL. */
+    function ensureAvatarActionFromContact(labels, buttonLabel) {
+        var contactForm = root.querySelector('form.profile_contact');
+        var actionRow = root.querySelector('.ttc-wombat-avatar-actions');
+        if (!contactForm || !actionRow) return;
+        var wrapper = Array.from(contactForm.querySelectorAll(':scope > div[id^="field_id"]'))
+            .find(function(candidate) {
+                var label = candidate.querySelector('.field_uneditable');
+                return labels.indexOf(normalizeContactLabel(label && label.textContent)) !== -1;
+            });
+        if (!wrapper) return;
+        var anchor = wrapper.querySelector('a[href]');
+        var input = wrapper.querySelector('input[type="url"], input[type="text"]');
+        var rawUrl = anchor ? anchor.getAttribute('href') : (input && (input.value || input.getAttribute('value')));
+        var href = safeProfileUrl(rawUrl);
+        if (!href) return;
+        var existing = Array.from(actionRow.querySelectorAll('a.ttc-wombat-avatar-action'))
+            .find(function(link) { return link.textContent.trim() === buttonLabel; });
+        if (existing) {
+            existing.href = href;
+            return;
+        }
+        var button = document.createElement('a');
+        button.className = 'ttc-wombat-avatar-action';
+        button.href = href;
+        button.target = '_blank';
+        button.rel = 'noopener noreferrer';
+        button.textContent = buttonLabel;
+        button.setAttribute('aria-label', buttonLabel);
+        button.title = buttonLabel;
+        actionRow.appendChild(button);
+    }
+    ensureAvatarActionFromContact(
+        ['lien de la fiche de presentation', 'lien fiche de presentation'], 'Fiche'
+    );
+    ensureAvatarActionFromContact(['lien du journal'], 'Journal');
+
     if (irlPanel && linksContainer && linksContainer.children.length) irlPanel.appendChild(linksContainer);
 
     /* Listes fermées : les autres champs restent conservés dans le DOM, masqués.
