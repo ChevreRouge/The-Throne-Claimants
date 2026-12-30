@@ -424,6 +424,7 @@ function initWombatProfileTabs(aside) {
             .toLocaleLowerCase('fr')
             .replace(/\s+/g, ' ')
             .replace(/\s*[:：]\s*$/, '')
+            .replace(/\s*\*$/, '')
             .trim() : '';
     }
     if (irlList && lastVisitField) irlList.appendChild(lastVisitField);
