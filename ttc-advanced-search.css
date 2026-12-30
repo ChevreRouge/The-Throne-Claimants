@@ -13,7 +13,7 @@ form.ttc-advanced-search > .panel {
   margin: 0 0 18px !important;
   padding: 0 !important;
   overflow: hidden;
-  border: 1px solid var(--accent3) !important;
+  border: 0 !important;
   border-radius: 6px;
   background: var(--boxcol) !important;
   box-shadow: var(--shadowBox, 0 5px 16px rgba(0,0,0,.12));
@@ -240,16 +240,27 @@ form.ttc-advanced-search .ttc-search-google input[type="text"] {
 }
 
 /* PALETTE : valeurs issues directement des variables du thème du forum. */
+/* Titre de page : même accent que les titres de panneaux de la PA claire. */
+html:root:not([data-color-scheme="dark"]) body:has(form.ttc-advanced-search) h1.page-title {
+  color: #66875C !important;
+  -webkit-text-fill-color: #66875C !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
+
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search {
   padding: 14px !important;
-  border: 1px solid #A87945 !important;
+  border: 0 !important;
   border-radius: 9px !important;
   background: #B871DE !important;
   color: #312B36 !important;
   box-shadow: 0 0 20px #49334A18;
 }
 html:not([data-color-scheme="dark"]) form.ttc-advanced-search > .panel {
-  border: 1px solid #A87945 !important;
+  border: 0 !important;
   border-radius: 7px !important;
   background: #E1BBF2 !important;
   box-shadow: none !important;
@@ -291,16 +302,27 @@ html:not([data-color-scheme="dark"]) form.ttc-advanced-search input.button2 {
 /* Thème sombre — mêmes fonds et variables que la page d'accueil.
    Fond extérieur = --bg2 ; panneaux = --bg1 assombri par un voile noir ;
    accents = bleu clair et or, comme les titres et séparateurs de la PA. */
+/* Titre de page : même bleu que les titres de panneaux de la PA sombre. */
+html:root[data-color-scheme="dark"] body:has(form.ttc-advanced-search) h1.page-title {
+  color: #8EB9FA !important;
+  -webkit-text-fill-color: #8EB9FA !important;
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  text-shadow: none !important;
+}
+
 html:root[data-color-scheme="dark"] form.ttc-advanced-search {
   padding: 14px !important;
-  border: 1px solid #C6A36B !important;
+  border: 0 !important;
   border-radius: 9px !important;
   background: var(--bg2) !important;
   color: var(--textColor) !important;
   box-shadow: 0 0 20px rgba(0,0,0,.35);
 }
 html:root[data-color-scheme="dark"] form.ttc-advanced-search > .panel {
-  border: 1px solid #C6A36B !important;
+  border: 0 !important;
   border-radius: 7px !important;
   background: rgba(0,0,0,.22) !important;
   box-shadow: none !important;
