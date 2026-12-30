@@ -544,42 +544,6 @@ function initWombatProfileTabs(aside) {
         'Lien de la fiche de présentation', 'bi-file-earmark-person-fill', 'Fiche');
     addProfileFieldLink(['lien du journal'], 'Lien du journal', 'bi-journal-bookmark-fill', 'Journal');
 
-    /* Sécurise les actions sous l’avatar indépendamment du rendu des liens IRL. */
-    function ensureAvatarActionFromContact(labels, buttonLabel) {
-        var contactForm = root.querySelector('form.profile_contact');
-        var actionRow = root.querySelector('.ttc-wombat-avatar-actions');
-        if (!contactForm || !actionRow) return;
-        var wrapper = Array.from(contactForm.querySelectorAll(':scope > div[id^="field_id"]'))
-            .find(function(candidate) {
-                var label = candidate.querySelector('.field_uneditable');
-                return labels.indexOf(normalizeContactLabel(label && label.textContent)) !== -1;
-            });
-        if (!wrapper) return;
-        var anchor = wrapper.querySelector('a[href]');
-        var input = wrapper.querySelector('input[type="url"], input[type="text"]');
-        var rawUrl = anchor ? anchor.getAttribute('href') : (input && (input.value || input.getAttribute('value')));
-        var href = safeProfileUrl(rawUrl);
-        if (!href) return;
-        var existing = Array.from(actionRow.querySelectorAll('a.ttc-wombat-avatar-action'))
-            .find(function(link) { return link.textContent.trim() === buttonLabel; });
-        if (existing) {
-            existing.href = href;
-            return;
-        }
-        var button = document.createElement('a');
-        button.className = 'ttc-wombat-avatar-action';
-        button.href = href;
-        button.target = '_blank';
-        button.rel = 'noopener noreferrer';
-        button.textContent = buttonLabel;
-        button.setAttribute('aria-label', buttonLabel);
-        button.title = buttonLabel;
-        actionRow.appendChild(button);
-    }
-    ensureAvatarActionFromContact(
-        ['lien de la fiche de presentation', 'lien fiche de presentation'], 'Fiche'
-    );
-    ensureAvatarActionFromContact(['lien du journal'], 'Journal');
 
     if (irlPanel && linksContainer && linksContainer.children.length) irlPanel.appendChild(linksContainer);
 
@@ -698,6 +662,74 @@ function initWombatProfileTabs(aside) {
     root.dataset.profileTabsReady = '1';
 }
 
+/* Garantit les trois actions sous l’avatar à chaque ouverture du profil.
+   Cette routine est volontairement indépendante de l’initialisation des onglets. */
+function ensureWombatProfileAvatarActions(aside) {
+    var root = aside && aside.querySelector('#wombat');
+    var contactForm = root && root.querySelector('form.profile_contact');
+    if (!root || !contactForm) return;
+
+    var actionRow = contactForm.querySelector('.ttc-wombat-avatar-actions');
+    if (!actionRow) {
+        actionRow = document.createElement('div');
+        actionRow.className = 'ttc-wombat-avatar-actions';
+        actionRow.setAttribute('aria-label', 'Actions du profil');
+        contactForm.appendChild(actionRow);
+    }
+
+    function normalize(value) {
+        return String(value || '').replace(/\\u00a0/g, ' ').normalize('NFD')
+            .replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('fr')
+            .replace(/\\s+/g, ' ').trim();
+    }
+    function safeUrl(value) {
+        var raw = String(value || '').trim();
+        if (!raw) return '';
+        if (/^www\\./i.test(raw)) raw = 'https://' + raw;
+        try {
+            var url = new URL(raw, document.baseURI);
+            return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+        } catch (error) { return ''; }
+    }
+    function addAction(labels, label) {
+        var wrapper = Array.from(contactForm.querySelectorAll(':scope > div[id^="field_id"]'))
+            .find(function(candidate) {
+                var fieldLabel = candidate.querySelector('.field_uneditable, label, .field_label, .label, dt');
+                return labels.indexOf(normalize(fieldLabel && fieldLabel.textContent)) !== -1;
+            });
+        if (!wrapper) return;
+
+        var anchors = Array.from(wrapper.querySelectorAll('a[href]'));
+        var anchor = anchors.find(function(link) { return !link.closest('.field_uneditable'); }) || anchors[0];
+        var input = wrapper.querySelector('input[type="url"], input[type="text"]');
+        var rawUrl = anchor ? anchor.getAttribute('href') : (input && (input.value || input.getAttribute('value')));
+        var href = safeUrl(rawUrl);
+        if (!href) return;
+
+        var key = label.toLowerCase();
+        var button = actionRow.querySelector('a[data-profile-action="' + key + '"]');
+        if (!button) {
+            button = Array.from(actionRow.querySelectorAll('a.ttc-wombat-avatar-action'))
+                .find(function(link) { return link.textContent.trim() === label; });
+        }
+        if (!button) {
+            button = document.createElement('a');
+            button.className = 'ttc-wombat-avatar-action';
+            button.target = '_blank';
+            button.rel = 'noopener noreferrer';
+            actionRow.appendChild(button);
+        }
+        button.dataset.profileAction = key;
+        button.href = href;
+        button.textContent = label;
+        button.setAttribute('aria-label', label);
+        button.title = label;
+    }
+
+    addAction(['lien de la fiche de presentation', 'lien fiche de presentation'], 'Fiche');
+    addAction(['lien du journal'], 'Journal');
+}
+
 new Wombat({
     excludes: [],
     afterLoad: function(aside, overlay) {
@@ -709,6 +741,7 @@ new Wombat({
         if (typeof window.initWombatRpgTable === "function") window.initWombatRpgTable(aside);
         try { customContactField_inProfile(contactFields_list, contactFields_selectorInProfile); }
         catch { console.log("⚠️ Erreur profils Wombat : Il manque le script de personnalisation des champs de contact")};
+        ensureWombatProfileAvatarActions(aside);
     }
 });
 </script>
