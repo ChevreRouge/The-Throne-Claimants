@@ -3500,3 +3500,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Limiter les règles à table#checkboxes sur la page Notifications et exclure form[name="tag_list"]. Ne modifier ni le thème clair, ni les autres onglets, ni les actions natives, ni les dimensions ou la structure du tableau.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : vérifier les trois règles sombres et leurs valeurs, l'en-tête métallique inchangé, les boutons toujours pilotés par --accent2, les ombres de panneaux toujours neutralisées, les règles claires inchangées, l'équilibre CSS et la concordance du pin CDN. Le rendu réel clair/sombre reste à valider par l'utilisateur après intégration Forumactif.
+
+378. PROFIL — NOTIFICATIONS : BANDEAU ET ALTERNANCE ROUGES EN THÈME SOMBRE (31/12/2026)
+- Demande utilisateur : en thème sombre, le bandeau « Type de notification » doit être uni #2e0000, sans effet métallique ; les lignes impaires doivent être #590606 et les lignes paires #3a0000.
+- Dans ttc-profile-settings.css, sur la seule page Notifications (table#checkboxes, hors form[name="tag_list"]), neutraliser le dégradé, l'image de fond et l'ombre du bandeau de première ligne, puis appliquer #2e0000. Les cellules d'en-tête restent transparentes pour laisser apparaître ce fond uni.
+- Première ligne de données « Les demandes d'amitié » et toutes les lignes impaires : #590606. Lignes paires : #3a0000. Conserver les couleurs de texte claires, les bordures, les boutons, les panneaux, les ombres déjà supprimées et l'intégralité du thème clair.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : vérifier que le bandeau sombre ne contient ni gradient ni ombre, que ses cellules d'en-tête sont transparentes, que les trois couleurs exactes sont appliquées aux bons éléments, que le ciblage reste limité à Notifications, que le thème clair et les autres composants restent inchangés, que les accolades sont équilibrées et que le pin CDN correspond au commit CSS. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
