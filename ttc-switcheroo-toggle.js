@@ -20,7 +20,7 @@
     toggle.setAttribute("aria-label", "Afficher les comptes associés");
     toggle.innerHTML =
       '<span class="ttc-switcheroo-toggle-label" aria-hidden="true">' +
-      "MULTICOMPTES".split("").map(function (letter) {
+      "MULTI-COMPTES".split("").map(function (letter) {
         return "<span>" + letter + "</span>";
       }).join("") +
       '</span><span class="ttc-switcheroo-toggle-arrow" aria-hidden="true"></span>';
