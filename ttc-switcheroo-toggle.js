@@ -1,11 +1,6 @@
 (function () {
   "use strict";
 
-  var previewTimer = null;
-  var profileCache = new Map();
-  var currentPreviewId = null;
-  var currentPreviewItem = null;
-
   function initSwitcherooMenu() {
     var switcheroo = document.querySelector("#switcheroo");
     if (!switcheroo || switcheroo.dataset.ttcMenuReady === "1") return false;
@@ -23,38 +18,33 @@
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-controls", "ttc-switcheroo-menu");
     toggle.setAttribute("aria-label", "Afficher les comptes associés");
-    toggle.innerHTML = '<span class="ttc-switcheroo-toggle-label">Multi-comptes</span>';
+    toggle.innerHTML =
+      '<span class="ttc-switcheroo-toggle-label" aria-hidden="true">' +
+      "MULTICOMPTES".split("").map(function (letter) {
+        return "<span>" + letter + "</span>";
+      }).join("") +
+      '</span><span class="ttc-switcheroo-toggle-arrow" aria-hidden="true"></span>';
 
     var menu = document.createElement("div");
     menu.className = "ttc-switcheroo-menu";
     menu.id = "ttc-switcheroo-menu";
-    menu.setAttribute("aria-label", "Comptes associés");
+    menu.setAttribute("role", "region");
+    menu.setAttribute("aria-label", "Inventaire des comptes associés");
 
     var list = document.createElement("ul");
     list.className = "ttc-switcheroo-account-list";
     list.setAttribute("aria-label", "Personnages associés");
-
-    var preview = document.createElement("section");
-    preview.className = "ttc-switcheroo-preview";
-    preview.setAttribute("aria-live", "polite");
-    preview.setAttribute("aria-hidden", "true");
-    preview.innerHTML =
-      '<div class="ttc-switcheroo-preview-portrait-wrap"><img class="ttc-switcheroo-preview-portrait" alt=""></div>' +
-      '<div class="ttc-switcheroo-preview-name"></div>' +
-      '<div class="ttc-switcheroo-preview-rank"></div>';
+    menu.appendChild(list);
 
     control.appendChild(toggle);
-    menu.appendChild(list);
     switcheroo.appendChild(control);
-    switcheroo.appendChild(menu);
-    document.body.appendChild(preview);
+    document.body.appendChild(menu);
 
     var accountItems = Array.from(
       squircles.querySelectorAll(':scope > .switcheroo__squircle:not(.active):not(.switcheroo__logo)')
     );
 
     accountItems.forEach(function (item, index) {
-      item.style.setProperty("--ttc-account-index", String(index));
       var nameNode = item.querySelector(".switcheroo__popper-text");
       var username = nameNode ? nameNode.textContent.replace(/\s+/g, " ").trim() : "";
       if (username) {
@@ -65,30 +55,47 @@
       if (item.matches('[data-action="switcheroo"]')) {
         item.classList.add("ttc-switcheroo-account");
         item.tabIndex = 0;
+        item.style.setProperty("--ttc-account-index", String(index));
         item.addEventListener("keydown", function (event) {
           if ((event.key === "Enter" || event.key === " ") && !event.target.closest(".switcheroo__delete")) {
             event.preventDefault();
             item.click();
           }
         });
-        item.addEventListener("mouseenter", function () { showPreview(item); });
-        item.addEventListener("mouseleave", schedulePreviewHide);
-        item.addEventListener("focusin", function () { showPreview(item); });
-        item.addEventListener("focusout", schedulePreviewHide);
       } else if (item.matches('[data-action="open-login"]')) {
         item.classList.add("ttc-switcheroo-add-account");
         item.setAttribute("aria-label", "Associer un personnage");
+        item.title = "Ajouter un compte";
       }
 
       list.appendChild(item);
     });
 
+    function updateLayout() {
+      var rect = active.getBoundingClientRect();
+      var tabWidth = 34;
+      var gap = 8;
+      var panelWidth = Math.min(228, Math.max(174, window.innerWidth - rect.right - tabWidth - gap - 12));
+      var top = Math.max(8, Math.min(rect.top + 2, window.innerHeight - 190));
+      var availableHeight = Math.max(180, window.innerHeight - top - 18);
+      var count = accountItems.filter(function (item) {
+        return item.classList.contains("ttc-switcheroo-account");
+      }).length;
+      var avatarSize = count <= 3 ? 54 : count <= 6 ? 48 : count <= 9 ? 42 : count <= 12 ? 37 : count <= 15 ? 33 : 29;
+      document.documentElement.style.setProperty("--ttc-switcheroo-tab-left", (rect.right - 1) + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-tab-top", top + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-menu-left", (rect.right + tabWidth + gap) + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-menu-top", top + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-menu-width", panelWidth + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-menu-height", Math.min(availableHeight, Math.round(window.innerHeight * .62), 460) + "px");
+      document.documentElement.style.setProperty("--ttc-switcheroo-avatar-size", avatarSize + "px");
+    }
+
     function setToggleState(isOpen) {
       toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      toggle.querySelector(".ttc-switcheroo-toggle-label").textContent = isOpen ? "Fermer" : "Multi-comptes";
-      toggle.setAttribute("aria-label", isOpen ? "Fermer la liste des comptes" : "Afficher les comptes associés");
-
+      toggle.setAttribute("aria-label", isOpen ? "Fermer l'inventaire des comptes" : "Afficher l'inventaire des comptes");
       if (isOpen) {
+        updateLayout();
         menu.classList.remove("is-closing");
         menu.classList.add("is-open");
       } else {
@@ -97,7 +104,6 @@
         window.setTimeout(function () {
           if (!menu.classList.contains("is-open")) menu.classList.remove("is-closing");
         }, 320);
-        hidePreview();
       }
     }
 
@@ -112,86 +118,25 @@
       }
     });
 
-    preview.addEventListener("mouseenter", function () {
-      if (previewTimer) window.clearTimeout(previewTimer);
+    document.addEventListener("click", function (event) {
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      if (menu.contains(event.target) || control.contains(event.target)) return;
+      setToggleState(false);
     });
-    preview.addEventListener("mouseleave", schedulePreviewHide);
 
-    function showPreview(item) {
-      if (previewTimer) window.clearTimeout(previewTimer);
-      var image = item.querySelector(".switcheroo__avatar img");
-      var nameNode = item.querySelector(".switcheroo__popper-text");
-      var username = nameNode ? nameNode.textContent.replace(/\s+/g, " ").trim() : "";
-      var id = item.dataset.id;
-      if (!image || !username) return;
-      currentPreviewId = id;
-      currentPreviewItem = item;
+    window.addEventListener("resize", updateLayout, { passive: true });
+    window.addEventListener("scroll", updateLayout, { passive: true, capture: true });
 
-      var portrait = preview.querySelector(".ttc-switcheroo-preview-portrait");
-      var name = preview.querySelector(".ttc-switcheroo-preview-name");
-      var rank = preview.querySelector(".ttc-switcheroo-preview-rank");
-      portrait.src = image.currentSrc || image.src;
-      portrait.alt = "Portrait de " + username;
-      name.textContent = username;
-      rank.textContent = "";
-      rank.hidden = true;
-      preview.classList.add("is-visible");
-      preview.setAttribute("aria-hidden", "false");
+    var observer = new MutationObserver(function () {
+      var currentCount = list.querySelectorAll(".ttc-switcheroo-account").length;
+      var addItem = list.querySelector(".ttc-switcheroo-add-account");
+      if (currentCount !== accountItems.filter(function (item) {
+        return item.classList.contains("ttc-switcheroo-account");
+      }).length || !addItem) updateLayout();
+    });
+    observer.observe(list, { childList: true });
 
-      if (!id) return;
-      if (profileCache.has(id)) {
-        applyProfilePreview(profileCache.get(id), id, preview);
-        return;
-      }
-
-      fetch("/u" + encodeURIComponent(id), {
-        credentials: "same-origin",
-        cache: "force-cache"
-      }).then(function (response) {
-        if (!response.ok) throw new Error("Profil indisponible");
-        return response.text();
-      }).then(function (html) {
-        var doc = new DOMParser().parseFromString(html, "text/html");
-        var titleNode = doc.querySelector(".wombat-character-subtitle");
-        var usernameNode = doc.querySelector(".profile-username");
-        var color = "";
-        if (usernameNode) {
-          var inlineColor = (usernameNode.getAttribute("style") || "").match(/(?:^|;)\s*color\s*:\s*([^;]+)/i);
-          if (inlineColor) color = inlineColor[1].trim();
-        }
-        var data = {
-          title: titleNode ? titleNode.textContent.replace(/\s+/g, " ").trim() : "",
-          color: color
-        };
-        profileCache.set(id, data);
-        applyProfilePreview(data, id, preview);
-      }).catch(function () {
-        /* Le portrait et le pseudo restent utilisables si le profil ne répond pas. */
-      });
-    }
-
-    function applyProfilePreview(data, id, target) {
-      if (!target.classList.contains("is-visible") || currentPreviewId !== id) return;
-      var rank = target.querySelector(".ttc-switcheroo-preview-rank");
-      if (data.color && window.CSS && CSS.supports("color", data.color)) {
-        target.style.setProperty("--ttc-account-color", data.color);
-        if (currentPreviewItem) currentPreviewItem.style.setProperty("--ttc-account-color", data.color);
-      }
-      rank.textContent = data.title || "";
-      rank.hidden = !data.title;
-    }
-
-    function schedulePreviewHide() {
-      if (previewTimer) window.clearTimeout(previewTimer);
-      previewTimer = window.setTimeout(hidePreview, 180);
-    }
-
-    function hidePreview() {
-      if (previewTimer) window.clearTimeout(previewTimer);
-      preview.classList.remove("is-visible");
-      preview.setAttribute("aria-hidden", "true");
-    }
-
+    updateLayout();
     switcheroo.dataset.ttcMenuReady = "1";
     return true;
   }
