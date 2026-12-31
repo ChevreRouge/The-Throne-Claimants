@@ -1013,11 +1013,18 @@ html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .submit
   }
 }
 
-/* Thème clair : le contour mauve provenait du panneau parent .panel-right,
-   pas du tableau. Neutraliser ce cadre externe sans toucher aux surfaces internes. */
+/* Thème clair : supprimer toute la large surface mauve autour du tableau
+   ET de l'inventaire. Le fond intérieur #F3E5FA reste défini plus haut. */
+html:not([data-color-scheme="dark"]) #cp-main .panel.panel-right:has(form.ttc-rpg-editor-form),
+html:not([data-color-scheme="dark"]) #cp-main .panel.panel-right:has(> .inner > form.ttc-rpg-editor-form),
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form,
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right.ttc-rpg-editor-panel,
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > h2,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner > h2 {
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right.ttc-rpg-editor-panel > .inner {
+  background: #DCE8D8 !important;
+  background-color: #DCE8D8 !important;
+  background-image: none !important;
   border-color: #DCE8D8 !important;
+  box-shadow: none !important;
 }
