@@ -664,3 +664,15 @@ html:root:not([data-color-scheme="dark"]) #cp-main:has(> form[name="addtag_form"
   background-color: #E1BBF2 !important;
   background-image: none !important;
 }
+
+
+/* Thème clair — alternance des rangées de tags, en conservant le survol existant. */
+html:root:not([data-color-scheme="dark"]) #cp-main form[name="tag_list"] #checkboxes > tbody > tr:nth-child(odd):not(:hover) > td {
+  background: #FCF5FF !important;
+  background-color: #FCF5FF !important;
+}
+
+html:root:not([data-color-scheme="dark"]) #cp-main form[name="tag_list"] #checkboxes > tbody > tr:nth-child(even):not(:hover) > td {
+  background: #F4DCFF !important;
+  background-color: #F4DCFF !important;
+}

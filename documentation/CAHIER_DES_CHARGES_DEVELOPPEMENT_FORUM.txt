@@ -3900,3 +3900,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Aucun changement des couleurs, des deux thèmes, des panneaux, des boutons, des dimensions globales, du responsive, des actions natives ou des autres pages.
 - Fichiers modifiés : CSS externes/CSS tags suivis.css, présent Cahier des charges et overall_header (mise à jour du seul pin CDN vers le commit CSS exact).
 - Contrôles : une seule déclaration max-height:160px sur le tbody ; overflow-y:auto et overflow-x:hidden conservés ; scrollbar-gutter stable conservé ; rangées et commandes inchangées ; CSS équilibré ; pin CDN unique et exact. Le rendu avec quatre puis cinq tags reste à vérifier sur le forum après intégration.
+
+
+449. ONGLET TAGS — ALTERNANCE DES COULEURS DES RANGÉES EN THÈME CLAIR (31/12/2026)
+- Ajouter une alternance de fond sur les rangées du tableau des tags, exclusivement dans le thème clair et sur la page identifiée par form[name="tag_list"].
+- Lignes impaires : #FCF5FF. Lignes paires : #F4DCFF.
+- Appliquer les couleurs aux cellules de chaque rangée, sans modifier la structure du tableau, les dimensions, le padding, les bordures, la typographie, les cases à cocher, les liens ou les commandes groupées.
+- Les sélecteurs excluent les rangées survolées afin de préserver l'effet de survol déjà en place.
+- Le thème sombre reste strictement inchangé, notamment son alternance existante #1A0000 / #260505.
+- Conserver la zone défilante de 160px, sa scrollbar verticale et les commandes hors-scroll.
+- Fichiers modifiés : CSS externes/CSS tags suivis.css, présent Cahier des charges et overall_header (mise à jour du seul pin CDN vers le commit CSS exact).
+- Contrôles : sélecteurs impair/pair limités au thème clair et à l'onglet Tags ; hover préservé ; règles sombres inchangées ; scrollbar et hauteur 160px conservées ; CSS équilibré ; pin CDN unique et exact. Le rendu visuel réel reste à vérifier sur le forum après intégration.
