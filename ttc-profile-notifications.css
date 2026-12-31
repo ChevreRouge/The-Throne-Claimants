@@ -214,17 +214,9 @@ html[data-color-scheme="dark"] form[name="notif_list"]>h1.page-title{
   color:#C6A36B!important;
   -webkit-text-fill-color:#C6A36B!important;
 }
-/* Le grand .panel.row3 de #main-content conserve son fond de thème.
-   Le cadre rouge demandé est uniquement le wrapper de la liste des notifications. */
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]) .cp_notifs{
-  background:#3a0000!important;
-  background-color:#3a0000!important;
-  background-image:none!important;
-  border:1px solid #6B2020!important;
-  border-radius:8px!important;
-}
+/* Aucun fond ni cadre ajouté au wrapper .cp_notifs : il reste transparent. */
 html[data-color-scheme="dark"] form[name="notif_list"]>.panel{
-  background:#1A0000!important;
+  background:#3a0000!important;
   border:1px solid #6B2020!important;
   box-shadow:0 5px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.04)!important;
 }
@@ -234,11 +226,11 @@ html[data-color-scheme="dark"] form[name="notif_list"] table.table1 thead th{
 }
 html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody td{
   color:#E8DADA!important;
-  background:#260505!important;
+  background:#1a0000!important;
   border-color:#6B2020!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody tr:nth-child(even) td{
-  background:#1A0000!important;
+  background:#3a0000!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody td a{
   color:#E07A7A!important;
