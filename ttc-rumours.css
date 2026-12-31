@@ -433,7 +433,7 @@ html[data-color-scheme="dark"] .ttc-rumour.is-new .ttc-rumour-new-label{
 @media (pointer: coarse) and (hover: none) {
   .ttc-utility-bar {
     left: auto !important;
-    right: 8px !important;
+    right: 38px !important;
     transform: none !important;
   }
 }
