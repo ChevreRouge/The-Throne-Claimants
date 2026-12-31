@@ -424,3 +424,6 @@ html[data-color-scheme="dark"] .ttc-rumour.is-new .ttc-rumour-new-label{
   color:#1A0000;
   box-shadow:0 1px 5px rgba(0,0,0,.32);
 }
+
+/* Fenêtre Rumeurs — justification du texte des messages uniquement. */
+.ttc-rumours-body{text-align:justify}
