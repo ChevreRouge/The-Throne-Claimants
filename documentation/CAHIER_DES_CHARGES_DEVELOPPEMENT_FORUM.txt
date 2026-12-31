@@ -4264,3 +4264,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Renforcer les déclarations de couleurs et de surfaces avec !important pour neutraliser les styles natifs Forumactif. Les sélecteurs restent strictement confinés à form[name="notif_list"]. Conserver le tableau fixe à trois colonnes, les actions natives, les espacements, l'adaptation mobile et prefers-reduced-motion.
 - Fichiers modifiés : ttc-profile-notifications.css, overall_header (pin CDN vers le commit exact 80e863f58025fc44177ac01f7a704d1cf5c98e7a) et présent Cahier des charges. Aucun changement de JavaScript, overall_footer_end, HTML natif, CSS principal, Notiffi ou autres onglets.
 - Contrôles : palettes clair/sombre explicitement séparées via html:not([data-color-scheme="dark"]) et html[data-color-scheme="dark"] ; aucune commande bleue dans la variante sombre ; sélecteurs confinés au formulaire ; table-layout:fixed et trois colonnes conservés ; responsive et reduced-motion présents ; pin CDN exact ; rendu réel à confirmer sur le forum dans les deux thèmes.
+
+
+473. CORRECTION — PALETTE SOMBRE ET CENTRAGE DE LA PAGE NOTIFICATIONS DU PROFIL
+- Le thème sombre de cette page ne doit comporter aucune surface mauve/aubergine. Le cadre extérieur est grenat plus clair (#330000), tandis que les surfaces intérieures sont plus sombres (#1A0000 pour l'en-tête du tableau, #0A0610 pour les cellules et #160000 pour l'alternance). Les bordures restent rouge profond (#6B2020), les titres or (#C6A36B) et les liens/accents rouge clair (#E07A7A).
+- Le bandeau d'options du profil (#tabs) et le formulaire natif form[name="notif_list"] doivent être centrés horizontalement, sans flottement ni décalage hérité.
+- Les règles de centrage sont strictement conditionnées à la présence du formulaire natif des notifications afin de ne pas modifier les autres pages du profil.
+- La feuille concernée reste ttc-profile-notifications.css, épinglée sur son commit exact dans overall_header.
