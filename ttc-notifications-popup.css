@@ -1,0 +1,407 @@
+/* TTC — Panneau flottant Notiffi : tiroir éditorial, distinct de la fenêtre Rumeurs. */
+/* Le panneau conserve son ouverture native par la classe .open ; seules sa présentation et sa géométrie sont redessinées. */
+
+#notiffi_panel{
+  box-sizing:border-box!important;
+  position:fixed!important;
+  top:0!important;
+  right:0!important;
+  width:min(460px,100vw)!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:100vh!important;
+  max-height:100dvh!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+  padding:22px 18px 18px!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-left:1px solid #A87945!important;
+  border-radius:0!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transform:translateX(105%)!important;
+  transition:transform .42s cubic-bezier(.22,.75,.25,1),opacity .28s ease,visibility 0s linear .42s!important;
+  z-index:1099!important;
+}
+#notiffi_panel.open{
+  right:0!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  transform:translateX(0)!important;
+  transition:transform .42s cubic-bezier(.22,.75,.25,1),opacity .28s ease,visibility 0s!important;
+}
+#notiffi_panel::before{
+  content:"LES NOUVELLES DU ROYAUME";
+  display:block;
+  flex:0 0 auto;
+  margin:0 0 14px;
+  padding:2px 2px 14px;
+  border-bottom:1px solid;
+  font-family:"Crimson Text",Georgia,serif;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.17em;
+  line-height:1.2;
+  text-align:left;
+}
+#notiffi_panel .all_notifications{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  width:100%!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:12px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  border:1px solid!important;
+  border-radius:7px!important;
+  scrollbar-width:thin;
+  overscroll-behavior:contain;
+}
+#notiffi_panel .notification{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  width:100%!important;
+  margin:0!important;
+  padding:13px 11px!important;
+  border:1px solid!important;
+  border-left:3px solid!important;
+  border-radius:6px!important;
+  animation:ttcNotifEntry .24s ease both;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
+}
+#notiffi_panel .notification:hover{
+  transform:translateX(-2px);
+}
+#notiffi_panel .notification.unread{
+  border-left-width:4px!important;
+}
+#notiffi_panel .notif_details{
+  position:relative!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  align-self:flex-start!important;
+}
+#notiffi_panel .notif_avatar{
+  box-sizing:border-box!important;
+  width:44px!important;
+  height:44px!important;
+  overflow:hidden!important;
+  border:1px solid!important;
+  border-radius:5px!important;
+  aspect-ratio:1;
+}
+#notiffi_panel .notif_avatar img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border-radius:4px!important;
+}
+#notiffi_panel .notif_icon{
+  box-sizing:border-box!important;
+  right:-6px!important;
+  bottom:-6px!important;
+  width:20px!important;
+  height:20px!important;
+  border:1px solid!important;
+  border-radius:50%!important;
+  font-size:10px!important;
+  line-height:1!important;
+}
+#notiffi_panel .notif_content{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  width:auto!important;
+  overflow-wrap:anywhere;
+}
+#notiffi_panel .notif_text{
+  font-family:Georgia,serif;
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#notiffi_panel .notif_text a{
+  font-weight:700;
+  text-decoration:none;
+}
+#notiffi_panel .notif_text a:hover{text-decoration:underline}
+#notiffi_panel .notif_time{
+  margin-top:7px!important;
+  font-size:11px!important;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.025em;
+}
+#notiffi_panel .notif_close{
+  flex:0 0 24px!important;
+  width:24px!important;
+  height:24px!important;
+  margin:-3px -3px 0 0!important;
+  padding:2px!important;
+  opacity:.58!important;
+  font-size:18px!important;
+  line-height:1!important;
+  cursor:pointer;
+  transition:opacity .16s ease,background .16s ease,color .16s ease!important;
+}
+#notiffi_panel .notification:hover .notif_close,
+#notiffi_panel .notif_close:focus-visible{opacity:1!important}
+#notiffi_panel .no_notification{
+  box-sizing:border-box;
+  width:100%;
+  margin:auto;
+  padding:30px 16px;
+  border:1px dashed;
+  border-radius:6px;
+  font-family:"Crimson Text",Georgia,serif;
+  font-size:16px;
+  line-height:1.5;
+  text-align:center;
+}
+#notiffi_panel .notiffi_manage{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+  margin-top:14px!important;
+  padding:14px 2px 0!important;
+  border-top:1px solid!important;
+}
+#notiffi_panel .notiffi_see_all{
+  display:block!important;
+  width:100%!important;
+  padding:0 2px 2px!important;
+  font-family:"Crimson Text",Georgia,serif;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.025em;
+  text-align:center;
+  text-decoration:none!important;
+  transition:color .16s ease,text-shadow .16s ease!important;
+}
+#notiffi_panel .notiffi_see_all:hover{text-decoration:underline!important}
+#notiffi_panel .notiffi_actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  justify-items:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+}
+#notiffi_panel .notiffi_actions button{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:38px!important;
+  margin:0!important;
+  padding:8px 9px!important;
+  border:1px solid!important;
+  border-radius:4px!important;
+  font-family:"Crimson Text",Georgia,serif!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  line-height:1.2!important;
+  cursor:pointer!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,filter .18s ease,transform .18s ease!important;
+}
+#notiffi_panel .notiffi_actions button:hover{
+  filter:brightness(1.09);
+  transform:translateY(-1px);
+}
+#notiffi_panel .notiffi_actions button:active{transform:translateY(0)}
+#notiffi_panel :focus-visible{outline:2px solid currentColor!important;outline-offset:3px!important}
+
+@keyframes ttcNotifEntry{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* THÈME CLAIR — écrin lilas, bronze et cartes de correspondance pâles. */
+html:root:not([data-color-scheme="dark"]) #notiffi_panel{
+  background:#E1BBF2!important;
+  color:#312B36!important;
+  box-shadow:-14px 0 38px rgba(49,31,57,.22),inset 1px 0 0 rgba(255,255,255,.32)!important;
+  border-left-color:#A87945!important;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel::before{
+  color:#8957A1;
+  border-bottom-color:rgba(168,121,69,.72);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .all_notifications{
+  background:#F3E5FA!important;
+  border-color:#C6A36B!important;
+  scrollbar-color:#A87945 #F3E5FA;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notification{
+  background:#FCF5FF!important;
+  border-color:rgba(168,121,69,.56)!important;
+  border-left-color:rgba(168,121,69,.72)!important;
+  color:#312B36!important;
+  box-shadow:0 2px 6px rgba(73,43,91,.07),inset 0 1px 0 rgba(255,255,255,.7)!important;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notification:hover{
+  background:#FFFFFF!important;
+  border-color:#A87945!important;
+  box-shadow:0 4px 11px rgba(73,43,91,.12)!important;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notification.unread{
+  background:#EAD8F2!important;
+  border-left-color:#8957A1!important;
+  box-shadow:inset 3px 0 0 rgba(137,87,161,.12),0 2px 7px rgba(73,43,91,.09)!important;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notif_avatar{
+  background:#E1BBF2!important;
+  border-color:#A87945!important;
+  box-shadow:0 2px 5px rgba(73,43,91,.16);
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notif_icon{
+  background:#E1BBF2!important;
+  border-color:#A87945!important;
+  color:#68427A!important;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notification.unread .notif_icon{
+  background:#8957A1!important;
+  color:#FFFFFF!important;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notif_text a,
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notiffi_see_all{color:#68427A!important}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notif_time{color:#725F78!important}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notif_close{
+  background:rgba(168,121,69,.10)!important;
+  color:#68427A!important;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notif_close:hover{
+  background:#E1BBF2!important;
+  color:#4A2C5B!important;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .no_notification{
+  border-color:rgba(168,121,69,.7);
+  color:#68427A;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notiffi_manage{
+  border-top-color:rgba(168,121,69,.72)!important;
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notiffi_actions button{
+  background:linear-gradient(180deg,#A77ABD 0%,#76558A 52%,#624575 100%)!important;
+  border-color:#A87945!important;
+  color:#FFF9F2!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(54,34,65,.35),0 2px 5px rgba(49,31,57,.2)!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.22);
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_panel .notiffi_actions button:hover{
+  background:linear-gradient(180deg,#C49ADD 0%,#A77ABD 52%,#8957A1 100%)!important;
+  border-color:#D0A66B!important;
+}
+
+/* THÈME SOMBRE — tiroir grenat, profondeur noire et accents or/rouge. */
+html[data-color-scheme="dark"] #notiffi_panel{
+  background:#1A0000!important;
+  color:#EEF6FC!important;
+  box-shadow:-16px 0 42px rgba(0,0,0,.58),inset 1px 0 0 rgba(255,231,195,.06)!important;
+  border-left-color:#6B2020!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel::before{
+  color:#C6A36B;
+  border-bottom-color:rgba(198,163,107,.5);
+  text-shadow:0 1px 3px #000;
+}
+html[data-color-scheme="dark"] #notiffi_panel .all_notifications{
+  background:#0A0610!important;
+  border-color:#6B2020!important;
+  scrollbar-color:#8E3038 #0A0610;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notification{
+  background:#260505!important;
+  border-color:rgba(107,32,32,.9)!important;
+  border-left-color:#6B2020!important;
+  color:#E8DADA!important;
+  box-shadow:inset 0 1px 0 rgba(255,231,195,.035),0 3px 8px rgba(0,0,0,.22)!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notification:hover{
+  background:#330000!important;
+  border-color:#9A3D49!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.32)!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notification.unread{
+  background:#4A0D17!important;
+  border-left-color:#E07A7A!important;
+  box-shadow:inset 3px 0 0 rgba(224,122,122,.13),0 3px 9px rgba(0,0,0,.28)!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notif_avatar{
+  background:#120C1A!important;
+  border-color:#6B2020!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.42);
+}
+html[data-color-scheme="dark"] #notiffi_panel .notif_icon{
+  background:#1A0000!important;
+  border-color:#C6A36B!important;
+  color:#C6A36B!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notification.unread .notif_icon{
+  background:#E07A7A!important;
+  color:#1A0000!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notif_text a,
+html[data-color-scheme="dark"] #notiffi_panel .notiffi_see_all{color:#E07A7A!important}
+html[data-color-scheme="dark"] #notiffi_panel .notif_time{color:#C6A36B!important}
+html[data-color-scheme="dark"] #notiffi_panel .notif_close{
+  background:rgba(224,122,122,.10)!important;
+  color:#E8DADA!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notif_close:hover{
+  background:#6B2020!important;
+  color:#FFFFFF!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .no_notification{
+  border-color:rgba(198,163,107,.45);
+  color:#C6A36B;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notiffi_manage{
+  border-top-color:rgba(224,122,122,.45)!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notiffi_actions button{
+  background:linear-gradient(180deg,#7A1C24 0%,#590D16 55%,#330000 100%)!important;
+  border-color:#C6A36B!important;
+  color:#F4E9D7!important;
+  box-shadow:inset 0 1px 0 rgba(255,231,195,.18),inset 0 -1px 0 rgba(0,0,0,.5),0 3px 7px rgba(0,0,0,.35)!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notiffi_actions button:hover{
+  background:linear-gradient(180deg,#A32631 0%,#70131D 55%,#4A0D17 100%)!important;
+  border-color:#E2C58E!important;
+}
+
+@media(max-width:600px){
+  #notiffi_panel{
+    width:100vw!important;
+    padding:17px 12px 12px!important;
+  }
+  #notiffi_panel::before{
+    margin-bottom:10px;
+    padding-bottom:11px;
+  }
+  #notiffi_panel .all_notifications{padding:9px!important;gap:8px!important}
+  #notiffi_panel .notification{gap:9px!important;padding:11px 9px!important}
+  #notiffi_panel .notif_details{flex-basis:40px!important;width:40px!important}
+  #notiffi_panel .notif_avatar{width:40px!important;height:40px!important}
+  #notiffi_panel .notif_text{font-size:12px}
+  #notiffi_panel .notiffi_manage{gap:10px!important;padding-top:11px!important}
+  #notiffi_panel .notiffi_actions button{min-height:36px!important;padding:7px 5px!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #notiffi_panel,#notiffi_panel *,
+  #notiffi_panel .notification{animation:none!important;transition:none!important}
+}
