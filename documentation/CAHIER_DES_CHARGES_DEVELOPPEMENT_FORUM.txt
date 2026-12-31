@@ -4248,3 +4248,15 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier les préférences utilisateur, le HTML des notifications, les actions de suppression/lecture, le rendu CSS, la gestion multi-comptes ou le système Rumeurs.
 - Fichiers modifiés : notiffi.min.js et overall_footer_end (pin CDN JS) ainsi que le présent Cahier des charges. Aucun changement de template HTML, CSS, overall_header ou CSS principal.
 - Contrôles : remplacement ciblé unique dans l'initialisation ; vérification que l'interception est installée avant l'appel initial ; garde-fou typeof Toolbar.refresh === "function" ; pin CDN unique vers le commit exact de notiffi.min.js. Le chargement réel de Toolbar et la réception effective des notifications restent à confirmer par l'utilisateur sur le forum.
+
+
+471. PAGE NATIVE DES NOTIFICATIONS DU PROFIL — HARMONISATION CLAIR/SOMBRE (31/12/2026)
+- La page native Forumactif des notifications est rendue dans form[name="notif_list"], avec un tableau table.table1, des lignes .notif_row, des liens d'actions groupées .ttc-notification-bulk-action et des boutons de suppression dans fieldset.submit-buttons. Ce formulaire est distinct du panneau Notiffi (#notiffi_button / #notiffi_panel).
+- Créer une feuille dédiée ttc-profile-notifications.css, strictement limitée à form[name="notif_list"], afin de corriger les largeurs de colonnes, l'alignement, les espacements, les retours à la ligne et les boutons sans toucher aux autres tableaux ou onglets du profil.
+- Le tableau occupe la largeur disponible avec une disposition fixe et trois colonnes : contenu de notification, date et case à cocher. Les cellules ont un espacement et des bordures cohérents ; le texte peut revenir à la ligne sans provoquer de débordement. Les actions groupées sont alignées à droite et les boutons de suppression centrés.
+- Thème clair : surfaces mauves pâles (#E1BBF2, #F3E5FA, #FCF5FF), bordures bronze (#A87945 / #C6A36B), texte sombre et boutons mauves clairs.
+- Thème sombre : surfaces grenat et aubergine (#1A0000, #241A36, #260505), bordures rouges (#6B2020), texte clair, titres or (#C6A36B) et boutons bleu acier (#315B78 / #426F8D).
+- Une adaptation mobile réduit les espacements et conserve les trois colonnes sans débordement horizontal. Les animations des boutons respectent prefers-reduced-motion.
+- Ne modifier ni le HTML natif, ni les scripts, ni les données, ni les actions de suppression, ni le panneau Notiffi, ni les autres pages/onglets du profil.
+- Fichiers modifiés : création de ttc-profile-notifications.css, overall_header (ajout du pin CDN vers le commit exact de la feuille) et présent Cahier des charges. Aucun changement de JavaScript, overall_footer_end, template de profil ou CSS existant.
+- Contrôles : sélecteurs confinés à form[name="notif_list"] ; variantes explicites clair/sombre ; table à largeur 100 % et table-layout:fixed ; trois colonnes définies ; règles responsive et reduced-motion présentes ; pin CDN exact ; aucun autre lien CSS de overall_header altéré. Le rendu réel reste à confirmer par l'utilisateur dans les deux thèmes.
