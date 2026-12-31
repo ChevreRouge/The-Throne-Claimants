@@ -3881,3 +3881,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Aucun changement de template Forumactif, JavaScript, fonctionnement des formulaires, dimensions, disposition responsive ou autre onglet.
 - Fichiers modifiés : CSS externes/CSS tags suivis.css et présent Cahier des charges ; overall_header met à jour uniquement le pin CDN de la feuille Tags vers le commit CSS exact.
 - Contrôles : ciblage exclusif des deux formulaires natifs et du thème clair ; wrapper extérieur #98C189 métallisé ; deux blocs #E1BBF2 ; champ #F3E5FA ; rangées, cases, boutons, actions, scroll vertical de quatre lignes et commandes hors-scroll inchangés ; aucune règle sombre modifiée ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre et les actions natives restent à valider sur le forum après intégration.
+
+
+447. ONGLET TAGS — FOND MAUVE DES BANDEAUX « AJOUTER UN TAG » ET « MES TAGS SUIVIS » (31/12/2026)
+- Corriger uniquement le fond des deux bandeaux de titre en thème clair : « Ajouter un tag » et « Mes tags suivis » doivent avoir exactement la même surface mauve #E1BBF2 que l’intérieur des deux blocs, sans bande vert pâle résiduelle.
+- Cause : les pseudo-éléments de titre réutilisaient la variable --ttc-tags-header, définie en thème clair sur une ancienne teinte vert pâle pour l’en-tête du tableau. Cette variable reste inchangée afin de préserver l’en-tête du tableau.
+- Ajouter deux règles ciblées sur les pseudo-éléments form[name="addtag_form"]::before et form[name="tag_list"] > .panel::before, limitées à la page Tags et au thème clair, avec background/background-color #E1BBF2 et sans image de fond.
+- Ne modifier ni la couleur métallique du texte des titres, ni leur typographie, bordure inférieure, hauteur, padding, marges ou alignement. Ne pas modifier le fond des en-têtes du tableau, les rangées de tags, le champ, les boutons, le cadre extérieur vert, les dimensions, le défilement, les actions natives ou le thème sombre.
+- Mettre à jour uniquement le pin CDN de CSS tags suivis.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : les deux pseudo-éléments reçoivent #E1BBF2 en thème clair ; la règle ne s’applique pas au thème sombre ; --ttc-tags-header et les en-têtes du tableau restent inchangés ; aucune autre règle ou interaction modifiée ; CSS équilibré ; pin CDN unique et exact. Le rendu réel reste à vérifier sur le forum après intégration.

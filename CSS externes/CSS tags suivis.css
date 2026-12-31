@@ -653,3 +653,14 @@ html:root:not([data-color-scheme="dark"]) #cp-main:has(> form[name="addtag_form"
 html:root:not([data-color-scheme="dark"]) #cp-main:has(> form[name="addtag_form"]):has(> form[name="tag_list"]) form[name="addtag_form"] #addtag::placeholder {
   color: #312B36 !important;
 }
+
+
+/* Correction des bandeaux de titres en thème clair :
+   leur fond doit être identique à la surface mauve des deux panneaux,
+   et non reprendre l'ancien vert pâle de --ttc-tags-header. */
+html:root:not([data-color-scheme="dark"]) #cp-main:has(> form[name="addtag_form"]):has(> form[name="tag_list"]) > form[name="addtag_form"]::before,
+html:root:not([data-color-scheme="dark"]) #cp-main:has(> form[name="addtag_form"]):has(> form[name="tag_list"]) > form[name="tag_list"] > .panel::before {
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
+  background-image: none !important;
+}
