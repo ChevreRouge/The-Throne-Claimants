@@ -3590,3 +3590,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Pour « Ajouter un tag », le champ #addtag reste #1A0000. Pour « Mes tags suivis », appliquer #1A0000 à la surface intérieure du panneau/tableau, en conservant les couleurs des lignes, boutons, bordures et effets de survol sauf si elles empêchent l'application de ces deux surfaces.
 - Ne pas modifier le thème clair, la disposition, les boutons ni les autres pages. Mettre à jour le pin CDN exact dans overall_header.
 - Après modification, vérifier la cascade/spécificité, les deux blocs, les couleurs, l'absence de background-image sur le panneau extérieur, la syntaxe CSS et le pin. Le rendu final reste à tester sur le forum.
+
+
+414. ONGLET TAGS — SURFACE INTÉRIEURE ET LIGNES INDIVIDUELLES EN THÈME SOMBRE (31/12/2026)
+- Précision utilisateur : dans « Mes tags suivis », le fond intérieur du bloc derrière les tags doit être #330000, comme le fond extérieur et le bandeau.
+- Seules les bandes individuelles de chaque tag (cellules des rangées du tableau #checkboxes tbody td) doivent être #1A0000.
+- Conserver le fond extérieur bleu uni #2D3D4C de la page, le bloc « Ajouter un tag » et son champ #addtag (#1A0000), les boutons, bordures, espacements et effets de survol. Le thème clair reste strictement inchangé.
+- Dans CSS externes/CSS tags suivis.css, corriger les variables sombres --ttc-tags-panel et --ttc-tags-row, puis imposer #330000 à .panel > .inner de tag_list et #1A0000 aux cellules de chaque rangée.
+- Contrôler que les deux blocs et les bandeaux restent #330000, que seule la surface des rangées est #1A0000, que le champ d'ajout reste #1A0000, que le thème clair n'est pas touché et que le CSS est syntaxiquement équilibré. Le rendu réel reste à valider sur le forum.
