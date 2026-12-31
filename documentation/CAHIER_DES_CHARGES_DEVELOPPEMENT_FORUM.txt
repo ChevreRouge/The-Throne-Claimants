@@ -3531,3 +3531,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - La surface verte concerne le fond du tableau et ses cellules de contenu (y compris les cellules des rangées XP), pas seulement le formulaire et son panneau englobant.
 - Conserver les bandeaux d'en-tête métallisés, les bordures, les jauges et les couleurs du thème sombre.
 - Les règles doivent cibler exclusivement l'éditeur de feuille RPG.
+
+
+382. ÉDITEUR RPG — SURFACES INTÉRIEURES MAUVES EN THÈME CLAIR (31/12/2026)
+- Précision utilisateur : le fond extérieur de la feuille reste #DCE8D8, mais les surfaces intérieures du tableau de statistiques et de l'inventaire doivent être #F3E5FA.
+- Dans ttc-rpg-editor.css, limiter #DCE8D8 au formulaire et à son enveloppe/panneau extérieur. Appliquer explicitement #F3E5FA au fond du tableau, à ses cellules de contenu et lignes XP, au corps de l'inventaire et au champ de saisie qui le compose.
+- Conserver les bandeaux d'en-tête métallisés/verts, les bordures, les jauges et les boutons. Ne pas modifier le thème sombre, les dimensions, ni les autres pages.
+- Mettre à jour le pin CDN exact dans overall_header. Contrôler le ciblage clair uniquement, la séparation des deux couleurs, les surfaces d'inventaire et du tableau, l'équilibre CSS et le pin.
