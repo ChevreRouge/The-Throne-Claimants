@@ -1,6 +1,6 @@
 /* TTC — Popup Rumeurs : composant global, thèmes clair et sombre. */
 .ttc-utility-bar{position:fixed;z-index:1100;display:flex;align-items:center;justify-content:flex-end;gap:9px;width:max-content;max-width:calc(100vw - 16px);transform:translateX(-42px)}
-.ttc-utility-bar>#notiffi_button{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:0 0 auto;margin:0!important}
+.ttc-utility-bar>.ttc-notif-control>#notiffi_button{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:0 0 auto;margin:0!important}
 .ttc-rumours-control{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;isolation:isolate}
 #ttc-rumours-button{
   position:relative;z-index:2;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;
@@ -79,12 +79,12 @@ html[data-color-scheme="dark"] #ttc-rumours-count{
 .ttc-rumours-form textarea{min-height:110px;resize:vertical}
 .ttc-rumours-form-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:4px}
 /* Priorité renforcée : le thème clair doit conserver le dégradé sur le bouton Notifications natif. */
-html:root:not([data-color-scheme="dark"]) .ttc-utility-bar > #notiffi_button{
+html:root:not([data-color-scheme="dark"]) .ttc-notif-control > #notiffi_button{
   background-color:transparent!important;
   background-image:linear-gradient(180deg,#A77ABD 0%,#76558A 48%,#624575 100%)!important
 }
-html:root:not([data-color-scheme="dark"]) .ttc-utility-bar > #notiffi_button:hover,
-html:root:not([data-color-scheme="dark"]) .ttc-utility-bar > #notiffi_button.active{
+html:root:not([data-color-scheme="dark"]) .ttc-notif-control > #notiffi_button:hover,
+html:root:not([data-color-scheme="dark"]) .ttc-notif-control > #notiffi_button.active{
   background-color:transparent!important;
   background-image:linear-gradient(180deg,#C49ADD 0%,#A77ABD 52%,#8957A1 100%)!important
 }
@@ -138,7 +138,7 @@ body .category.ttc-forum-card:has(.ttc-forum-main a[href*="/f125-archives-des-ru
 /* Bouton natif Notifications — styles directement appliqués à l'élément réel.
    Le ciblage par ID ne dépend pas du wrapper créé ensuite par le script Rumeurs.
    Les règles natives Notiffi sont neutralisées sans toucher à son fonctionnement. */
-.ttc-utility-bar > #notiffi_button{
+.ttc-notif-control > #notiffi_button{
   box-sizing:border-box!important;position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
   inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;
   flex:0 0 auto!important;min-height:39px!important;height:auto!important;margin:0!important;padding:8px 17px!important;
@@ -152,61 +152,63 @@ body .category.ttc-forum-card:has(.ttc-forum-main a[href*="/f125-archives-des-ru
   text-shadow:0 1px 1px rgba(0,0,0,.24)!important;cursor:pointer!important;
   transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease!important;
 }
-.ttc-utility-bar > #notiffi_button::before{content:"✧";margin-right:8px;font-size:13px;line-height:1;opacity:.9;color:#F2D8A7;text-shadow:0 1px 2px rgba(42,25,48,.5)}
-.ttc-utility-bar > #notiffi_button .ntf_button-text{
+.ttc-notif-control > #notiffi_button::before{content:"✧";margin-right:8px;font-size:13px;line-height:1;opacity:.9;color:#F2D8A7;text-shadow:0 1px 2px rgba(42,25,48,.5)}
+.ttc-notif-control > #notiffi_button .ntf_button-text{
   font-family:"Crimson Text",Georgia,serif!important;font-size:15px!important;font-weight:700!important;
   letter-spacing:.045em!important;line-height:1!important;text-transform:none!important;color:#FFF9F2!important
 }
-.ttc-utility-bar > #notiffi_button .unread_count{
-  position:absolute!important;z-index:1!important;top:calc(100% - 1px)!important;left:0!important;right:auto!important;transform:none!important;
+.ttc-notif-control{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;isolation:isolate}
+.ttc-notif-control > #notiffi_button{position:relative!important;z-index:2!important}
+.ttc-notif-control > .unread_count{
+  position:absolute!important;z-index:1!important;top:50%!important;left:auto!important;right:-33px!important;transform:translateY(-50%)!important;
   box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:none!important;
-  width:100%!important;min-width:100%!important;max-width:none!important;height:23px!important;
-  margin:0!important;padding:0 5px!important;border:1px solid #A87945!important;border-top:0!important;border-radius:0 0 4px 4px!important;
+  width:auto!important;min-width:36px!important;max-width:48px!important;height:39px!important;
+  margin:0!important;padding:0 5px!important;border:1px solid #A87945!important;border-left:0!important;border-radius:0 4px 4px 0!important;
   background:linear-gradient(155deg,#C64B50 0%,#A52C35 52%,#771923 100%)!important;
   color:#FFF4E6!important;font-family:"Crimson Text",Georgia,serif!important;font-size:16px!important;font-weight:800!important;
   line-height:1!important;text-shadow:0 1px 2px rgba(35,0,4,.72)!important;
   box-shadow:inset 0 1px 0 rgba(255,245,222,.42),inset 0 -2px 0 rgba(72,21,24,.42),0 2px 0 rgba(105,75,47,.24),0 3px 8px rgba(55,28,62,.28)!important;
   transition:opacity .2s ease,scale .2s ease!important
 }
-.ttc-utility-bar > #notiffi_button .unread_count::before{
+.ttc-notif-control > .unread_count::before{
   content:"";position:absolute;top:3px;bottom:3px;left:0;right:3px;
   border-top:1px solid rgba(255,229,185,.58);border-bottom:1px solid rgba(255,229,185,.58);
   border-right:1px solid rgba(255,229,185,.58);border-radius:0 2px 2px 0;
   box-shadow:inset 0 1px 2px rgba(48,0,5,.18);pointer-events:none
 }
-.ttc-utility-bar > #notiffi_button .unread_count:empty{position:absolute!important;scale:0!important;opacity:0!important}
-.ttc-utility-bar > #notiffi_button:hover,.ttc-utility-bar > #notiffi_button.active{
+.ttc-notif-control > .unread_count:empty{position:absolute!important;scale:0!important;opacity:0!important}
+.ttc-notif-control > #notiffi_button:hover,.ttc-notif-control > #notiffi_button.active{
   transform:translateY(-1px)!important;border-color:#D0A66B!important;
   background:linear-gradient(180deg,#C49ADD 0%,#A77ABD 52%,#8957A1 100%)!important;
   background-color:transparent!important;background-image:linear-gradient(180deg,#C49ADD 0%,#A77ABD 52%,#8957A1 100%)!important;
   color:#FFF!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 5px 13px rgba(49,31,57,.34)!important
 }
-html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button{
+html[data-color-scheme="dark"] .ttc-notif-control > #notiffi_button{
   border-color:#C6A36B!important;
   background:linear-gradient(180deg,#4A1016 0%,#26070B 48%,#160306 100%)!important;
   background-color:transparent!important;background-image:linear-gradient(180deg,#4A1016 0%,#26070B 48%,#160306 100%)!important;
   color:#F4E9D7!important;
   box-shadow:inset 0 1px 0 rgba(255,226,183,.16),inset 0 -1px 0 rgba(0,0,0,.55),0 3px 9px rgba(0,0,0,.48)!important
 }
-html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button::before{color:#D8B978;text-shadow:0 1px 3px #000}
-html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button .ntf_button-text{color:#F4E9D7!important}
-html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button .unread_count{
+html[data-color-scheme="dark"] .ttc-notif-control > #notiffi_button::before{color:#D8B978;text-shadow:0 1px 3px #000}
+html[data-color-scheme="dark"] .ttc-notif-control > #notiffi_button .ntf_button-text{color:#F4E9D7!important}
+html[data-color-scheme="dark"] .ttc-notif-control > .unread_count{
   border-color:#C6A36B!important;background:linear-gradient(155deg,#B83A43 0%,#8E1D28 50%,#570D16 100%)!important;
   color:#FFF4E6!important;box-shadow:inset 0 1px 0 rgba(255,231,195,.24),inset 0 -2px 0 rgba(0,0,0,.62),0 2px 0 rgba(0,0,0,.4),0 3px 9px rgba(0,0,0,.52)!important
 }
-html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button .unread_count::before{
+html[data-color-scheme="dark"] .ttc-notif-control > .unread_count::before{
   border-top-color:rgba(255,231,195,.34);border-bottom-color:rgba(255,231,195,.34);border-right-color:rgba(255,231,195,.34);
   box-shadow:inset 0 1px 2px rgba(0,0,0,.35)
 }
-html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button:hover,
-html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button.active{
+html[data-color-scheme="dark"] .ttc-notif-control > #notiffi_button:hover,
+html[data-color-scheme="dark"] .ttc-notif-control > #notiffi_button.active{
   border-color:#E2C58E!important;background:linear-gradient(180deg,#70202A 0%,#431019 52%,#26070B 100%)!important;
   background-color:transparent!important;background-image:linear-gradient(180deg,#70202A 0%,#431019 52%,#26070B 100%)!important;
   color:#FFF5E7!important;box-shadow:inset 0 1px 0 rgba(255,231,195,.24),0 5px 14px rgba(0,0,0,.55)!important
 }
 @media(max-width:600px){
   .ttc-utility-bar{transform:translateX(-38px)}
-  .ttc-utility-bar > #notiffi_button{min-height:34px!important;padding:7px 10px!important;font-size:12px!important}
-  .ttc-utility-bar > #notiffi_button .ntf_button-text{font-size:12px!important}
-  .ttc-utility-bar > #notiffi_button .unread_count{top:calc(100% - 1px)!important;left:0!important;right:auto!important;width:100%!important;min-width:100%!important;max-width:none!important;height:20px!important;padding:0 4px!important;font-size:13px!important}
+  .ttc-notif-control > #notiffi_button{min-height:34px!important;padding:7px 10px!important;font-size:12px!important}
+  .ttc-notif-control > #notiffi_button .ntf_button-text{font-size:12px!important}
+  .ttc-notif-control > .unread_count{right:-29px!important;min-width:32px!important;max-width:40px!important;height:34px!important;padding:0 4px!important;font-size:14px!important}
 }
