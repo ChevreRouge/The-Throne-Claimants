@@ -3,13 +3,12 @@
 
 #notiffi_panel{
   box-sizing:border-box!important;
-  position:absolute!important;
-  top:calc(100% + 10px)!important;
+  position:fixed!important;
+  top:var(--ttc-notif-panel-top,49px)!important;
   right:0!important;
-  bottom:auto!important;
+  bottom:0!important;
   width:min(460px,100vw)!important;
-  height:calc(100vh - var(--ttc-utility-top,0px) - var(--ttc-utility-height,0px) - 10px)!important;
-  height:calc(100dvh - var(--ttc-utility-top,0px) - var(--ttc-utility-height,0px) - 10px)!important;
+  height:auto!important;
   max-height:none!important;
   display:flex!important;
   flex-direction:column!important;
@@ -23,8 +22,8 @@
   opacity:0!important;
   visibility:hidden!important;
   pointer-events:none!important;
-  transform:translateX(105%)!important;
-  transition:transform .42s cubic-bezier(.22,.75,.25,1),opacity .28s ease,visibility 0s linear .42s!important;
+  clip-path:inset(0 0 0 100%)!important;
+  transition:clip-path .42s cubic-bezier(.22,.75,.25,1),opacity .28s ease,visibility 0s linear .42s!important;
   z-index:1099!important;
 }
 #notiffi_panel.open{
@@ -32,8 +31,8 @@
   opacity:1!important;
   visibility:visible!important;
   pointer-events:auto!important;
-  transform:translateX(0)!important;
-  transition:transform .42s cubic-bezier(.22,.75,.25,1),opacity .28s ease,visibility 0s!important;
+  clip-path:inset(0 0 0 0)!important;
+  transition:clip-path .42s cubic-bezier(.22,.75,.25,1),opacity .28s ease,visibility 0s!important;
 }
 #notiffi_panel::before{
   content:"LES NOUVELLES DU ROYAUME";
