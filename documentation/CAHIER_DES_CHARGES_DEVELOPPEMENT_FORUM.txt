@@ -3700,3 +3700,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ajustement technique du correctif 426 : les expressions régulières du script doivent utiliser les séquences d'espacement JavaScript \s (un seul antislash dans le fichier source), afin de reconnaître les espaces ordinaires et insécables normalisés.
 - Vérifier que le nœud texte isolé correspond exactement à « Sauter vers » avec ou sans deux-points, et qu'aucun contrôle voisin n'est inclus.
 - Conserver le ciblage de la route brouillons uniquement et la couleur blanche du seul span .ttc-drafts-jumpbox-label en thème sombre.
+
+428. FEUILLE DE PERSONNAGE — UNIFORMISATION DU FOND BLEU SOMBRE (31/12/2026)
+- Diagnostic utilisateur : le panneau extérieur .panel.row3 affiche rgb(25,42,67) (#192A43) avec un dégradé diagonal et des reflets internes ; le panneau intérieur .panel.panel-right.ttc-rpg-editor-panel affiche rgb(45,61,76) (#2D3D4C), sans image de fond. Le rapport confirme opacity:1, filter:none, backdrop-filter:none et mix-blend-mode:normal : la différence vient donc de deux couleurs de fond distinctes et du dégradé/reflet appliqué à l'extérieur.
+- Correction dans ttc-profile-settings.css : sur le seul wrapper sombre qui contient form.ttc-rpg-editor-form, aligner le fond extérieur sur #2D3D4C, identique au panneau intérieur ; supprimer background-image et les ombres inset responsables des variations de tonalité. Conserver l'ombre extérieure var(--shadowBox), le rayon, la bordure et toutes les dimensions.
+- Ne pas modifier le panneau intérieur, le tableau rouge, l'inventaire, les bandeaux, les boutons, le thème clair, les autres onglets ou les wrappers généraux.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : le sélecteur est strictement limité au wrapper contenant form.ttc-rpg-editor-form en thème sombre ; fond extérieur #2D3D4C et image none ; aucune ombre inset ; règle intérieure existante inchangée ; thème clair et autres pages inchangés ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à valider.
