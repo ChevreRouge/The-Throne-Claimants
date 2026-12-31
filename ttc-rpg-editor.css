@@ -948,14 +948,6 @@ html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .submit-butto
   }
 }
 
-/* Thème clair uniquement : enveloppe verte, surfaces de travail mauves claires. */
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner {
-  background: #DCE8D8 !important;
-  background-color: #DCE8D8 !important;
-}
-
 /* Intérieur du tableau : cellules de contenu et rangées XP, sans toucher aux en-têtes. */
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats,
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tbody th,
@@ -1013,19 +1005,19 @@ html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .submit
   }
 }
 
-/* Thème clair : supprimer toute la large surface mauve autour du tableau
-   ET de l'inventaire. Le fond intérieur #F3E5FA reste défini plus haut. */
-html:not([data-color-scheme="dark"]) #cp-main .panel.panel-right:has(form.ttc-rpg-editor-form),
-html:not([data-color-scheme="dark"]) #cp-main .panel.panel-right:has(> .inner > form.ttc-rpg-editor-form),
+/* Thème clair : conserver la hiérarchie cadre extérieur > panneau lavande > surfaces très claires. */
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right.ttc-rpg-editor-panel,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right.ttc-rpg-editor-panel > .inner {
-  background: #DCE8D8 !important;
-  background-color: #DCE8D8 !important;
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right > .inner {
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  border-color: #DCE8D8 !important;
+}
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right.ttc-rpg-editor-panel {
+  background: #E1BBF2 !important;
+  background-color: #E1BBF2 !important;
+  background-image: none !important;
+  border-color: color-mix(in srgb, #A87945 38%, #E1BBF2) !important;
+  color: #312B36 !important;
   box-shadow: none !important;
 }
 
