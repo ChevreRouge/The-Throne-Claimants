@@ -2767,33 +2767,56 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
   background: #590606 !important;
 }
 
-/* TTC — Fond extérieur commun des onglets du profil en thème sombre.
-   Reprend exactement la surface unie de l'onglet Tags : #2D3D4C,
-   sans image ni dégradé. Les contenus intérieurs conservent leurs palettes. */
-html[data-color-scheme="dark"] body:has(#ucp .ttc-profile-information) #main-content > .panel.row3:has(#ucp .ttc-profile-information),
-html[data-color-scheme="dark"] body:has(#ucp .profil_preferences) #main-content > .panel.row3:has(#ucp .profil_preferences),
-html[data-color-scheme="dark"] body:has(#ucp .profil_editavatar) #main-content > .panel.row3:has(#ucp .profil_editavatar),
-html[data-color-scheme="dark"] body:has(#parent_editor_simple) #main-content > .panel.row3:has(#parent_editor_simple),
-html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
+/* TTC — Fonds extérieurs des onglets du profil en thème sombre.
+   Ciblage calé sur les wrappers réellement présents dans les templates ModernBB :
+   - Informations / Préférences / Avatar : .container > #cp-main > form#ucp ;
+   - Signature : .panel.row3 > .inner > #cp-main ;
+   - Notifications : panneau row3 qui contient le #cp-main et son tableau ;
+   - Feuille RPG : #profile-advanced-details.
+   Les panneaux/champs/tableaux internes gardent leurs propres couleurs. */
+
+/* Informations, Préférences et Avatar : profile_add_body ne contient PAS
+   de .panel.row3 externe. Le véritable fond extérieur est .container. */
+html[data-color-scheme="dark"] body:has(> #main-content .container > #cp-main > form#ucp) #main-content .container:has(> #cp-main > form#ucp) {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+  border: 1px solid #6386A0 !important;
+}
+
+/* Signature : le panneau row3 natif entoure directement #cp-main. */
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(> .inner > #cp-main:has(#parent_editor_simple)) {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
   border-color: #6386A0 !important;
 }
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(> .inner > #cp-main:has(#parent_editor_simple)) > .inner {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
 
-html[data-color-scheme="dark"] body:has(#ucp .ttc-profile-information) #main-content > .panel.row3:has(#ucp .ttc-profile-information) > .inner,
-html[data-color-scheme="dark"] body:has(#ucp .profil_preferences) #main-content > .panel.row3:has(#ucp .profil_preferences) > .inner,
-html[data-color-scheme="dark"] body:has(#ucp .profil_editavatar) #main-content > .panel.row3:has(#ucp .profil_editavatar) > .inner,
-html[data-color-scheme="dark"] body:has(#parent_editor_simple) #main-content > .panel.row3:has(#parent_editor_simple) > .inner,
-html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
+/* Notifications : le tableau peut être imbriqué dans #cp-main ;
+   on cible le panneau row3 qui contient réellement cette branche. */
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(#cp-main:has(table#checkboxes)),
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(table#checkboxes) {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+  border-color: #6386A0 !important;
+}
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(#cp-main:has(table#checkboxes)) > .inner,
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(table#checkboxes) > .inner {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
 }
 
-/* Feuille de personnage du profil avancé : le panneau extérieur suit la même référence. */
+/* Feuille de personnage : wrapper extérieur identifié dans profile_advanced_body. */
 html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
+  border-color: #6386A0 !important;
 }
