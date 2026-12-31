@@ -907,3 +907,44 @@ html:root #cp-main > form.ttc-rpg-editor-form .submit-buttons {
 html:root #cp-main > form.ttc-rpg-editor-form {
   padding-bottom: 10px !important;
 }
+
+/* Boutons Enregistrer / Annuler : même palette et même relief que les onglets
+   Informations, Préférences et Signature — thème sombre uniquement. */
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]) {
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent2) 76%, white),
+    var(--accent2)
+  ) !important;
+  border: 1px solid color-mix(in srgb, var(--accent2) 78%, black) !important;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.20) !important;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]):is(:hover, :focus-visible) {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent2) 62%, white),
+    var(--accent2)
+  ) !important;
+  border-color: var(--accent2) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 3px 6px rgba(0,0,0,.2) !important;
+  transform: translateY(-1px) !important;
+}
+
+html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent3) 70%, transparent) !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]) {
+    transition: none !important;
+  }
+  html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]):is(:hover, :focus-visible) {
+    transform: none !important;
+  }
+}
+
