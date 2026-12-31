@@ -4318,10 +4318,3 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le panneau intérieur form[name="notif_list"] > .panel reste #1a0000 ; les cellules d'en-tête th restent #330000. Aucun bouton ni autre page n'est ciblé.
 - Pin CDN de overall_header mis à jour vers le commit exact de ttc-profile-notifications.css. Le présent Cahier documente la correction.
 
-
-481. PAGE NOTIFICATIONS — EXCLUSION DU CONFLIT DE FOND AVEC LA FEUILLE DES PARAMÈTRES (31/12/2026)
-- Le diagnostic Computed identifie deux règles de ttc-profile-settings.css (sélecteurs sombres autour des lignes 1443 et 2841) qui ciblent le panneau extérieur partagé dès qu'il contient le tableau #checkboxes des options. Sur la page Notifications, ce même panneau contient également form[name="notif_list"] ; les règles de paramètres, plus spécifiques, imposaient le fond bleu et son dégradé malgré la règle dédiée.
-- Correction minimale : ajouter :not(:has(form[name="notif_list"])) aux deux sélecteurs sombres de ttc-profile-settings.css. Ils continuent de s'appliquer à l'onglet de paramètres normal, mais cessent de cibler le panneau partagé de la page Notifications. La règle dédiée de ttc-profile-notifications.css reprend alors la priorité et applique le fond extérieur uni #3a0000.
-- Ne modifier ni le sélecteur clair, ni les autres onglets, ni les règles du tableau, ni les boutons « Tout sélectionner », « Tout désélectionner », « Supprimer » et « Tout supprimer », ni les dimensions, le contenu ou les interactions.
-- Fichiers modifiés : ttc-profile-settings.css ; overall_header (pin CDN mis à jour vers le commit exact de ttc-profile-settings.css) ; présent Cahier des charges. Aucun changement de ttc-profile-notifications.css, JavaScript, template HTML ou CSS principal.
-- Contrôles : exactement deux sélecteurs sombres exclusifs à la page Notifications ; sélecteur clair inchangé ; accolades CSS équilibrées ; un seul pin CDN exact ; fonctionnement des autres pages à confirmer visuellement par l'utilisateur.
