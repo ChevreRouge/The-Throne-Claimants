@@ -3631,3 +3631,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Signature conserve son wrapper .panel.row3 autour de #cp-main ; Notifications conserve le panneau direct #main-content > .panel.row3 contenant table#checkboxes (hors form[name="tag_list"]) ; la feuille RPG conserve #profile-advanced-details ; son .inner direct reçoit également #2D3D4C pour empêcher un fond natif intermédiaire de masquer la surface extérieure. Tous les changements restent limités au thème sombre.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille. Ne pas modifier le CSS principal, les templates ni les scripts.
 - Contrôles : confirmer le wrapper UCP à partir des règles de raccordement existantes et du template ; vérifier les sélecteurs des six onglets, les couleurs #2D3D4C et #6386A0, l'absence de background-image sur les couches extérieures, la conservation des panneaux internes, l'équilibre CSS et le pin CDN. Le rendu réel reste à valider sur le forum après intégration.
+
+
+419. PROFIL — FOND BLEU DES PANNEAUX EXTÉRIEURS ALIGNÉ SUR L'ONGLET TAGS (31/12/2026)
+- Demande utilisateur illustrée : reprendre sur le panneau extérieur bleu des autres onglets du profil le même fond que celui visible sur l'onglet Tags, et non le bleu uni précédent #2D3D4C.
+- La référence Tags est définie dans CSS externes/CSS tags suivis.css sur le panneau .panel.row3 extérieur : background-color: var(--accent2) et dégradé linéaire diagonal 112deg avec les arrêts rgba(255,255,255,.105), rgba(255,255,255,.025) 24%, rgba(0,0,0,.085) 51%, rgba(255,255,255,.045) 76%, rgba(0,0,0,.075).
+- Reprendre exactement ces deux déclarations de fond, en thème sombre uniquement, pour les wrappers extérieurs des onglets Informations, Préférences, Avatar, Signature, Notifications et Feuille de personnage.
+- Les couches .inner et .container intermédiaires doivent rester transparentes pour laisser apparaître le même fond bleu. Ne pas recolorer les panneaux rouges, champs, tableaux, rangées, bandeaux ou autres surfaces internes. Conserver la bordure extérieure #6386A0 et toutes les dimensions/dispositions.
+- Ne pas modifier l'onglet Tags, le thème clair, le CSS principal, les templates ni les scripts.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : vérifier que les six wrappers utilisent var(--accent2) et le dégradé identique à la référence Tags, que les couches intermédiaires sont transparentes, que les panneaux intérieurs restent intacts, que le ciblage est dark-only, que les accolades CSS sont équilibrées et que le pin CDN pointe vers le commit CSS. Le rendu réel reste à valider sur le forum après intégration.
