@@ -3678,3 +3678,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Préserver intégralement le dégradé bleu, le texte, le relief/ombre, les états, la taille et l'action native du bouton. Les liens « Tout sélectionner » et « Tout désélectionner », le panneau, le tableau, le thème clair et les autres onglets restent inchangés.
 - Mettre à jour le pin CDN de ttc-profile-favorites.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : sélecteurs limités au bouton submit de Favoris en thème sombre ; bordure transparente au repos/hover/focus ; styles des autres commandes inchangés ; accolades CSS équilibrées ; pin CDN exact. Le rendu réel reste à valider sur le forum.
+
+425. BROUILLONS — LIBELLÉ « SAUTER VERS » BLANC EN THÈME SOMBRE (31/12/2026)
+- Demande utilisateur : dans l'onglet Brouillons, le libellé « Sauter vers » situé en bas de page apparaît noir en thème sombre ; il doit être blanc.
+- Dans ttc-profile-settings.css, cibler uniquement le texte de petite taille du jumpbox natif (.jumpbox .gensmall, #jumpbox .gensmall et form[name="jumpbox"] .gensmall), uniquement lorsque la page Brouillons est présente et que data-color-scheme="dark".
+- Forcer color et -webkit-text-fill-color à #FFFFFF pour le libellé. Ne pas modifier le select natif, ses options, le bouton d'accès, les dimensions, le placement, les autres textes du jumpbox, le thème clair ou les autres pages.
+- Mettre à jour le pin CDN exact de ttc-profile-settings.css dans overall_header.
+- Contrôles : ciblage conditionné par .ttc-drafts-page et thème sombre ; seuls les libellés .gensmall sont ciblés ; select/options/bouton non ciblés ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à confirmer.
