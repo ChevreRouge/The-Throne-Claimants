@@ -3685,3 +3685,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Forcer color et -webkit-text-fill-color à #FFFFFF pour le libellé. Ne pas modifier le select natif, ses options, le bouton d'accès, les dimensions, le placement, les autres textes du jumpbox, le thème clair ou les autres pages.
 - Mettre à jour le pin CDN exact de ttc-profile-settings.css dans overall_header.
 - Contrôles : ciblage conditionné par .ttc-drafts-page et thème sombre ; seuls les libellés .gensmall sont ciblés ; select/options/bouton non ciblés ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à confirmer.
+
+426. BROUILLONS — CORRECTION CIBLÉE DU LIBELLÉ « SAUTER VERS » (31/12/2026)
+- Retour utilisateur : le premier correctif CSS n'a pas modifié le texte demandé.
+- Cause établie dans les templates : {JUMPBOX} est rendu à part, après le contenu des templates search_results_posts/search_results_topics, donc hors du conteneur auquel la classe .ttc-drafts-page est appliquée. Le sélecteur CSS dépendant de ce conteneur ne pouvait donc pas atteindre le libellé.
+- Dans ttc-profile-drafts.js, uniquement sur les routes draftsearch/topicdraftsearch, parcourir les nœuds texte et isoler le nœud correspondant exactement à « Sauter vers » dans un span .ttc-drafts-jumpbox-label.
+- Dans ttc-profile-settings.css, appliquer color et -webkit-text-fill-color #FFFFFF à ce seul span en thème sombre.
+- Ne pas recolorer le jumpbox complet, le select, ses options, le bouton, ni les autres textes. Thème clair et autres pages inchangés.
+- Mettre à jour les pins CDN CSS dans overall_header et JS dans overall_footer_end.
+- Contrôles : fonction limitée aux routes de brouillons ; nœud texte exact uniquement ; sélecteur CSS limité à la classe injectée et au thème sombre ; JS syntaxiquement équilibré ; CSS équilibré ; pins CDN exacts. Rendu réel à valider sur le forum.

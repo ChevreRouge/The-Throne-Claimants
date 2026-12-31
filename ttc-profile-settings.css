@@ -2856,11 +2856,9 @@ html:root body:has(#parent_editor_simple) #cp-main.ucp-main .panel.row2.sig > .i
   box-shadow: none !important;
 }
 
-/* Brouillons — le libellé natif « Sauter vers » doit rester lisible en thème sombre.
-   Ciblage limité à la page draftsearch ; le select et ses options gardent leur style natif. */
-html[data-color-scheme="dark"] body:has(#main-content .ttc-drafts-page) .jumpbox .gensmall,
-html[data-color-scheme="dark"] body:has(#main-content .ttc-drafts-page) #jumpbox .gensmall,
-html[data-color-scheme="dark"] body:has(#main-content .ttc-drafts-page) form[name="jumpbox"] .gensmall {
+/* Brouillons — la mention « Sauter vers » est isolée par le script sur son nœud texte réel.
+   Seul ce libellé reçoit le blanc du thème sombre ; contrôle de navigation inchangé. */
+html[data-color-scheme="dark"] body .ttc-drafts-jumpbox-label {
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }

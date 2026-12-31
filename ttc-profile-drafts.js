@@ -496,8 +496,37 @@
     });
   }
 
+
+  /* Isole le texte natif du jumpbox, qui est rendu hors du conteneur .ttc-drafts-page.
+     Le wrapper permet de le cibler précisément sans recolorer le select ni ses options. */
+  function markDraftJumpboxLabel() {
+    if (DRAFT_PATHS.indexOf(getSearchId()) === -1 || !document.body) return;
+
+    var walker = document.createTreeWalker(document.body, 4);
+    var matches = [];
+    var node;
+
+    while ((node = walker.nextNode())) {
+      var value = (node.nodeValue || "").replace(/\\s+/g, " ").trim();
+      if (/^Sauter\\s+vers\\s*:?[\\s]*$/i.test(value)) {
+        matches.push(node);
+      }
+    }
+
+    matches.forEach(function(textNode) {
+      var parent = textNode.parentElement;
+      if (parent && parent.classList.contains("ttc-drafts-jumpbox-label")) return;
+
+      var label = document.createElement("span");
+      label.className = "ttc-drafts-jumpbox-label";
+      textNode.parentNode.replaceChild(label, textNode);
+      label.appendChild(textNode);
+    });
+  }
+
   function init() {
     updateDraftTab();
+    markDraftJumpboxLabel();
     loadDrafts();
   }
 
