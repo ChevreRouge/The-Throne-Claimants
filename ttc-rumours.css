@@ -217,4 +217,6 @@ html[data-color-scheme="dark"] .ttc-notif-control > #notiffi_button.active{
 
 /* Ouverture de la fenêtre : apparition nette, légère et maîtrisée. */
 @keyframes ttcRumoursReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){#ttc-rumours-panel{animation:none}}
+@keyframes ttcRumoursHide{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-5px)}}
+#ttc-rumours-panel.is-closing{animation:ttcRumoursHide .18s ease-in both}
+@media(prefers-reduced-motion:reduce){#ttc-rumours-panel,#ttc-rumours-panel.is-closing{animation:none}}
