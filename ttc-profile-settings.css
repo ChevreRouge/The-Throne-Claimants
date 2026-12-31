@@ -2785,14 +2785,21 @@ html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > fo
   background-image: none !important;
 }
 
-/* Feuille de personnage — fond extérieur harmonisé au panneau intérieur.
-   Une seule teinte bleu-gris, sans dégradé ni reflet interne. */
+/* Feuille de personnage — conserver le fond extérieur d'origine,
+   qui est la teinte et le relief à garder pour toute la zone. */
 html[data-color-scheme="dark"] body:has(form.ttc-rpg-editor-form) #main-content > .panel.row3:has(> .inner > #cp-main > form.ttc-rpg-editor-form) {
-  background-color: #2D3D4C !important;
-  background-image: none !important;
+  background-color: rgb(25, 42, 67) !important;
+  background-image: linear-gradient(112deg,rgba(255,255,255,.106),rgba(255,255,255,.024) 24%,rgba(0,0,0,.086) 51%,rgba(255,255,255,.043) 76%,rgba(0,0,0,.075)) !important;
   border: 1px solid rgb(47, 0, 0) !important;
   border-radius: 8px !important;
-  box-shadow: var(--shadowBox) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox) !important;
+}
+/* Le panneau intérieur reçoit exactement le même bleu et le même relief :
+   il ne doit plus former une seconde surface bleu-gris. */
+html[data-color-scheme="dark"] body:has(form.ttc-rpg-editor-form) #main-content > .panel.row3:has(> .inner > #cp-main > form.ttc-rpg-editor-form) .panel.panel-right.ttc-rpg-editor-panel {
+  background-color: rgb(25, 42, 67) !important;
+  background-image: linear-gradient(112deg,rgba(255,255,255,.106),rgba(255,255,255,.024) 24%,rgba(0,0,0,.086) 51%,rgba(255,255,255,.043) 76%,rgba(0,0,0,.075)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20) !important;
 }
 html[data-color-scheme="dark"] body:has(form.ttc-rpg-editor-form) #main-content > .panel.row3:has(> .inner > #cp-main > form.ttc-rpg-editor-form) > .inner,
 html[data-color-scheme="dark"] body:has(form.ttc-rpg-editor-form) #main-content > .panel.row3:has(> .inner > #cp-main > form.ttc-rpg-editor-form) > .inner > #cp-main {

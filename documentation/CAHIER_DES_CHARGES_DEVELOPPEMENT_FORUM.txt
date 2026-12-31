@@ -3707,3 +3707,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le panneau intérieur, le tableau rouge, l'inventaire, les bandeaux, les boutons, le thème clair, les autres onglets ou les wrappers généraux.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : le sélecteur est strictement limité au wrapper contenant form.ttc-rpg-editor-form en thème sombre ; fond extérieur #2D3D4C et image none ; aucune ombre inset ; règle intérieure existante inchangée ; thème clair et autres pages inchangés ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à valider.
+
+429. FEUILLE DE PERSONNAGE — RESTAURATION DU BON BLEU ET HARMONISATION DU PANNEAU INTÉRIEUR (31/12/2026)
+- Correction après retour utilisateur : le correctif 428 avait inversé le choix esthétique. Le bon fond à conserver est celui du panneau extérieur d'origine : rgb(25,42,67) (#192A43), avec son dégradé diagonal blanc/noir et ses reflets internes. Le mauvais fond était celui du panneau intérieur : rgb(45,61,76) (#2D3D4C), sans le même traitement.
+- Restaurer intégralement sur le wrapper extérieur les valeurs d'origine relevées avant le correctif 428 : background-color rgb(25,42,67), gradient diagonal 112deg et ombres inset (ainsi que var(--shadowBox), bordure et rayon).
+- Appliquer au seul panneau intérieur .panel.panel-right.ttc-rpg-editor-panel, dans le contexte strict de la feuille de personnage en thème sombre, le même fond rgb(25,42,67), le même gradient et le même relief inset. Ainsi, les deux surfaces utilisent le bon bleu et le bon traitement, sans seconde teinte.
+- Ne pas modifier le tableau rouge, l'inventaire, les bandeaux, les boutons, les dimensions, le thème clair ou les autres onglets. Les wrappers intermédiaires restent transparents comme auparavant.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header.
+- Contrôles : wrapper extérieur restauré à ses valeurs d'origine ; panneau intérieur forcé à la même couleur et au même gradient ; sélecteurs limités à la feuille de personnage en thème sombre ; autres éléments inchangés ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à valider.
