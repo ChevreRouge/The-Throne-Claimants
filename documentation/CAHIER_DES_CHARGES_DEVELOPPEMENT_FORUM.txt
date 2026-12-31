@@ -4353,3 +4353,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ciblage strictement limité à body:has(form[name="notif_list"]) ; aucune modification des autres onglets, de la palette, du thème clair/sombre, du contenu HTML ou des fonctionnalités natives.
 - Fichiers modifiés : ttc-profile-notifications.css et overall_header (pin CDN mis à jour vers le commit exact), ainsi que le présent Cahier. Aucun autre CSS ou template n'est modifié.
 - Contrôles : CSS équilibré ; un seul pin CDN remplacé ; règles limitées à la page Notifications. Le centrage réel doit être confirmé après intégration sur Forumactif.
+
+
+486. PROFIL > NOTIFICATIONS — CENTRAGE DES ÉLÉMENTS STRUCTURELS, SANS CENTRER LES CONTENUS INTERNES (31/12/2026)
+- Clarification de l'utilisateur : centrer horizontalement les éléments généraux de la page (titres, tableaux en tant que blocs, grands panneaux et sections), sans centrer les informations contenues dans les tableaux ni les autres contenus internes.
+- Conserver le centrage des conteneurs principaux déjà présent dans ttc-profile-notifications.css. Compléter uniquement les éléments structurels non explicitement centrés : titre « Options », titre « X notification(s) », panneaux directs des deux formulaires et tableau #checkboxes des options.
+- Les alignements internes existants des cellules de tableau, titres de colonnes, dates, cases à cocher, boutons et textes restent inchangés. Aucun changement de couleur, de largeur fonctionnelle, de disposition des colonnes, de thème ou d'interaction.
+- Ciblage limité à la page qui contient form[name="notif_list"]. Fichiers modifiés : ttc-profile-notifications.css, overall_header (pin CDN exact) et présent Cahier. Pas de modification des autres feuilles CSS, templates HTML ou JavaScript.
+- Contrôles : accolades CSS équilibrées ; ajout de sélecteurs limités aux deux formulaires ; pin CDN unique et exact. Le rendu doit être confirmé par l'utilisateur sur Forumactif.
