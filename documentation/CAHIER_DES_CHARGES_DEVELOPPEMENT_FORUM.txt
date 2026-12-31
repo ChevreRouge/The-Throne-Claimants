@@ -3670,3 +3670,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Préserver intégralement le fond/dégradé bleu, le texte, le relief/ombre, les états, la taille et l'action native du bouton. Les liens de sélection globale, le panneau de commandes, le thème clair et tous les autres onglets restent inchangés.
 - Mettre à jour le pin CDN de ttc-profile-watchlist.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : sélecteurs limités au bouton submit de Sujets surveillés en thème sombre ; bordure transparente au repos/hover/focus ; styles des autres commandes inchangés ; accolades CSS équilibrées ; pin CDN exact. Le rendu réel reste à valider sur le forum.
+
+424. FAVORIS — SUPPRESSION DU CONTOUR DORÉ DU BOUTON DE SUPPRESSION (31/12/2026)
+- Demande utilisateur : retirer le cadre doré autour du bouton natif « Supprimer les favoris sélectionnés » dans l'onglet Favoris.
+- Dans ttc-profile-favorites.css, cibler uniquement le contrôle de soumission natif du bloc .ttc-favorites-submit sur la route Favoris, en thème sombre.
+- Rendre sa couleur de bordure transparente, y compris au survol et au focus-visible. Conserver l'épaisseur de bordure afin de préserver les dimensions du bouton.
+- Préserver intégralement le dégradé bleu, le texte, le relief/ombre, les états, la taille et l'action native du bouton. Les liens « Tout sélectionner » et « Tout désélectionner », le panneau, le tableau, le thème clair et les autres onglets restent inchangés.
+- Mettre à jour le pin CDN de ttc-profile-favorites.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : sélecteurs limités au bouton submit de Favoris en thème sombre ; bordure transparente au repos/hover/focus ; styles des autres commandes inchangés ; accolades CSS équilibrées ; pin CDN exact. Le rendu réel reste à valider sur le forum.

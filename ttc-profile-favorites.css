@@ -366,3 +366,14 @@ html[data-color-scheme="dark"] #main-content > .ttc-favorites-page .ttc-favorite
     flex:1 1 140px !important;
   }
 }
+
+/* Favoris : retirer uniquement le cadre doré du bouton natif de suppression.
+   La bordure transparente conserve les dimensions et le dégradé bleu du bouton. */
+html[data-color-scheme="dark"] #main-content > .ttc-favorites-page .ttc-favorites-submit input[type="submit"],
+html[data-color-scheme="dark"] #main-content > .ttc-favorites-page .ttc-favorites-submit button[type="submit"] {
+  border-color: transparent !important;
+}
+html[data-color-scheme="dark"] #main-content > .ttc-favorites-page .ttc-favorites-submit input[type="submit"]:is(:hover, :focus-visible),
+html[data-color-scheme="dark"] #main-content > .ttc-favorites-page .ttc-favorites-submit button[type="submit"]:is(:hover, :focus-visible) {
+  border-color: transparent !important;
+}
