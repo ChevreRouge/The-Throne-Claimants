@@ -4068,3 +4068,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le thème sombre, le positionnement de la barre, les dimensions minimales, l'insigne de nouvelles rumeurs, le bouton Notifications, Notiffi, les interactions et la popup ne sont pas modifiés.
 - Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (mise à jour du pin CDN CSS). Aucun changement JavaScript ni HTML.
 - Contrôles : comparaison du diagnostic calculé fourni par l'utilisateur avec les règles CSS ; vérification des sélecteurs limités au bouton Rumeurs et à son état hover clair ; vérification de la conservation des règles sombres et du positionnement ; équilibre des accolades CSS ; pin CDN pointant vers le commit exact de ttc-rumours.css. Rendu réel à confirmer par l'utilisateur.
+
+
+444. CORRECTION DE CIBLE — HARMONISATION DE NOTIFICATIONS (31/12/2026)
+- Rectification de la section 443 : le bouton à corriger est exclusivement le bouton natif Notifications (#notiffi_button). Le bouton Rumeurs (#ttc-rumours-button) doit conserver strictement son apparence d'origine, notamment son dégradé mauve clair, son padding, ses ombres et ses états hover.
+- Restauration exacte des règles précédentes de Rumeurs en thème clair ; aucune règle de style Rumeurs n'est conservée de la tentative erronée.
+- Notifications conserve son padding 8px 17px, sa typographie, sa bordure bronze, ses ombres, son ornement, son compteur et ses dimensions. Renforcement de la priorité CSS sur son fond en thème clair afin que le dégradé mauve de Rumeurs s'applique réellement malgré les règles natives concurrentes. L'état hover reprend le dégradé hover de Rumeurs.
+- Le thème sombre, le positionnement de la barre, le JavaScript, les interactions Notiffi, le compteur et la popup ne sont pas modifiés.
+- Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (pin CDN CSS). Aucun changement HTML ou JavaScript.
+- Contrôles : restauration du bloc CSS original de Rumeurs ; sélecteurs renforcés limités à Notifications ; conservation des règles de positionnement et du compteur ; CSS équilibré ; pin CDN exact. Validation visuelle réelle à confirmer par l'utilisateur.
