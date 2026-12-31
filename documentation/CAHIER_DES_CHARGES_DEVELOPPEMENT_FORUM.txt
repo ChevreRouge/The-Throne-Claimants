@@ -3582,3 +3582,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Préserver le fond extérieur rouge #330000 du formulaire « Ajouter un tag », le fond intérieur #1A0000 du champ #addtag, les boutons, les lignes, les bordures, la disposition et le thème clair.
 - Limiter les règles aux structures propres à la page Tags. Mettre à jour le pin CDN exact dans overall_header.
 - Vérifier le diff, la syntaxe CSS, le ciblage, les couleurs et la concordance du pin. Le rendu réel reste à valider sur le forum.
+
+
+413. ONGLET TAGS — FOND UNI ET SECOND BLOC EN THÈME SOMBRE (31/12/2026)
+- Le panneau extérieur de la page Tags doit afficher un bleu uni #2D3D4C en thème sombre. Retirer explicitement tout dégradé/image de fond appliqué à ce panneau ; une simple couleur de fond ne suffit pas si background-image reste actif. La règle corrective doit avoir une spécificité suffisante pour neutraliser les règles métalliques antérieures.
+- Les blocs « Ajouter un tag » et « Mes tags suivis » doivent partager le même traitement sombre : fond extérieur #330000, bandeau de titre #330000 et surface intérieure #1A0000.
+- Pour « Ajouter un tag », le champ #addtag reste #1A0000. Pour « Mes tags suivis », appliquer #1A0000 à la surface intérieure du panneau/tableau, en conservant les couleurs des lignes, boutons, bordures et effets de survol sauf si elles empêchent l'application de ces deux surfaces.
+- Ne pas modifier le thème clair, la disposition, les boutons ni les autres pages. Mettre à jour le pin CDN exact dans overall_header.
+- Après modification, vérifier la cascade/spécificité, les deux blocs, les couleurs, l'absence de background-image sur le panneau extérieur, la syntaxe CSS et le pin. Le rendu final reste à tester sur le forum.
