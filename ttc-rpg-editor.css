@@ -1028,3 +1028,11 @@ html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .pane
   border-color: #DCE8D8 !important;
   box-shadow: none !important;
 }
+
+/* TTC — Formulaire de l'éditeur RPG : laisser apparaître le fond métallique du panneau extérieur.
+   Les surfaces et panneaux internes conservent leurs couleurs propres. */
+html[data-color-scheme="dark"] #main-content > .panel.row3:has(> .inner > #cp-main > form.ttc-rpg-editor-form) > .inner > #cp-main > form.ttc-rpg-editor-form {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
