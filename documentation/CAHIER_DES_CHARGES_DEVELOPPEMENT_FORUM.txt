@@ -4023,3 +4023,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Appliquer le même chevauchement de 3 px sur mobile. Garder la largeur de l'insigne et toutes ses finitions inchangées ; les barres horizontales du cadre doré intérieur suivent le bord droit déplacé.
 - Aucun autre changement de style ou de fonctionnement. Seuls ttc-rumours.css, le présent Cahier des charges et overall_header (pin CDN CSS) sont modifiés.
 - Contrôler les positions desktop/mobile, l'absence de changement de dimensions et l'équilibre CSS.
+
+
+23. COMPTEUR RUMEURS — INSIGNE PLACÉ DERRIÈRE LE BOUTON (31/12/2026)
+- Correction de superposition : l'insigne rouge doit être un élément frère du bouton, dans un conteneur commun positionné, et non un enfant du bouton. Le bouton doit être au premier plan (z-index supérieur) et l'insigne au second plan, derrière lui.
+- Le chevauchement de 3 px vers la droite est conservé : le bouton recouvre réellement l'extrémité droite de l'insigne et les extrémités des filets dorés. Aucun élément de l'insigne ne doit se peindre au-dessus de la surface du bouton.
+- La fonction positionBar() extrait le compteur du bouton et place bouton + compteur dans un wrapper dédié avant de les déplacer dans la barre utilitaire. Le calcul du compteur, les attributs ARIA du bouton, les interactions et les permissions restent inchangés.
+- CSS : wrapper en contexte d'empilement isolé, bouton z-index 2, compteur z-index 1. Garder les dimensions, couleurs, cadre doré ouvert, chevauchement et adaptation mobile existants.
+- Fichiers modifiés : ttc-rumours.css, ttc-rumours.js, présent Cahier des charges, overall_header (pin CSS) et overall_footer_end (pin JS).
+- Contrôler que le compteur est frère du bouton dans le DOM après initialisation, que le bouton le recouvre effectivement, que le CSS est équilibré et que les pins CDN pointent sur les versions mises à jour.
