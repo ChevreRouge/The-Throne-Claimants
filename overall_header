@@ -529,7 +529,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@69a0f0085a142e7e648b6bcd9cb75c368b5d644d/ttc-title-metallic.css">
 
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@bd5412172deccd1e137eefa1612569f4c7193684/ttc-rumours.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@948cb1aa0171b49b020ccf1681eb46c28322f240/ttc-rumours.css">
 </head>
 
 <body id="blanktheme">
@@ -602,7 +602,7 @@
 	<!-- TTC RUMEURS : le bloc switch_user_logged_in parent contrôle déjà l'affichage -->
 	<button type="button" id="ttc-rumours-button" aria-expanded="false" aria-controls="ttc-rumours-panel">Rumeurs <span id="ttc-rumours-count" hidden aria-label="Rumeurs non lues">0</span></button>
 	<section id="ttc-rumours-panel" hidden aria-label="Rumeurs du royaume">
-		<header class="ttc-rumours-panel-header"><h2>Rumeurs du royaume</h2><button type="button" class="ttc-rumours-close" id="ttc-rumours-close" aria-label="Fermer">×</button></header>
+		<header class="ttc-rumours-panel-header"><h2>Rumeurs du royaume</h2></header>
 		<div class="ttc-rumours-toolbar" id="ttc-rumours-admin-tools" hidden><button type="button" id="ttc-rumours-create">Créer une rumeur</button></div>
 		<div id="ttc-rumours-list" aria-live="polite"><p class="ttc-rumours-empty">Chargement des rumeurs…</p></div>
 		<div id="ttc-rumours-editor" hidden></div><div id="ttc-rumours-status" role="status" hidden></div>
