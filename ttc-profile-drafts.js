@@ -372,6 +372,17 @@
     var main = document.createElement("div");
     main.className = "ttc-drafts-main";
 
+    /* Les fonctions natives Forumactif ciblent le formulaire nommé « post ».
+       Un seul des deux formulaires clonés doit porter ce nom à la fois. */
+    function activateDraftForm(kind) {
+      ["messages", "topics"].forEach(function(formKind, index) {
+        var form = results[index];
+        if (!form || !form.matches("form")) return;
+        form.setAttribute("name", formKind === kind ? "post" : "ttc-drafts-" + formKind + "-form");
+      });
+    }
+    activateDraftForm("messages");
+
     var categories = [
       { kind: "messages", title: "Messages", icon: "✉", result: results[0] },
       { kind: "topics", title: "Sujets", icon: "▤", result: results[1] }
@@ -426,6 +437,7 @@
         });
         if (messageActions) messageActions.hidden = category.kind !== "messages";
         if (topicActions) topicActions.hidden = category.kind !== "topics";
+        activateDraftForm(category.kind);
       });
     });
 
