@@ -3598,3 +3598,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver le fond extérieur bleu uni #2D3D4C de la page, le bloc « Ajouter un tag » et son champ #addtag (#1A0000), les boutons, bordures, espacements et effets de survol. Le thème clair reste strictement inchangé.
 - Dans CSS externes/CSS tags suivis.css, corriger les variables sombres --ttc-tags-panel et --ttc-tags-row, puis imposer #330000 à .panel > .inner de tag_list et #1A0000 aux cellules de chaque rangée.
 - Contrôler que les deux blocs et les bandeaux restent #330000, que seule la surface des rangées est #1A0000, que le champ d'ajout reste #1A0000, que le thème clair n'est pas touché et que le CSS est syntaxiquement équilibré. Le rendu réel reste à valider sur le forum.
+
+415. ONGLET TAGS — ALTERNANCE DES LIGNES EN THÈME SOMBRE (31/12/2026)
+- Dans « Mes tags suivis », les rangées impaires conservent le fond #1A0000.
+- Les rangées paires du tableau #checkboxes tbody passent au fond #260505.
+- Cette alternance s'applique uniquement en thème sombre ; le thème clair, les surfaces extérieures/intérieures, les boutons, bordures, espacements et effets de survol restent inchangés.
+- Le ciblage est limité aux cellules des rangées paires : form[name="tag_list"] #checkboxes tbody > tr:nth-child(even) > td.
+- overall_header doit charger la feuille CSS via l'URL CDN épinglée sur le commit exact. Vérifier la spécificité, l'alternance, les deux thèmes, le diff et l'équilibre CSS ; le rendu réel reste à valider sur le forum.
