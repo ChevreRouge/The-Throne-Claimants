@@ -214,13 +214,14 @@ html[data-color-scheme="dark"] form[name="notif_list"]>h1.page-title{
   color:#C6A36B!important;
   -webkit-text-fill-color:#C6A36B!important;
 }
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content > .panel.row3:has(form[name="notif_list"]){
+/* Panneau parent contenant le formulaire : ne pas supposer un enfant direct de #main-content ni la classe row3. */
+html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content .panel:has(form[name="notif_list"]){
   background-color:#330000!important;
   background-image:linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075))!important;
   border:1px solid #6B2020!important;
   border-radius:8px!important;
 }
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content > .panel.row3:has(form[name="notif_list"]) > .inner{
+html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content .panel:has(form[name="notif_list"]) > .inner{
   background:transparent!important;
   background-color:transparent!important;
   background-image:none!important;
@@ -252,8 +253,9 @@ html[data-color-scheme="dark"] form[name="notif_list"] p.right-box{
   color:#E8DADA!important;
   border-color:rgba(224,122,122,.48)!important;
 }
-html[data-color-scheme="dark"] form[name="notif_list"] .ttc-notification-bulk-action,
-html[data-color-scheme="dark"] form[name="notif_list"] fieldset.submit-buttons input.button1{
+/* Priorité renforcée pour les liens natifs d’actions groupées qui conservaient le bleu acier générique. */
+html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content form[name="notif_list"] p.right-box > a.ttc-notification-bulk-action,
+html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content form[name="notif_list"] fieldset.submit-buttons input.button1{
   color:#F4E9D7!important;
   -webkit-text-fill-color:#F4E9D7!important;
   background:linear-gradient(180deg,#7A1C24 0%,#590D16 52%,#330000 100%)!important;
@@ -261,8 +263,8 @@ html[data-color-scheme="dark"] form[name="notif_list"] fieldset.submit-buttons i
   box-shadow:inset 0 1px 0 rgba(255,226,183,.16),inset 0 -1px 0 rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.34)!important;
   text-shadow:0 1px 2px rgba(0,0,0,.42)!important;
 }
-html[data-color-scheme="dark"] form[name="notif_list"] .ttc-notification-bulk-action:hover,
-html[data-color-scheme="dark"] form[name="notif_list"] fieldset.submit-buttons input.button1:hover{
+html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content form[name="notif_list"] p.right-box > a.ttc-notification-bulk-action:hover,
+html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content form[name="notif_list"] fieldset.submit-buttons input.button1:hover{
   color:#FFF5E7!important;
   -webkit-text-fill-color:#FFF5E7!important;
   background:linear-gradient(180deg,#A32631 0%,#70131D 52%,#4A0D17 100%)!important;
