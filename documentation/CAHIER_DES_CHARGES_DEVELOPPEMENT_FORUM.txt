@@ -3605,3 +3605,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Cette alternance s'applique uniquement en thème sombre ; le thème clair, les surfaces extérieures/intérieures, les boutons, bordures, espacements et effets de survol restent inchangés.
 - Le ciblage est limité aux cellules des rangées paires : form[name="tag_list"] #checkboxes tbody > tr:nth-child(even) > td.
 - overall_header doit charger la feuille CSS via l'URL CDN épinglée sur le commit exact. Vérifier la spécificité, l'alternance, les deux thèmes, le diff et l'équilibre CSS ; le rendu réel reste à valider sur le forum.
+
+416. HARMONISATION DU FOND EXTÉRIEUR DES ONGLETS DU PROFIL EN THÈME SOMBRE (31/12/2026)
+- Reprendre sur les onglets Feuille de personnage, Notifications, Avatar, Signature, Préférences et Informations le fond extérieur de référence de l'onglet Tags : couleur unie #2D3D4C, sans image ni dégradé.
+- Le changement est limité au thème sombre et aux panneaux extérieurs de ces six onglets. Les surfaces et tableaux intérieurs, bandeaux, champs, boutons, textes, bordures fonctionnelles, espacements et dispositions conservent leurs styles propres, sauf la bordure extérieure harmonisée en #6386A0.
+- Ciblage dédié : #profile-advanced-details lorsque .ttc-profile-rpg-sheet est présent ; panneau .panel.row3 contenant #ucp et le marqueur de page correspondant pour Informations, Préférences et Avatar ; panneau contenant #parent_editor_simple pour Signature ; panneau contenant table#checkboxes hors form[name="tag_list"] pour Notifications.
+- Aucun changement sur l'onglet Tags, le thème clair, les autres pages ou le CSS principal.
+- overall_header charge ttc-profile-settings.css via une URL CDN épinglée sur le commit exact.
+- Contrôler les sélecteurs de chaque page, l'absence de background-image, la couleur #2D3D4C, le maintien des contenus intérieurs, l'équilibre CSS et la concordance du pin. Le rendu réel reste à valider sur le forum.
