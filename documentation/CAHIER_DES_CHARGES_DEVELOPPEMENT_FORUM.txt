@@ -3890,3 +3890,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni la couleur métallique du texte des titres, ni leur typographie, bordure inférieure, hauteur, padding, marges ou alignement. Ne pas modifier le fond des en-têtes du tableau, les rangées de tags, le champ, les boutons, le cadre extérieur vert, les dimensions, le défilement, les actions natives ou le thème sombre.
 - Mettre à jour uniquement le pin CDN de CSS tags suivis.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : les deux pseudo-éléments reçoivent #E1BBF2 en thème clair ; la règle ne s’applique pas au thème sombre ; --ttc-tags-header et les en-têtes du tableau restent inchangés ; aucune autre règle ou interaction modifiée ; CSS équilibré ; pin CDN unique et exact. Le rendu réel reste à vérifier sur le forum après intégration.
+
+
+448. ONGLET TAGS — HAUTEUR DE LA ZONE DÉFILANTE POUR AFFICHER ENTIÈREMENT LA QUATRIÈME RANGÉE (31/12/2026)
+- Corriger uniquement la hauteur maximale du tbody de #checkboxes dans le formulaire natif form[name="tag_list"], car 144px coupait visuellement le bas de la quatrième rangée.
+- Porter max-height de 144px à 160px afin que quatre rangées soient entièrement visibles avec leur espacement vertical, sans modifier la hauteur, le padding, la typographie ou l'espacement des rangées.
+- Conserver overflow-y:auto, overflow-x:hidden, scrollbar-gutter:stable et les styles de scrollbar : à partir de cinq tags, le défilement reste interne au tbody.
+- Les commandes groupées .right-box restent hors de la zone défilante et toujours accessibles.
+- Aucun changement des couleurs, des deux thèmes, des panneaux, des boutons, des dimensions globales, du responsive, des actions natives ou des autres pages.
+- Fichiers modifiés : CSS externes/CSS tags suivis.css, présent Cahier des charges et overall_header (mise à jour du seul pin CDN vers le commit CSS exact).
+- Contrôles : une seule déclaration max-height:160px sur le tbody ; overflow-y:auto et overflow-x:hidden conservés ; scrollbar-gutter stable conservé ; rangées et commandes inchangées ; CSS équilibré ; pin CDN unique et exact. Le rendu avec quatre puis cinq tags reste à vérifier sur le forum après intégration.
