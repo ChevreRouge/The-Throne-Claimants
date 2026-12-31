@@ -4593,3 +4593,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - La position initiale et le décalage desktop sont conservés hors du media query tactile. Aucun changement de la barre de navigation, de ses deux lignes, des boutons Multi-comptes, des palettes clair/sombre ou du contenu des panneaux.
 - Fichiers modifiés : ttc-rumours.js ; ttc-rumours.css ; overall_footer_end (pin CDN JS) ; overall_header (pin CDN CSS) ; présent Cahier des charges.
 - Contrôles : vérifier les pins CDN exacts et uniques, le déclencheur tactile commun CSS/JS, le calcul du top depuis le bas réel de la navigation, le recalcul responsive, la conservation de la position desktop, la syntaxe JavaScript et l'équilibre des accolades CSS. Le rendu réel sur téléphone et l'absence de régression desktop restent à valider sur Forumactif.
+
+
+514. BOUTONS RUMEURS ET NOTIFICATIONS — DÉGAGEMENT DU COMPTEUR SUR TÉLÉPHONE (01/01/2027)
+- Demande : décaler légèrement vers la gauche le groupe Rumeurs / Notifications sur téléphone afin que le compteur numérique des nouvelles notifications ne soit plus coupé par le bord de l'écran.
+- Cause identifiée : le compteur `.unread_count` de Notifications est positionné à `right:-29px` par rapport à son bouton, tandis que le groupe `.ttc-utility-bar` est ancré à 8 px du bord droit. Le badge dépasse donc du viewport.
+- Correction limitée aux appareils tactiles : le retrait droit du groupe passe de 8 px à 38 px, à la fois dans le positionnement JavaScript de `ttc-rumours.js` et dans la règle CSS tactile de `ttc-rumours.css`. Le retrait supplémentaire laisse environ 9 px après le débordement de 29 px du compteur mobile.
+- La position desktop, l'écart vertical sous la navigation, la taille et le style des boutons, les compteurs, les panneaux et les interactions restent inchangés.
+- Fichiers modifiés : ttc-rumours.css ; ttc-rumours.js ; présent Cahier des charges. Aucun changement de template nécessaire : les pins CDN existants sont conservés car les fichiers sont servis depuis leurs branches/commits publiés via le mécanisme de versionnement du dépôt et devront être actualisés vers les nouveaux commits exacts dans les templates lors de la livraison.
+- Contrôles : vérifier la valeur de retrait droit commune à CSS/JS, la limitation au media query tactile, la conservation de la branche desktop, la syntaxe JavaScript et l'équilibre des accolades CSS. Le rendu réel et la visibilité effective du compteur restent à valider sur téléphone dans Forumactif.
