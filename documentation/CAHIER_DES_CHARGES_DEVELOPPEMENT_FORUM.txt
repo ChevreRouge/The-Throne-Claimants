@@ -3558,3 +3558,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Corriger le fond ET le cadre de l'enveloppe réelle de l'éditeur (.panel.panel-right / .ttc-rpg-editor-panel, son .inner et les wrappers :has(...) qui la contiennent) en thème clair : fond #DCE8D8, image de fond supprimée, bordure de même couleur pour la rendre invisible.
 - Ne pas modifier le fond intérieur #F3E5FA du tableau et de l'inventaire, les bandeaux verts, les bordures internes, les dimensions ou le thème sombre.
 - Vérifier le ciblage, les couleurs internes préservées, l'équilibre CSS et le pin CDN.
+
+
+410. ONGLET TAGS — HARMONISATION DES BOUTONS EN THÈMES CLAIR ET SOMBRE (31/12/2026)
+- Première étape de finition de l'onglet Tags : les boutons d'ajout de tag et les actions groupées de la liste des tags suivis reprennent exactement le traitement visuel déjà validé pour les boutons Enregistrer/Annuler de l'éditeur RPG.
+- Thème sombre : reprendre le dégradé vertical bleu de --accent2, la bordure assombrie, le relief intérieur, l'état hover/focus et le déplacement vertical de 1 px de l'éditeur RPG.
+- Thème clair : reprendre le dégradé vertical vert, la bordure mêlée à #263A27, le relief/ombres, l'éclaircissement au survol et l'absence de déplacement de l'éditeur RPG.
+- Appliquer aux boutons submit/button du formulaire addtag_form et aux input/button/a du bloc .right-box du formulaire tag_list, y compris les liens d'action groupée déjà marqués. Préserver leurs dimensions, libellés, disposition, fonctions et comportement responsive. Ne pas modifier les couleurs des panneaux, lignes de tags, champs de saisie ou bandeaux.
+- Les règles sont limitées à la page Tags identifiée par les deux formulaires natifs addtag_form et tag_list. Respecter prefers-reduced-motion et focus-visible.
+- Mettre à jour le pin CDN exact dans overall_header. Contrôler les deux thèmes, le ciblage, le CSS, le diff et le pin. Le rendu réel reste à valider sur le forum.
