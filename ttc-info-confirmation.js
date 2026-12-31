@@ -400,6 +400,56 @@
     return true;
   }
 
+  function decorateMessageDeletionSuccess() {
+    var phrase = "message supprime avec succes";
+    var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
+      .find(function (element) {
+        return normalizeForMatch(element.textContent) === "informations";
+      });
+    if (!title) return false;
+
+    var status = Array.from(document.querySelectorAll("p, div, span, td, strong"))
+      .filter(function (element) {
+        var content = normalizeForMatch(element.textContent);
+        var childAlreadyMatches = Array.from(element.children).some(function (child) {
+          return normalizeForMatch(child.textContent).indexOf(phrase) !== -1;
+        });
+        return content.indexOf(phrase) !== -1 && !childAlreadyMatches;
+      })
+      .sort(function (a, b) {
+        return a.textContent.length - b.textContent.length;
+      })[0];
+    if (!status) return false;
+
+    var links = Array.from(document.querySelectorAll("a"));
+    var subjectLink = links.find(function (link) {
+      return normalizeForMatch(link.textContent)
+        .indexOf("cliquez ici pour retourner au sujet de discussion") === 0;
+    });
+    var forumLink = links.find(function (link) {
+      return normalizeForMatch(link.textContent)
+        .indexOf("cliquez ici pour retourner au forum") === 0;
+    });
+    if (!subjectLink || !forumLink) return false;
+
+    var card = status;
+    while (card && card !== document.body &&
+      (!card.contains(title) || !card.contains(subjectLink) || !card.contains(forumLink))) {
+      card = card.parentElement;
+    }
+    if (!card || card === document.body || card === document.documentElement) return false;
+
+    document.body.classList.add("ttc-info-confirmation-page");
+    card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--message-delete-success");
+    title.classList.add("ttc-info-confirmation-title");
+    wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
+    status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--message-delete-success");
+    subjectLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
+    forumLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
+    card.setAttribute("role", "status");
+    return true;
+  }
+
   function decorateRequiredProfileFieldsError() {
     var phrase = "vous devez completer les champs obligatoires";
     var status = Array.from(document.querySelectorAll("p, div, span, td, strong"))
@@ -450,6 +500,7 @@
   }
 
   function decorateConfirmationPage() {
+    if (decorateMessageDeletionSuccess()) return;
     if (decorateMessageDeletionConfirmation()) return;
     if (decorateRequiredProfileFieldsError()) return;
     if (decorateFavoritesRemovalConfirmation()) return;
