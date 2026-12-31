@@ -4448,3 +4448,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Aucun changement de ttc-notifications-popup.css, de ttc-rumours.css, des boutons, du compteur, de la logique de lecture, des interactions natives Notiffi, des palettes ou du panneau Rumeurs.
 - Fichiers modifiés : ttc-rumours.js ; overall_footer_end (pin CDN JS exact) ; présent Cahier des charges. overall_header et les feuilles CSS restent inchangés.
 - Contrôles : syntaxe JavaScript validée par compilation ; confirmer l'append distinct de #notiffi_panel vers document.body et le maintien de #ttc-rumours-panel dans bar.append(control,notifControl,panel) ; top mesuré après construction et mis à jour au resize ; conserver le pin CSS et les règles fixed/right/bottom/width/clip-path/scroll ; rendu réel à confirmer sur Forumactif.
+
+
+497. FENÊTRE NOTIFICATIONS — ANGLES ARRONDIS DU TIROIR (31/12/2026)
+- Demande : arrondir les bords de la fenêtre flottante #notiffi_panel, qui avait encore explicitement border-radius:0.
+- Dans ttc-notifications-popup.css, appliquer un contour complet de 1px et un border-radius de 12px au tiroir. Conserver la teinte bronze du contour en thème clair et l'or #C6A36B en thème sombre.
+- Adapter les deux états de clip-path utilisés pour l'animation d'ouverture/fermeture afin que le masque respecte lui aussi les angles arrondis ; sinon le clip pourrait recouper visuellement les coins malgré le border-radius.
+- Ne modifier ni la position, ni la largeur, ni la hauteur, ni le défilement, ni les contenus, ni les interactions, ni la fenêtre Rumeurs. Les thèmes clair et sombre conservent leurs fonds et palettes.
+- Fichiers modifiés : ttc-notifications-popup.css ; overall_header (pin CDN CSS exact) ; présent Cahier des charges. Aucun changement JavaScript ou CSS Rumeurs.
+- Contrôles : vérifier le border-radius de 12px, le contour complet, les deux clip-path arrondis, les couleurs de bordure des deux thèmes, l'équilibre des accolades CSS, le pin CDN exact et le diff limité à ces changements. Le rendu réel reste à confirmer sur Forumactif.
