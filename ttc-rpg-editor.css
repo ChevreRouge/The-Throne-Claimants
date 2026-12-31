@@ -149,7 +149,7 @@ html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form table.ttc-rpg
 /* TTC — Harmonisation de la page d'édition RPG : centrage, fonds thématiques,
    inventaire à la largeur du tableau et typographie plus lisible. */
 html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form {
-  background: var(--mutedDark) !important;
+  background: transparent !important;
   color: var(--textColor) !important;
   padding: 12px 14px 24px !important;
   border-radius: 3px;
