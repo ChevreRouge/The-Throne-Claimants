@@ -4201,3 +4201,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni JavaScript, ni HTML/template, ni fermeture, ni clic extérieur/Échap, ni position finale, dimensions, z-index, couleurs, contenus, compteurs ou interactions. La règle [hidden] reste prioritaire.
 - Fichiers modifiés : ttc-rumours.css, overall_header (pin CDN CSS) et présent Cahier des charges. Aucun changement de JS ou overall_footer_end.
 - Contrôles : nouvelle keyframe ttcRumoursReveal ; durée 220 ms ; départ opacity 0 / translateY(-5px), arrivée opacity 1 / translateY(0) ; aucune propriété blur/scale dans l’animation ; reduced-motion conservé ; accolades CSS équilibrées ; pin CDN exact ; rendu final à confirmer par l’utilisateur.
+
+
+466. FENÊTRE RUMEURS — ANIMATION DE FERMETURE (31/12/2026)
+- À la demande de l’utilisateur, compléter l’animation d’ouverture par une animation de fermeture cohérente : fondu de opacity:1 à 0 et léger déplacement vertical de 0 à -5px.
+- La fermeture dure 180 ms avec une courbe ease-in. Le panneau reste affiché pendant l’animation, puis reçoit hidden à son terme ; il ne disparaît donc plus instantanément.
+- Tous les chemins de fermeture existants (bouton Fermer, clic extérieur, touche Échap et second clic sur Rumeurs) passent par la même fonction closePanel(). Le bouton Rumeurs peut rouvrir le panneau pendant sa fermeture : le délai en attente est annulé et la classe de fermeture retirée.
+- En prefers-reduced-motion, ne jouer aucune animation et masquer le panneau sans délai perceptible.
+- Conserver l’ouverture existante de 220 ms, le masquage natif via hidden, les états aria-expanded/is-active, le clic extérieur, la sélection de texte, Échap, la position, les dimensions, le z-index, les couleurs, les contenus et les interactions.
+- Fichiers modifiés : ttc-rumours.js, ttc-rumours.css, overall_footer_end (pin CDN JS), overall_header (pin CDN CSS) et présent Cahier des charges. Aucun changement HTML/template.
+- Contrôles : fermeture via classe .is-closing et keyframe ttcRumoursHide ; timer annulable à la réouverture ; reduced-motion avec délai nul ; ouverture inchangée ; pins CDN pointant vers les commits exacts ; accolades CSS équilibrées ; logique JS de clic extérieur/Échap préservée. Le rendu réel reste à confirmer par l’utilisateur sur le forum.
