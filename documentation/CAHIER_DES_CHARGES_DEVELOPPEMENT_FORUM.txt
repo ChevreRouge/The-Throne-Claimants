@@ -3950,3 +3950,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le compteur reste ancré au coin supérieur droit, en pastille rouge avec contour or pâle et relief, sans modifier son mécanisme d'affichage.
 - Ne pas changer le texte « Rumeurs », l'ID, les attributs ARIA, les dimensions générales de la barre, ni aucun autre bouton.
 - Contrôles : seuls les blocs CSS ciblant #ttc-rumours-button et #ttc-rumours-count sont remplacés ; sélecteurs clair/sombre explicites ; aucun changement JS/template/footer ; CSS équilibré ; pin CDN mis à jour dans overall_header. Rendu réel à valider par l'utilisateur dans les deux thèmes.
+
+
+15. BOUTON « RUMEURS » — COULEURS DE SURVOL CONTRASTÉES (31/12/2026)
+- Modifier uniquement l'état de survol et l'état actif du bouton #ttc-rumours-button, sans toucher à son apparence au repos, au compteur, à la popup, à la barre utilitaire, au JavaScript ou à Notiffi.
+- Thème sombre : fond uni or #C6A36B, texte et ornement très sombre #120C1A ; conserver une bordure or plus lumineuse, un reflet discret et l'ombre de profondeur.
+- Thème clair : fond uni bronze #A87945, texte et ornement blancs #FFFFFF ; conserver une bordure bronze plus sombre, un reflet discret et l'ombre de profondeur.
+- L'état actif (.is-active) suit les mêmes couleurs que le survol afin de garder un retour visuel cohérent lorsque la popup est ouverte.
+- Les transitions existantes assurent le passage progressif entre les couleurs au repos et les couleurs de survol. Le focus clavier, l'état pressé, les dimensions et le responsive restent inchangés.
+- Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (mise à jour du pin CDN de la feuille vers le commit exact). Aucun changement de overall_footer_end ni de JavaScript.
+- Contrôles : couleurs de survol clair/sombre explicitement séparées ; état de repos inchangé ; compteur inchangé ; sélecteurs limités au bouton et à son ornement ; CSS équilibré ; pin CDN unique et exact. Le rendu réel des deux thèmes reste à valider par l'utilisateur.
