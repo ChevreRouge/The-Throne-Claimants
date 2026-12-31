@@ -4039,3 +4039,9 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le compteur natif .unread_count, le panneau #notiffi_panel, les templates Potion, les événements de clic et l'initialisation Notiffi restent inchangés. Aucun changement de comportement ou de données.
 - Les styles sont ajoutés exclusivement dans la feuille externe ttc-rumours.css, qui gère déjà la barre commune ; le CSS principal n'est pas modifié.
 - Vérifications attendues : sélecteurs limités à #notiffi_button et ses descendants nécessaires ; compteur natif toujours visible et fonctionnel ; alignement et tailles desktop/mobile ; états clair/sombre et hover ; aucune modification de notiffi.min.js ou de l'initialisation Notiffi. Le rendu final doit être confirmé sur le forum réel.
+
+440. BARRE DES UTILITAIRES — CORRECTION DE L'HARMONISATION VISUELLE EN THÈME CLAIR (31/12/2026)
+- Le bouton natif Notifications doit reproduire les mêmes dimensions, le même dégradé mauve, la même bordure bronze, le même relief, la même typographie Crimson Text, le même ornement et le même état de survol que le bouton Rumeurs en thème clair.
+- Le compteur natif reste fonctionnel et conserve son emplacement dans le bouton ; son apparence est adaptée en insigne rouge et bronze cohérent avec le compteur Rumeurs. Le compteur vide reste masqué.
+- Les règles ciblent explicitement #notiffi_button dans .ttc-utility-bar avec une spécificité renforcée et des valeurs visuelles explicites afin d'éviter les conflits de l'ancien CSS Notiffi. Le thème sombre conserve sa palette rouge et or.
+- Aucun changement au HTML, au JavaScript Notiffi, aux événements, au panneau, ni aux données. Vérifier les états normal/survol, avec et sans compteur, en clair et sombre, sur desktop et mobile.
