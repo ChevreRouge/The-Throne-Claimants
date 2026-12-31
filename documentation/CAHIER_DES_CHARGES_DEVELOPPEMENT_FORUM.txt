@@ -3778,3 +3778,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le ciblage reste limité à la page Signature et au conteneur `.panel.row2.sig` ; aucun changement de dimensions, marges, padding, disposition, template, JavaScript ou boutons. Les styles des boutons et le thème sombre restent inchangés.
 - Le reset générique existant des wrappers `.submit-buttons` est conservé sans élargissement.
 - Contrôles : vérifier le diff limité à ce sélecteur, l'absence de changement sur les règles des boutons, l'équilibre CSS, la conservation des sélecteurs de palette et le pin CDN exact. Le rendu réel clair/sombre et les actions Prévisualiser/Enregistrer restent à valider sur le forum après intégration.
+
+
+437. PROFIL — FOND EXTÉRIEUR VERT MÉTALLISÉ DE L’ONGLET AVATAR EN THÈME CLAIR (31/12/2026)
+- Reprendre sur l’onglet « Profil > Avatar » le même fond extérieur vert métallisé que celui déjà validé sur Informations et Préférences.
+- Le wrapper réel est .container:has(> #cp-main > form#ucp), identifié exclusivement par la présence de .profil_editavatar dans le formulaire UCP. En thème clair uniquement, appliquer --accent2 (#98C189), le dégradé diagonal 112deg identique, le reflet intérieur, l’ombre extérieure, le rayon de 8px et la bordure --mutedDarker (#779875).
+- Les couches intermédiaires #cp-main et form#ucp restent transparentes pour laisser apparaître le fond extérieur.
+- Conserver impérativement le panneau intérieur .panel.profil_editavatar en mauve #E1BBF2, son contour #98A98F, les champs #F3E5FA à contour bronze, les séparateurs, les textes, le titre métallique et les trois boutons avec leurs couleurs, dégradés, états et actions natives.
+- Le thème sombre conserve son fond extérieur bleu métallisé existant. Aucun changement de template, JavaScript, dimensions, marges ou autres onglets.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : ciblage limité à .profil_editavatar et au thème clair ; wrapper vert et gradient identiques à Informations/Préférences ; #cp-main et form transparents ; panneau intérieur mauve et styles des champs/boutons inchangés ; aucune règle sombre modifiée ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre et les actions natives de l’avatar restent à valider sur le forum après intégration.
