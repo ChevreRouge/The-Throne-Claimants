@@ -3829,3 +3829,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Réutiliser les classes CSS existantes des cartes et des actions latérales. Ne pas modifier le CSS, les palettes, les dimensions, les thèmes, les templates de résultats, les autres onglets ou les comportements des brouillons de messages.
 - Mettre à jour uniquement le pin CDN de ttc-profile-drafts.js dans overall_footer_end vers le commit exact du script.
 - Contrôles : les deux catégories produisent des cartes avec les mêmes classes ; le compteur compte les cartes ; les cases à cocher gardent leurs noms natifs respectifs ; les liens d'édition conservent leurs URL ; les liens de sélection globale et les boutons de suppression restent dans leurs formulaires natifs via l'attribut form ; les commandes de chaque catégorie sont masquées lorsque l'autre catégorie est active ; aucun changement CSS/template ; JavaScript syntaxiquement valide ; Cahier append-only ; pin CDN unique et exact. Les deux catégories, les suppressions individuelles/groupées, la sélection globale, les deux thèmes et le responsive restent à tester sur le forum réel après intégration.
+
+
+442. BROUILLONS — SUPPRESSION DES COMPTEURS À CÔTÉ DES TITRES DE CATÉGORIE (31/12/2026)
+- Retirer les libellés de comptage « 3 éléments » et « 2 éléments » affichés sur la même ligne que les titres « Brouillons de messages » et « Brouillons de sujets ».
+- Dans ttc-profile-drafts.js, ne plus créer ni ajouter le span .ttc-drafts-heading-count dans les titres de section. Les titres restent strictement « Brouillons de messages » et « Brouillons de sujets ».
+- Conserver les compteurs utiles dans la navigation latérale et le total global ; ne modifier ni le nombre de brouillons détectés, ni les cartes, les formulaires, les sélections, les suppressions, les liens d’édition, les interactions, le CSS, les dimensions ou les deux thèmes.
+- Mettre à jour uniquement le pin CDN de ttc-profile-drafts.js dans overall_footer_end vers le commit exact du script.
+- Contrôles : absence de .ttc-drafts-heading-count dans les deux titres ; titres de section inchangés ; compteurs latéraux et total global conservés ; aucune modification CSS/template ou des mécanismes natifs ; JavaScript syntaxiquement valide ; Cahier append-only ; pin CDN unique et exact. Le rendu réel reste à vérifier sur le forum après intégration.

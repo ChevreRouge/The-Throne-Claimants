@@ -271,7 +271,7 @@
     return result.querySelectorAll('input[type="checkbox"][name^="delete_topic_draft["]').length;
   }
 
-  function makeSection(title, result, kind, count, active) {
+  function makeSection(title, result, kind, active) {
     var section = document.createElement("section");
     section.className = "ttc-drafts-section ttc-drafts-section--" + kind;
     section.id = "ttc-drafts-section-" + kind;
@@ -282,10 +282,6 @@
     heading.id = "ttc-drafts-heading-" + kind;
     heading.textContent = title;
 
-    var countLabel = document.createElement("span");
-    countLabel.className = "ttc-drafts-heading-count";
-    countLabel.textContent = count + (count > 1 ? " éléments" : " élément");
-    heading.appendChild(countLabel);
     section.setAttribute("aria-labelledby", heading.id);
     section.appendChild(heading);
 
@@ -422,7 +418,6 @@
         category.kind === "messages" ? "Brouillons de messages" : "Brouillons de sujets",
         category.result,
         category.kind,
-        count,
         index === 0
       );
       main.appendChild(section);
