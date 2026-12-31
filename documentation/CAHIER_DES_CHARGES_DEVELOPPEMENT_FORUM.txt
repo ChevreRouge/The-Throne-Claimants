@@ -3846,3 +3846,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ajouter les règles dans ttc-profile-rpg-sheet.css, déjà chargé après ttc-profile-settings.css dans overall_header, puis mettre à jour son pin CDN vers le commit exact de la feuille.
 - Contrôles : ciblage limité à la présence de .ttc-profile-rpg-sheet et au thème clair ; wrapper extérieur vert métallisé avec le même gradient, contour, rayon et ombres que les autres onglets ; couches intermédiaires transparentes ; aucune règle sombre ou surface interne modifiée ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre et la préservation des interactions restent à valider sur le forum après intégration.
 
+
+444. PROFIL — CORRECTION DE LA HIÉRARCHIE DES SURFACES DE LA FEUILLE DE PERSONNAGE (31/12/2026)
+- Correction de l’application précédente : le seul fond extérieur vert ne suffisait pas. La page doit reprendre la hiérarchie complète déjà validée sur les autres onglets du profil.
+- En thème clair uniquement, conserver le cadre extérieur vert métallisé --accent2 (#98C189), son dégradé diagonal 112deg, sa bordure --mutedDarker (#779875), son rayon et ses reflets/ombres.
+- La surface du panneau principal qui contient .ttc-profile-rpg-sheet doit être mauve #E1BBF2, avec texte #312B36 et contour bronze discret color-mix(in srgb, #A87945 38%, #E1BBF2). Son .inner reste transparent.
+- Le cadre du portrait et les cartes de champs dl.details utilisent la surface très claire #F3E5FA, avec contour bronze #A87945 et relief intérieur discret. Les libellés de champs restent bronze #A87945 ; les valeurs et textes sont #312B36 ; les liens sont bronze. Le séparateur des commandes d’administration reprend un bronze discret.
+- Ne pas modifier le titre principal et son traitement métallique, les boutons/commandes et leur fonctionnement, les contenus, l’ordre des champs, les images, les dimensions, les espacements, la grille responsive ou les interactions natives.
+- Toutes ces règles sont limitées à la présence de .ttc-profile-rpg-sheet et au thème clair. Le thème sombre, y compris ses surfaces et couleurs déjà définies, reste strictement inchangé.
+- Ajouter les règles à ttc-profile-rpg-sheet.css et mettre à jour le pin CDN correspondant dans overall_header vers le commit exact de la feuille.
+- Contrôles : cadre extérieur vert métallisé conservé ; panneau principal #E1BBF2 ; portrait et cartes de champs #F3E5FA ; textes #312B36 ; libellés/liens/contours bronze ; titre et commandes non ciblés ; aucune règle sombre touchée ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre reste à valider sur le forum après intégration.
+
