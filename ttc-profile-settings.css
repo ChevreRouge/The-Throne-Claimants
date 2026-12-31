@@ -2935,3 +2935,17 @@ html:root:not([data-color-scheme="dark"]) body:has(#parent_editor_simple) .panel
   background-color: transparent !important;
   background-image: none !important;
 }
+
+
+/* Profil > Signature — neutralisation de tout support derrière les boutons.
+   Selon le rendu natif Forumactif, le bandeau peut être porté par .panel.row2.sig
+   ou par le conteneur .submit-buttons : les deux wrappers et leurs .inner
+   directs deviennent transparents. Les boutons eux-mêmes ne sont pas ciblés. */
+html:root body:has(#parent_editor_simple) #cp-main.ucp-main :is(.panel.row2.sig, .submit-buttons, fieldset.submit-buttons),
+html:root body:has(#parent_editor_simple) #cp-main.ucp-main :is(.panel.row2.sig, .submit-buttons, fieldset.submit-buttons) > .inner {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}

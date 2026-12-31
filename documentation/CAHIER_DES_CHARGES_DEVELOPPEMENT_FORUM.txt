@@ -3761,3 +3761,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ciblage limité à la page Signature via #parent_editor_simple et au thème clair. Aucun changement au thème sombre, aux autres pages/onglets, au template profile_edit_signature, aux scripts ou au CSS principal.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact qui contient cette règle.
 - Contrôles : vérifier le wrapper natif ciblé, le vert --accent2, le dégradé et les ombres identiques aux autres onglets, le .inner transparent, la préservation des surfaces internes et des commandes, l'absence de ciblage du thème sombre, le CSS équilibré, le pin CDN unique et exact. Le rendu réel clair/sombre et le fonctionnement natif de l'éditeur restent à valider sur le forum après intégration.
+
+
+435. PROFIL — SIGNATURE : SUPPRESSION DU BANDEAU VERT DES BOUTONS (31/12/2026)
+- Retour utilisateur : le bandeau vert clair reste visible autour des boutons natifs « Prévisualiser » et « Enregistrer » dans Profil > Signature.
+- Étendre la neutralisation du support visuel, toujours uniquement dans la page identifiée par #parent_editor_simple : le bandeau peut être porté par .panel.row2.sig ou par le conteneur natif .submit-buttons / fieldset.submit-buttons. Rendre transparents leurs fonds, images de fond, bordures et ombres, ainsi que ceux de leur .inner direct.
+- Ne pas cibler les boutons eux-mêmes : préserver leurs couleurs vertes, dégradés, bordures, reliefs, états hover/focus, tailles, alignement, marges et fonctionnement natif. Préserver l'espace de mise en page, le panneau extérieur .panel.row3, le titre, l'éditeur SCEditor, les smileys et les deux thèmes hors de ces seuls supports.
+- Ne modifier ni le template profile_edit_signature, ni les autres onglets, ni le CSS principal ou les scripts.
+- Mettre à jour le pin CDN exact de ttc-profile-settings.css dans overall_header.
+- Contrôles : sélecteurs limités à #parent_editor_simple et aux wrappers des boutons ; aucun sélecteur ne cible les inputs/boutons ; fonds/images/bordures/ombres neutralisés ; styles des boutons et panneau extérieur préservés ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre reste à valider sur le forum.
