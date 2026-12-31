@@ -2777,7 +2777,7 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 
 /* Informations, Préférences et Avatar : profile_add_body ne contient PAS
    de .panel.row3 externe. Le véritable fond extérieur est .container. */
-html[data-color-scheme="dark"] body:has(> #main-content .container > #cp-main > form#ucp) #main-content .container:has(> #cp-main > form#ucp) {
+html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > form#ucp) {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
@@ -2785,13 +2785,13 @@ html[data-color-scheme="dark"] body:has(> #main-content .container > #cp-main > 
 }
 
 /* Signature : le panneau row3 natif entoure directement #cp-main. */
-html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(> .inner > #cp-main:has(#parent_editor_simple)) {
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(> .inner > #cp-main.ucp-main) {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
   border-color: #6386A0 !important;
 }
-html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(> .inner > #cp-main:has(#parent_editor_simple)) > .inner {
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(> .inner > #cp-main.ucp-main) > .inner {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -2799,14 +2799,12 @@ html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(>
 
 /* Notifications : le tableau peut être imbriqué dans #cp-main ;
    on cible le panneau row3 qui contient réellement cette branche. */
-html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(#cp-main:has(table#checkboxes)),
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(table#checkboxes) {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
   border-color: #6386A0 !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(#cp-main:has(table#checkboxes)) > .inner,
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(table#checkboxes) > .inner {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
