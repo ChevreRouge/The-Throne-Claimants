@@ -16,7 +16,7 @@ async function profileField(){const doc=await getDoc(CFG.profileUrl+"&_ttc_rumou
 async function loadCursor(){const d=await profileField(),n=Number.parseInt(d.field.value,10);state.cursor=Number.isFinite(n)&&n>0?n:0;}
 async function saveCursor(value){const d=await profileField();d.field.value=String(value);const body=new URLSearchParams(new FormData(d.form));body.set("submit","Enregistrer");const r=await fetch(d.form.action||"/profile",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});if(!r.ok)throw new Error("Enregistrement de la lecture impossible (HTTP "+r.status+").");const check=await profileField(),saved=Number.parseInt(check.field.value,10)||0;if(saved!==value)throw new Error("Forumactif n'a pas confirmé l'enregistrement de la dernière rumeur lue.");state.cursor=saved;}
 function unreadCount(){return state.rumours.filter(r=>r.id>state.cursor).length;}
-function badge(){const el=$("#ttc-rumours-count"),button=$("#ttc-rumours-button");if(!el)return;const n=unreadCount();el.textContent=n>99?"99+ nouvelles":n===1?"1 nouvelle":n+" nouvelles";el.hidden=n===0;if(button)button.setAttribute("aria-label",n?"Rumeurs, "+n+" non lue(s)":"Rumeurs");}
+function badge(){const el=$("#ttc-rumours-count"),button=$("#ttc-rumours-button");if(!el)return;const n=unreadCount();el.textContent=n>99?"99+":String(n);el.hidden=n===0;if(button)button.setAttribute("aria-label",n?"Rumeurs, "+n+" non lue(s)":"Rumeurs");}
 function status(message,error){const el=$("#ttc-rumours-status");if(!el)return;el.textContent=message||"";el.classList.toggle("is-error",Boolean(error));el.hidden=!message;}
 function editor(mode,rumour,rawMessage){
  const host=$("#ttc-rumours-editor");host.hidden=false;

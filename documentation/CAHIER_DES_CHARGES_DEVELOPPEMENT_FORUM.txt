@@ -3989,3 +3989,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le bouton « Rumeurs », ses dimensions, son ornement, ses survols, le positionnement de la barre utilitaire, Notiffi, les contenus/commandes de la popup ni les autres composants.
 - Fichiers modifiés : ttc-rumours.css, ttc-rumours.js, présent Cahier des charges, overall_header (pin CSS) et overall_footer_end (pin JavaScript). Aucun changement du HTML de la popup.
 - Contrôles : ruban sous le bouton, largeur identique, texte singulier/pluriel/plafond, masquage à zéro, espace de popup adapté, règles mobile et deux thèmes ; CSS équilibré ; JavaScript syntaxiquement valide ; pins CDN uniques et exacts. Le rendu réel reste à vérifier par l'utilisateur après intégration Forumactif.
+
+
+19. COMPTEUR « NOUVELLE RUMEUR » — RETOUR À L'INSIGNE CARRÉ À GAUCHE (31/12/2026)
+- À la décision de l'équipe de staff, abandonner le ruban sous le bouton et restaurer la présentation précédente : un compteur numérique dans un carré rouge immédiatement à gauche du bouton « Rumeurs », centré verticalement.
+- Le nombre seul est affiché (« 1 », « 2 », etc., avec « 99+ » au-delà de 99). Le compteur est entièrement masqué lorsqu'il n'y a aucune rumeur non lue. Le calcul, le curseur individuel, le stockage, les permissions et la synchronisation ne changent pas.
+- Styliser le carré comme un insigne coordonné au bouton : mêmes codes de finition médiévale, relief et reflets internes, cadre intérieur fin, bordure bronze/or, dégradé rouge profond et chiffre ivoire en Crimson Text. Le rouge doit rester lisible dans les thèmes clair et sombre ; adapter l'intensité des ombres à chaque fond.
+- Le carré est proportionné à la hauteur du bouton, avec un très léger intervalle, des angles discrets et une largeur minimale permettant « 99+ ». Sur mobile, réduire légèrement ses dimensions et le chiffre.
+- Ne pas modifier le bouton « Rumeurs », ses dimensions, son ornement, ses survols, la popup, le positionnement de la barre utilitaire, Notiffi ni les autres fonctionnalités. Supprimer le décalage spécifique de la popup introduit pour le ruban.
+- Fichiers modifiés : ttc-rumours.css, ttc-rumours.js, présent Cahier des charges, overall_header (pin CSS) et overall_footer_end (pin JS).
+- Contrôles : insigne à gauche et centré verticalement ; aucune règle résiduelle de ruban ni de décalage de popup ; nombre seul, singulier/pluriel non injecté dans le compteur, masquage à zéro et plafond 99+ ; CSS équilibré ; pins CDN uniques et exacts. Rendu réel à confirmer par l'utilisateur dans les deux thèmes.
