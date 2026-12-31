@@ -46,7 +46,7 @@ function positionBar(){
  const notifCount=notif.querySelector(".unread_count"),rect=notif.getBoundingClientRect(),bar=document.createElement("div"),control=document.createElement("div"),notifControl=document.createElement("div"),parent=notif.parentNode;
  bar.className="ttc-utility-bar";control.className="ttc-rumours-control";notifControl.className="ttc-notif-control";
  bar.style.top=Math.max(0,rect.top)+"px";bar.style.right=Math.max(0,window.innerWidth-rect.right)+"px";
- parent.insertBefore(bar,notif);bar.append(control,notifControl);document.body.append(panel);
+ parent.insertBefore(bar,notif);bar.append(control,notifControl,panel);
  control.append(button,count);
  if(notifCount){notifCount.remove();notifCount.addEventListener("click",e=>{e.stopPropagation();notif.click();});}
  notifControl.append(notif);if(notifCount)notifControl.append(notifCount);
