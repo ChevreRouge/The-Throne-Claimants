@@ -511,3 +511,95 @@ a.mainmenu img { display: none; }
     0 2px 4px rgba(0, 0, 0, .16),
     0 6px 12px rgba(0, 0, 0, .12) !important;
 }
+
+/* Responsive TTC — évite le chevauchement entre bienvenue, liens centraux et menus. */
+@media (min-width: 1121px) and (max-width: 1250px) {
+  .navbar-left {
+    flex: 0 1 175px;
+    min-width: 0;
+    max-width: 175px;
+  }
+
+  .navbar-welcome {
+    min-width: 0;
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  .tagline-username {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(17px, 1.8vw, 22px);
+  }
+
+  .navbar-center {
+    max-width: calc(100vw - 590px);
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .navbar-right {
+    right: 14px !important;
+  }
+}
+
+/* Entre 901 et 1120 px, la bienvenue et les menus partagent la première ligne ;
+   les liens principaux passent sur une seconde ligne plutôt que de se chevaucher. */
+@media (min-width: 901px) and (max-width: 1120px) {
+  .navbar {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 10px 16px;
+  }
+
+  .navbar-left {
+    display: flex;
+    order: 0;
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .navbar-welcome {
+    min-width: 0;
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  .tagline-username {
+    min-width: 0;
+    max-width: min(34vw, 230px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(17px, 2vw, 22px);
+  }
+
+  .navbar-right {
+    position: static !important;
+    order: 1;
+    flex: 0 1 auto;
+    justify-content: flex-end;
+    transform: none !important;
+    margin: 0;
+  }
+
+  .navbar-center {
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    order: 2;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+  }
+}
