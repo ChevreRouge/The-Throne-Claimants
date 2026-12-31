@@ -4016,3 +4016,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas dessiner de trait doré visible par-dessus la surface du bouton. Les barres s'arrêtent à la jonction nette entre l'insigne et le bouton.
 - Conserver les couleurs, le relief, les dimensions, le positionnement accolé, le compteur, les variantes clair/sombre et la règle mobile. Aucun changement de fonctionnalité ni de template HTML/JavaScript.
 - Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (pin CDN CSS). Contrôler que le cadre n'a plus de bord droit, que les deux barres atteignent la jonction, et que le CSS est équilibré.
+
+
+22. COMPTEUR RUMEURS — INSIGNE LÉGÈREMENT PLUS ENGAGÉ SOUS LE BOUTON (31/12/2026)
+- Décaler l'insigne rouge de 3 px vers la droite par rapport à la jonction bord à bord précédente, afin qu'il s'engage légèrement sous le bouton « Rumeurs » et renforce l'impression que le bouton le recouvre.
+- Appliquer le même chevauchement de 3 px sur mobile. Garder la largeur de l'insigne et toutes ses finitions inchangées ; les barres horizontales du cadre doré intérieur suivent le bord droit déplacé.
+- Aucun autre changement de style ou de fonctionnement. Seuls ttc-rumours.css, le présent Cahier des charges et overall_header (pin CDN CSS) sont modifiés.
+- Contrôler les positions desktop/mobile, l'absence de changement de dimensions et l'équilibre CSS.
