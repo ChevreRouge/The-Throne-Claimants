@@ -4211,3 +4211,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver l’ouverture existante de 220 ms, le masquage natif via hidden, les états aria-expanded/is-active, le clic extérieur, la sélection de texte, Échap, la position, les dimensions, le z-index, les couleurs, les contenus et les interactions.
 - Fichiers modifiés : ttc-rumours.js, ttc-rumours.css, overall_footer_end (pin CDN JS), overall_header (pin CDN CSS) et présent Cahier des charges. Aucun changement HTML/template.
 - Contrôles : fermeture via classe .is-closing et keyframe ttcRumoursHide ; timer annulable à la réouverture ; reduced-motion avec délai nul ; ouverture inchangée ; pins CDN pointant vers les commits exacts ; accolades CSS équilibrées ; logique JS de clic extérieur/Échap préservée. Le rendu réel reste à confirmer par l’utilisateur sur le forum.
+
+
+467. FENÊTRE RUMEURS — TRANSITIONS D’ÉTAT CALQUÉES SUR MULTI-COMPTES (31/12/2026)
+- Le premier essai de fermeture par keyframe et masquage différé n'a pas produit le rendu attendu sur le forum. Le remplacer par le mécanisme de transition d'état déjà éprouvé pour la fenêtre Multi-comptes.
+- État fermé de base : opacity:0, visibility:hidden, pointer-events:none et translateY(-5px). État .is-open : opacity:1, visibility:visible, pointer-events:auto et translateY(0). État .is-closing : opacity:0, visibility:visible, pointer-events:none et translateY(-5px).
+- Transitions : opacity .22s ease ; transform .28s cubic-bezier(.2,.75,.25,1) ; visibility différée de .28s. Le panneau reste visible pendant sa disparition, puis le JavaScript réapplique hidden après 300 ms.
+- À l'ouverture, retirer hidden, forcer le calcul de géométrie, puis ajouter .is-open sur requestAnimationFrame pour garantir un état initial fermé avant le début de la transition. Une réouverture pendant .is-closing annule le délai, retire les états transitoires et relance proprement l'ouverture.
+- prefers-reduced-motion désactive les transitions et le délai de fermeture devient nul.
+- Conserver tous les chemins de fermeture, les états aria-expanded/is-active, le masquage natif hidden, les contenus, interactions, dimensions, position, z-index et couleurs.
+- Fichiers modifiés : ttc-rumours.css, ttc-rumours.js, overall_header (pin CSS), overall_footer_end (pin JS) et présent Cahier des charges. Aucun changement HTML/template.
+- Contrôles : états CSS .is-open/.is-closing ; transitions de visibilité/opacity/transform ; requestAnimationFrame à l'ouverture ; délai de fermeture supérieur à la transition ; annulation du timer à la réouverture ; reduced-motion ; pins CDN exacts ; accolades CSS équilibrées. Rendu réel à confirmer par l'utilisateur.
