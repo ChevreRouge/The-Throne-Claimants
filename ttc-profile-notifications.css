@@ -214,18 +214,14 @@ html[data-color-scheme="dark"] form[name="notif_list"]>h1.page-title{
   color:#C6A36B!important;
   -webkit-text-fill-color:#C6A36B!important;
 }
-/* Le diagnostic montre que .panel.row3 est un enfant direct de #main-content
-   et contient le formulaire notif_list via ses descendants. */
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]):has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes){
+/* Le grand .panel.row3 de #main-content conserve son fond de thème.
+   Le cadre rouge demandé est uniquement le wrapper de la liste des notifications. */
+html[data-color-scheme="dark"] body:has(form[name="notif_list"]) .cp_notifs{
   background:#3a0000!important;
+  background-color:#3a0000!important;
   background-image:none!important;
   border:1px solid #6B2020!important;
   border-radius:8px!important;
-}
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]):has(table#checkboxes) #main-content > .panel.row3:has(table#checkboxes) > .inner{
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"]>.panel{
   background:#1A0000!important;
