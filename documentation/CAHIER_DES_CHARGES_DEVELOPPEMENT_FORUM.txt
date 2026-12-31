@@ -4053,3 +4053,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le thème sombre conserve les valeurs rouge et or validées. Le compteur .unread_count reste natif et fonctionnel ; seul son habillage est adapté, et son état vide reste masqué.
 - Aucun changement au HTML, au JavaScript Notiffi, aux événements, au panneau, ni aux données. La feuille externe ttc-rumours.css reste l'unique fichier CSS modifié ; le CSS principal est préservé.
 - Vérifier les états normal/survol, avec et sans compteur, dans les deux thèmes et sur desktop/mobile. La validation visuelle finale est réalisée sur le forum après publication du template et rechargement sans cache.
+
+
+442. BARRE DES UTILITAIRES — RESTAURATION DU POSITIONNEMENT NATIF AVANT INITIALISATION (31/12/2026)
+- Le style spécifique de #notiffi_button est de nouveau limité à .ttc-utility-bar > #notiffi_button. Avant le déplacement effectué par ttc-rumours.js, le bouton conserve intégralement son positionnement natif Notiffi ; le script peut donc mesurer sa position réelle et placer la barre commune au bon endroit.
+- Après déplacement dans .ttc-utility-bar, les règles dédiées harmonisent l'apparence du bouton avec #ttc-rumours-button : dimensions, dégradé mauve, bordure bronze, relief, typographie Crimson Text, ornement et survol en thème clair. Les couleurs rouge/or du thème sombre sont conservées.
+- Le compteur natif .unread_count et les interactions Notiffi ne changent pas. Aucun changement de JavaScript, de template HTML, de panneau ou de données.
+- Contrôler que le bouton natif garde sa position initiale avant déplacement, que la barre commune est calculée depuis cette position et que les styles sont appliqués après déplacement. Rendu réel à confirmer après publication.
