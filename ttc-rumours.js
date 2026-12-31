@@ -58,7 +58,7 @@ function positionBar(){
   if(touchLayout.matches&&nav){
    const navRect=nav.getBoundingClientRect();
    bar.style.top=Math.ceil(navRect.bottom+6)+"px";
-   bar.style.right="8px";
+   bar.style.right="38px";
    bar.style.left="auto";
    bar.style.transform="none";
   }else{
