@@ -1440,7 +1440,7 @@ body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .pan
   padding: 22px 24px !important;
   box-shadow: none !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])):not(:has(form[name="notif_list"])) #main-content > .panel.row3:has(table#checkboxes) {
   background: #2d3d4c !important;
   background-color: #2d3d4c !important;
   border-color: #6386A0 !important;
@@ -2838,7 +2838,7 @@ html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(>
 }
 
 /* Notifications : seul le panneau extérieur reprend le fond bleu de référence. */
-html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])):not(:has(form[name="notif_list"])) #main-content > .panel.row3:has(table#checkboxes) {
   background-color: var(--accent2) !important;
   background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
   border-color: #6386A0 !important;
