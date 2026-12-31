@@ -3574,3 +3574,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le champ de saisie #addtag doit avoir un fond intérieur #1A0000.
 - Ne pas modifier le bloc « Mes tags suivis », les boutons déjà harmonisés, les bordures, le texte, la disposition, ni le thème clair.
 - Les règles doivent cibler exclusivement form[name="addtag_form"] et le thème sombre. Mettre à jour le pin CDN exact et contrôler l'équilibre CSS, les deux couleurs et l'absence de règle claire/sombre hors périmètre.
+
+
+412. ONGLET TAGS — BANDEAU ET FOND DE PAGE EN THÈME SOMBRE (31/12/2026)
+- Sur la page Tags uniquement, le bandeau du bloc « Ajouter un tag » doit avoir un fond uni #330000 en thème sombre. Ne pas modifier le bandeau « Mes tags suivis ».
+- Le fond extérieur bleu du panneau de page Tags doit être exactement #2D3D4C en thème sombre, sans dégradé qui en altère la couleur.
+- Préserver le fond extérieur rouge #330000 du formulaire « Ajouter un tag », le fond intérieur #1A0000 du champ #addtag, les boutons, les lignes, les bordures, la disposition et le thème clair.
+- Limiter les règles aux structures propres à la page Tags. Mettre à jour le pin CDN exact dans overall_header.
+- Vérifier le diff, la syntaxe CSS, le ciblage, les couleurs et la concordance du pin. Le rendu réel reste à valider sur le forum.
