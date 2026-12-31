@@ -2768,20 +2768,28 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 }
 
 /* TTC — Fonds extérieurs des onglets du profil en thème sombre.
-   Ciblage calé sur les wrappers réellement présents dans les templates ModernBB :
-   - Informations / Préférences / Avatar : .container > #cp-main > form#ucp ;
+   Les wrappers extérieurs sont ceux générés dans #main-content par ModernBB :
+   - Informations / Préférences / Avatar : #main-content > .panel.row3 contenant #ucp ;
    - Signature : .panel.row3 > .inner > #cp-main ;
-   - Notifications : panneau row3 qui contient le #cp-main et son tableau ;
+   - Notifications : #main-content > .panel.row3 contenant table#checkboxes ;
    - Feuille RPG : #profile-advanced-details.
-   Les panneaux/champs/tableaux internes gardent leurs propres couleurs. */
+   Les panneaux/champs/tableaux internes conservent leurs couleurs propres. */
 
-/* Informations, Préférences et Avatar : profile_add_body ne contient PAS
-   de .panel.row3 externe. Le véritable fond extérieur est .container. */
-html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > form#ucp) {
+/* Informations, Préférences et Avatar : le .container du template est imbriqué
+   dans le panneau row3 externe généré par Forumactif. C'est ce panneau qu'il faut
+   colorer ; les couches .inner et .container reprennent la même surface pour
+   éviter qu'un fond intermédiaire ne masque le bleu extérieur. */
+html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
-  border: 1px solid #6386A0 !important;
+  border-color: #6386A0 !important;
+}
+html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) > .inner,
+html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) > .inner > .container:has(> #cp-main > form#ucp) {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
 }
 
 /* Signature : le panneau row3 natif entoure directement #cp-main. */
@@ -2797,15 +2805,15 @@ html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(>
   background-image: none !important;
 }
 
-/* Notifications : le tableau peut être imbriqué dans #cp-main ;
-   on cible le panneau row3 qui contient réellement cette branche. */
-html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(table#checkboxes) {
+/* Notifications : reprendre le wrapper extérieur direct déjà utilisé par
+   les règles de finition de cet onglet ; les surfaces du tableau restent intactes. */
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
   border-color: #6386A0 !important;
 }
-html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) .panel.row3:has(table#checkboxes) > .inner {
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
