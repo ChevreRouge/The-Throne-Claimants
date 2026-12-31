@@ -2766,15 +2766,15 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
   background: #590606 !important;
 }
-
 /* TTC — Fonds extérieurs des onglets du profil en thème sombre.
-   Ils reprennent désormais exactement le fond bleu de référence de l'onglet Tags :
-   base --accent2 + dégradé diagonal léger. Les surfaces rouges/intérieures restent propres à chaque onglet. */
+   Reprise exacte du fond uni de l'onglet Tags : #2D3D4C, sans dégradé ni image.
+   Les panneaux et contenus intérieurs conservent leurs couleurs propres. */
 
 /* Informations, Préférences et Avatar : panneau externe ModernBB. */
 html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) {
-  background-color: var(--accent2) !important;
-  background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
   border-color: #6386A0 !important;
 }
 html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) > .inner,
@@ -2810,8 +2810,9 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 
 /* Feuille de personnage : wrapper extérieur identifié dans profile_advanced_body. */
 html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details {
-  background-color: var(--accent2) !important;
-  background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
   border-color: #6386A0 !important;
 }
 html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details > .inner {
