@@ -4344,3 +4344,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le grand conteneur global de la page, les boutons, les bordures des cellules, les dimensions, les espacements, le thème clair ou les autres pages.
 - Fichiers modifiés : ttc-profile-notifications.css (suppression du bloc de style .cp_notifs et remplacement exact des deux couleurs) ; overall_header (mise à jour du pin CDN) ; présent Cahier des charges. Aucun changement de ttc-profile-settings.css, template HTML ou JavaScript.
 - Contrôles : suppression de la règle de fond/bordure .cp_notifs ; deux occurrences de #1A0000 remplacées par #3a0000 ; une occurrence de #260505 remplacée par #1a0000 ; #330000 conservé ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif doit être confirmé après intégration.
+
+
+485. PROFIL > NOTIFICATIONS — CENTRAGE HORIZONTAL DE TOUTE LA PAGE (31/12/2026)
+- Demande explicite confirmée : centrer horizontalement l'ensemble des éléments de la page Notifications, y compris les onglets, le conteneur principal, le formulaire « Options », le titre, le tableau, le titre « X notification(s) », le tableau des notifications et les actions.
+- Diagnostic du dépôt : la feuille ttc-profile-notifications.css contenait déjà un centrage partiel de #tabs et de form[name="notif_list"], mais pas le formulaire notif_opts ni l'ensemble du conteneur #cp-main. Le bloc p.right-box des deux formulaires était explicitement aligné à droite via justify-content:flex-end.
+- Correction minimale dans ttc-profile-notifications.css : imposer des marges horizontales automatiques et une largeur maximale commune de 1100px aux conteneurs/sections concernés ; neutraliser les flottements et décalages latéraux hérités ; centrer les zones de commandes p.right-box des deux formulaires. Les tableaux gardent leur largeur disponible et leur alignement interne ; les boutons, leur apparence et leur ordre ne sont pas modifiés.
+- Ciblage strictement limité à body:has(form[name="notif_list"]) ; aucune modification des autres onglets, de la palette, du thème clair/sombre, du contenu HTML ou des fonctionnalités natives.
+- Fichiers modifiés : ttc-profile-notifications.css et overall_header (pin CDN mis à jour vers le commit exact), ainsi que le présent Cahier. Aucun autre CSS ou template n'est modifié.
+- Contrôles : CSS équilibré ; un seul pin CDN remplacé ; règles limitées à la page Notifications. Le centrage réel doit être confirmé après intégration sur Forumactif.
