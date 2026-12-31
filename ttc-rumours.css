@@ -10,10 +10,7 @@
   text-shadow:0 1px 1px rgba(0,0,0,.24);cursor:pointer;
   transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease;
 }
-#ttc-rumours-button::before{content:"✧";display:inline-block;margin-right:8px;font-size:13px;line-height:1;opacity:.9;transform-origin:center}
-#ttc-rumours-button:hover::before{animation:ttc-rumours-star-spin .7s ease-in-out}
-@keyframes ttc-rumours-star-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#ttc-rumours-button:hover::before{animation:none}}
+#ttc-rumours-button::before{content:"✧";margin-right:8px;font-size:13px;line-height:1;opacity:.9}
 #ttc-rumours-button:hover,#ttc-rumours-button.is-active{
   transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 13px rgba(0,0,0,.3)
 }
