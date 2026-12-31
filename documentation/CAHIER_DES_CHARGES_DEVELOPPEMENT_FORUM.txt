@@ -3968,3 +3968,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Les états au repos, le compteur, la popup, le positionnement, les permissions et le JavaScript restent inchangés.
 - Le CSS complet est restauré depuis la version antérieure validée du fichier ; le pin CDN de overall_header est mis à jour vers le nouveau commit contenant cette restauration.
 - Aucun fichier fonctionnel n'est modifié. Rendu réel à confirmer par l'utilisateur.
+
+
+17. BOUTON « RUMEURS » — ROTATION DE L'ORNEMENT AU SURVOL (31/12/2026)
+- Ajouter une rotation complète et ponctuelle de l'ornement ✧ placé avant le libellé du bouton #ttc-rumours-button lorsque le pointeur survole le bouton.
+- L'ornement est rendu en inline-block afin que sa transformation CSS soit appliquée sans modifier l'alignement du texte ni les dimensions générales du bouton.
+- L'animation dure 0,7 seconde, utilise une transition douce et ne boucle pas ; elle se rejoue lors d'un nouveau survol. Elle ne modifie ni les couleurs, ni les effets de survol existants, ni le compteur, ni la popup.
+- Respecter prefers-reduced-motion en désactivant cette animation lorsque l'utilisateur demande une réduction des animations.
+- Aucun changement JavaScript, HTML, attribut ARIA, fonctionnalité, permission ou comportement du compteur.
+- Fichiers concernés : ttc-rumours.css, présent Cahier des charges et overall_header (mise à jour du pin CDN vers le commit exact de la feuille).
+- Contrôles : animation limitée au pseudo-élément du bouton Rumeurs et à son état :hover ; aucun autre bouton ciblé ; règle prefers-reduced-motion présente ; CSS équilibré ; pin CDN unique et exact. Le rendu réel reste à valider par l'utilisateur dans les deux thèmes et sur mobile.
