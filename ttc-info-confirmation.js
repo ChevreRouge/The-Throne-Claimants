@@ -365,21 +365,15 @@
       });
     if (!title || !returnLink || !profileLink) return false;
 
-    var card = status;
-    while (card && card !== document.body &&
-      (!card.contains(title) || !card.contains(returnLink) || !card.contains(profileLink))) {
-      card = card.parentElement;
-    }
-    if (!card || card === document.body || card === document.documentElement) return false;
-
+    /* Cette erreur conserve la présentation native de la page :
+       on habille uniquement le titre, le message et les deux liens, sans carte. */
     document.body.classList.add("ttc-info-confirmation-page");
-    card.classList.add("ttc-info-confirmation-card", "ttc-info-confirmation-card--profile-required");
     title.classList.add("ttc-info-confirmation-title");
     wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
     status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--profile-required");
+    status.setAttribute("role", "alert");
     returnLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
     profileLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
-    card.setAttribute("role", "alert");
     return true;
   }
 
