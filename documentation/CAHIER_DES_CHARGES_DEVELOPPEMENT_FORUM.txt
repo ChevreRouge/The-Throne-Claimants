@@ -4032,3 +4032,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - CSS : wrapper en contexte d'empilement isolé, bouton z-index 2, compteur z-index 1. Garder les dimensions, couleurs, cadre doré ouvert, chevauchement et adaptation mobile existants.
 - Fichiers modifiés : ttc-rumours.css, ttc-rumours.js, présent Cahier des charges, overall_header (pin CSS) et overall_footer_end (pin JS).
 - Contrôler que le compteur est frère du bouton dans le DOM après initialisation, que le bouton le recouvre effectivement, que le CSS est équilibré et que les pins CDN pointent sur les versions mises à jour.
+
+378. BARRE DES UTILITAIRES — HARMONISATION DU BOUTON NOTIFICATIONS AVEC RUMEURS (31/12/2026)
+- Le bouton natif #notiffi_button reprend exactement la finition visuelle du bouton #ttc-rumours-button : dimensions générales, bordure, relief, typographie Crimson Text, espacement, ornement, dégradés, ombres et états de survol.
+- Les déclinaisons thème clair et thème sombre utilisent les mêmes dégradés et valeurs de couleurs que le bouton Rumeurs correspondant.
+- Le compteur natif .unread_count, le panneau #notiffi_panel, les templates Potion, les événements de clic et l'initialisation Notiffi restent inchangés. Aucun changement de comportement ou de données.
+- Les styles sont ajoutés exclusivement dans la feuille externe ttc-rumours.css, qui gère déjà la barre commune ; le CSS principal n'est pas modifié.
+- Vérifications attendues : sélecteurs limités à #notiffi_button et ses descendants nécessaires ; compteur natif toujours visible et fonctionnel ; alignement et tailles desktop/mobile ; états clair/sombre et hover ; aucune modification de notiffi.min.js ou de l'initialisation Notiffi. Le rendu final doit être confirmé sur le forum réel.

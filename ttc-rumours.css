@@ -124,3 +124,46 @@ body .category.ttc-forum-card:has(.ttc-forum-main a[href*="/f125-archives-des-ru
 body .category.ttc-forum-card:has(.ttc-forum-main a[href*="/f125-archives-des-rumeurs-test"]) + .forum_details {
   display: none !important;
 }
+
+/* Bouton natif Notifications — même finition que le bouton Rumeurs.
+   Le compteur natif et le comportement Notiffi restent entièrement inchangés. */
+#notiffi_button{
+  box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-height:39px;height:auto;padding:8px 17px;border:1px solid var(--accent3);border-radius:4px;
+  background:linear-gradient(180deg,var(--mutedDark) 0%,var(--fond) 52%,var(--mutedDark) 100%);
+  color:var(--textColor);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.24),0 3px 8px rgba(0,0,0,.24);
+  font-family:"Crimson Text",Georgia,serif;font-size:15px;font-weight:700;letter-spacing:.045em;line-height:1;
+  text-transform:none;text-shadow:0 1px 1px rgba(0,0,0,.24);cursor:pointer;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+#notiffi_button::before{content:"✧";margin-right:8px;font-size:13px;line-height:1;opacity:.9}
+#notiffi_button:hover,#notiffi_button.active{
+  transform:translateY(-1px);border-color:var(--accent1);background:var(--mutedDark);
+  box-shadow:0 4px 13px rgba(0,0,0,.25)
+}
+#notiffi_button .ntf_button-text{font:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
+#notiffi_button .unread_count{flex:0 0 25px;margin-left:2px}
+html:root:not([data-color-scheme="dark"]) #notiffi_button{
+  border-color:#A87945;background:linear-gradient(180deg,#A77ABD 0%,#76558A 48%,#624575 100%);
+  color:#FFF9F2;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(54,34,65,.35),0 3px 8px rgba(49,31,57,.28)
+}
+html:root:not([data-color-scheme="dark"]) #notiffi_button::before{color:#F2D8A7;text-shadow:0 1px 2px rgba(42,25,48,.5)}
+html:root:not([data-color-scheme="dark"]) #notiffi_button:hover,
+html:root:not([data-color-scheme="dark"]) #notiffi_button.active{
+  border-color:#D0A66B;background:linear-gradient(180deg,#C49ADD 0%,#A77ABD 52%,#8957A1 100%);
+  color:#FFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 5px 13px rgba(49,31,57,.34)
+}
+html[data-color-scheme="dark"] #notiffi_button{
+  border-color:#C6A36B;background:linear-gradient(180deg,#4A1016 0%,#26070B 48%,#160306 100%);
+  color:#F4E9D7;box-shadow:inset 0 1px 0 rgba(255,226,183,.16),inset 0 -1px 0 rgba(0,0,0,.55),0 3px 9px rgba(0,0,0,.48)
+}
+html[data-color-scheme="dark"] #notiffi_button::before{color:#D8B978;text-shadow:0 1px 3px #000}
+html[data-color-scheme="dark"] #notiffi_button:hover,
+html[data-color-scheme="dark"] #notiffi_button.active{
+  border-color:#E2C58E;background:linear-gradient(180deg,#70202A 0%,#431019 52%,#26070B 100%);
+  color:#FFF5E7;box-shadow:inset 0 1px 0 rgba(255,231,195,.24),0 5px 14px rgba(0,0,0,.55)
+}
+@media(max-width:600px){
+  #notiffi_button{min-height:34px;padding:7px 10px;font-size:12px}
+  #notiffi_button .unread_count{flex-basis:25px}
+}
