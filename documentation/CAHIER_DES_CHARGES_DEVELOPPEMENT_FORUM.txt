@@ -4271,3 +4271,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le bandeau d'options du profil (#tabs) et le formulaire natif form[name="notif_list"] doivent être centrés horizontalement, sans flottement ni décalage hérité.
 - Les règles de centrage sont strictement conditionnées à la présence du formulaire natif des notifications afin de ne pas modifier les autres pages du profil.
 - La feuille concernée reste ttc-profile-notifications.css, épinglée sur son commit exact dans overall_header.
+
+
+474. PAGE NATIVE DES NOTIFICATIONS — CORRECTION DE LA PALETTE SOMBRE (31/12/2026)
+- Le précédent rendu conservait une surface bleu nuit héritée du panneau parent natif ; la feuille dédiée ne stylisait que le formulaire et laissait donc le cadre extérieur intact. La correction cible également le véritable panneau parent #main-content > .panel.row3 contenant form[name="notif_list"].
+- Référence de palette : surfaces grenat/rouge des composants validés du thème sombre (notamment la fenêtre Rumeurs et les cartes non lues), sans bleu acier ni mauve.
+- Hiérarchie : cadre extérieur grenat #330000 avec relief métallique ; panneau intérieur #1A0000 ; cellules #260505 avec alternance #1A0000 ; bordures #6B2020 ; titres or #C6A36B ; accents rouge clair #E07A7A.
+- Les boutons d'action utilisent désormais un dégradé rouge plus franchement visible (#7A1C24 / #590D16 / #330000), avec un survol #A32631 / #70131D / #4A0D17 et bordure or. Aucune surface bleu nuit ou aubergine n'est conservée dans la zone des notifications.
+- Le centrage du bandeau #tabs et du formulaire reste inchangé. Les sélecteurs restent limités à la page qui contient form[name="notif_list"].
+- Fichiers modifiés : ttc-profile-notifications.css, overall_header (pin CDN exact) et présent Cahier des charges. Aucun changement de JavaScript, de données, de fonctionnalités ou des autres pages.
+- Contrôles attendus : cadre parent #330000 ; panneau intérieur #1A0000 ; cellules #260505/#1A0000 ; boutons dégradé rouge ; pin CDN unique et exact ; accolades CSS équilibrées.
