@@ -4368,3 +4368,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le comportement est identique dans les thèmes clair et sombre et sur ordinateur comme sur mobile ; aucune modification de structure HTML, JavaScript, contenu, couleurs ou fonctionnement.
 - overall_header charge ttc-rumours.css avec une URL CDN épinglée sur le commit CSS exact. Fichiers modifiés : ttc-rumours.css, overall_header et présent Cahier.
 - Contrôles : sélecteur limité au corps des messages ; pin CDN unique mis à jour vers le commit CSS livré ; aucune modification de ttc-rumours.js ni des autres feuilles CSS. Le rendu doit être confirmé par l'utilisateur sur Forumactif.
+
+
+488. COMPTEUR NOTIFICATIONS — CONSERVATION JUSQU’AU CLIC « MARQUER COMME LU » (31/12/2026)
+- Le compteur natif Notiffi (.unread_count) peut être vidé lors de l’ouverture/consultation du panneau alors que la notification est toujours présente et que le membre n’a pas utilisé l’action « Marquer comme lu ».
+- Dans ttc-rumours.js, ajouter une surveillance du nœud compteur natif après son déplacement dans .ttc-notif-control. Le dernier chiffre non vide est conservé et réaffiché si Notiffi vide le compteur lors de la consultation du panneau.
+- Le clic explicite sur #notiffi_mark_as_read efface cette valeur mémorisée et autorise le compteur à rester vide. Une nouvelle valeur non vide fournie ensuite par Notiffi est de nouveau prise en compte. Le nœud original, le calcul natif, les notifications, leur stockage, leur panneau et les interactions restent inchangés.
+- Aucun changement CSS, aucun remplacement/recréation du nœud compteur et aucune modification de notiffi.min.js.
+- Fichiers modifiés : ttc-rumours.js, overall_footer_end (pin CDN JS) et présent Cahier des charges. Aucun changement de overall_header ou de feuille CSS.
+- Contrôles : surveillance limitée au nœud .unread_count ; remise à zéro déclenchée uniquement par le bouton #notiffi_mark_as_read ; conservation des mises à jour non vides de Notiffi ; pin CDN exact ; syntaxe JavaScript à vérifier. Le comportement réel à l’ouverture du panneau et après « Marquer comme lu » reste à confirmer sur le forum.
