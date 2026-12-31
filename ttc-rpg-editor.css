@@ -807,47 +807,29 @@ html:root #main-content:has(#cp-main > form.ttc-rpg-editor-form) #cp-main {
 }
 
 
-/* Bandeau du titre : même finition métallique que les en-têtes natifs.
-   Deux couches : or métallisé pour le texte, dégradé accent2 pour le bandeau. */
+/* Titre de la feuille RPG : conserve le titre, sans bandeau décoratif,
+   quel que soit le thème actif. */
 html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
   position: relative !important;
   display: block !important;
   width: 100% !important;
-  max-width: none !important;
+  max-width: 100% !important;
   min-width: 0 !important;
   margin: 0 0 12px !important;
-  padding: 13px 18px 14px !important;
+  padding: 0 !important;
   box-sizing: border-box !important;
-  border: 1px solid color-mix(in srgb, var(--accent2) 72%, #000 28%) !important;
-  border-radius: 2px !important;
-  background-image:
-    var(--ttc-title-gold-gradient),
-    linear-gradient(180deg,
-      color-mix(in srgb, var(--accent2) 68%, #fff 32%) 0%,
-      color-mix(in srgb, var(--accent2) 88%, #fff 12%) 16%,
-      var(--accent2) 48%,
-      color-mix(in srgb, var(--accent2) 76%, #000 24%) 100%) !important;
-  background-size: auto, 100% 100% !important;
-  background-position: center, center !important;
-  background-origin: border-box, padding-box !important;
-  background-clip: text, padding-box !important;
-  -webkit-background-clip: text, padding-box !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: currentColor !important;
   text-align: center !important;
   line-height: 1.2 !important;
   letter-spacing: .045em !important;
   text-transform: none !important;
-  text-shadow:
-    0 1px 0 rgba(75, 48, 12, .38),
-    0 -1px 0 rgba(255, 250, 220, .30),
-    0 0 8px rgba(238, 198, 108, .24) !important;
-}
-@media (max-width: 700px) {
-  html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
-    padding: 11px 10px 12px !important;
-    margin-bottom: 10px !important;
-  }
+  text-shadow: none !important;
 }
 
 
@@ -919,14 +901,12 @@ html:root #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory {
   flex-direction: column !important;
 }
 
-/* Finitions d'espacement : le bandeau titre reprend les bords du tableau,
-   dont le contenu est inset de 10px dans le panneau ; le bas du fond reprend
-   exactement le même espace que celui entre l'inventaire et les actions. */
+/* Le titre sans bandeau reste aligné sur la largeur du formulaire. */
 html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
-  width: calc(100% - 20px) !important;
-  max-width: calc(100% - 20px) !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
 }
 html:root #cp-main > form.ttc-rpg-editor-form .submit-buttons {
   margin-top: 10px !important;
