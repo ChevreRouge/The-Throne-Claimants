@@ -2766,3 +2766,34 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
   background: #590606 !important;
 }
+
+/* TTC — Fond extérieur commun des onglets du profil en thème sombre.
+   Reprend exactement la surface unie de l'onglet Tags : #2D3D4C,
+   sans image ni dégradé. Les contenus intérieurs conservent leurs palettes. */
+html[data-color-scheme="dark"] body:has(#ucp .ttc-profile-information) #main-content > .panel.row3:has(#ucp .ttc-profile-information),
+html[data-color-scheme="dark"] body:has(#ucp .profil_preferences) #main-content > .panel.row3:has(#ucp .profil_preferences),
+html[data-color-scheme="dark"] body:has(#ucp .profil_editavatar) #main-content > .panel.row3:has(#ucp .profil_editavatar),
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #main-content > .panel.row3:has(#parent_editor_simple),
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+  border-color: #6386A0 !important;
+}
+
+html[data-color-scheme="dark"] body:has(#ucp .ttc-profile-information) #main-content > .panel.row3:has(#ucp .ttc-profile-information) > .inner,
+html[data-color-scheme="dark"] body:has(#ucp .profil_preferences) #main-content > .panel.row3:has(#ucp .profil_preferences) > .inner,
+html[data-color-scheme="dark"] body:has(#ucp .profil_editavatar) #main-content > .panel.row3:has(#ucp .profil_editavatar) > .inner,
+html[data-color-scheme="dark"] body:has(#parent_editor_simple) #main-content > .panel.row3:has(#parent_editor_simple) > .inner,
+html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+}
+
+/* Feuille de personnage du profil avancé : le panneau extérieur suit la même référence. */
+html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+}
