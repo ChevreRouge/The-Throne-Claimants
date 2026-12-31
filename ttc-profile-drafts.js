@@ -71,50 +71,57 @@
     }
   }
 
-  /* Transforme le tableau ModernBB réel des brouillons de messages en cartes.
-     Les liens, cases à cocher, sélecteurs globaux et bouton submit restent natifs. */
-  function transformMessageDraftForm(form) {
+  /* Transforme les tableaux natifs des brouillons de messages et de sujets
+     en cartes communes, tout en conservant les contrôles et actions Forumactif. */
+  function transformDraftForm(form, kind) {
     var table = form.querySelector("table.table1");
     if (!table) return false;
 
+    var isTopic = kind === "topics";
+    var checkboxName = isTopic ? "delete_topic_draft[" : "delete_draft[";
+    var editMode = isTopic ? "mode=edittopicdraft" : "mode=editpostdraft";
     var rows = Array.prototype.slice.call(table.querySelectorAll("tbody > tr"));
-    var dataRows = rows.filter(function (row) {
-      return !!row.querySelector('input[type="checkbox"][name^="delete_draft["]');
+    var dataRows = rows.filter(function(row) {
+      return !!row.querySelector('input[type="checkbox"][name^="' + checkboxName + '"]');
     });
 
     if (!dataRows.length) {
       var emptyCell = table.querySelector("tbody td[colspan]");
       if (emptyCell && /aucun brouillon/i.test(emptyCell.textContent)) return "empty";
-      return false;
+      return "empty";
     }
 
     var cards = document.createElement("div");
     cards.className = "ttc-drafts-post-cards";
 
-    dataRows.forEach(function (row) {
-      var cells = Array.prototype.slice.call(row.children).filter(function (cell) {
+    dataRows.forEach(function(row) {
+      var cells = Array.prototype.slice.call(row.children).filter(function(cell) {
         return cell.tagName === "TD";
       });
       if (cells.length < 6) return;
 
+      var mobileCell = row.querySelector(".mobile-visible");
       var titleLink = cells[1].querySelector("a.topictitle") ||
-        row.querySelector(".mobile-visible a.topictitle");
+        (mobileCell && mobileCell.querySelector("a.topictitle"));
       var forumLink = cells[2].querySelector("a") ||
-        row.querySelector(".mobile-visible a[href^='/f']");
+        (mobileCell && mobileCell.querySelector("a[href^='/f']"));
       var dateText = (cells[3].textContent || "").trim();
       var editLink = cells[4].querySelector("a[href]") ||
-        row.querySelector(".mobile-visible a[href*='mode=editpostdraft']");
-      var checkbox = cells[5].querySelector('input[type="checkbox"][name^="delete_draft["]') ||
-        row.querySelector('input[type="checkbox"][name^="delete_draft["]');
+        (mobileCell && mobileCell.querySelector("a[href*='" + editMode + "']"));
+      var checkbox = cells[5].querySelector('input[type="checkbox"][name^="' + checkboxName + '"]') ||
+        row.querySelector('input[type="checkbox"][name^="' + checkboxName + '"]');
 
       if (!titleLink || !editLink || !checkbox) return;
 
-      var preview = Array.prototype.slice.call(cells[0].childNodes)
-        .filter(function (node) { return node.nodeType === 3; })
-        .map(function (node) { return node.textContent; })
-        .join(" ")
-        .replace(/\s+/g, " ")
-        .trim();
+      var preview = "";
+      if (!isTopic) {
+        preview = Array.prototype.slice.call(cells[0].childNodes)
+          .filter(function(node) { return node.nodeType === 3; })
+          .map(function(node) { return node.textContent; })
+          .join(" ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
 
       var card = document.createElement("article");
       card.className = "ttc-drafts-post-card";
@@ -199,12 +206,33 @@
       if (postCards.length) {
         var posts = document.createElement("div");
         posts.className = "ttc-drafts-list ttc-drafts-list--posts";
-        postCards.forEach(function (card) {
+        postCards.forEach(function(card) {
           posts.appendChild(card.cloneNode(true));
         });
         appendPagination(root, posts);
         return posts;
       }
+    }
+
+    var table = root.querySelector("form table.table1, table.table1");
+    if (table) {
+      var tableForm = table.closest("form");
+      if (tableForm) {
+        var draftForm = tableForm.cloneNode(true);
+        draftForm.classList.add("ttc-drafts-native-form");
+        var transformed = transformDraftForm(draftForm, type);
+        if (transformed === "empty" || (transformed && transformed.empty)) return { empty: true };
+        if (transformed) return draftForm;
+      }
+
+      var emptyCell = table.querySelector("tbody td[colspan]");
+      if (emptyCell && /aucun brouillon/i.test(emptyCell.textContent)) {
+        return { empty: true };
+      }
+
+      var tableClone = tableForm ? tableForm.cloneNode(true) : table.cloneNode(true);
+      if (tableClone.classList) tableClone.classList.add("ttc-drafts-native-form");
+      return tableClone;
     }
 
     if (type === "topics" && root.querySelector(".topicslist_row")) {
@@ -214,39 +242,6 @@
         formClone.classList.add("ttc-drafts-native-form");
         return formClone;
       }
-
-      var topics = document.createElement("div");
-      topics.className = "ttc-drafts-native-content";
-      Array.prototype.slice.call(root.querySelectorAll(".topicslist_row")).forEach(function (row) {
-        topics.appendChild(row.cloneNode(true));
-      });
-      appendPagination(root, topics);
-      return topics;
-    }
-
-    /* ModernBB rend actuellement les brouillons de messages dans un tableau natif.
-       On transforme ses lignes en cartes, mais on conserve le formulaire et ses contrôles. */
-    var table = root.querySelector("form table.table1, table.table1");
-    if (table) {
-      var tableForm = table.closest("form");
-      if (type === "messages" && tableForm) {
-        var messageForm = tableForm.cloneNode(true);
-        messageForm.classList.add("ttc-drafts-native-form");
-        var transformed = transformMessageDraftForm(messageForm);
-        if (transformed === "empty") return { empty: true };
-        if (transformed) return messageForm;
-      }
-
-      if (type === "topics") {
-        var emptyCell = table.querySelector("tbody td[colspan]");
-        if (emptyCell && /aucun brouillon/i.test(emptyCell.textContent)) {
-          return { empty: true };
-        }
-      }
-
-      var tableClone = tableForm ? tableForm.cloneNode(true) : table.cloneNode(true);
-      if (tableClone.classList) tableClone.classList.add("ttc-drafts-native-form");
-      return tableClone;
     }
 
     return { empty: true };
@@ -262,17 +257,18 @@
   function countDraftItems(result, kind) {
     if (!result || result.empty || result.nodeType !== 1) return 0;
 
+    var cards = result.querySelectorAll(".ttc-drafts-post-card");
+    if (cards.length) return cards.length;
+
     if (kind === "messages") {
-      var messageCards = result.querySelectorAll(".ttc-drafts-post-card, .post_search");
+      var messageCards = result.querySelectorAll(".post_search");
       if (messageCards.length) return messageCards.length;
       return result.querySelectorAll('input[type="checkbox"][name^="delete_draft["]').length;
     }
 
     var topicRows = result.querySelectorAll(".topicslist_row");
     if (topicRows.length) return topicRows.length;
-    return Array.prototype.filter.call(result.querySelectorAll("table tbody tr"), function(row) {
-      return !!row.querySelector("a.topictitle");
-    }).length;
+    return result.querySelectorAll('input[type="checkbox"][name^="delete_topic_draft["]').length;
   }
 
   function makeSection(title, result, kind, count, active) {
@@ -304,7 +300,7 @@
     return section;
   }
 
-  function attachMessageBulkActions(result, sidebar) {
+  function attachDraftBulkActions(result, sidebar, kind) {
     if (!result || result.nodeType !== 1 || !result.matches("form")) return null;
 
     var cards = result.querySelector(".ttc-drafts-post-cards");
@@ -344,7 +340,7 @@
     }
 
     if (submitFieldset) {
-      if (!result.id) result.id = "ttc-drafts-message-form";
+      if (!result.id) result.id = "ttc-drafts-" + kind + "-form";
       submitFieldset.classList.add("ttc-drafts-sidebar-submit");
       submitFieldset.querySelectorAll('input[type="submit"], button[type="submit"]').forEach(function(control) {
         control.setAttribute("form", result.id);
@@ -429,12 +425,15 @@
           item.hidden = item !== section;
         });
         if (messageActions) messageActions.hidden = category.kind !== "messages";
+        if (topicActions) topicActions.hidden = category.kind !== "topics";
       });
     });
 
     sidebar.appendChild(nav);
 
-    var messageActions = attachMessageBulkActions(results[0], sidebar);
+    var messageActions = attachDraftBulkActions(results[0], sidebar, "messages");
+    var topicActions = attachDraftBulkActions(results[1], sidebar, "topics");
+    if (topicActions) topicActions.hidden = true;
 
     var summary = document.createElement("p");
     summary.className = "ttc-drafts-sidebar-summary";
