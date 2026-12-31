@@ -2772,7 +2772,7 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 
 /* Informations, Préférences et Avatar :
    profile_add_body place form#ucp dans .container > #cp-main, pas dans un .panel.row3. */
-html[data-color-scheme="dark"] body:has(> #main-content form#ucp) #main-content > .container:has(> #cp-main > form#ucp) {
+html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .container:has(> #cp-main > form#ucp) {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
