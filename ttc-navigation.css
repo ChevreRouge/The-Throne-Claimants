@@ -622,3 +622,33 @@ a.mainmenu img { display: none; }
     box-sizing: border-box;
   }
 }
+
+/* Sur téléphone, centre le groupe bienvenue + menus personnalisés au-dessus
+   des liens natifs. Les trois menus gardent leur ordre, leurs espacements
+   internes, leurs dimensions et leurs styles. */
+@media (pointer: coarse) and (hover: none) {
+  .navbar {
+    justify-content: center !important;
+    column-gap: 10px;
+  }
+
+  .navbar-left {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  .navbar-welcome {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tagline-username {
+    max-width: min(22vw, 120px);
+  }
+
+  .navbar-right {
+    flex: 0 0 auto !important;
+    justify-content: center !important;
+  }
+}
