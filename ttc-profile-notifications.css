@@ -214,14 +214,15 @@ html[data-color-scheme="dark"] form[name="notif_list"]>h1.page-title{
   color:#C6A36B!important;
   -webkit-text-fill-color:#C6A36B!important;
 }
-/* Panneau parent contenant le formulaire : ne pas supposer un enfant direct de #main-content ni la classe row3. */
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content .panel:has(form[name="notif_list"]){
+/* Le diagnostic navigateur identifie ce panneau comme ancêtre du formulaire,
+   frère de #main-content dans l'arbre de page : il ne se trouve pas dedans. */
+html[data-color-scheme="dark"] body:has(form[name="notif_list"]) .panel.row3:has(form[name="notif_list"]){
   background:#3a0000!important;
   background-image:none!important;
   border:1px solid #6B2020!important;
   border-radius:8px!important;
 }
-html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content .panel:has(form[name="notif_list"]) > .inner{
+html[data-color-scheme="dark"] body:has(form[name="notif_list"]) .panel.row3:has(form[name="notif_list"]) > .inner{
   background:transparent!important;
   background-color:transparent!important;
   background-image:none!important;
