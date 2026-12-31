@@ -4525,3 +4525,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Périmètre visuel uniquement : aucun texte, champ, valeur, méthode, action, lien, destination ou flux de suppression Forumactif n'est modifié. Les éléments natifs restent en place ; seules des classes CSS leur sont ajoutées.
 - Fichiers modifiés : ttc-info-confirmation.js ; overall_header (pin CDN JS exact) ; présent Cahier des charges. ttc-info-confirmation.css reste inchangé.
 - Contrôles : compiler le JavaScript ; vérifier la détection stricte de la phrase, la recherche du titre et des commandes, l'ancêtre commun de carte, les classes primaire/secondaire, l'absence de mutation des valeurs/actions/href ; vérifier le pin CDN exact et l'absence de l'ancien pin ; relire le diff. Le DOM exact et le rendu réel clair/sombre restent à confirmer sur Forumactif.
+
+506. CONFIRMATION DE SUPPRESSION RÉUSSIE D'UN MESSAGE
+- La page Forumactif affichant « Message supprimé avec succès. » est décorée comme une confirmation de réussite, avec la carte commune des pages informatives.
+- Le titre « Informations » reprend le traitement métallisé commun ; le message est centré.
+- « Cliquez ici pour retourner au sujet de discussion » devient l'action principale et « Cliquez ici pour retourner au forum » l'action secondaire.
+- La détection exige la phrase de réussite ainsi que les deux liens de retour. Les liens, leurs destinations et le fonctionnement natif de Forumactif ne sont pas modifiés.
+- La page utilise les styles existants de ttc-info-confirmation.css, en thèmes clair et sombre ; seule la détection et l'attribution des classes sont ajoutées au script ttc-info-confirmation.js.
