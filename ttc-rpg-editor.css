@@ -1028,3 +1028,15 @@ html[data-color-scheme="dark"] #main-content > .panel.row3:has(> .inner > #cp-ma
   background-color: transparent !important;
   background-image: none !important;
 }
+
+/* Feuille de personnage — supprimer la bande mauve autour du tableau en thème clair.
+   Le panneau intermédiaire devient transparent pour laisser voir directement le cadre
+   extérieur vert métallisé ; le tableau et l'inventaire gardent leurs surfaces dédiées. */
+html:root:not([data-color-scheme="dark"]) body:has(form.ttc-rpg-editor-form) #cp-main > form.ttc-rpg-editor-form > .panel.panel-right.ttc-rpg-editor-panel {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}

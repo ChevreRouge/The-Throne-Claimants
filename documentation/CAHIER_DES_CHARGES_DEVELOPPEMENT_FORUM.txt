@@ -3911,3 +3911,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver la zone défilante de 160px, sa scrollbar verticale et les commandes hors-scroll.
 - Fichiers modifiés : CSS externes/CSS tags suivis.css, présent Cahier des charges et overall_header (mise à jour du seul pin CDN vers le commit CSS exact).
 - Contrôles : sélecteurs impair/pair limités au thème clair et à l'onglet Tags ; hover préservé ; règles sombres inchangées ; scrollbar et hauteur 160px conservées ; CSS équilibré ; pin CDN unique et exact. Le rendu visuel réel reste à vérifier sur le forum après intégration.
+
+450. FEUILLE DE PERSONNAGE — SUPPRESSION DE LA BANDE MAUVE AUTOUR DU TABLEAU EN THÈME CLAIR (31/12/2026)
+- Retour utilisateur : une bande mauve #E1BBF2 apparaît entre le cadre extérieur vert métallisé et le tableau de l'éditeur ; cette surface intermédiaire n'est pas souhaitée.
+- Dans ttc-rpg-editor.css, rendre totalement transparent le seul panneau .panel.panel-right.ttc-rpg-editor-panel de la page /rpg_sheet_edit en thème clair : background/background-color transparent, aucune image, bordure, outline ou ombre.
+- Le cadre extérieur vert métallisé reste visible directement autour du tableau. Le tableau, ses cellules, ses lignes XP et l'inventaire conservent leurs surfaces dédiées #F3E5FA ; dimensions, espacements, typographie, boutons et fonctionnement natif ne changent pas.
+- Le sélecteur exclut explicitement le thème sombre. La règle sombre existante et son apparence restent inchangées.
+- Contrôles : ciblage limité à form.ttc-rpg-editor-form et au thème clair ; panneau intermédiaire transparent ; tableau/inventaire toujours #F3E5FA ; aucun changement de géométrie ou de comportement ; CSS équilibré ; pin CDN unique et exact dans overall_header. Le rendu réel reste à vérifier par l'utilisateur après intégration.
