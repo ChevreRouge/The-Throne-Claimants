@@ -552,3 +552,15 @@ html:not([data-color-scheme="dark"]) #cp-main:has(form[name="addtag_form"]):has(
     transform: none !important;
   }
 }
+
+/* Thème sombre — bloc « Ajouter un tag » : extérieur rouge sombre,
+   champ de saisie plus profond. Le bloc « Mes tags suivis » reste inchangé. */
+html[data-color-scheme="dark"] #cp-main form[name="addtag_form"] {
+  background: #330000 !important;
+  background-color: #330000 !important;
+}
+
+html[data-color-scheme="dark"] #cp-main form[name="addtag_form"] #addtag {
+  background: #1A0000 !important;
+  background-color: #1A0000 !important;
+}
