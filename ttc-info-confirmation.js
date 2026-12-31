@@ -76,7 +76,11 @@
       "votre message vient d'être enregistré en tant que brouillon",
       "votre message vient d’etre enregistré en tant que brouillon",
       "votre message vient d'etre enregistre en tant que brouillon",
-      "votre message vient d’etre enregistre en tant que brouillon"
+      "votre message vient d’etre enregistre en tant que brouillon",
+      "votre sujet vient d'être enregistré en tant que brouillon",
+      "votre sujet vient d’etre enregistré en tant que brouillon",
+      "votre sujet vient d'etre enregistre en tant que brouillon",
+      "votre sujet vient d’etre enregistre en tant que brouillon"
     ];
     var status = Array.from(document.querySelectorAll("p, div, span"))
       .filter(function (element) {
@@ -100,7 +104,7 @@
       var label = normalize(link.textContent);
       var href = link.getAttribute("href") || "";
       return label.indexOf("liste de vos brouillons") !== -1 ||
-        /search_id=draftsearch(?:[&#]|$)/i.test(href);
+        /search_id=(?:draftsearch|topicdraftsearch)(?:[&#]|$)/i.test(href);
     });
     var subjectLink = links.find(function (link) {
       return normalize(link.textContent).indexOf("cliquez ici pour retourner au sujet de discussion") === 0;
@@ -109,14 +113,16 @@
       return normalize(link.textContent).indexOf("cliquez ici pour retourner au forum") === 0;
     });
 
-    if (!draftListLink || !subjectLink || !forumLink) return false;
+    /* Les brouillons de message ont un retour vers le sujet ; les brouillons
+       de sujet n'ont que le lien de retour au forum. Les deux parcours sont valides. */
+    if (!draftListLink || !forumLink) return false;
 
     var card = status;
     while (card && card !== document.body &&
       (!card.contains(title) ||
        !card.contains(draftListLink) ||
-       !card.contains(subjectLink) ||
-       !card.contains(forumLink))) {
+       !card.contains(forumLink) ||
+       (subjectLink && !card.contains(subjectLink)))) {
       card = card.parentElement;
     }
     if (!card || card === document.body || card === document.documentElement) return false;
@@ -128,7 +134,9 @@
     status.classList.add("ttc-info-confirmation-status");
 
     draftListLink.classList.add("ttc-info-confirmation-inline-link");
-    subjectLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
+    if (subjectLink) {
+      subjectLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
+    }
     forumLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--tertiary");
 
     card.setAttribute("role", "status");
