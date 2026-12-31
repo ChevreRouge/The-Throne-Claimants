@@ -829,7 +829,7 @@ new Wombat({
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e92c76667ca411e8c682110cc049346fcf1d0d9b/notiffi.min.js"></script>
 <!-- Initialisation de Notiffi -->
 <script>Notiffi.init()</script>
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@2e609cf86ab0e6519ff39ca021a1c23ad9e7c80d/ttc-rumours.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a1ec4f042dddf970244fd6e34124953cb9a78562/ttc-rumours.js" defer></script>
   
 <script>
   document.addEventListener('DOMContentLoaded', function() {
