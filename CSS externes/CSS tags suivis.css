@@ -4,8 +4,8 @@
 #cp-main:has(form[name="addtag_form"]):has(form[name="tag_list"]) {
   --ttc-tags-border: #6B2020;
   --ttc-tags-border-soft: rgba(224, 122, 122, .38);
-  --ttc-tags-panel: #1A0000;
-  --ttc-tags-row: #330000;
+  --ttc-tags-panel: #330000;
+  --ttc-tags-row: #1A0000;
   --ttc-tags-row-hover: #451010;
   --ttc-tags-header: #1A0000;
   --ttc-tags-button: #315B78;
@@ -606,6 +606,12 @@ html[data-color-scheme="dark"] #cp-main form[name="tag_list"] > .panel::before {
 }
 
 html[data-color-scheme="dark"] #cp-main form[name="tag_list"] > .panel > .inner {
+  background: #330000 !important;
+  background-color: #330000 !important;
+}
+
+/* En thème sombre, seule chaque rangée de tag garde le rouge profond. */
+html[data-color-scheme="dark"] #cp-main form[name="tag_list"] #checkboxes tbody td {
   background: #1A0000 !important;
   background-color: #1A0000 !important;
 }
