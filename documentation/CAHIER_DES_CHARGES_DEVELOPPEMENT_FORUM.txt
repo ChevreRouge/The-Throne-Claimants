@@ -4532,3 +4532,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - « Cliquez ici pour retourner au sujet de discussion » devient l'action principale et « Cliquez ici pour retourner au forum » l'action secondaire.
 - La détection exige la phrase de réussite ainsi que les deux liens de retour. Les liens, leurs destinations et le fonctionnement natif de Forumactif ne sont pas modifiés.
 - La page utilise les styles existants de ttc-info-confirmation.css, en thèmes clair et sombre ; seule la détection et l'attribution des classes sont ajoutées au script ttc-info-confirmation.js.
+
+507. PAGES INFORMATIVES — SURVEILLANCE ET ARRÊT DE SURVEILLANCE D’UN SUJET
+- Cas traités : confirmations Forumactif affichant « Vous surveillez ce sujet à présent » ou « Vous ne surveillez plus ce sujet », avec le lien « Cliquez ici pour retourner au sujet de discussion ».
+- Ajout d'un détecteur dédié avec normalisation des accents et des espaces. La détection exige le titre « Informations », l'un des deux messages de statut et le lien de retour au sujet.
+- Harmonisation visuelle : carte commune .ttc-info-confirmation-card, titre métallisé, message centré et lien de retour présenté comme action principale.
+- Les styles existants de ttc-info-confirmation.css sont réutilisés pour les thèmes clair et sombre ; aucune nouvelle règle CSS n'est nécessaire.
+- Périmètre visuel uniquement : aucun texte, href, destination, action ou comportement natif de surveillance Forumactif n'est modifié.
+- Fichiers modifiés : ttc-info-confirmation.js ; overall_header (pin CDN JS actualisé vers le commit exact) ; présent Cahier des charges. ttc-info-confirmation.css reste inchangé.
+- Contrôles : compiler le JavaScript ; vérifier les deux variantes de message, le titre, le lien et l'ancêtre commun de carte ; vérifier la classe d'action principale, l'absence de mutation des href/actions, le pin CDN exact et le diff limité. Les libellés exacts et le rendu réel clair/sombre restent à confirmer sur Forumactif.
