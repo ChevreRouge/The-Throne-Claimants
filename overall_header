@@ -531,7 +531,7 @@
 
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c97b561f70654693dede688c00c5b3e724d1a341/ttc-rumours.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@918d8c79607a9783df38a80bd41bfe1debeb81b6/ttc-notifications-popup.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b17bb2927809365cdf488a2278903e6da7c7073b/ttc-notifications-popup.css">
 </head>
 
 <body id="blanktheme">
