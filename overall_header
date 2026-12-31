@@ -599,8 +599,7 @@
 	</template>
 	<!-- Fin du popup -->
 
-	<!-- TTC RUMEURS : affichage réservé aux membres connectés -->
-	<!-- BEGIN switch_user_logged_in -->
+	<!-- TTC RUMEURS : le bloc switch_user_logged_in parent contrôle déjà l'affichage -->
 	<button type="button" id="ttc-rumours-button" aria-expanded="false" aria-controls="ttc-rumours-panel">Rumeurs <span id="ttc-rumours-count" hidden aria-label="Rumeurs non lues">0</span></button>
 	<section id="ttc-rumours-panel" hidden aria-label="Rumeurs du royaume">
 		<header class="ttc-rumours-panel-header"><h2>Rumeurs du royaume</h2><button type="button" class="ttc-rumours-close" id="ttc-rumours-close" aria-label="Fermer">×</button></header>
@@ -609,7 +608,6 @@
 		<div id="ttc-rumours-editor" hidden></div><div id="ttc-rumours-status" role="status" hidden></div>
 		<footer class="ttc-rumours-footer"><button type="button" id="ttc-rumours-mark-read" hidden>Marquer comme lu</button><button type="button" id="ttc-rumours-fermer">Fermer</button></footer>
 	</section>
-	<!-- END switch_user_logged_in -->
 
 	<!-- END switch_user_logged_in -->
 	<!-- NOTIFFIN --> 
