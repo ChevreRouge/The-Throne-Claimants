@@ -952,7 +952,11 @@ html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .submit-butto
    sur le traitement clair des onglets Informations / Préférences / Signature. */
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form,
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner {
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tbody th,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tbody td,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tr.ttc-rpg-xp-row > td {
   background: #DCE8D8 !important;
   background-color: #DCE8D8 !important;
 }
