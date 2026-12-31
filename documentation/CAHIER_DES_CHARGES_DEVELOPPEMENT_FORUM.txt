@@ -3940,3 +3940,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Aucun autre forum, catégorie, sous-forum, page interne, style de thème ou comportement fonctionnel ne doit être modifié.
 - Ajouter la règle dans ttc-rumours.css, feuille externe dédiée, et mettre à jour son pin CDN dans overall_header. Aucun changement de JavaScript ni de overall_footer_end.
 - Contrôles : sélecteur limité au forum n°125 et à sa rangée associée ; display:none sur ces deux éléments uniquement ; forum et URL de stockage inchangés ; CSS équilibré ; pin CDN unique et exact. Le résultat réel sur l’index reste à vérifier par l’utilisateur après intégration.
+
+
+14. BOUTON « RUMEURS » — FINITION VISUELLE
+- Cette étape concerne exclusivement le bouton fermé #ttc-rumours-button et son compteur #ttc-rumours-count. La popup, ses contenus, ses commandes, le positionnement de la barre utilitaire, le JavaScript et Notiffi ne changent pas.
+- Reprendre une finition de bouton d'action plus aboutie : typographie Crimson Text, bordure fine, léger dégradé vertical, reflets internes, ombre de profondeur, transition douce, retour visuel au clic et contour de focus accessible.
+- Thème clair : dégradé prune/mauve (#A77ABD, #76558A, #624575), texte ivoire, bordure bronze (#A87945), petit ornement clair.
+- Thème sombre : dégradé rouge profond (#4A1016, #26070B, #160306), texte ivoire, bordure or (#C6A36B), petit ornement doré. Le survol éclaircit le rouge et renforce la bordure.
+- Le compteur reste ancré au coin supérieur droit, en pastille rouge avec contour or pâle et relief, sans modifier son mécanisme d'affichage.
+- Ne pas changer le texte « Rumeurs », l'ID, les attributs ARIA, les dimensions générales de la barre, ni aucun autre bouton.
+- Contrôles : seuls les blocs CSS ciblant #ttc-rumours-button et #ttc-rumours-count sont remplacés ; sélecteurs clair/sombre explicites ; aucun changement JS/template/footer ; CSS équilibré ; pin CDN mis à jour dans overall_header. Rendu réel à valider par l'utilisateur dans les deux thèmes.
