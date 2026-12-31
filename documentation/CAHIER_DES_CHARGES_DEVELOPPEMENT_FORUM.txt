@@ -4112,3 +4112,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni le HTML du template, ni le CSS, ni les fonctionnalités, les données, les événements ou les permissions de Notiffi et Rumeurs.
 - Fichiers modifiés : ttc-rumours.js, overall_footer_end (pin CDN JavaScript), présent Cahier des charges. Aucun changement de overall_header ou de feuille CSS.
 - Contrôles : ordre d'insertion vérifié pour exclure tout cycle DOM ; présence attendue des quatre éléments après initialisation ; conservation du compteur natif et de son clic ; syntaxe JavaScript ; pin CDN pointant vers le commit exact du script. Le rendu et le fonctionnement réels restent à confirmer par l'utilisateur sur le forum après publication du template.
+
+
+455. BARRE DES UTILITAIRES — STABILITÉ AU REDIMENSIONNEMENT (31/12/2026)
+- La barre .ttc-utility-bar est positionnée une seule fois à partir de la position initiale du bouton Notifications, avant son déplacement dans la barre.
+- Ne pas recalculer sa propriété right à partir du getBoundingClientRect() d'un élément enfant après déplacement : cette mesure inclut le transform CSS appliqué à la barre et crée une rétroaction qui accumule le décalage à chaque événement resize (notamment à l'ouverture/fermeture des outils développeur).
+- La position horizontale initiale reste ancrée à la fenêtre ; les redimensionnements ne doivent pas réutiliser la géométrie transformée de l'enfant pour déplacer progressivement le conteneur.
+- Le script ttc-rumours.js ne comporte donc plus de recalcul resize de right fondé sur #notiffi_button. Le placement initial, le déplacement des éléments, les panneaux et les styles des deux thèmes restent inchangés.
+- Vérification attendue sur le forum : ouvrir puis fermer F12 plusieurs fois ; les deux boutons doivent rester alignés et retrouver leur position sans dérive cumulative. Vérifier également un redimensionnement ordinaire de la fenêtre et le mode mobile.
