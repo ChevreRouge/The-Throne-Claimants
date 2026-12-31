@@ -4161,3 +4161,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni le HTML/JavaScript du formulaire, ni les autres champs, ni les boutons, ni le rendu, les interactions ou les permissions. Le champ Contenu conserve son comportement actuel.
 - Fichiers modifiés : ttc-rumours.css, overall_header (pin CDN CSS) et présent Cahier des charges. Aucun changement de JavaScript ou de overall_footer_end.
 - Contrôles : sélecteur exact #ttc-rumours-title présent avec cursor:text!important ; pin CDN dans overall_header identique au commit CSS ; autres sélecteurs et éléments inchangés ; rendu réel à confirmer par l'utilisateur dans la fenêtre de création.
+
+
+461. NAVIGATION — BANNIÈRE SWITCHEROO AU-DESSUS DE LA BARRE DE NAVIGATION (31/12/2026)
+- La bannière verticale et l’avatar du compte actif Switcheroo, à gauche de la navigation, doivent rester visibles au premier plan et ne pas être recouverts par la barre de navigation.
+- Cause identifiée : la barre .navbar a été portée à z-index:1200 pour afficher ses menus déroulants au-dessus de la barre utilitaire ; le composant actif Switcheroo conservait z-index:600. Le contexte parent #switcheroo doit également être élevé pour éviter qu’un éventuel contexte d’empilement parent ne bloque l’élément enfant.
+- Dans ttc-switcheroo-banner.css, définir z-index:1300 sur #switcheroo et z-index:1301 sur #switcheroo .switcheroo__squircle.active. Ne modifier ni les dimensions, ni les polygones, ni la couleur, ni les positions, ni le script de détection, ni les autres interactions Switcheroo.
+- La barre .navbar et son z-index:1200 restent inchangés. Aucun changement de ttc-navigation.css, du CSS principal, du JavaScript ou de overall_footer_end.
+- overall_header repointe ttc-switcheroo-banner.css vers le commit exact de la correction. Fichiers à remplacer dans Forumactif : overall_header uniquement ; la feuille CSS reste une dépendance externe chargée par CDN.
+- Contrôles : z-index parent 1300 ; z-index bannière active 1301 ; z-index navigation 1200 inchangé ; dimensions 78×150px, portrait 69×141px, marges et clip-path inchangés ; règle de centrage horizontal et responsive inchangée ; pin CDN exact ; syntaxe CSS et équilibre des accolades contrôlés. Le rendu réel et l’empilement aux différentes largeurs restent à confirmer sur Forumactif après publication du template overall_header.
