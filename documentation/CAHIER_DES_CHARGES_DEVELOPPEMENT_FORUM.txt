@@ -4361,3 +4361,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Les alignements internes existants des cellules de tableau, titres de colonnes, dates, cases à cocher, boutons et textes restent inchangés. Aucun changement de couleur, de largeur fonctionnelle, de disposition des colonnes, de thème ou d'interaction.
 - Ciblage limité à la page qui contient form[name="notif_list"]. Fichiers modifiés : ttc-profile-notifications.css, overall_header (pin CDN exact) et présent Cahier. Pas de modification des autres feuilles CSS, templates HTML ou JavaScript.
 - Contrôles : accolades CSS équilibrées ; ajout de sélecteurs limités aux deux formulaires ; pin CDN unique et exact. Le rendu doit être confirmé par l'utilisateur sur Forumactif.
+
+487. FENÊTRE RUMEURS — JUSTIFICATION DU TEXTE DES MESSAGES (31/12/2026)
+- Le texte des messages affichés dans les cartes de la fenêtre flottante « Rumeurs » est aligné en justification horizontale (text-align: justify).
+- La règle cible exclusivement .ttc-rumours-body dans ttc-rumours.css : les titres, badges, commandes, boutons, formulaire d'édition, messages d'état et autres fenêtres conservent leurs alignements actuels.
+- Le comportement est identique dans les thèmes clair et sombre et sur ordinateur comme sur mobile ; aucune modification de structure HTML, JavaScript, contenu, couleurs ou fonctionnement.
+- overall_header charge ttc-rumours.css avec une URL CDN épinglée sur le commit CSS exact. Fichiers modifiés : ttc-rumours.css, overall_header et présent Cahier.
+- Contrôles : sélecteur limité au corps des messages ; pin CDN unique mis à jour vers le commit CSS livré ; aucune modification de ttc-rumours.js ni des autres feuilles CSS. Le rendu doit être confirmé par l'utilisateur sur Forumactif.
