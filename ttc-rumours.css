@@ -78,6 +78,16 @@ html[data-color-scheme="dark"] #ttc-rumours-count{
 .ttc-rumours-form input,.ttc-rumours-form textarea{box-sizing:border-box;width:100%;padding:8px 9px;border:1px solid var(--accent3);border-radius:4px;background:var(--fond);color:var(--textColor);font:inherit;font-size:13px}
 .ttc-rumours-form textarea{min-height:110px;resize:vertical}
 .ttc-rumours-form-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:4px}
+/* Priorité renforcée : le thème clair doit conserver le dégradé sur le bouton Notifications natif. */
+html:root:not([data-color-scheme="dark"]) .ttc-utility-bar > #notiffi_button{
+  background-color:transparent!important;
+  background-image:linear-gradient(180deg,#A77ABD 0%,#76558A 48%,#624575 100%)!important
+}
+html:root:not([data-color-scheme="dark"]) .ttc-utility-bar > #notiffi_button:hover,
+html:root:not([data-color-scheme="dark"]) .ttc-utility-bar > #notiffi_button.active{
+  background-color:transparent!important;
+  background-image:linear-gradient(180deg,#C49ADD 0%,#A77ABD 52%,#8957A1 100%)!important
+}
 @media(max-width:600px){.ttc-utility-bar{left:8px;right:8px;justify-content:flex-end;gap:6px}#ttc-rumours-button{min-height:34px;padding:7px 10px;font-size:12px}#ttc-rumours-count{left:-29px;min-width:32px;padding:0 4px;font-size:14px}#ttc-rumours-panel{width:min(410px,calc(100vw - 16px));max-height:72vh}}
 html:root:not([data-color-scheme="dark"]) #ttc-rumours-panel{border-color:#A87945;background:#F3E5FA;color:#312B36}
 html:root:not([data-color-scheme="dark"]) .ttc-rumours-panel-header{background:#E1BBF2;border-color:#A87945}
