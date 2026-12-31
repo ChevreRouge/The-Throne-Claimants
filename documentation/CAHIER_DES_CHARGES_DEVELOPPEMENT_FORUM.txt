@@ -3751,3 +3751,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ciblage limité à Préférences en thème clair. Aucun changement au thème sombre, aux autres onglets, à la structure du template, aux scripts ou au CSS principal.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact qui contient cette règle.
 - Contrôles : vérifier le sélecteur limité à Préférences et au thème clair ; fond vert --accent2, dégradé et ombres identiques à Informations ; couches intermédiaires transparentes ; panneau #E1BBF2 et champs #F3E5FA intacts ; aucun ciblage des titres/boutons ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre reste à valider sur le forum après intégration.
+
+
+434. PROFIL — FOND VERT MÉTALLISÉ DE L'ONGLET SIGNATURE EN THÈME CLAIR (31/12/2026)
+- Reprendre sur l'onglet « Signature » le même fond extérieur vert métallisé que celui appliqué aux onglets Informations et Préférences.
+- Le wrapper natif de profile_edit_signature est .panel.row3 > .inner > #cp-main.ucp-main. En thème clair uniquement, appliquer au wrapper extérieur le vert --accent2 (#98C189), le dégradé diagonal 112deg identique, les reflets intérieurs, l'ombre, le rayon de 8px et la bordure --mutedDarker (#779875).
+- Le .inner direct reste transparent afin de laisser apparaître le fond extérieur.
+- Conserver sans modification le bandeau de titre, son texte bronze, le bloc smileys, l'éditeur SCEditor, sa barre d'outils, les menus, les champs, les boutons « Prévisualiser » et « Envoyer », ainsi que leurs états et interactions.
+- Ciblage limité à la page Signature via #parent_editor_simple et au thème clair. Aucun changement au thème sombre, aux autres pages/onglets, au template profile_edit_signature, aux scripts ou au CSS principal.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact qui contient cette règle.
+- Contrôles : vérifier le wrapper natif ciblé, le vert --accent2, le dégradé et les ombres identiques aux autres onglets, le .inner transparent, la préservation des surfaces internes et des commandes, l'absence de ciblage du thème sombre, le CSS équilibré, le pin CDN unique et exact. Le rendu réel clair/sombre et le fonctionnement natif de l'éditeur restent à valider sur le forum après intégration.
