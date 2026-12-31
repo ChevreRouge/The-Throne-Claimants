@@ -3551,3 +3551,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Diagnostic du CSS : le contour mauve #D2B8DC ne provenait pas de la bordure du tableau. Il était défini par border-color: var(--muted) sur le panneau parent .panel.panel-right et son .inner, dans le bloc clair des lignes 294–307.
 - Corriger uniquement la bordure du panneau parent et de son .inner pour qu'elle soit #DCE8D8, ainsi que le cadre de titre direct si présent. Le tableau conserve son intérieur #F3E5FA et ses bordures internes. Ne pas modifier le fond de l'inventaire, les boutons, les dimensions ou le thème sombre.
 - Mettre à jour le pin CDN exact et vérifier que le sélecteur vise bien le panneau parent réel identifié dans le JS, le ciblage clair uniquement, les couleurs intérieures inchangées, l'équilibre CSS et le pin.
+
+
+385. ÉDITEUR RPG — SUPPRESSION DE LA LARGE BANDE MAUVE AUTOUR DU TABLEAU ET DE L'INVENTAIRE (31/12/2026)
+- La capture annotée confirme une large surface mauve (#D2B8DC) autour du tableau ET de l'inventaire, et non une simple bordure.
+- Corriger le fond ET le cadre de l'enveloppe réelle de l'éditeur (.panel.panel-right / .ttc-rpg-editor-panel, son .inner et les wrappers :has(...) qui la contiennent) en thème clair : fond #DCE8D8, image de fond supprimée, bordure de même couleur pour la rendre invisible.
+- Ne pas modifier le fond intérieur #F3E5FA du tableau et de l'inventaire, les bandeaux verts, les bordures internes, les dimensions ou le thème sombre.
+- Vérifier le ciblage, les couleurs internes préservées, l'équilibre CSS et le pin CDN.
