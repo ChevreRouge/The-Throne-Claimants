@@ -4311,3 +4311,9 @@ Complément section 327 — adaptation aux écrans étroits :
 - Correction minimale : cibler directement body:has(form[name="notif_list"]) .panel.row3:has(form[name="notif_list"]) en thème sombre ; rendre également son .inner direct transparent pour laisser voir le fond du panneau. Couleur de fond extérieure #3a0000 sans image de fond. Les règles correctes du panneau intérieur #1a0000 et de l'en-tête du tableau #330000 sont conservées.
 - Aucun bouton, contenu, espacement, thème clair, autre onglet ou composant n'est modifié. Fichiers modifiés : ttc-profile-notifications.css et overall_header (pin CDN vers le commit exact), ainsi que le présent Cahier.
 - Contrôles : sélecteur désormais basé sur la hiérarchie exacte fournie ; CSS syntaxiquement équilibré ; pin CDN unique et exact. La confirmation visuelle finale se fait après publication sur le forum.
+
+480. RECTIFICATION DU SÉLECTEUR EXTÉRIEUR SELON LA HIÉRARCHIE F12 (31/12/2026)
+- Rectification de l'interprétation précédente : la liste des ancêtres fournie est lue de l'élément vers ses parents. Elle montre donc que #main-content est le parent direct du div.panel.row3, qui contient le formulaire notif_list.
+- Le sélecteur extérieur est désormais html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content > .panel.row3. Le .inner direct de ce panneau est rendu transparent. Le fond demandé #3a0000 est conservé.
+- Le panneau intérieur form[name="notif_list"] > .panel reste #1a0000 ; les cellules d'en-tête th restent #330000. Aucun bouton ni autre page n'est ciblé.
+- Pin CDN de overall_header mis à jour vers le commit exact de ttc-profile-notifications.css. Le présent Cahier documente la correction.
