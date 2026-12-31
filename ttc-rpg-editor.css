@@ -948,3 +948,51 @@ html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .submit-butto
   }
 }
 
+/* Thème clair uniquement : fond vert de la feuille RPG et boutons alignés
+   sur le traitement clair des onglets Informations / Préférences / Signature. */
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner {
+  background: #DCE8D8 !important;
+  background-color: #DCE8D8 !important;
+}
+
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]) {
+  color: var(--textColor) !important;
+  -webkit-text-fill-color: var(--textColor) !important;
+  background-color: var(--accent2) !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255,255,255,.20) 0%,
+    rgba(255,255,255,.06) 24%,
+    rgba(0,0,0,.06) 55%,
+    rgba(0,0,0,.14) 100%
+  ) !important;
+  background-clip: padding-box !important;
+  border: 1px solid color-mix(in srgb, var(--accent2) 72%, #263A27) !important;
+  box-shadow:
+    inset 0 4px 5px rgba(0,0,0,.20),
+    0 2px 4px rgba(0,0,0,.12) !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.22) !important;
+  transition: filter .2s ease, box-shadow .2s ease !important;
+}
+
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]):is(:hover, :focus-visible) {
+  filter: brightness(1.07) !important;
+  box-shadow:
+    inset 0 4px 5px rgba(0,0,0,.16),
+    0 3px 7px rgba(0,0,0,.18) !important;
+  transform: none !important;
+}
+
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent3) 70%, transparent) !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]) {
+    transition: none !important;
+  }
+}
+
