@@ -3623,3 +3623,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Tous ces changements sont limités à html[data-color-scheme="dark"]. Le thème clair, l'onglet Tags, le CSS principal, les contenus intérieurs et les dispositions restent inchangés.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôler les wrappers à partir des templates, l'absence de :has() imbriqués, la syntaxe CSS, le ciblage dark-only, les couleurs et le pin. Le rendu réel reste à valider sur le forum après intégration.
+
+
+418. CORRECTION DU VÉRITABLE WRAPPER EXTÉRIEUR DES ONGLETS UCP (31/12/2026)
+- Le diagnostic précédent (entrée 417) était incomplet : il examinait profile_add_body isolément et concluait à tort que .container était le wrapper extérieur visible. Le template contient bien .container > #cp-main > form#ucp, mais ce contenu est enveloppé par le panneau ModernBB généré autour du template : #main-content > .panel.row3. La présence de ce wrapper est déjà établie dans ttc-profile-settings.css par les règles de raccordement des onglets (body:has(#tabs) #main-content > .panel.row3:has(#ucp)).
+- Le fond extérieur des onglets Informations, Préférences et Avatar doit donc être appliqué à #main-content > .panel.row3:has(#ucp), avec bordure #6386A0 et suppression de l'image/dégradé. Les surfaces .inner et .container reprennent #2D3D4C afin qu'aucun fond intermédiaire ne masque le panneau extérieur ; les panneaux internes du formulaire conservent leurs couleurs.
+- Signature conserve son wrapper .panel.row3 autour de #cp-main ; Notifications conserve le panneau direct #main-content > .panel.row3 contenant table#checkboxes (hors form[name="tag_list"]) ; la feuille RPG conserve #profile-advanced-details. Tous les changements restent limités au thème sombre.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille. Ne pas modifier le CSS principal, les templates ni les scripts.
+- Contrôles : confirmer le wrapper UCP à partir des règles de raccordement existantes et du template ; vérifier les sélecteurs des six onglets, les couleurs #2D3D4C et #6386A0, l'absence de background-image sur les couches extérieures, la conservation des panneaux internes, l'équilibre CSS et le pin CDN. Le rendu réel reste à valider sur le forum après intégration.
