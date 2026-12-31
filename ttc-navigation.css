@@ -604,3 +604,21 @@ a.mainmenu img { display: none; }
     gap: 8px 12px;
   }
 }
+
+/* Navigation fixe sur les appareils tactiles.
+   Les trois menus personnalisés gardent leur disposition et leurs hitboxes ;
+   seule la barre englobante est fixée au viewport. La hauteur réelle est
+   mesurée dans overall_header pour réserver exactement l'espace nécessaire. */
+@media (pointer: coarse) and (hover: none) {
+  #page-header {
+    padding-top: var(--ttc-mobile-navbar-offset, 0px);
+  }
+
+  #page-header > nav.navbar {
+    position: fixed !important;
+    inset: 0 0 auto 0 !important;
+    z-index: 1200;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
