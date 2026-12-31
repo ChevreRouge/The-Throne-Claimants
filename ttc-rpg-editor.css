@@ -807,8 +807,8 @@ html:root #main-content:has(#cp-main > form.ttc-rpg-editor-form) #cp-main {
 }
 
 
-/* Titre de la feuille RPG : conserve le titre, sans bandeau décoratif,
-   quel que soit le thème actif. */
+/* Titre de la feuille RPG : retire uniquement le bandeau,
+   sans toucher à la finition métallique globale de la typographie. */
 html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
   position: relative !important;
   display: block !important;
@@ -820,16 +820,9 @@ html:root #cp-main > form.ttc-rpg-editor-form > h1.ttc-rpg-editor-title {
   box-sizing: border-box !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: transparent !important;
-  background-image: none !important;
+  background-color: transparent !important;
   box-shadow: none !important;
-  color: var(--textColor) !important;
-  -webkit-text-fill-color: currentColor !important;
   text-align: center !important;
-  line-height: 1.2 !important;
-  letter-spacing: .045em !important;
-  text-transform: none !important;
-  text-shadow: none !important;
 }
 
 
