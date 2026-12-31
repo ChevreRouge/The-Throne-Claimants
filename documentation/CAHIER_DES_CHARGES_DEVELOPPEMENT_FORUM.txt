@@ -3641,3 +3641,9 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier l'onglet Tags, le thème clair, le CSS principal, les templates ni les scripts.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : vérifier que les six wrappers utilisent var(--accent2) et le dégradé identique à la référence Tags, que les couches intermédiaires sont transparentes, que les panneaux intérieurs restent intacts, que le ciblage est dark-only, que les accolades CSS sont équilibrées et que le pin CDN pointe vers le commit CSS. Le rendu réel reste à valider sur le forum après intégration.
+
+420. PROFIL — CORRECTION DU CHARGEMENT DU FOND BLEU DE RÉFÉRENCE (31/12/2026)
+- Retour utilisateur : les onglets Feuille de personnage, Avatar, Préférences et Informations n'affichaient toujours pas le fond bleu de référence de Tags.
+- Diagnostic : les règles attendues étaient déjà présentes dans ttc-profile-settings.css au commit 134870363d2f4834bc8a154a609a46942d4c9913, mais overall_header chargeait encore cette feuille depuis l'ancien commit d836e2cd98fb1989fabfb1464b7a01f2b59d65e3. Le navigateur recevait donc une version antérieure du CSS.
+- Correction : remplacer uniquement le pin CDN de ttc-profile-settings.css dans overall_header par le commit exact 134870363d2f4834bc8a154a609a46942d4c9913. Aucun sélecteur, fond intérieur, autre onglet, thème clair, template ou script n'est modifié.
+- Contrôles : vérifier l'unique URL CDN de la feuille, l'absence de l'ancien pin, la concordance avec le commit CSS et le diff limité à cette URL. Le rendu réel des quatre onglets reste à valider sur le forum après remplacement du template overall_header.
