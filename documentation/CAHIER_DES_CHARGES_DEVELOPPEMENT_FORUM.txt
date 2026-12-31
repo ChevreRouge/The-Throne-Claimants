@@ -4327,3 +4327,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Aucun changement dans ttc-profile-settings.css. Ne pas modifier le tableau, les lignes, les boutons, les bordures, la disposition, le thème clair, ni les autres onglets de profil.
 - overall_header est mis à jour uniquement pour épingler ttc-profile-notifications.css sur le commit exact de cette correction. Le présent Cahier documente la portée.
 - Contrôles automatisés : deux sélecteurs ciblés modifiés ; déclarations #3a0000 et #1a0000 présentes ; accolades CSS équilibrées ; pin CDN unique et exact. Le rendu réel reste à confirmer par l'utilisateur sur Forumactif.
+
+
+483. PROFIL > NOTIFICATIONS — LE CADRE ROUGE NE DOIT PAS COLORER LE WRAPPER GLOBAL (31/12/2026)
+- Clarification visuelle de l'utilisateur à partir de la capture : le grand panneau natif #main-content > .panel.row3 englobe toute la page UCP, notamment le formulaire « Options » et la liste des notifications. Il doit conserver son fond de thème sombre bleu métallisé existant ; il n'est pas le bloc extérieur rouge demandé.
+- Les deux surfaces demandées sont locales à la liste : wrapper .cp_notifs (qui contient le titre « X notification(s) », le tableau et les actions) en #3a0000 ; panneau intérieur form[name="notif_list"] > .panel qui contient le tableau en #1a0000.
+- Correction : supprimer le ciblage erroné du grand .panel.row3 dans ttc-profile-notifications.css et appliquer #3a0000 uniquement à body:has(form[name="notif_list"]) .cp_notifs. Conserver intacte la règle existante #1a0000 du panneau intérieur. Le fond bleu du wrapper UCP reste géré par ttc-profile-settings.css, qui n'est pas modifié.
+- Ne pas modifier le formulaire Options, le tableau et ses lignes, les boutons, les bordures internes existantes, la disposition, le thème clair ou les autres onglets. La nouvelle règle ne concerne que le thème sombre et le wrapper .cp_notifs.
+- Fichiers modifiés : ttc-profile-notifications.css et overall_header (pin CDN actualisé), ainsi que le présent Cahier. ttc-profile-settings.css et les templates HTML/JS restent inchangés.
+- Contrôles : ancien sélecteur global absent de la feuille Notifications ; nouveau sélecteur limité à .cp_notifs ; #3a0000 et #1a0000 présents ; accolades CSS équilibrées ; pin CDN unique et exact. Le rendu Forumactif doit être confirmé après publication par l'utilisateur.
