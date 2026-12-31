@@ -3932,3 +3932,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Palette claire : surfaces mauves (#F3E5FA / #E1BBF2), accent mauve (#8957A1), bordures bronze (#A87945). Palette sombre : fonds #120C1A / #241A36 / #1A0000, accents or #C6A36B et rouge #E07A7A.
 - Contrôles à effectuer après intégration : présence sur toutes les pages connectées ; position à gauche de Notifications et sous la navigation ; popup et fermeture ; compteur initial et synchronisation entre appareils ; maintien du compteur après ouverture/fermeture ; remise à zéro explicite ; nouvelles rumeurs après remise à zéro ; lecture des contenus et exclusion des réponses ; création, modification et suppression par un administrateur ; absence de commandes pour membres/modérateurs ; vérification visuelle dans les deux thèmes et sur mobile.
 - Limites de validation : les formulaires et sélecteurs natifs ont été inspectés sur le forum de test, mais l'exécution complète de ce nouveau script, les permissions réelles des comptes non administrateurs et le rendu visuel restent à valider après intégration par l'utilisateur.
+
+13. INDEX — MASQUER LE FORUM TECHNIQUE DE STOCKAGE DES RUMEURS
+- Le forum de stockage Forumactif n°125 (« Archives des rumeurs ») ne doit pas apparaître parmi les cartes de la catégorie « Les Consacrés » sur la page d’accueil.
+- Masquer uniquement la carte dont le lien de forum pointe vers /f125-archives-des-rumeurs-test ainsi que le bloc .forum_details immédiatement associé. Le ciblage repose sur :has() et reste limité aux cartes de forum de l’index.
+- Ne pas supprimer le forum, ses sujets ou ses permissions : le script global Rumeurs doit continuer à lire les sujets, et les administrateurs doivent conserver la gestion native. Les membres gardent l’accès de lecture requis par la popup.
+- Aucun autre forum, catégorie, sous-forum, page interne, style de thème ou comportement fonctionnel ne doit être modifié.
+- Ajouter la règle dans ttc-rumours.css, feuille externe dédiée, et mettre à jour son pin CDN dans overall_header. Aucun changement de JavaScript ni de overall_footer_end.
+- Contrôles : sélecteur limité au forum n°125 et à sa rangée associée ; display:none sur ces deux éléments uniquement ; forum et URL de stockage inchangés ; CSS équilibré ; pin CDN unique et exact. Le résultat réel sur l’index reste à vérifier par l’utilisateur après intégration.

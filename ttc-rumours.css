@@ -52,3 +52,11 @@ html[data-color-scheme="dark"] .ttc-rumours-toolbar button,html[data-color-schem
 html[data-color-scheme="dark"] .ttc-rumours-toolbar button:hover,html[data-color-scheme="dark"] .ttc-rumours-footer button:hover,html[data-color-scheme="dark"] .ttc-rumour-admin-actions button:hover,html[data-color-scheme="dark"] .ttc-rumours-form-actions button:hover{border-color:#E07A7A;background:#241A36}
 html[data-color-scheme="dark"] .ttc-rumours-form input,html[data-color-scheme="dark"] .ttc-rumours-form textarea{border-color:#C6A36B;background:#0A0610;color:#EEF6FC}
 html[data-color-scheme="dark"] #ttc-rumours-status.is-error{color:#E07A7A}
+
+/* Index — masquer uniquement le forum technique de stockage des rumeurs.
+   Le forum et ses sujets restent accessibles au script et aux administrateurs ;
+   seule sa carte et la rangée de sous-forums associée disparaissent de l'index. */
+body .category.ttc-forum-card:has(.ttc-forum-main a[href*="/f125-archives-des-rumeurs-test"]),
+body .category.ttc-forum-card:has(.ttc-forum-main a[href*="/f125-archives-des-rumeurs-test"]) + .forum_details {
+  display: none !important;
+}
