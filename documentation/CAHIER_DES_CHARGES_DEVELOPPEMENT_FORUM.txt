@@ -3730,3 +3730,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le fond extérieur, le tableau, l'inventaire, les boutons, les dimensions, le thème clair ou les autres pages.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header.
 - Contrôles : règle intérieure entièrement transparente ; gradient conservé uniquement sur wrapper extérieur ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à valider.
+
+
+432. PROFIL — FOND VERT MÉTALLISÉ DE L'ONGLET INFORMATIONS EN THÈME CLAIR (31/12/2026)
+- Première étape de l'adaptation du travail des profils du thème sombre vers le thème clair : l'onglet « Profil > Informations » sert de référence.
+- Le conteneur UCP identifié par .container:has(> #cp-main > form#ucp), uniquement lorsqu'il contient .ttc-profile-information et que le thème clair est actif, reprend le vert de la palette --accent2 (#98C189).
+- Lui appliquer le même relief diagonal que le fond bleu de référence du thème sombre : gradient 112deg avec les arrêts rgba(255,255,255,.106), rgba(255,255,255,.024) 24%, rgba(0,0,0,.086) 51%, rgba(255,255,255,.043) 76%, rgba(0,0,0,.075), ainsi que le reflet intérieur et l'ombre extérieure existants.
+- Le contour clair utilise --mutedDarker (#779875), avec le même rayon de 8px. Les couches intermédiaires #cp-main et form#ucp restent transparentes pour laisser apparaître le fond vert.
+- Les surfaces intérieures déjà en place sont conservées : panneaux directs .ttc-profile-information > .panel en #E1BBF2 ; champs input/select/textarea en #F3E5FA. Ne pas modifier ces valeurs, les séparateurs, les textes, les titres métalliques ni les boutons déjà validés.
+- Ciblage limité à l'onglet Informations en thème clair. Aucun changement au thème sombre, aux autres onglets, à la structure du template, aux scripts ou au CSS principal.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact qui contient cette règle.
+- Contrôles : vérifier le sélecteur limité à Informations et au thème clair ; fond vert --accent2, gradient diagonal et ombres ; couches intermédiaires transparentes ; surfaces #E1BBF2 et #F3E5FA intactes ; absence de ciblage des titres/boutons ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre reste à valider sur le forum après intégration.
