@@ -280,3 +280,37 @@ body:has(form[name="notif_list"]) form[name="notif_list"]{
   form[name="notif_list"] .ttc-notification-bulk-action,
   form[name="notif_list"] fieldset.submit-buttons input.button1{transition:none!important}
 }
+
+/* PAGE NOTIFICATIONS — centrage horizontal de l'ensemble des zones.
+   Les largeurs restent plafonnées à la largeur de travail du profil ;
+   les contenus tabulaires et les styles des boutons conservent leur rendu. */
+body:has(form[name="notif_list"]) #main-content > .panel.row3:has(form[name="notif_list"]),
+body:has(form[name="notif_list"]) #cp-main.ucp-main,
+body:has(form[name="notif_list"]) form[name="notif_opts"],
+body:has(form[name="notif_list"]) form[name="notif_list"],
+body:has(form[name="notif_list"]) #tabs{
+  float:none!important;
+  width:min(100%,1100px)!important;
+  max-width:1100px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+body:has(form[name="notif_list"]) #cp-main.ucp-main,
+body:has(form[name="notif_list"]) form[name="notif_opts"],
+body:has(form[name="notif_list"]) form[name="notif_list"]{
+  left:auto!important;
+  right:auto!important;
+  transform:none!important;
+}
+body:has(form[name="notif_list"]) form[name="notif_opts"] table#checkboxes,
+body:has(form[name="notif_list"]) form[name="notif_opts"] fieldset.submit-buttons,
+body:has(form[name="notif_list"]) form[name="notif_list"] fieldset.submit-buttons{
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+body:has(form[name="notif_list"]) form[name="notif_opts"] p.right-box,
+body:has(form[name="notif_list"]) form[name="notif_list"] p.right-box{
+  justify-content:center!important;
+  text-align:center!important;
+}
