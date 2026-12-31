@@ -227,3 +227,21 @@ html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > h1.page-ti
   background: none !important;
   box-shadow: none !important;
 }
+
+
+/* Profil > Feuille de personnage — fond extérieur vert métallisé en thème clair.
+   Le wrapper #profile-advanced-details reprend le relief des autres onglets ;
+   le contenu intérieur, le portrait, les champs et les commandes restent inchangés. */
+html:root:not([data-color-scheme="dark"]) body:has(.ttc-profile-rpg-sheet) #profile-advanced-details {
+  background-color: var(--accent2) !important;
+  background-image: linear-gradient(112deg,rgba(255,255,255,.106),rgba(255,255,255,.024) 24%,rgba(0,0,0,.086) 51%,rgba(255,255,255,.043) 76%,rgba(0,0,0,.075)) !important;
+  border: 1px solid var(--mutedDarker) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox) !important;
+}
+html:root:not([data-color-scheme="dark"]) body:has(.ttc-profile-rpg-sheet) #profile-advanced-details > .inner,
+html:root:not([data-color-scheme="dark"]) body:has(.ttc-profile-rpg-sheet) #profile-advanced-details > .inner > #cp-main {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}

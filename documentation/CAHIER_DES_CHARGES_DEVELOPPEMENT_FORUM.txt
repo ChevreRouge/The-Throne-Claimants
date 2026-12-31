@@ -3837,3 +3837,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver les compteurs utiles dans la navigation latérale et le total global ; ne modifier ni le nombre de brouillons détectés, ni les cartes, les formulaires, les sélections, les suppressions, les liens d’édition, les interactions, le CSS, les dimensions ou les deux thèmes.
 - Mettre à jour uniquement le pin CDN de ttc-profile-drafts.js dans overall_footer_end vers le commit exact du script.
 - Contrôles : absence de .ttc-drafts-heading-count dans les deux titres ; titres de section inchangés ; compteurs latéraux et total global conservés ; aucune modification CSS/template ou des mécanismes natifs ; JavaScript syntaxiquement valide ; Cahier append-only ; pin CDN unique et exact. Le rendu réel reste à vérifier sur le forum après intégration.
+
+443. PROFIL — FOND EXTÉRIEUR VERT MÉTALLISÉ DE LA FEUILLE DE PERSONNAGE EN THÈME CLAIR (31/12/2026)
+- Reprendre sur l’onglet « Feuille de personnage » le même fond extérieur vert métallisé que celui appliqué aux autres pages de profil harmonisées.
+- Le wrapper réel est #profile-advanced-details.panel.row3 dans profile_advanced_body, présent avec .ttc-profile-rpg-sheet uniquement sur cet onglet. En thème clair uniquement, appliquer --accent2 (#98C189), le dégradé diagonal 112deg identique, la bordure --mutedDarker (#779875), le rayon de 8px et les reflets/ombres intérieurs et extérieurs déjà validés.
+- Rendre transparents uniquement #profile-advanced-details > .inner et son enfant direct #cp-main pour laisser apparaître le fond extérieur.
+- Conserver strictement le thème sombre et son fond bleu-gris existant. Ne pas modifier le titre, le portrait, les champs, les séparateurs, les textes, les liens, les commandes d’administration, les dimensions, les espacements, le responsive, le template profile_advanced_body, le CSS principal ou les scripts.
+- Ajouter les règles dans ttc-profile-rpg-sheet.css, déjà chargé après ttc-profile-settings.css dans overall_header, puis mettre à jour son pin CDN vers le commit exact de la feuille.
+- Contrôles : ciblage limité à la présence de .ttc-profile-rpg-sheet et au thème clair ; wrapper extérieur vert métallisé avec le même gradient, contour, rayon et ombres que les autres onglets ; couches intermédiaires transparentes ; aucune règle sombre ou surface interne modifiée ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre et la préservation des interactions restent à valider sur le forum après intégration.
+
