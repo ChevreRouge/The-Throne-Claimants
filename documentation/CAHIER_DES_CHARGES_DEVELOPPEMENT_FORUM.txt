@@ -3968,3 +3968,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Les états au repos, le compteur, la popup, le positionnement, les permissions et le JavaScript restent inchangés.
 - Le CSS complet est restauré depuis la version antérieure validée du fichier ; le pin CDN de overall_header est mis à jour vers le nouveau commit contenant cette restauration.
 - Aucun fichier fonctionnel n'est modifié. Rendu réel à confirmer par l'utilisateur.
+
+
+17. COMPTEUR « NOUVELLE RUMEUR » — CARTOUCHE ROUGE ACCOLÉE AU BOUTON (31/12/2026)
+- Remplacer la petite pastille située au-dessus du bouton par un cartouche rouge verticalement aligné sur le bouton et placé immédiatement à sa gauche, dans le prolongement de son bord.
+- Le nombre reste piloté exclusivement par le JavaScript existant : zéro masque le cartouche, une ou plusieurs rumeurs non lues affichent le nombre, avec le plafond visuel « 99+ » déjà appliqué. Ne pas modifier le calcul, le curseur individuel, le texte accessible ou les attributs ARIA.
+- Donner au cartouche une finition de sceau/insigne : dégradé rouge profond, liseré bronze-or, reflets internes, ombre de relief et chiffre ivoire bien lisible dans une typographie élégante. Il doit rester nettement rouge dans les thèmes clair et sombre, avec des ombres adaptées au contraste de chaque thème.
+- Sur mobile, réduire proportionnellement sa largeur et le corps du chiffre afin de préserver l'alignement et d'éviter les collisions avec la barre utilitaire.
+- Le bouton « Rumeurs » conserve intégralement son apparence, ses dimensions, ses états de survol/actif et son ornement. La popup, le positionnement de la barre, Notiffi, les autres boutons et toutes les fonctionnalités restent inchangés.
+- Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (mise à jour du pin CDN de la feuille vers le commit CSS exact). Aucun changement JavaScript ni de overall_footer_end.
+- Contrôles : cartouche ancré à gauche et centré verticalement ; aucune règle résiduelle de positionnement en pastille ; compteur masqué à zéro et visible avec le texte fourni par le script ; thème clair/sombre et responsive couverts ; CSS équilibré ; pin CDN unique et exact. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
