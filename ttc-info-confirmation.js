@@ -365,9 +365,17 @@
       });
     if (!title || !returnLink || !profileLink) return false;
 
-    /* Cette erreur conserve la présentation native de la page :
-       on habille uniquement le titre, le message et les deux liens, sans carte. */
+    /* Reprendre la composition commune des autres confirmations :
+       une carte unique contenant le titre, le message et les deux actions. */
+    var card = status;
+    while (card && card !== document.body &&
+      (!card.contains(title) || !card.contains(returnLink) || !card.contains(profileLink))) {
+      card = card.parentElement;
+    }
+    if (!card || card === document.body || card === document.documentElement) return false;
+
     document.body.classList.add("ttc-info-confirmation-page");
+    card.classList.add("ttc-info-confirmation-card");
     title.classList.add("ttc-info-confirmation-title");
     wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
     status.classList.add("ttc-info-confirmation-status", "ttc-info-confirmation-status--profile-required");
