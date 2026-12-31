@@ -4464,3 +4464,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le thème clair, les autres textes, les états interactifs, la mise en page, les boutons, le compteur, les interactions natives et la fenêtre Rumeurs restent inchangés.
 - Fichiers modifiés : ttc-notifications-popup.css ; overall_header (pin CDN CSS exact) ; présent Cahier des charges. Aucun changement JavaScript ou HTML.
 - Contrôles : vérifier la séparation des deux sélecteurs, la couleur dorée #C6A36B du seul lien .notiffi_see_all en sombre, la conservation du rouge clair sur .notif_text a, l'absence de changement du bloc clair, l'équilibre des accolades CSS et le pin CDN exact. Le rendu réel reste à confirmer sur Forumactif.
+
+
+499. FENÊTRE NOTIFICATIONS — TITRE « NOUVELLES DU ROYAUME » EN H2 MÉTALLISÉ (31/12/2026)
+- Demande : remplacer le titre décoratif par le texte exact « Nouvelles du royaume », dans un véritable élément HTML <h2>.
+- Dans overall_header, insérer <h2 class="ttc-notif-title">Nouvelles du royaume</h2> comme premier élément de #notiffi_panel, avant le modèle des notifications.
+- Dans ttc-notifications-popup.css, supprimer le titre généré par #notiffi_panel::before et appliquer la mise en forme structurelle au nouveau h2. Le rendu typographique métallisé est hérité des styles globaux de titres : bronze via ttc-light-palette.css en thème clair, or via ttc-title-metallic.css en thème sombre. Les bordures de séparation conservent leurs teintes respectives.
+- Adapter l'espacement responsive du titre au nouveau sélecteur. Ne modifier ni le contenu des notifications, ni leur défilement, ni les boutons, ni le compteur, ni les interactions, ni la fenêtre Rumeurs.
+- Fichiers modifiés : ttc-notifications-popup.css ; overall_header (HTML du h2 et pin CDN CSS exact) ; présent Cahier des charges.
+- Contrôles : vérifier le texte et la balise h2 exacts, l'absence de l'ancien pseudo-élément, l'application des styles bronze/or issus des feuilles de titres déjà chargées, les espacements desktop/mobile, l'équilibre des accolades CSS, le pin CDN exact et le diff limité à la demande. Le rendu réel des deux thèmes reste à confirmer sur Forumactif.
