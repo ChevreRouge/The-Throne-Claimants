@@ -547,7 +547,8 @@ a.mainmenu img { display: none; }
 
 /* Entre 901 et 1120 px, la bienvenue et les menus partagent la première ligne ;
    les liens principaux passent sur une seconde ligne plutôt que de se chevaucher. */
-@media (min-width: 901px) and (max-width: 1120px) {
+@media (min-width: 901px) and (max-width: 1120px),
+       (pointer: coarse) and (hover: none) {
   .navbar {
     position: relative;
     flex-wrap: wrap;
