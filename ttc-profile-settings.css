@@ -2826,3 +2826,8 @@ html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advance
   background-image: none !important;
   border-color: #6386A0 !important;
 }
+html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details > .inner {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+}
