@@ -4045,3 +4045,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le compteur natif reste fonctionnel et conserve son emplacement dans le bouton ; son apparence est adaptée en insigne rouge et bronze cohérent avec le compteur Rumeurs. Le compteur vide reste masqué.
 - Les règles ciblent explicitement #notiffi_button dans .ttc-utility-bar avec une spécificité renforcée et des valeurs visuelles explicites afin d'éviter les conflits de l'ancien CSS Notiffi. Le thème sombre conserve sa palette rouge et or.
 - Aucun changement au HTML, au JavaScript Notiffi, aux événements, au panneau, ni aux données. Vérifier les états normal/survol, avec et sans compteur, en clair et sombre, sur desktop et mobile.
+
+
+441. BARRE DES UTILITAIRES — CIBLAGE DIRECT DU BOUTON NOTIFICATIONS (31/12/2026)
+- Le style du bouton natif Notifications est appliqué directement à #notiffi_button, sans dépendre de la présence ni de la structure de .ttc-utility-bar. Le wrapper est créé dynamiquement par ttc-rumours.js après le chargement du template ; il ne doit donc pas être une condition nécessaire au ciblage CSS.
+- En thème clair, #notiffi_button reprend les mêmes dimensions, typographie, bordure bronze, dégradé mauve, relief, ornement et survol que #ttc-rumours-button. Les règles neutralisent explicitement les propriétés de positionnement et l'ancien habillage natif.
+- Le thème sombre conserve les valeurs rouge et or validées. Le compteur .unread_count reste natif et fonctionnel ; seul son habillage est adapté, et son état vide reste masqué.
+- Aucun changement au HTML, au JavaScript Notiffi, aux événements, au panneau, ni aux données. La feuille externe ttc-rumours.css reste l'unique fichier CSS modifié ; le CSS principal est préservé.
+- Vérifier les états normal/survol, avec et sans compteur, dans les deux thèmes et sur desktop/mobile. La validation visuelle finale est réalisée sur le forum après publication du template et rechargement sans cache.
