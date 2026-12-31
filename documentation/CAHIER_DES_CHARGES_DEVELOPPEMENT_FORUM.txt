@@ -3999,3 +3999,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le bouton « Rumeurs », ses dimensions, son ornement, ses survols, la popup, le positionnement de la barre utilitaire, Notiffi ni les autres fonctionnalités. Supprimer le décalage spécifique de la popup introduit pour le ruban.
 - Fichiers modifiés : ttc-rumours.css, ttc-rumours.js, présent Cahier des charges, overall_header (pin CSS) et overall_footer_end (pin JS).
 - Contrôles : insigne à gauche et centré verticalement ; aucune règle résiduelle de ruban ni de décalage de popup ; nombre seul, singulier/pluriel non injecté dans le compteur, masquage à zéro et plafond 99+ ; CSS équilibré ; pins CDN uniques et exacts. Rendu réel à confirmer par l'utilisateur dans les deux thèmes.
+
+
+20. COMPTEUR RUMEURS — JONCTION SANS ESPACE AVEC LE BOUTON (31/12/2026)
+- Précision impérative : l'insigne carré rouge doit être physiquement accolé au côté gauche du bouton « Rumeurs », sans aucun espace visible. Il doit donner l'impression de sortir du bouton et de former avec lui un seul élément graphique.
+- Aligner le bord droit de l'insigne sur le bord gauche du bouton ; supprimer l'intervalle de 3 px de la version précédente. Le côté droit de l'insigne est droit, sans double arrondi, et sa bordure droite est supprimée afin que la jonction soit nette. Les angles gauches restent légèrement arrondis.
+- Sur mobile, appliquer le même principe de jonction sans espace avec les dimensions réduites.
+- Conserver sans autre changement le dégradé rouge, le cadre intérieur bronze-or, les reflets, le relief, la typographie, les variantes de thème et le fonctionnement du compteur.
+- Seuls ttc-rumours.css, le présent Cahier des charges et overall_header (pin CDN CSS) sont modifiés. Aucun changement JavaScript, overall_footer_end, HTML, bouton, popup ou autre composant.
+- Contrôles : gauche du bouton = droite de l'insigne, aucun espace ; bord droit carré de l'insigne ; règle mobile cohérente ; CSS équilibré ; pin CDN exact. Validation visuelle réelle après publication par l'utilisateur.
