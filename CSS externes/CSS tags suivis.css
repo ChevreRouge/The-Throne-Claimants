@@ -564,3 +564,19 @@ html[data-color-scheme="dark"] #cp-main form[name="addtag_form"] #addtag {
   background: #1A0000 !important;
   background-color: #1A0000 !important;
 }
+
+
+/* Thème sombre — bandeau « Ajouter un tag » et fond bleu du panneau de page.
+   Les autres surfaces et le bandeau « Mes tags suivis » restent inchangés. */
+html[data-color-scheme="dark"] #cp-main form[name="addtag_form"]::before {
+  background: #330000 !important;
+  background-color: #330000 !important;
+  background-image: none !important;
+}
+
+html[data-color-scheme="dark"] body #main-content > .panel.row3:has(> .inner > #cp-main:has(> form[name="addtag_form"]):has(> form[name="tag_list"])),
+html[data-color-scheme="dark"] #main-content > :has(#cp-main > form[name="addtag_form"]):has(#cp-main > form[name="tag_list"]) {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+}
