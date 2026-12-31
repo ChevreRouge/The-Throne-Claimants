@@ -2766,33 +2766,16 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
   background: #590606 !important;
 }
-/* TTC — Fond extérieur commun des onglets du profil en thème sombre.
-   Le template profile_add_body injecte .container dans le contenu du profil ;
-   on ne suppose pas que ce conteneur soit enfant direct de #main-content.
-   Valeur identique au fond bleu validé de l'onglet Tags : #2D3D4C. */
-
-/* Onglet Informations : ModernBB place le template profile_add_body
-   dans le panneau extérieur .panel.row3 > .inner. Le fond métallique doit
-   donc être appliqué à ce panneau parent, comme sur l'onglet Tags,
-   et non au .container interne du template. */
-html:root[data-color-scheme="dark"] body:has(.ttc-profile-information) #main-content > .panel.row3:has(#ucp) {
-  background-color: #2D3D4C !important;
-  background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
-  border: 1px solid var(--muted) !important;
+/* TTC — Onglet Informations : le diagnostic DOM confirme que ModernBB
+   place le formulaire #ucp dans #cp-main, lui-même enfant direct de .container.
+   C'est donc .container qui porte réellement le fond bleu uni à remplacer.
+   Reproduction des valeurs calculées sur le panneau extérieur de l'onglet Tags. */
+html:root[data-color-scheme="dark"] body:has(.ttc-profile-information) .container:has(> #cp-main > form#ucp) {
+  background-color: rgb(25, 42, 67) !important;
+  background-image: linear-gradient(112deg,rgba(255,255,255,.106),rgba(255,255,255,.024) 24%,rgba(0,0,0,.086) 51%,rgba(255,255,255,.043) 76%,rgba(0,0,0,.075)) !important;
+  border: 1px solid rgb(47, 0, 0) !important;
   border-radius: 8px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox) !important;
-}
-html:root[data-color-scheme="dark"] body:has(.ttc-profile-information) #main-content > .panel.row3:has(#ucp) > .inner,
-html:root[data-color-scheme="dark"] body:has(.ttc-profile-information) #main-content > .panel.row3:has(#ucp) .container,
-html:root[data-color-scheme="dark"] body:has(.ttc-profile-information) #main-content > .panel.row3:has(#ucp) #cp-main,
-html:root[data-color-scheme="dark"] body:has(.ttc-profile-information) #main-content > .panel.row3:has(#ucp) form#ucp {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-}
-html:root[data-color-scheme="dark"] body:has(.ttc-profile-information) #main-content > .panel.row3:has(#ucp) > .inner > .corners-top,
-html:root[data-color-scheme="dark"] body:has(.ttc-profile-information) #main-content > .panel.row3:has(#ucp) > .inner > .corners-bottom {
-  display: none !important;
 }
 html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > form#ucp) > #cp-main,
 html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > form#ucp) > #cp-main > form#ucp {
