@@ -4153,3 +4153,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni le contenu CSS, ni le JavaScript, ni le balisage des boutons, ni les interactions. Le pin CDN reste identique ; seul le guillemet manquant est rétabli.
 - Fichier directement intégrable modifié : overall_header. Aucun autre fichier ne doit être remplacé.
 - Contrôles : vérifier que l'attribut href est correctement fermé, que le lien CDN conserve son URL exacte, que le bouton Rumeurs et le bouton Notifications sont toujours présents dans le template et que les autres liens CSS ne sont pas altérés. Le rendu réel des deux boutons dans les thèmes clair et sombre reste à confirmer par l'utilisateur après publication.
+
+
+460. FORMULAIRE RUMEURS — CURSEUR TEXTE DANS LE CHAMP TITRE (31/12/2026)
+- Le champ de saisie du titre généré par editor() porte l'identifiant #ttc-rumours-title. Les règles précédentes cursor:text concernaient uniquement le titre de la fenêtre et les titres affichés des rumeurs ; elles ne ciblaient pas cet input.
+- Ajouter #ttc-rumours-title{cursor:text!important} dans ttc-rumours.css afin de forcer le curseur de sélection de texte dans le champ de saisie du titre, y compris si un style global Forumactif applique un curseur pointeur aux champs.
+- Ne modifier ni le HTML/JavaScript du formulaire, ni les autres champs, ni les boutons, ni le rendu, les interactions ou les permissions. Le champ Contenu conserve son comportement actuel.
+- Fichiers modifiés : ttc-rumours.css, overall_header (pin CDN CSS) et présent Cahier des charges. Aucun changement de JavaScript ou de overall_footer_end.
+- Contrôles : sélecteur exact #ttc-rumours-title présent avec cursor:text!important ; pin CDN dans overall_header identique au commit CSS ; autres sélecteurs et éléments inchangés ; rendu réel à confirmer par l'utilisateur dans la fenêtre de création.
