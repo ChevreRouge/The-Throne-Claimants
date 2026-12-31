@@ -2768,35 +2768,26 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 }
 
 /* TTC — Fonds extérieurs des onglets du profil en thème sombre.
-   Les wrappers extérieurs sont ceux générés dans #main-content par ModernBB :
-   - Informations / Préférences / Avatar : #main-content > .panel.row3 contenant #ucp ;
-   - Signature : .panel.row3 > .inner > #cp-main ;
-   - Notifications : #main-content > .panel.row3 contenant table#checkboxes ;
-   - Feuille RPG : #profile-advanced-details.
-   Les panneaux/champs/tableaux internes conservent leurs couleurs propres. */
+   Ils reprennent désormais exactement le fond bleu de référence de l'onglet Tags :
+   base --accent2 + dégradé diagonal léger. Les surfaces rouges/intérieures restent propres à chaque onglet. */
 
-/* Informations, Préférences et Avatar : le .container du template est imbriqué
-   dans le panneau row3 externe généré par Forumactif. C'est ce panneau qu'il faut
-   colorer ; les couches .inner et .container reprennent la même surface pour
-   éviter qu'un fond intermédiaire ne masque le bleu extérieur. */
+/* Informations, Préférences et Avatar : panneau externe ModernBB. */
 html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) {
-  background: #2D3D4C !important;
-  background-color: #2D3D4C !important;
-  background-image: none !important;
+  background-color: var(--accent2) !important;
+  background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
   border-color: #6386A0 !important;
 }
 html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) > .inner,
 html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) > .inner > .container:has(> #cp-main > form#ucp) {
-  background: #2D3D4C !important;
-  background-color: #2D3D4C !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
 }
 
 /* Signature : le panneau row3 natif entoure directement #cp-main. */
 html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(> .inner > #cp-main.ucp-main) {
-  background: #2D3D4C !important;
-  background-color: #2D3D4C !important;
-  background-image: none !important;
+  background-color: var(--accent2) !important;
+  background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
   border-color: #6386A0 !important;
 }
 html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(> .inner > #cp-main.ucp-main) > .inner {
@@ -2805,29 +2796,26 @@ html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(>
   background-image: none !important;
 }
 
-/* Notifications : reprendre le wrapper extérieur direct déjà utilisé par
-   les règles de finition de cet onglet ; les surfaces du tableau restent intactes. */
+/* Notifications : seul le panneau extérieur reprend le fond bleu de référence. */
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
-  background: #2D3D4C !important;
-  background-color: #2D3D4C !important;
-  background-image: none !important;
+  background-color: var(--accent2) !important;
+  background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
   border-color: #6386A0 !important;
 }
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) > .inner {
-  background: #2D3D4C !important;
-  background-color: #2D3D4C !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
 }
 
 /* Feuille de personnage : wrapper extérieur identifié dans profile_advanced_body. */
 html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details {
-  background: #2D3D4C !important;
-  background-color: #2D3D4C !important;
-  background-image: none !important;
+  background-color: var(--accent2) !important;
+  background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
   border-color: #6386A0 !important;
 }
 html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details > .inner {
-  background: #2D3D4C !important;
-  background-color: #2D3D4C !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
 }
