@@ -3722,3 +3722,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le tableau lui-même, ses séparateurs de cellules, les jauges XP, l'inventaire, les boutons, les dimensions, le thème clair ou les autres pages.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header.
 - Contrôles : sélecteur limité au panneau intérieur de l'éditeur sombre ; bordure/contour/ombre supprimés ; fond et gradient conservés ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à valider.
+
+431. FEUILLE DE PERSONNAGE — SUPPRESSION DE LA SECONDE SURFACE AUTOUR DU TABLEAU (31/12/2026)
+- Correction du problème de bande encore visible : la précédente règle repeignait le même dégradé sur le panneau intérieur. Un dégradé identique redessiné sur un élément de dimensions différentes produit des teintes différentes selon sa position ; cela créait précisément la fine bande distincte.
+- Le panneau intérieur .panel.panel-right.ttc-rpg-editor-panel doit être entièrement transparent en thème sombre, sans couleur de fond, image de fond, bordure, contour ni ombre.
+- Le seul fond visible autour du tableau est celui du wrapper extérieur #192A43 et de son dégradé d'origine. Le tableau conserve son propre fond, ses bordures et ses séparateurs.
+- Ne pas modifier le fond extérieur, le tableau, l'inventaire, les boutons, les dimensions, le thème clair ou les autres pages.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header.
+- Contrôles : règle intérieure entièrement transparente ; gradient conservé uniquement sur wrapper extérieur ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à valider.
