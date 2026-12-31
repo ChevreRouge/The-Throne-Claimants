@@ -580,3 +580,32 @@ html[data-color-scheme="dark"] #main-content > :has(#cp-main > form[name="addtag
   background-color: #2D3D4C !important;
   background-image: none !important;
 }
+
+
+/* Corrections de palette sombre — panneau extérieur uni et deux blocs assortis.
+   Ces sélecteurs renforcent volontairement la spécificité face au fond métallique
+   déclaré plus haut sur le panneau de page. */
+html:root[data-color-scheme="dark"] body #main-content > .panel.row3:has(> .inner > #cp-main:has(> form[name="addtag_form"]):has(> form[name="tag_list"])),
+html:root[data-color-scheme="dark"] #main-content > :has(#cp-main > form[name="addtag_form"]):has(#cp-main > form[name="tag_list"]) {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+}
+
+html[data-color-scheme="dark"] #cp-main form[name="addtag_form"],
+html[data-color-scheme="dark"] #cp-main form[name="tag_list"] {
+  background: #330000 !important;
+  background-color: #330000 !important;
+}
+
+html[data-color-scheme="dark"] #cp-main form[name="addtag_form"]::before,
+html[data-color-scheme="dark"] #cp-main form[name="tag_list"] > .panel::before {
+  background: #330000 !important;
+  background-color: #330000 !important;
+  background-image: none !important;
+}
+
+html[data-color-scheme="dark"] #cp-main form[name="tag_list"] > .panel > .inner {
+  background: #1A0000 !important;
+  background-color: #1A0000 !important;
+}
