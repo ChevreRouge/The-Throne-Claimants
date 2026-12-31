@@ -2767,18 +2767,19 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
   background: #590606 !important;
 }
 /* TTC — Fonds extérieurs des onglets du profil en thème sombre.
-   Reprise exacte du fond uni de l'onglet Tags : #2D3D4C, sans dégradé ni image.
-   Les panneaux et contenus intérieurs conservent leurs couleurs propres. */
+   Reprise exacte du fond uni bleu de l'onglet Tags : #2D3D4C.
+   Les surfaces intérieures restent transparentes pour laisser apparaître ce fond. */
 
-/* Informations, Préférences et Avatar : panneau externe ModernBB. */
-html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) {
+/* Informations, Préférences et Avatar :
+   profile_add_body place form#ucp dans .container > #cp-main, pas dans un .panel.row3. */
+html[data-color-scheme="dark"] body:has(> #main-content form#ucp) #main-content > .container:has(> #cp-main > form#ucp) {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
   border-color: #6386A0 !important;
 }
-html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) > .inner,
-html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .panel.row3:has(#ucp) > .inner > .container:has(> #cp-main > form#ucp) {
+html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .container:has(> #cp-main > form#ucp) > #cp-main,
+html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .container:has(> #cp-main > form#ucp) > #cp-main > form#ucp {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -2808,14 +2809,15 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
   background-image: none !important;
 }
 
-/* Feuille de personnage : wrapper extérieur identifié dans profile_advanced_body. */
+/* Feuille de personnage : wrapper extérieur réel de profile_advanced_body. */
 html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
   border-color: #6386A0 !important;
 }
-html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details > .inner {
+html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details > .inner,
+html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advanced-details > .inner > #cp-main {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
