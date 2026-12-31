@@ -4193,3 +4193,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni le JavaScript, ni le HTML/template, ni la fermeture, ni le comportement de clic extérieur/Échap, ni la position, les dimensions, le z-index, les couleurs, les contenus, les compteurs ou les interactions de la fenêtre. La propriété hidden conserve son rôle pour masquer totalement le panneau lorsqu’il est fermé.
 - Seuls ttc-rumours.css, overall_header (pin CDN CSS) et le présent Cahier des charges sont modifiés. Aucun changement de overall_footer_end ou du JavaScript.
 - Contrôles : sélecteur exact #ttc-rumours-panel ; animation CSS déclenchée à l’ouverture via retrait de hidden ; fin d’animation à opacity 1, transform scale(1) et translation nulle ; reduced-motion pris en charge ; aucune modification des règles de fermeture ou de la logique JS ; accolades CSS équilibrées ; pin CDN unique vers le commit exact de la feuille. Le rendu réel reste à confirmer par l’utilisateur dans les thèmes clair et sombre.
+
+465. FENÊTRE RUMEURS — ANIMATION D’OUVERTURE SIMPLIFIÉE (31/12/2026)
+- À la demande de l’utilisateur, remplacer l’animation précédente (flou, mise à l’échelle et dépassement) par une apparition plus sobre et professionnelle.
+- Nouvelle animation de 220 ms : fondu de opacity:0 à 1 et translation verticale discrète de -5px à 0, avec une courbe ease-out. Aucun flou, aucune mise à l’échelle, aucun rebond ni dépassement.
+- Conserver prefers-reduced-motion avec désactivation de l’animation.
+- Ne modifier ni JavaScript, ni HTML/template, ni fermeture, ni clic extérieur/Échap, ni position finale, dimensions, z-index, couleurs, contenus, compteurs ou interactions. La règle [hidden] reste prioritaire.
+- Fichiers modifiés : ttc-rumours.css, overall_header (pin CDN CSS) et présent Cahier des charges. Aucun changement de JS ou overall_footer_end.
+- Contrôles : nouvelle keyframe ttcRumoursReveal ; durée 220 ms ; départ opacity 0 / translateY(-5px), arrivée opacity 1 / translateY(0) ; aucune propriété blur/scale dans l’animation ; reduced-motion conservé ; accolades CSS équilibrées ; pin CDN exact ; rendu final à confirmer par l’utilisateur.
