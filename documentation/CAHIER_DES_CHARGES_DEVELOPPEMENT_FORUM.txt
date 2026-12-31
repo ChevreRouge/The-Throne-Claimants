@@ -4303,3 +4303,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le titre de page h1.page-title conserve uniquement sa couleur de texte or, sans fond, bordure ni padding spécifique ajouté.
 - Aucun style de bouton n'est modifié. Les règles cassées introduites lors de la modification précédente dans la zone p.right-box sont remplacées par les seules déclarations de texte et bordure de séparation.
 - Fichiers modifiés : ttc-profile-notifications.css et overall_header (pin CDN exact), ainsi que le présent Cahier. Les autres pages/onglets et le thème clair restent inchangés.
+
+479. DIAGNOSTIC NAVIGATEUR ET CORRECTION DU VRAI PANNEAU EXTÉRIEUR — PAGE NOTIFICATIONS (31/12/2026)
+- Le diagnostic F12 fourni par l'utilisateur montre la hiérarchie réelle : form[name="notif_list"] → div.hidden-if-toolbar-deactivated.cp_notifs → #cp-main.ucp-main → div.inner → div.panel.row3 → #main-content. Le div.panel.row3 est un ancêtre du formulaire, placé au-dessus de #main-content, et non un descendant de #main-content.
+- Valeurs calculées constatées : le panneau extérieur .panel.row3 était rgb(25,42,67) (#192a43), tandis que le panneau intérieur form[name="notif_list"] > .panel était déjà rgb(26,0,0) (#1a0000) et les cellules d'en-tête th étaient déjà rgb(51,0,0) (#330000).
+- Cause racine : les règles précédentes exigeaient à tort #main-content .panel:has(form...), qui ne peut pas sélectionner un ancêtre situé au-dessus de #main-content. Elles ne s'appliquaient donc pas au panneau extérieur.
+- Correction minimale : cibler directement body:has(form[name="notif_list"]) .panel.row3:has(form[name="notif_list"]) en thème sombre ; rendre également son .inner direct transparent pour laisser voir le fond du panneau. Couleur de fond extérieure #3a0000 sans image de fond. Les règles correctes du panneau intérieur #1a0000 et de l'en-tête du tableau #330000 sont conservées.
+- Aucun bouton, contenu, espacement, thème clair, autre onglet ou composant n'est modifié. Fichiers modifiés : ttc-profile-notifications.css et overall_header (pin CDN vers le commit exact), ainsi que le présent Cahier.
+- Contrôles : sélecteur désormais basé sur la hiérarchie exacte fournie ; CSS syntaxiquement équilibré ; pin CDN unique et exact. La confirmation visuelle finale se fait après publication sur le forum.
