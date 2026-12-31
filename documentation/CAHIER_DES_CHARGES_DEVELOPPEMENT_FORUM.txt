@@ -3788,3 +3788,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le thème sombre conserve son fond extérieur bleu métallisé existant. Aucun changement de template, JavaScript, dimensions, marges ou autres onglets.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : ciblage limité à .profil_editavatar et au thème clair ; wrapper vert et gradient identiques à Informations/Préférences ; #cp-main et form transparents ; panneau intérieur mauve et styles des champs/boutons inchangés ; aucune règle sombre modifiée ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre et les actions natives de l’avatar restent à valider sur le forum après intégration.
+
+
+438. PROFIL — FOND EXTÉRIEUR VERT MÉTALLISÉ DE L’ONGLET NOTIFICATIONS EN THÈME CLAIR (31/12/2026)
+- Reprendre sur l’onglet « Profil > Notifications » le même fond extérieur vert métallisé que celui appliqué à l’onglet Avatar et aux autres pages UCP harmonisées.
+- Cibler exclusivement le wrapper réel #main-content > .panel.row3:has(table#checkboxes), sur la page qui contient table#checkboxes et exclut form[name="tag_list"], en thème clair uniquement.
+- Appliquer --accent2 (#98C189), le dégradé diagonal 112deg identique à Avatar, la bordure --mutedDarker (#779875) et le rayon de 8px.
+- Conserver impérativement box-shadow:none sur ce wrapper : les exigences 371/372 suppriment les ombres portées des panneaux Notifications. Ne pas réintroduire d’ombre extérieure ou intérieure.
+- Les couches internes restent inchangées : .inner et #cp-main transparents ; le bloc de contenu contenant le tableau reste mauve #E1BBF2 ; le titre « Options » reste sans bandeau et conserve son texte métallique ; l’en-tête et les lignes du tableau conservent leurs couleurs et alternances ; les actions globales, boutons Enregistrer/Réinitialiser et leurs ombres propres restent inchangés.
+- Le thème sombre, son fond extérieur, son tableau rouge, ses couleurs et ses commandes restent strictement inchangés. Aucun changement de template, JavaScript, dimensions, marges ou autres pages.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : ciblage limité à Notifications et au thème clair, exclusion de Tags, fond --accent2 et gradient identiques à Avatar, bordure --mutedDarker, rayon 8px, box-shadow:none conservé, surfaces intérieures/tableau/titres/boutons inchangés, règles sombres inchangées, CSS équilibré et pin CDN unique et exact. Le rendu réel clair/sombre reste à valider sur le forum après intégration.

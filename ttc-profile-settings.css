@@ -2966,3 +2966,14 @@ html:root:not([data-color-scheme="dark"]) body:has(.profil_editavatar) .containe
   background-color: transparent !important;
   background-image: none !important;
 }
+
+
+/* Profil > Notifications — fond extérieur vert métallisé en thème clair.
+   Les panneaux restent sans ombre, conformément à la finition validée de cette page. */
+html:root:not([data-color-scheme="dark"]) body:has(table#checkboxes):not(:has(form[name="tag_list"])) #main-content > .panel.row3:has(table#checkboxes) {
+  background-color: var(--accent2) !important;
+  background-image: linear-gradient(112deg,rgba(255,255,255,.106),rgba(255,255,255,.024) 24%,rgba(0,0,0,.086) 51%,rgba(255,255,255,.043) 76%,rgba(0,0,0,.075)) !important;
+  border: 1px solid var(--mutedDarker) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
