@@ -21,8 +21,9 @@
   opacity:0!important;
   visibility:hidden!important;
   pointer-events:none!important;
-  clip-path:inset(0 0 0 100% round 12px)!important;
-  transition:clip-path .42s cubic-bezier(.22,.75,.25,1),opacity .28s ease,visibility 0s linear .42s!important;
+  transform:translateX(26px)!important;
+  transform-origin:right center!important;
+  transition:opacity .22s ease,transform .28s cubic-bezier(.2,.75,.25,1),visibility 0s linear .28s!important;
   z-index:1099!important;
 }
 #notiffi_panel.open{
@@ -30,8 +31,9 @@
   opacity:1!important;
   visibility:visible!important;
   pointer-events:auto!important;
-  clip-path:inset(0 round 12px)!important;
-  transition:clip-path .42s cubic-bezier(.22,.75,.25,1),opacity .28s ease,visibility 0s!important;
+  transform:translateX(0)!important;
+  transition:opacity .22s ease,transform .28s cubic-bezier(.2,.75,.25,1),visibility 0s!important;
+  transition-delay:0s!important;
 }
 #notiffi_panel > .ttc-notif-title{
   display:block;
