@@ -2766,26 +2766,26 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
   background: #590606 !important;
 }
-/* TTC — Fonds extérieurs des onglets du profil en thème sombre.
-   Reprise exacte du fond uni bleu de l'onglet Tags : #2D3D4C.
-   Les surfaces intérieures restent transparentes pour laisser apparaître ce fond. */
+/* TTC — Fond extérieur commun des onglets du profil en thème sombre.
+   Le template profile_add_body injecte .container dans le contenu du profil ;
+   on ne suppose pas que ce conteneur soit enfant direct de #main-content.
+   Valeur identique au fond bleu validé de l'onglet Tags : #2D3D4C. */
 
-/* Informations, Préférences et Avatar :
-   profile_add_body place form#ucp dans .container > #cp-main, pas dans un .panel.row3. */
-html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .container:has(> #cp-main > form#ucp) {
+/* Informations, Préférences et Avatar : wrapper réel .container > #cp-main > form#ucp. */
+html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > form#ucp) {
   background: #2D3D4C !important;
   background-color: #2D3D4C !important;
   background-image: none !important;
   border-color: #6386A0 !important;
 }
-html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .container:has(> #cp-main > form#ucp) > #cp-main,
-html[data-color-scheme="dark"] body:has(form#ucp) #main-content > .container:has(> #cp-main > form#ucp) > #cp-main > form#ucp {
+html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > form#ucp) > #cp-main,
+html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > form#ucp) > #cp-main > form#ucp {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
 }
 
-/* Signature : le panneau row3 natif entoure directement #cp-main. */
+/* Signature : conserve son traitement propre, sans être incluse dans le fond UCP. */
 html[data-color-scheme="dark"] body:has(#parent_editor_simple) .panel.row3:has(> .inner > #cp-main.ucp-main) {
   background-color: var(--accent2) !important;
   background-image: linear-gradient(112deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 24%,rgba(0,0,0,.085) 51%,rgba(255,255,255,.045) 76%,rgba(0,0,0,.075)) !important;
