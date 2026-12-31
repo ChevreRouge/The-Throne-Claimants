@@ -4296,3 +4296,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas recolorer ni redessiner les boutons, y compris « Tout sélectionner », « Tout désélectionner », « Supprimer » et « Tout supprimer » : les règles de couleur spécifiques précédemment ajoutées pour les boutons du thème sombre sont retirées. Leur apparence native/thème est conservée. Le thème clair, les lignes du tableau, les liens, les cases à cocher, la mise en page et les fonctions natives ne sont pas modifiés.
 - Fichiers modifiés : ttc-profile-notifications.css et overall_header (pin CDN mis à jour vers le commit exact), ainsi que le présent Cahier. Aucun autre fichier/onglet du profil n'est modifié.
 - Vérification attendue : trois surfaces #3a0000 / #330000 / #1a0000 ; absence de règles de recoloration sombre des boutons ; CSS équilibré ; pin CDN unique et exact. Le rendu réel reste à vérifier sur le forum.
+
+478. PRÉCISION — « BLOC TITRE » = EN-TÊTE DU TABLEAU NOTIFICATIONS (31/12/2026)
+- Clarification de l'utilisateur : le « bloc titre » désigne la rangée d'en-tête du tableau contenant les cellules « Notifications », « Date » et « X », et non le titre de page « 1 notification ».
+- Palette exacte appliquée aux trois niveaux : panneau extérieur #3a0000 ; rangée d'en-tête du tableau (thead th) #330000 ; panneau intérieur du formulaire (form[name="notif_list"] > .panel) #1a0000.
+- Le titre de page h1.page-title conserve uniquement sa couleur de texte or, sans fond, bordure ni padding spécifique ajouté.
+- Aucun style de bouton n'est modifié. Les règles cassées introduites lors de la modification précédente dans la zone p.right-box sont remplacées par les seules déclarations de texte et bordure de séparation.
+- Fichiers modifiés : ttc-profile-notifications.css et overall_header (pin CDN exact), ainsi que le présent Cahier. Les autres pages/onglets et le thème clair restent inchangés.
