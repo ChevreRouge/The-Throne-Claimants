@@ -1,5 +1,5 @@
 /* TTC — Popup Rumeurs : composant global, thèmes clair et sombre. */
-.ttc-utility-bar{position:fixed;z-index:1100;display:flex;align-items:center;justify-content:flex-end;gap:9px;width:max-content;max-width:calc(100vw - 16px)}
+.ttc-utility-bar{position:fixed;z-index:1100;display:flex;align-items:center;justify-content:flex-end;gap:9px;width:max-content;max-width:calc(100vw - 16px);transform:translateX(-42px)}
 .ttc-utility-bar>#notiffi_button{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:0 0 auto;margin:0!important}
 .ttc-rumours-control{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;isolation:isolate}
 #ttc-rumours-button{
@@ -158,14 +158,21 @@ body .category.ttc-forum-card:has(.ttc-forum-main a[href*="/f125-archives-des-ru
   letter-spacing:.045em!important;line-height:1!important;text-transform:none!important;color:#FFF9F2!important
 }
 .ttc-utility-bar > #notiffi_button .unread_count{
-  box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:0 0 25px!important;
-  width:25px!important;min-width:25px!important;height:25px!important;aspect-ratio:1!important;
-  margin-left:3px!important;padding:0 3px!important;border:1px solid #D0A66B!important;border-radius:3px!important;
+  position:absolute!important;z-index:1!important;top:50%!important;right:-36px!important;transform:translateY(-50%)!important;
+  box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:none!important;
+  width:auto!important;min-width:36px!important;max-width:48px!important;height:39px!important;
+  margin:0!important;padding:0 5px!important;border:1px solid #A87945!important;border-left:0!important;border-radius:0 4px 4px 0!important;
   background:linear-gradient(155deg,#C64B50 0%,#A52C35 52%,#771923 100%)!important;
-  color:#FFF4E6!important;font-family:"Crimson Text",Georgia,serif!important;font-size:13px!important;font-weight:800!important;
+  color:#FFF4E6!important;font-family:"Crimson Text",Georgia,serif!important;font-size:16px!important;font-weight:800!important;
   line-height:1!important;text-shadow:0 1px 2px rgba(35,0,4,.72)!important;
-  box-shadow:inset 0 1px 0 rgba(255,245,222,.42),inset 0 -2px 0 rgba(72,21,24,.42),0 2px 0 rgba(105,75,47,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,245,222,.42),inset 0 -2px 0 rgba(72,21,24,.42),0 2px 0 rgba(105,75,47,.24),0 3px 8px rgba(55,28,62,.28)!important;
   transition:opacity .2s ease,scale .2s ease!important
+}
+.ttc-utility-bar > #notiffi_button .unread_count::before{
+  content:"";position:absolute;top:3px;bottom:3px;left:0;right:3px;
+  border-top:1px solid rgba(255,229,185,.58);border-bottom:1px solid rgba(255,229,185,.58);
+  border-right:1px solid rgba(255,229,185,.58);border-radius:0 2px 2px 0;
+  box-shadow:inset 0 1px 2px rgba(48,0,5,.18);pointer-events:none
 }
 .ttc-utility-bar > #notiffi_button .unread_count:empty{position:absolute!important;scale:0!important;opacity:0!important}
 .ttc-utility-bar > #notiffi_button:hover,.ttc-utility-bar > #notiffi_button.active{
@@ -185,7 +192,11 @@ html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button::before{color:
 html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button .ntf_button-text{color:#F4E9D7!important}
 html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button .unread_count{
   border-color:#C6A36B!important;background:linear-gradient(155deg,#B83A43 0%,#8E1D28 50%,#570D16 100%)!important;
-  color:#FFF4E6!important;box-shadow:inset 0 1px 0 rgba(255,231,195,.24),inset 0 -2px 0 rgba(0,0,0,.62),0 2px 0 rgba(0,0,0,.4)!important
+  color:#FFF4E6!important;box-shadow:inset 0 1px 0 rgba(255,231,195,.24),inset 0 -2px 0 rgba(0,0,0,.62),0 2px 0 rgba(0,0,0,.4),0 3px 9px rgba(0,0,0,.52)!important
+}
+html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button .unread_count::before{
+  border-top-color:rgba(255,231,195,.34);border-bottom-color:rgba(255,231,195,.34);border-right-color:rgba(255,231,195,.34);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.35)
 }
 html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button:hover,
 html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button.active{
@@ -194,7 +205,8 @@ html[data-color-scheme="dark"] .ttc-utility-bar > #notiffi_button.active{
   color:#FFF5E7!important;box-shadow:inset 0 1px 0 rgba(255,231,195,.24),0 5px 14px rgba(0,0,0,.55)!important
 }
 @media(max-width:600px){
+  .ttc-utility-bar{transform:translateX(-38px)}
   .ttc-utility-bar > #notiffi_button{min-height:34px!important;padding:7px 10px!important;font-size:12px!important}
   .ttc-utility-bar > #notiffi_button .ntf_button-text{font-size:12px!important}
-  .ttc-utility-bar > #notiffi_button .unread_count{flex-basis:23px!important;width:23px!important;min-width:23px!important;height:23px!important}
+  .ttc-utility-bar > #notiffi_button .unread_count{right:-32px!important;min-width:32px!important;max-width:40px!important;height:34px!important;padding:0 4px!important;font-size:14px!important}
 }
