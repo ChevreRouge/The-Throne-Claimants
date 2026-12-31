@@ -307,63 +307,67 @@ html:root:not([data-color-scheme="dark"]) #notiffi_panel .notiffi_actions button
   border-color:#D0A66B!important;
 }
 
-/* THÈME SOMBRE — tiroir grenat, profondeur noire et accents or/rouge. */
+/* THÈME SOMBRE — rouge-noir, aubergine et bleu-gris du thème principal. */
 html[data-color-scheme="dark"] #notiffi_panel{
-  background:#1A0000!important;
-  color:#EEF6FC!important;
-  box-shadow:-16px 0 42px rgba(0,0,0,.58),inset 1px 0 0 rgba(255,231,195,.06)!important;
-  border-left-color:#6B2020!important;
+  background:#120C1A!important;
+  color:#F1EDF0!important;
+  box-shadow:-16px 0 42px rgba(0,0,0,.58),inset 1px 0 0 rgba(198,163,107,.08)!important;
+  border-left-color:#C6A36B!important;
 }
 html[data-color-scheme="dark"] #notiffi_panel::before{
   color:#C6A36B;
-  border-bottom-color:rgba(198,163,107,.5);
+  border-bottom-color:rgba(198,163,107,.48);
   text-shadow:0 1px 3px #000;
 }
 html[data-color-scheme="dark"] #notiffi_panel .all_notifications{
   background:#0A0610!important;
-  border-color:#6B2020!important;
-  scrollbar-color:#8E3038 #0A0610;
+  border-color:#2D3D4C!important;
+  scrollbar-color:#426F8D #0A0610;
 }
 html[data-color-scheme="dark"] #notiffi_panel .notification{
-  background:#260505!important;
-  border-color:rgba(107,32,32,.9)!important;
-  border-left-color:#6B2020!important;
-  color:#E8DADA!important;
-  box-shadow:inset 0 1px 0 rgba(255,231,195,.035),0 3px 8px rgba(0,0,0,.22)!important;
+  background:#1A0000!important;
+  border-color:rgba(45,61,76,.82)!important;
+  border-left-color:#2D3D4C!important;
+  color:#F1EDF0!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 3px 8px rgba(0,0,0,.24)!important;
+}
+html[data-color-scheme="dark"] #notiffi_panel .notification:nth-child(even){
+  background:#241A36!important;
 }
 html[data-color-scheme="dark"] #notiffi_panel .notification:hover{
-  background:#330000!important;
-  border-color:#9A3D49!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.32)!important;
+  background:#2E0000!important;
+  border-color:#6386A0!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.34)!important;
 }
 html[data-color-scheme="dark"] #notiffi_panel .notification.unread{
-  background:#4A0D17!important;
+  background:#2E0000!important;
   border-left-color:#E07A7A!important;
-  box-shadow:inset 3px 0 0 rgba(224,122,122,.13),0 3px 9px rgba(0,0,0,.28)!important;
+  box-shadow:inset 3px 0 0 rgba(224,122,122,.13),0 3px 9px rgba(0,0,0,.3)!important;
 }
 html[data-color-scheme="dark"] #notiffi_panel .notif_avatar{
   background:#120C1A!important;
-  border-color:#6B2020!important;
+  border-color:#2D3D4C!important;
   box-shadow:0 2px 6px rgba(0,0,0,.42);
 }
 html[data-color-scheme="dark"] #notiffi_panel .notif_icon{
-  background:#1A0000!important;
+  background:#241A36!important;
   border-color:#C6A36B!important;
   color:#C6A36B!important;
 }
 html[data-color-scheme="dark"] #notiffi_panel .notification.unread .notif_icon{
   background:#E07A7A!important;
+  border-color:#E07A7A!important;
   color:#1A0000!important;
 }
 html[data-color-scheme="dark"] #notiffi_panel .notif_text a,
 html[data-color-scheme="dark"] #notiffi_panel .notiffi_see_all{color:#E07A7A!important}
 html[data-color-scheme="dark"] #notiffi_panel .notif_time{color:#C6A36B!important}
 html[data-color-scheme="dark"] #notiffi_panel .notif_close{
-  background:rgba(224,122,122,.10)!important;
-  color:#E8DADA!important;
+  background:rgba(45,61,76,.28)!important;
+  color:#F1EDF0!important;
 }
 html[data-color-scheme="dark"] #notiffi_panel .notif_close:hover{
-  background:#6B2020!important;
+  background:#2D3D4C!important;
   color:#FFFFFF!important;
 }
 html[data-color-scheme="dark"] #notiffi_panel .no_notification{
@@ -371,19 +375,20 @@ html[data-color-scheme="dark"] #notiffi_panel .no_notification{
   color:#C6A36B;
 }
 html[data-color-scheme="dark"] #notiffi_panel .notiffi_manage{
-  border-top-color:rgba(224,122,122,.45)!important;
+  border-top-color:rgba(198,163,107,.42)!important;
 }
 html[data-color-scheme="dark"] #notiffi_panel .notiffi_actions button{
-  background:linear-gradient(180deg,#7A1C24 0%,#590D16 55%,#330000 100%)!important;
-  border-color:#C6A36B!important;
-  color:#F4E9D7!important;
-  box-shadow:inset 0 1px 0 rgba(255,231,195,.18),inset 0 -1px 0 rgba(0,0,0,.5),0 3px 7px rgba(0,0,0,.35)!important;
+  background:linear-gradient(180deg,#426F8D 0%,#315B78 100%)!important;
+  border-color:#6386A0!important;
+  color:#F0F5F8!important;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.20),0 2px 5px rgba(0,0,0,.22)!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.24);
 }
 html[data-color-scheme="dark"] #notiffi_panel .notiffi_actions button:hover{
-  background:linear-gradient(180deg,#A32631 0%,#70131D 55%,#4A0D17 100%)!important;
-  border-color:#E2C58E!important;
+  background:linear-gradient(180deg,#527D9A 0%,#426F8D 100%)!important;
+  border-color:#8CA9BD!important;
+  color:#FFFFFF!important;
 }
-
 @media(max-width:600px){
   #notiffi_panel{
     width:100vw!important;
