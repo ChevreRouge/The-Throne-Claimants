@@ -3799,3 +3799,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le thème sombre, son fond extérieur, son tableau rouge, ses couleurs et ses commandes restent strictement inchangés. Aucun changement de template, JavaScript, dimensions, marges ou autres pages.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : ciblage limité à Notifications et au thème clair, exclusion de Tags, fond --accent2 et gradient identiques à Avatar, bordure --mutedDarker, rayon 8px, box-shadow:none conservé, surfaces intérieures/tableau/titres/boutons inchangés, règles sombres inchangées, CSS équilibré et pin CDN unique et exact. Le rendu réel clair/sombre reste à valider sur le forum après intégration.
+
+
+439. PROFIL — FOND EXTÉRIEUR VERT MÉTALLISÉ DE L’ONGLET BROUILLONS EN THÈME CLAIR (31/12/2026)
+- Reprendre sur l’onglet « Profil > Brouillons » le même traitement extérieur vert métallisé que celui appliqué aux onglets Informations, Préférences, Signature, Avatar et Notifications.
+- La page personnalisée réelle porte la classe .ttc-drafts-page sur le conteneur qui reçoit déjà le cadre unique. En thème clair uniquement, conserver --accent2 (#98C189) et appliquer exactement le dégradé diagonal 112deg des autres onglets, la bordure --mutedDarker (#779875), le rayon de 8px, les reflets intérieurs et l’ombre extérieure var(--shadowBox).
+- Ne pas modifier les dimensions, la hauteur, le défilement, les marges, le padding, l'organisation du workspace, les deux dossiers Messages/Sujets, les cartes, les compteurs, les commandes natives de sélection/suppression, les boutons ou les liens.
+- Les surfaces intérieures, les couleurs des cartes et les panneaux des listes restent inchangés. Le panneau ModernBB natif et son .inner restent transparents comme défini par les règles existantes.
+- Le thème sombre, son fond, ses couleurs et ses commandes restent strictement inchangés. Aucun changement de template, JavaScript ou CSS principal.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : ciblage limité à .ttc-drafts-page et au thème clair ; fond --accent2, gradient identique aux autres onglets, bordure --mutedDarker, rayon 8px et mêmes reflets/ombre ; dimensions et overflow inchangés ; surfaces intérieures, commandes natives, thème sombre et scripts inchangés ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre et les actions natives restent à valider sur le forum après intégration.
