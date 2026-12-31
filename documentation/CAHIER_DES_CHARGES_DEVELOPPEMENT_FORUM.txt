@@ -4077,3 +4077,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le thème sombre, le positionnement de la barre, le JavaScript, les interactions Notiffi, le compteur et la popup ne sont pas modifiés.
 - Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (pin CDN CSS). Aucun changement HTML ou JavaScript.
 - Contrôles : restauration du bloc CSS original de Rumeurs ; sélecteurs renforcés limités à Notifications ; conservation des règles de positionnement et du compteur ; CSS équilibré ; pin CDN exact. Validation visuelle réelle à confirmer par l'utilisateur.
+
+
+451. BARRE DES UTILITAIRES — COMPTEUR NOTIFICATIONS HARMONISÉ AVEC L’INSIGNE RUMEURS (31/12/2026)
+- Le compteur natif Notiffi (.unread_count) adopte le même rendu visuel que l’insigne rouge de Rumeurs : cartouche vertical de même hauteur que le bouton, largeur minimale équivalente, dégradé rouge, bordure bronze/or, reflets internes, ombre de relief, cadre intérieur ouvert côté bouton et chiffre ivoire en Crimson Text.
+- Le compteur Notifications est placé immédiatement à droite du bouton Notifications, sans être intégré dans son flux typographique. Il reste masqué lorsqu'il est vide. Sa valeur, sa génération par Notiffi et toutes les interactions restent natives et inchangées.
+- Pour réserver la largeur de ce cartouche à droite, décaler horizontalement toute la barre utilitaire (bouton Rumeurs, son insigne, bouton Notifications et popup associée) de 42 px vers la gauche sur desktop et de 38 px sur mobile. Le compteur Notifications dépasse de 36 px à droite du bouton sur desktop et de 32 px sur mobile, avec une marge de sécurité résiduelle.
+- Adapter les ombres et la bordure du cartouche au thème sombre en conservant son identité rouge et or. Les boutons, leur ordre, leurs dimensions, leurs couleurs, leurs survols, le calcul des compteurs, le stockage, le curseur de lecture, la popup et Notiffi ne changent pas.
+- Aucun changement de HTML, de JavaScript ou de fonctionnement. Seuls ttc-rumours.css, le présent Cahier des charges et overall_header (pin CDN CSS) sont modifiés.
+- Contrôles : cartouche Notiffi positionné à droite et visuellement miroir de l'insigne Rumeurs ; masquage de l'état vide conservé ; déplacement global desktop/mobile ; palettes claire/sombre explicites ; aucun changement de script ou de template fonctionnel ; accolades CSS équilibrées ; pin CDN unique et exact. Le rendu réel avec et sans notifications reste à valider sur le forum après publication.
