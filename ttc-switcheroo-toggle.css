@@ -16,7 +16,7 @@
 
 .ttc-switcheroo-control {
   position: fixed;
-  z-index: 1001;
+  z-index: 1304;
   top: var(--ttc-switcheroo-tab-top, 8px);
   left: 0;
   width: 42px;
@@ -109,7 +109,7 @@
 /* Inventaire : panneau à hauteur plafonnée, ouvert depuis le côté droit de l'ornement. */
 .ttc-switcheroo-menu {
   position: fixed;
-  z-index: 1000;
+  z-index: 1303;
   top: var(--ttc-switcheroo-menu-top, 8px);
   left: var(--ttc-switcheroo-menu-left, 119px);
   box-sizing: border-box;
