@@ -3978,3 +3978,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le bouton « Rumeurs » conserve intégralement son apparence, ses dimensions, ses états de survol/actif et son ornement. La popup, le positionnement de la barre, Notiffi, les autres boutons et toutes les fonctionnalités restent inchangés.
 - Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (mise à jour du pin CDN de la feuille vers le commit CSS exact). Aucun changement JavaScript ni de overall_footer_end.
 - Contrôles : cartouche ancré à gauche et centré verticalement ; aucune règle résiduelle de positionnement en pastille ; compteur masqué à zéro et visible avec le texte fourni par le script ; thème clair/sombre et responsive couverts ; CSS équilibré ; pin CDN unique et exact. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
+
+
+18. COMPTEUR « NOUVELLE(S) RUMEUR(S) » — RUBAN ROUGE SOUS LE BOUTON (31/12/2026)
+- Remplacer le cartouche latéral précédent par un ruban horizontal rouge, directement sous le bouton « Rumeurs », de la même largeur que celui-ci et visuellement solidaire de son bord inférieur.
+- Le texte est centré : « 1 nouvelle » pour une rumeur non lue ; « N nouvelles » pour plusieurs. Au-delà de 99, afficher « 99+ nouvelles ». À zéro, masquer entièrement le ruban.
+- Le JavaScript continue de calculer le nombre à partir des rumeurs dont l'identifiant dépasse le curseur individuel. Seule la chaîne présentée dans le ruban change ; ne pas toucher au stockage, au curseur, au calcul, aux permissions, à l'ARIA ni à la synchronisation.
+- Finition : dégradé rouge profond, liseré bronze-or, reflets discrets, relief et typographie élégante ivoire. Le ruban doit rester lisible dans les deux thèmes ; adapter les ombres au fond clair/sombre sans changer son identité rouge.
+- Le ruban est ancré au bouton et suit ses états de déplacement/interaction. Sur mobile, réduire légèrement sa hauteur et sa typographie. Lorsque le ruban est visible, décaler le haut de la popup pour conserver un espace libre sous celui-ci.
+- Ne pas modifier le bouton « Rumeurs », ses dimensions, son ornement, ses survols, le positionnement de la barre utilitaire, Notiffi, les contenus/commandes de la popup ni les autres composants.
+- Fichiers modifiés : ttc-rumours.css, ttc-rumours.js, présent Cahier des charges, overall_header (pin CSS) et overall_footer_end (pin JavaScript). Aucun changement du HTML de la popup.
+- Contrôles : ruban sous le bouton, largeur identique, texte singulier/pluriel/plafond, masquage à zéro, espace de popup adapté, règles mobile et deux thèmes ; CSS équilibré ; JavaScript syntaxiquement valide ; pins CDN uniques et exacts. Le rendu réel reste à vérifier par l'utilisateur après intégration Forumactif.
