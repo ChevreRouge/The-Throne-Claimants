@@ -4480,3 +4480,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le h2 conserve sa structure, sa taille, son poids, ses espacements, sa séparation et les effets métallisés bronze/or des deux thèmes.
 - Fichiers modifiés : ttc-notifications-popup.css ; overall_header (pin CDN CSS exact) ; présent Cahier des charges.
 - Contrôles : vérifier la déclaration var(--titlefont), le nouveau pin CDN vers le commit CSS livré, la présence du h2 dans overall_header, l'absence de l'ancienne déclaration Crimson Text pour le titre, et le diff. Le rendu réel doit être confirmé sur Forumactif.
+
+
+501. FENÊTRE NOTIFICATIONS — ANIMATION LATÉRALE ALIGNÉE SUR MULTI-COMPTES (31/12/2026)
+- Demande : remplacer l'ancienne animation de découpe clip-path par une apparition/disparition de panneau cohérente avec Multi-comptes et Rumeurs, mais depuis le côté réel d'où arrive la fenêtre.
+- Dans ttc-notifications-popup.css, l'état fermé de #notiffi_panel utilise opacity:0, visibility:hidden, pointer-events:none et transform:translateX(26px), avec transform-origin:right center. L'état .open revient à transform:translateX(0), opacity:1 et visibility:visible.
+- Reprendre le timing et la courbe de Multi-comptes : opacity .22s ease et transform .28s cubic-bezier(.2,.75,.25,1). La visibilité est retardée de .28s à la fermeture et immédiate à l'ouverture. Supprimer clip-path de la transition, sans modifier right/top/bottom, dimensions, border-radius, z-index, contenus, scroll, boutons ou interactions natives Notiffi.
+- Le déplacement positif sur l'axe X fait entrer le panneau depuis la droite et le fait repartir vers la droite. L'ouverture reste déclenchée par la classe native .open ; aucun changement JavaScript requis.
+- Fichiers modifiés : ttc-notifications-popup.css ; overall_header (pin CDN CSS exact) ; présent Cahier des charges.
+- Contrôles : vérifier les deux états transform, l'opacité, les délais de visibility, l'absence de clip-path dans les états du panneau, le pin CDN exact et le diff. Comparer le timing/courbe à Multi-comptes. Le rendu réel d'ouverture/fermeture reste à confirmer sur Forumactif.
