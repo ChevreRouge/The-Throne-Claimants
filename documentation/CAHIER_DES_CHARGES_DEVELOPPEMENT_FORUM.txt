@@ -4541,3 +4541,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Périmètre visuel uniquement : aucun texte, href, destination, action ou comportement natif de surveillance Forumactif n'est modifié.
 - Fichiers modifiés : ttc-info-confirmation.js ; overall_header (pin CDN JS actualisé vers le commit exact) ; présent Cahier des charges. ttc-info-confirmation.css reste inchangé.
 - Contrôles : compiler le JavaScript ; vérifier les deux variantes de message, le titre, le lien et l'ancêtre commun de carte ; vérifier la classe d'action principale, l'absence de mutation des href/actions, le pin CDN exact et le diff limité. Les libellés exacts et le rendu réel clair/sombre restent à confirmer sur Forumactif.
+
+
+508. TYPOGRAPHIE — CHARGEMENT GLOBAL DE MANUFACTURING CONSENT (31/12/2026)
+- Diagnostic navigateur Firefox sur une page interne : le pseudo #wid_username reçoit bien la famille CSS « Manufacturing Consent » (27,2 px, graisse 700), mais la feuille Google Fonts chargée par overall_header ne demandait que Crimson Text et UnifrakturMaguntia.
+- Le diagnostic des ressources réseau ne montrait aucun fichier de police Manufacturing Consent. Après appel à document.fonts.load(), aucune face correspondante n'était retournée et aucune ressource de cette famille n'était téléchargée. Le CSS de navigation ne faisait que référencer la famille sans assurer son chargement.
+- Correction minimale : ajouter « &family=Manufacturing+Consent » à la requête Google Fonts existante dans overall_header, en conservant Crimson Text, UnifrakturMaguntia, les préconnexions et le paramètre display=swap.
+- Aucun changement des règles CSS, des variables de thème, des styles de navigation ou des autres polices. La modification s'applique globalement puisque overall_header est commun aux pages du forum.
+- Fichiers modifiés : overall_header ; présent Cahier des charges. Aucun CSS externe ou pin CDN n'est modifié.
+- Contrôles : vérifier la présence unique de l'ancienne URL avant remplacement ; vérifier la nouvelle URL et la conservation des deux autres familles ; vérifier le diff et le commit. Le chargement effectif dans Firefox, ainsi que le rendu du pseudo sur les pages internes en clair/sombre et sur les navigateurs concernés, restent à valider sur le forum réel.
