@@ -531,7 +531,7 @@
 
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c97b561f70654693dede688c00c5b3e724d1a341/ttc-rumours.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@12a81ae1f2a2dfa5b28a2e8b3aefa50a94312fb4/ttc-notifications-popup.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@268c0735c3e47d24872b3d588d09f3c2ff562aa0/ttc-notifications-popup.css">
 </head>
 
 <body id="blanktheme">
@@ -546,6 +546,7 @@
 	
 	<!-- Panneau des notifications -->
 	<div id="notiffi_panel">
+		<h2 class="ttc-notif-title">Nouvelles du royaume</h2>
 		<!-- Conteneur des notifications -->
 		<template class="all_notifications" type="template/potion" data-name="all_notifs">
 			
