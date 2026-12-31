@@ -35,7 +35,7 @@
 	{T_HEAD_STYLESHEET}
 	{CSS}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b4a20f892b7119d62b39404d8face26c59754b0a/ttc-action-alignment.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@baf2e25b39f5d19f7b45605d447e6e058b3a6e02/ttc-navigation.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a62eea4de558acb85582c937ecb541b62dc7636b/ttc-navigation.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1e38534884bc9e780ce5ccb9bcb712879acdb960/ttc-switcheroo-banner.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@0c9097e1042143cd3720865d17f804b5064140a5/ttc-switcheroo-toggle.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@c6b4ca1b8fa5794185937b59bfda4876032037c3/ttc-username-gold.css">
@@ -755,6 +755,47 @@
                     });
                   });
                 });
+              }
+            })();
+          </script>
+
+          <script>
+            /* TTC — réserve la hauteur réelle de la navigation fixe sur écran tactile.
+               Aucun déplacement ou changement des boutons et menus n'est effectué. */
+            (function () {
+              var header = document.getElementById("page-header");
+              var nav = header && header.querySelector(":scope > nav.navbar");
+              if (!header || !nav || !window.matchMedia) return;
+
+              var touchLayout = window.matchMedia("(pointer: coarse) and (hover: none)");
+
+              function syncMobileNavOffset() {
+                if (touchLayout.matches) {
+                  header.style.setProperty(
+                    "--ttc-mobile-navbar-offset",
+                    Math.ceil(nav.getBoundingClientRect().height) + "px"
+                  );
+                } else {
+                  header.style.removeProperty("--ttc-mobile-navbar-offset");
+                }
+              }
+
+              syncMobileNavOffset();
+              window.addEventListener("resize", syncMobileNavOffset, { passive: true });
+              window.addEventListener("orientationchange", syncMobileNavOffset, { passive: true });
+
+              if (typeof ResizeObserver !== "undefined") {
+                new ResizeObserver(syncMobileNavOffset).observe(nav);
+              }
+
+              if (touchLayout.addEventListener) {
+                touchLayout.addEventListener("change", syncMobileNavOffset);
+              } else if (touchLayout.addListener) {
+                touchLayout.addListener(syncMobileNavOffset);
+              }
+
+              if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(syncMobileNavOffset);
               }
             })();
           </script>
