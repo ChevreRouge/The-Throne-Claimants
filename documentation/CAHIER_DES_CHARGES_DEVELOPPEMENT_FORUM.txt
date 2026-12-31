@@ -4469,7 +4469,14 @@ Complément section 327 — adaptation aux écrans étroits :
 499. FENÊTRE NOTIFICATIONS — TITRE « NOUVELLES DU ROYAUME » EN H2 MÉTALLISÉ (31/12/2026)
 - Demande : remplacer le titre décoratif par le texte exact « Nouvelles du royaume », dans un véritable élément HTML <h2>.
 - Dans overall_header, insérer <h2 class="ttc-notif-title">Nouvelles du royaume</h2> comme premier élément de #notiffi_panel, avant le modèle des notifications.
-- Dans ttc-notifications-popup.css, supprimer le titre généré par #notiffi_panel::before et appliquer la mise en forme structurelle au nouveau h2. Le rendu typographique métallisé est hérité des styles globaux de titres : bronze via ttc-light-palette.css en thème clair, or via ttc-title-metallic.css en thème sombre. Les bordures de séparation conservent leurs teintes respectives.
+- Dans ttc-notifications-popup.css, supprimer le titre généré par #notiffi_panel::before et appliquer la mise en forme structurelle au nouveau h2. Le rendu métallisé est appliqué par les règles globales de titres : bronze en thème clair et or en thème sombre. La famille de caractères doit être celle de titre du projet, via var(--titlefont), et non Crimson Text.
 - Adapter l'espacement responsive du titre au nouveau sélecteur. Ne modifier ni le contenu des notifications, ni leur défilement, ni les boutons, ni le compteur, ni les interactions, ni la fenêtre Rumeurs.
 - Fichiers modifiés : ttc-notifications-popup.css ; overall_header (HTML du h2 et pin CDN CSS exact) ; présent Cahier des charges.
-- Contrôles : vérifier le texte et la balise h2 exacts, l'absence de l'ancien pseudo-élément, l'application des styles bronze/or issus des feuilles de titres déjà chargées, les espacements desktop/mobile, l'équilibre des accolades CSS, le pin CDN exact et le diff limité à la demande. Le rendu réel des deux thèmes reste à confirmer sur Forumactif.
+- Contrôles : vérifier le texte et la balise h2 exacts, la police var(--titlefont), l'absence de l'ancien pseudo-élément, les styles métallisés bronze/or, les espacements desktop/mobile, l'équilibre des accolades CSS, le pin CDN exact et le diff limité à la demande. Le rendu réel des deux thèmes reste à confirmer sur Forumactif.
+
+
+500. FENÊTRE NOTIFICATIONS — POLICE DU TITRE ALIGNÉE SUR LA TYPOGRAPHIE DU PROJET (31/12/2026)
+- Correction de l'erreur précédente : le titre « Nouvelles du royaume » ne doit pas utiliser Crimson Text. Il reprend la famille de titres commune du forum avec font-family:var(--titlefont)!important, conformément à la typographie Manufacturing Consent mentionnée par la feuille ttc-title-metallic.css.
+- Le h2 conserve sa structure, sa taille, son poids, ses espacements, sa séparation et les effets métallisés bronze/or des deux thèmes.
+- Fichiers modifiés : ttc-notifications-popup.css ; overall_header (pin CDN CSS exact) ; présent Cahier des charges.
+- Contrôles : vérifier la déclaration var(--titlefont), le nouveau pin CDN vers le commit CSS livré, la présence du h2 dans overall_header, l'absence de l'ancienne déclaration Crimson Text pour le titre, et le diff. Le rendu réel doit être confirmé sur Forumactif.
