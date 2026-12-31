@@ -4086,3 +4086,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Adapter les ombres et la bordure du cartouche au thème sombre en conservant son identité rouge et or. Les boutons, leur ordre, leurs dimensions, leurs couleurs, leurs survols, le calcul des compteurs, le stockage, le curseur de lecture, la popup et Notiffi ne changent pas.
 - Aucun changement de HTML, de JavaScript ou de fonctionnement. Seuls ttc-rumours.css, le présent Cahier des charges et overall_header (pin CDN CSS) sont modifiés.
 - Contrôles : cartouche Notiffi positionné à droite et visuellement miroir de l'insigne Rumeurs ; masquage de l'état vide conservé ; déplacement global desktop/mobile ; palettes claire/sombre explicites ; aucun changement de script ou de template fonctionnel ; accolades CSS équilibrées ; pin CDN unique et exact. Le rendu réel avec et sans notifications reste à valider sur le forum après publication.
+
+
+452. BARRE DES UTILITAIRES — COMPTEUR NOTIFICATIONS SOUS LE BOUTON (31/12/2026)
+- Corriger exclusivement la position du compteur natif Notiffi (.unread_count) : le cartouche rouge doit apparaître horizontalement sous le bouton « Notifications », centré et sur toute la largeur du bouton, au lieu de dépasser sur son côté droit.
+- Le cartouche reste visuellement solidaire du bord inférieur du bouton, avec un cadre bronze, le dégradé rouge, les reflets, le relief et le chiffre ivoire. Adapter sa hauteur sur mobile.
+- Conserver le contenu natif du compteur, sa génération, son masquage lorsqu'il est vide, son calcul et toutes les interactions Notiffi. Ne modifier ni le bouton Notifications, ni Rumeurs, ni la barre utilitaire, ni la popup, ni les scripts ou templates fonctionnels.
+- Contrôles : position sous le bouton desktop/mobile ; largeur alignée sur celle du bouton ; styles clair/sombre conservés ; règle vide toujours masquée ; aucun changement JavaScript/HTML ; accolades CSS équilibrées ; pin CDN unique et exact. Le rendu réel reste à confirmer par l'utilisateur sur le forum après publication.
