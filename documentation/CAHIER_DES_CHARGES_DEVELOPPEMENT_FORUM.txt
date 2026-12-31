@@ -4457,3 +4457,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni la position, ni la largeur, ni la hauteur, ni le défilement, ni les contenus, ni les interactions, ni la fenêtre Rumeurs. Les thèmes clair et sombre conservent leurs fonds et palettes.
 - Fichiers modifiés : ttc-notifications-popup.css ; overall_header (pin CDN CSS exact) ; présent Cahier des charges. Aucun changement JavaScript ou CSS Rumeurs.
 - Contrôles : vérifier le border-radius de 12px, le contour complet, les deux clip-path arrondis, les couleurs de bordure des deux thèmes, l'équilibre des accolades CSS, le pin CDN exact et le diff limité à ces changements. Le rendu réel reste à confirmer sur Forumactif.
+
+498. FENÊTRE NOTIFICATIONS — LIEN « VOIR TOUTES LES NOTIFICATIONS » DORÉ EN THÈME SOMBRE (31/12/2026)
+- Demande : le lien .notiffi_see_all « Voir toutes les notifications » doit être doré en thème sombre.
+- Dans ttc-notifications-popup.css, dissocier sa règle de couleur de celle des liens contenus dans le texte des notifications : le lien d'accès à l'historique reçoit #C6A36B en thème sombre, tandis que les liens dans les notifications conservent leur rouge clair #E07A7A.
+- Le thème clair, les autres textes, les états interactifs, la mise en page, les boutons, le compteur, les interactions natives et la fenêtre Rumeurs restent inchangés.
+- Fichiers modifiés : ttc-notifications-popup.css ; overall_header (pin CDN CSS exact) ; présent Cahier des charges. Aucun changement JavaScript ou HTML.
+- Contrôles : vérifier la séparation des deux sélecteurs, la couleur dorée #C6A36B du seul lien .notiffi_see_all en sombre, la conservation du rouge clair sur .notif_text a, l'absence de changement du bloc clair, l'équilibre des accolades CSS et le pin CDN exact. Le rendu réel reste à confirmer sur Forumactif.
