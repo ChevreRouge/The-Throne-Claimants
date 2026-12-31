@@ -3515,3 +3515,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier les autres pages, les autres boutons du profil, le CSS principal ou les scripts.
 - Mettre à jour le pin CDN exact dans overall_header vers le commit de ttc-profile-settings.css.
 - Contrôles : vérifier les deux surfaces #2d3d4c en sombre, les deux états du contour des actions alignés sur le bouton Enregistrer, l'absence de changement en thème clair, les sélecteurs limités aux actions Notifications, l'équilibre CSS et la concordance du pin CDN. Le rendu réel reste à valider par l'utilisateur après intégration Forumactif.
+
+380. ÉDITEUR RPG — FOND VERT ET BOUTONS DU THÈME CLAIR (31/12/2026)
+- Demande utilisateur : en thème clair uniquement, remplacer le fond extérieur du bloc de la feuille de personnage par #DCE8D8 (au lieu du mauve #D2B8DC), puis harmoniser les boutons Enregistrer/Annuler avec les boutons des onglets Informations, Préférences et Signature en thème clair.
+- Dans ttc-rpg-editor.css, limiter les changements au formulaire /rpg_sheet_edit et à ses panneaux directs : fond du formulaire et de son panneau de contenu #DCE8D8. Ne pas recolorer les surfaces internes du tableau, les champs, l'inventaire, les bandeaux, les titres métalliques ou les wrappers extérieurs partagés.
+- Les boutons du formulaire en thème clair reprennent exactement la référence claire du profil : fond vert var(--accent2) avec dégradé vertical à quatre étapes, bordure color-mix(var(--accent2), #263A27), relief intérieur et ombre portée, reflet typographique discret ; au survol/focus, brightness(1.07) et ombre renforcée sans translation. Préserver le focus visible et prefers-reduced-motion.
+- Les règles de thème sombre validées précédemment restent strictement inchangées. Aucun autre onglet, page, script, donnée, structure, CSS principal ou composant ne doit être modifié.
+- Mettre à jour le pin CDN de ttc-rpg-editor.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : ciblage clair uniquement du formulaire et de son panneau ; fond exact #DCE8D8 ; boutons avec les valeurs et états identiques à la référence claire des onglets du profil ; règles sombres inchangées ; accolades CSS équilibrées ; URL CDN concordante. Le rendu réel clair reste à valider par l'utilisateur après intégration Forumactif.
+
