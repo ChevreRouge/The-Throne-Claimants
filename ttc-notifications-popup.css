@@ -39,7 +39,7 @@
   margin:0 0 14px;
   padding:2px 2px 14px;
   border-bottom:1px solid;
-  font-family:"Crimson Text",Georgia,serif;
+  font-family:var(--titlefont)!important;
   font-size:20px;
   font-weight:700;
   letter-spacing:.035em;
