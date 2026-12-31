@@ -4060,3 +4060,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Après déplacement dans .ttc-utility-bar, les règles dédiées harmonisent l'apparence du bouton avec #ttc-rumours-button : dimensions, dégradé mauve, bordure bronze, relief, typographie Crimson Text, ornement et survol en thème clair. Les couleurs rouge/or du thème sombre sont conservées.
 - Le compteur natif .unread_count et les interactions Notiffi ne changent pas. Aucun changement de JavaScript, de template HTML, de panneau ou de données.
 - Contrôler que le bouton natif garde sa position initiale avant déplacement, que la barre commune est calculée depuis cette position et que les styles sont appliqués après déplacement. Rendu réel à confirmer après publication.
+
+
+443. BARRE DES UTILITAIRES — RENDU IDENTIQUE DES BOUTONS EN THÈME CLAIR (31/12/2026)
+- Le diagnostic navigateur a confirmé que les deux éléments ont déjà la même typographie, couleur de texte, bordure bronze, rayon, ombres, ornement et hauteur. Les différences visibles restantes venaient du fond de base et du padding calculés : Rumeurs affichait un dégradé mauve avec 10 px / 15 px, tandis que Notifications affichait un mauve uni #B871DE avec 8 px / 17 px.
+- En thème clair uniquement, le bouton Rumeurs reprend le fond uni #B871DE et le padding 8 px / 17 px de Notifications. Ces deux déclarations sont renforcées pour résister aux règles natives concurrentes. L'état hover/actif conserve le même dégradé mauve que Notifications.
+- Le thème sombre, le positionnement de la barre, les dimensions minimales, l'insigne de nouvelles rumeurs, le bouton Notifications, Notiffi, les interactions et la popup ne sont pas modifiés.
+- Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (mise à jour du pin CDN CSS). Aucun changement JavaScript ni HTML.
+- Contrôles : comparaison du diagnostic calculé fourni par l'utilisateur avec les règles CSS ; vérification des sélecteurs limités au bouton Rumeurs et à son état hover clair ; vérification de la conservation des règles sombres et du positionnement ; équilibre des accolades CSS ; pin CDN pointant vers le commit exact de ttc-rumours.css. Rendu réel à confirmer par l'utilisateur.
