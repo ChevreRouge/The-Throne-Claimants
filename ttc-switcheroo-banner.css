@@ -1,3 +1,9 @@
+/* TTC — Priorité de la bannière Switcheroo sur la barre de navigation.
+   Le parent est élevé lui aussi pour franchir son éventuel contexte d'empilement. */
+#switcheroo {
+  z-index: 1300 !important;
+}
+
 /* TTC — Bannière de faction ajustée au contour du portrait actif.
    Le tissu dépasse le portrait d'environ 4,5px sur les quatre côtés ; la navigation reste inchangée. */
 #switcheroo .switcheroo__squircle.active {
@@ -15,7 +21,7 @@
   outline: 0 !important;
   background: transparent !important;
   isolation: isolate;
-  z-index: 600 !important;
+  z-index: 1301 !important;
   order: -1;
 }
 
