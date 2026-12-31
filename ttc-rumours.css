@@ -1,0 +1,54 @@
+/* TTC — Popup Rumeurs : composant global, thèmes clair et sombre. */
+.ttc-utility-bar{position:fixed;z-index:1100;display:flex;align-items:center;justify-content:flex-end;gap:9px;width:max-content;max-width:calc(100vw - 16px)}
+.ttc-utility-bar>#notiffi_button{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;flex:0 0 auto;margin:0!important}
+#ttc-rumours-button{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:38px;padding:8px 15px;border:1px solid var(--accent3);border-radius:5px;background:var(--fond);color:var(--textColor);box-shadow:0 3px 10px rgba(0,0,0,.2);font-family:var(--font,Georgia,serif);font-size:14px;font-weight:700;letter-spacing:.025em;line-height:1;cursor:pointer;transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+#ttc-rumours-button:hover,#ttc-rumours-button.is-active{border-color:var(--accent1);background:var(--mutedDark);box-shadow:0 4px 13px rgba(0,0,0,.25)}
+#ttc-rumours-count{position:absolute;top:-7px;right:-7px;display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border:1px solid #fff;border-radius:999px;background:#A52A35;color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28);font:800 10px/1 Arial,sans-serif}
+#ttc-rumours-count[hidden],#ttc-rumours-panel[hidden],#ttc-rumours-editor[hidden],#ttc-rumours-status[hidden],#ttc-rumours-mark-read[hidden],#ttc-rumours-admin-tools[hidden]{display:none!important}
+#ttc-rumours-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:1101;display:flex;flex-direction:column;width:min(410px,calc(100vw - 24px));max-height:min(72vh,650px);overflow:hidden;border:1px solid var(--accent3);border-radius:8px;background:var(--fond);color:var(--textColor);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.ttc-rumours-panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--accent3);background:var(--mutedDark)}
+.ttc-rumours-panel-header h2{margin:0;color:var(--accent3);font-family:var(--titlefont,Georgia,serif);font-size:22px;line-height:1.1}
+.ttc-rumours-close{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--accent3);border-radius:50%;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer}
+.ttc-rumours-toolbar{display:flex;flex-wrap:wrap;gap:7px;padding:10px 13px;border-bottom:1px solid color-mix(in srgb,var(--accent3) 55%,transparent)}
+.ttc-rumours-toolbar button,.ttc-rumours-footer button,.ttc-rumour-admin-actions button,.ttc-rumours-form-actions button{padding:7px 11px;border:1px solid var(--accent3);border-radius:4px;background:var(--fond);color:var(--textColor);font-family:var(--font,Georgia,serif);font-size:13px;font-weight:700;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.ttc-rumours-toolbar button:hover,.ttc-rumours-footer button:hover,.ttc-rumour-admin-actions button:hover,.ttc-rumours-form-actions button:hover{border-color:var(--accent1);background:var(--accent1);color:#fff}
+#ttc-rumours-list{min-height:70px;padding:12px;overflow-y:auto;overscroll-behavior:contain}
+.ttc-rumour{margin:0 0 10px;padding:12px;border:1px solid color-mix(in srgb,var(--accent3) 58%,transparent);border-radius:5px;background:color-mix(in srgb,var(--fond) 78%,var(--mutedDark))}
+.ttc-rumour:last-child{margin-bottom:0}
+.ttc-rumour.is-new{border-left:4px solid var(--accent1);background:color-mix(in srgb,var(--accent1) 13%,var(--fond));box-shadow:inset 0 0 14px color-mix(in srgb,var(--accent1) 9%,transparent)}
+.ttc-rumour-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ttc-rumour-heading h3{margin:0;color:var(--accent3);font-family:var(--titlefont,Georgia,serif);font-size:17px;line-height:1.2}
+.ttc-rumour-new-label{flex:0 0 auto;padding:3px 7px;border:1px solid var(--accent1);border-radius:999px;color:var(--accent1);font-size:10px;font-weight:800;text-transform:uppercase}
+.ttc-rumours-body{overflow-wrap:anywhere;font-size:13px;line-height:1.55}
+.ttc-rumours-body img{max-width:100%;height:auto}
+.ttc-rumours-body a{color:var(--accent1);text-decoration:underline}
+.ttc-rumour-admin-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--accent3) 40%,transparent)}
+.ttc-rumours-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;border-top:1px solid var(--accent3)}
+.ttc-rumours-footer button:last-child{margin-left:auto}
+.ttc-rumours-empty{margin:0;padding:16px 8px;text-align:center;opacity:.8}
+#ttc-rumours-status{padding:8px 13px;border-top:1px solid color-mix(in srgb,var(--accent3) 40%,transparent);font-size:12px}
+#ttc-rumours-status.is-error{color:#B52F3D}
+#ttc-rumours-editor{padding:12px;border-top:1px solid var(--accent3);background:var(--mutedDark)}
+.ttc-rumours-form{display:flex;flex-direction:column;gap:7px}
+.ttc-rumours-form label{color:var(--accent3);font-size:12px;font-weight:700}
+.ttc-rumours-form input,.ttc-rumours-form textarea{box-sizing:border-box;width:100%;padding:8px 9px;border:1px solid var(--accent3);border-radius:4px;background:var(--fond);color:var(--textColor);font:inherit;font-size:13px}
+.ttc-rumours-form textarea{min-height:110px;resize:vertical}
+.ttc-rumours-form-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:4px}
+@media(max-width:600px){.ttc-utility-bar{left:8px;right:8px;justify-content:flex-end;gap:6px}#ttc-rumours-button{min-height:34px;padding:7px 10px;font-size:12px}#ttc-rumours-panel{width:min(410px,calc(100vw - 16px));max-height:72vh}}
+html:root:not([data-color-scheme="dark"]) #ttc-rumours-panel{border-color:#A87945;background:#F3E5FA;color:#312B36}
+html:root:not([data-color-scheme="dark"]) .ttc-rumours-panel-header{background:#E1BBF2;border-color:#A87945}
+html:root:not([data-color-scheme="dark"]) .ttc-rumours-panel-header h2,html:root:not([data-color-scheme="dark"]) .ttc-rumour-heading h3{color:#8957A1}
+html:root:not([data-color-scheme="dark"]) .ttc-rumour.is-new{border-left-color:#8957A1;background:#EAD8F2}
+html:root:not([data-color-scheme="dark"]) #ttc-rumours-button{border-color:#A87945;background:#F3E5FA;color:#49334A}
+html:root:not([data-color-scheme="dark"]) #ttc-rumours-button:hover,html:root:not([data-color-scheme="dark"]) #ttc-rumours-button.is-active{border-color:#8957A1;background:#E1BBF2}
+html[data-color-scheme="dark"] #ttc-rumours-panel{border-color:#C6A36B;background:#120C1A;color:#EEF6FC}
+html[data-color-scheme="dark"] .ttc-rumours-panel-header{border-color:#C6A36B;background:#241A36}
+html[data-color-scheme="dark"] .ttc-rumours-panel-header h2,html[data-color-scheme="dark"] .ttc-rumour-heading h3{color:#C6A36B}
+html[data-color-scheme="dark"] .ttc-rumour{border-color:rgba(198,163,107,.45);background:#1A1424}
+html[data-color-scheme="dark"] .ttc-rumour.is-new{border-left-color:#E07A7A;background:#241A36}
+html[data-color-scheme="dark"] #ttc-rumours-button{border-color:#C6A36B;background:#1A0000;color:#EEF6FC}
+html[data-color-scheme="dark"] #ttc-rumours-button:hover,html[data-color-scheme="dark"] #ttc-rumours-button.is-active{border-color:#E07A7A;background:#241A36}
+html[data-color-scheme="dark"] .ttc-rumours-toolbar button,html[data-color-scheme="dark"] .ttc-rumours-footer button,html[data-color-scheme="dark"] .ttc-rumour-admin-actions button,html[data-color-scheme="dark"] .ttc-rumours-form-actions button{border-color:#C6A36B;background:#1A0000;color:#EEF6FC}
+html[data-color-scheme="dark"] .ttc-rumours-toolbar button:hover,html[data-color-scheme="dark"] .ttc-rumours-footer button:hover,html[data-color-scheme="dark"] .ttc-rumour-admin-actions button:hover,html[data-color-scheme="dark"] .ttc-rumours-form-actions button:hover{border-color:#E07A7A;background:#241A36}
+html[data-color-scheme="dark"] .ttc-rumours-form input,html[data-color-scheme="dark"] .ttc-rumours-form textarea{border-color:#C6A36B;background:#0A0610;color:#EEF6FC}
+html[data-color-scheme="dark"] #ttc-rumours-status.is-error{color:#E07A7A}
