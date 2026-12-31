@@ -3770,3 +3770,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni le template profile_edit_signature, ni les autres onglets, ni le CSS principal ou les scripts.
 - Mettre à jour le pin CDN exact de ttc-profile-settings.css dans overall_header.
 - Contrôles : sélecteurs limités à #parent_editor_simple et aux wrappers des boutons ; aucun sélecteur ne cible les inputs/boutons ; fonds/images/bordures/ombres neutralisés ; styles des boutons et panneau extérieur préservés ; CSS équilibré ; pin CDN unique et exact. Le rendu réel clair/sombre reste à valider sur le forum.
+
+436. PROFIL — SIGNATURE : CORRECTION DE SPÉCIFICITÉ DU BANDEAU DES BOUTONS (31/12/2026)
+- Diagnostic navigateur confirmé : le fond visible est porté par le conteneur natif `.panel.row2.sig` (862 × 96 px), avec `background-color: rgb(220, 232, 216)` (#DCE8D8) et bordure #98A98F. Le `fieldset.submit-buttons` et son `.inner` sont déjà transparents ; les boutons conservent leur propre fond vert #98C189.
+- Cause racine : les règles de palette claire aux alentours des lignes 2470 et 2557 ciblent `.panel.row2.sig` avec `html:root:not([data-color-scheme="dark"])`. Le reset existant, plus faible en spécificité (`html:root`), ne peut donc pas les neutraliser malgré sa position ultérieure.
+- Correction minimale : renforcer le sélecteur du reset existant avec le même préfixe de thème clair `html:root:not([data-color-scheme="dark"])`. À spécificité égale, sa position après les règles de palette fait gagner `background: transparent`, `background-color: transparent`, `background-image: none`, bordure transparente et ombre supprimée.
+- Le ciblage reste limité à la page Signature et au conteneur `.panel.row2.sig` ; aucun changement de dimensions, marges, padding, disposition, template, JavaScript ou boutons. Les styles des boutons et le thème sombre restent inchangés.
+- Le reset générique existant des wrappers `.submit-buttons` est conservé sans élargissement.
+- Contrôles : vérifier le diff limité à ce sélecteur, l'absence de changement sur les règles des boutons, l'équilibre CSS, la conservation des sélecteurs de palette et le pin CDN exact. Le rendu réel clair/sombre et les actions Prévisualiser/Enregistrer restent à valider sur le forum après intégration.

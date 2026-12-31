@@ -2848,7 +2848,7 @@ html[data-color-scheme="dark"] body:has(.ttc-profile-rpg-sheet) #profile-advance
 
 /* TTC — Signature : suppression du bandeau de fond autour de Prévisualiser / Envoyer.
    Les commandes natives gardent leurs propres styles, seul leur panneau support disparaît. */
-html:root body:has(#parent_editor_simple) #cp-main.ucp-main .panel.row2.sig {
+html:root:not([data-color-scheme="dark"]) body:has(#parent_editor_simple) #cp-main.ucp-main .panel.row2.sig {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
