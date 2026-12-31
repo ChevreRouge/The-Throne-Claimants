@@ -948,17 +948,30 @@ html[data-color-scheme="dark"] #cp-main > form.ttc-rpg-editor-form .submit-butto
   }
 }
 
-/* Thème clair uniquement : fond vert de la feuille RPG et boutons alignés
-   sur le traitement clair des onglets Informations / Préférences / Signature. */
+/* Thème clair uniquement : enveloppe verte, surfaces de travail mauves claires. */
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form,
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel,
-html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form > .ttc-rpg-editor-panel > .inner {
+  background: #DCE8D8 !important;
+  background-color: #DCE8D8 !important;
+}
+
+/* Intérieur du tableau : cellules de contenu et rangées XP, sans toucher aux en-têtes. */
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats,
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tbody th,
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tbody td,
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats tr.ttc-rpg-xp-row > td {
-  background: #DCE8D8 !important;
-  background-color: #DCE8D8 !important;
+  background: #F3E5FA !important;
+  background-color: #F3E5FA !important;
+}
+
+/* Intérieur de l'inventaire : conteneur, zone de contenu et champ éditable. */
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-content,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-content textarea,
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .ttc-rpg-inventory-content input {
+  background: #F3E5FA !important;
+  background-color: #F3E5FA !important;
 }
 
 html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .submit-buttons :is(input.button1, input.button2, input[type="submit"], input[type="reset"]) {
