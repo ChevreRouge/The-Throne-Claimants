@@ -292,8 +292,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@82ef9303c39f286bdfd3a8e1227cf2afbe3175b9/ttc-wombat-profile.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@e891cfc166d1c2171c7c303adaf0d546a167e993/ttc-wombat-profile-links.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a1d7acd4b470332c93713f712f2178e3cc1a0758/ttc-wombat-profile-actions.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@143af5e17df0906524198c6c756beb1bf0632c8a/ttc-profile-settings.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@5e2f27aa600e3049cf944f1f1b9d87e48d4624a5/ttc-profile-rpg-sheet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1938cef1f904e5654c5d9f0e570dfcbe6f5060b6/ttc-profile-settings.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1938cef1f904e5654c5d9f0e570dfcbe6f5060b6/ttc-profile-rpg-sheet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@dcdb032d442b7455bd9a56fe5b8addf5a63fb301/CSS%20externes/CSS%20tags%20suivis.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@4246e7fc5f23857ced3f5897538f06bb6ebb5c97/ttc-profile-watchlist.css">
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@25771a5781bb1dfabbac2be8f03ceae79ada87bc/ttc-profile-watchlist.js" defer></script>
@@ -524,7 +524,7 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@b412cba976d2c95796e4cbedb2bd753831563ad4/ttc-post-editor.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@952c3ccfc9affe111e8e18032bec562c747aff22/ttc-editor-dropdown-dark.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1722b8f760b7602b2cf2362ecc0070928a32c898/ttc-rpg-editor.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1938cef1f904e5654c5d9f0e570dfcbe6f5060b6/ttc-rpg-editor.css">
 <script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@8cf80aa83f9afe27357552e5a541712b79e27907/ttc-search-popup.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@69a0f0085a142e7e648b6bcd9cb75c368b5d644d/ttc-title-metallic.css">
 
