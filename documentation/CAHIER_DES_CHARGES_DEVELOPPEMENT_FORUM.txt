@@ -4318,3 +4318,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le panneau intérieur form[name="notif_list"] > .panel reste #1a0000 ; les cellules d'en-tête th restent #330000. Aucun bouton ni autre page n'est ciblé.
 - Pin CDN de overall_header mis à jour vers le commit exact de ttc-profile-notifications.css. Le présent Cahier documente la correction.
 
+
+
+482. PROFIL > NOTIFICATIONS — COULEURS DES DEUX PANNEAUX SOMBRES (31/12/2026)
+- Objectif visuel explicite : le bloc extérieur .panel.row3 qui englobe la page Notifications doit être uni #3a0000 ; le panneau intérieur form[name="notif_list"] > .panel qui contient le tableau doit être uni #1a0000.
+- Cause identifiée par le diagnostic Computed : les règles générales de ttc-profile-settings.css ciblant le panneau extérieur contenant table#checkboxes ont une spécificité supérieure à l'ancienne règle dédiée de ttc-profile-notifications.css. Elles imposent #2d3d4c et un dégradé au panneau extérieur partagé.
+- Correction minimale et strictement limitée à ttc-profile-notifications.css : augmenter la spécificité des deux sélecteurs sombres du panneau extérieur et de son wrapper .inner en ajoutant la condition form[name="notif_list"] et table#checkboxes. La déclaration du panneau extérieur conserve #3a0000 et aucun dégradé ; le wrapper direct reste transparent pour laisser voir le fond extérieur. La règle existante du panneau intérieur conserve #1a0000.
+- Aucun changement dans ttc-profile-settings.css. Ne pas modifier le tableau, les lignes, les boutons, les bordures, la disposition, le thème clair, ni les autres onglets de profil.
+- overall_header est mis à jour uniquement pour épingler ttc-profile-notifications.css sur le commit exact de cette correction. Le présent Cahier documente la portée.
+- Contrôles automatisés : deux sélecteurs ciblés modifiés ; déclarations #3a0000 et #1a0000 présentes ; accolades CSS équilibrées ; pin CDN unique et exact. Le rendu réel reste à confirmer par l'utilisateur sur Forumactif.
