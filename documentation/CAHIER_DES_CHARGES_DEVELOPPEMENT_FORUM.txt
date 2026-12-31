@@ -3545,3 +3545,9 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ce pourtour extérieur doit se fondre dans le fond vert de l'enveloppe #DCE8D8 ; il ne doit pas recevoir la couleur intérieure #F3E5FA.
 - Conserver sans changement le fond intérieur #F3E5FA du tableau et de l'inventaire, leurs séparations internes, les en-têtes et les jauges.
 - Ne pas modifier le thème sombre ni les dimensions/espacements du tableau.
+
+
+384. ÉDITEUR RPG — CORRECTION DU VÉRITABLE CONTOUR EXTERNE (31/12/2026)
+- Diagnostic du CSS : le contour mauve #D2B8DC ne provenait pas de la bordure du tableau. Il était défini par border-color: var(--muted) sur le panneau parent .panel.panel-right et son .inner, dans le bloc clair des lignes 294–307.
+- Corriger uniquement la bordure du panneau parent et de son .inner pour qu'elle soit #DCE8D8, ainsi que le cadre de titre direct si présent. Le tableau conserve son intérieur #F3E5FA et ses bordures internes. Ne pas modifier le fond de l'inventaire, les boutons, les dimensions ou le thème sombre.
+- Mettre à jour le pin CDN exact et vérifier que le sélecteur vise bien le panneau parent réel identifié dans le JS, le ciblage clair uniquement, les couleurs intérieures inchangées, l'équilibre CSS et le pin.
