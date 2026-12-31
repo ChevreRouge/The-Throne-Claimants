@@ -3524,3 +3524,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Mettre à jour le pin CDN de ttc-rpg-editor.css dans overall_header vers le commit exact de la feuille.
 - Contrôles : ciblage clair uniquement du formulaire et de son panneau ; fond exact #DCE8D8 ; boutons avec les valeurs et états identiques à la référence claire des onglets du profil ; règles sombres inchangées ; accolades CSS équilibrées ; URL CDN concordante. Le rendu réel clair reste à valider par l'utilisateur après intégration Forumactif.
 
+
+
+381. CORRECTION DU FOND DE LA FEUILLE RPG EN THÈME CLAIR
+- Le fond mauve résiduel visible dans le corps du tableau de statistiques et ses rangées d'expérience doit être remplacé par #DCE8D8 en thème clair.
+- La surface verte concerne le fond du tableau et ses cellules de contenu (y compris les cellules des rangées XP), pas seulement le formulaire et son panneau englobant.
+- Conserver les bandeaux d'en-tête métallisés, les bordures, les jauges et les couleurs du thème sombre.
+- Les règles doivent cibler exclusivement l'éditeur de feuille RPG.
