@@ -204,3 +204,26 @@ html #profile-advanced-details .ttc-profile-rpg-admin button {
     padding:10px 12px !important;
   }
 }
+
+
+/* Feuille de personnage : le titre reste visible, mais sans bandeau décoratif. */
+html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > h1,
+html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > h1.page-title {
+  display: block !important;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > h1::before,
+html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > h1::after,
+html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > h1.page-title::before,
+html #profile-advanced-details:has(.ttc-profile-rpg-sheet) #cp-main > h1.page-title::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
