@@ -4281,3 +4281,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le centrage du bandeau #tabs et du formulaire reste inchangé. Les sélecteurs restent limités à la page qui contient form[name="notif_list"].
 - Fichiers modifiés : ttc-profile-notifications.css, overall_header (pin CDN exact) et présent Cahier des charges. Aucun changement de JavaScript, de données, de fonctionnalités ou des autres pages.
 - Contrôles attendus : cadre parent #330000 ; panneau intérieur #1A0000 ; cellules #260505/#1A0000 ; boutons dégradé rouge ; pin CDN unique et exact ; accolades CSS équilibrées.
+
+476. PAGE NOTIFICATIONS — CORRECTION STRICTEMENT LIMITÉE AU CADRE ET AUX DEUX ACTIONS GROUPÉES (31/12/2026)
+- Le retour utilisateur et la capture identifient uniquement deux défauts en thème sombre sur la page native form[name="notif_list"] : le grand cadre extérieur conserve le bleu acier et les liens « Tout sélectionner » / « Tout désélectionner » conservent le dégradé bleu.
+- Ne pas harmoniser les autres onglets du profil et ne pas modifier la palette générale. Le tableau intérieur, ses lignes, le titre, les boutons « Supprimer » et « Tout supprimer », les dimensions, le centrage, les fonctions natives et le thème clair restent inchangés.
+- Le sélecteur précédent du cadre exigeait #main-content > .panel.row3 ; cette hypothèse de structure était trop restrictive et ne neutralisait pas le cadre bleu visible. Le ciblage est limité au panneau .panel ancêtre contenant le formulaire notif_list, sans exiger une relation d'enfant direct ni la classe row3. Son .inner direct reste transparent.
+- La priorité des règles des deux liens d'actions groupées est renforcée et limitée aux liens a.ttc-notification-bulk-action dans p.right-box de ce formulaire. Leur fond reste le dégradé grenat/or déjà défini pour la page ; le survol reste rouge plus lumineux.
+- Fichiers modifiés : ttc-profile-notifications.css ; overall_header (mise à jour de l'unique pin CDN vers le commit exact de la feuille) ; présent Cahier des charges. Aucun autre fichier, onglet ou composant n'est ciblé.
+- Contrôles : vérifier les sélecteurs limités au formulaire notif_list ; conserver les règles du thème clair inchangées ; vérifier l'équilibre des accolades et parenthèses CSS ; confirmer le pin CDN unique et exact. Le rendu réel doit être contrôlé par l'utilisateur sur le forum.
