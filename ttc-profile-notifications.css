@@ -1,244 +1,276 @@
 /* TTC — Page native des notifications du profil.
-   Ciblage exclusif du formulaire Forumactif notif_list ; ne touche pas à Notiffi. */
+   Feuille strictement limitée au formulaire notif_list.
+   Palette claire mauve/bronze ; palette sombre grenat/or/rouge. */
 
-form[name="notif_list"] {
-  width: min(100%, 1100px);
-  margin: 0 auto;
-  box-sizing: border-box;
+form[name="notif_list"]{
+  width:min(100%,1100px)!important;
+  margin:0 auto!important;
+  box-sizing:border-box!important;
+  color:var(--textColor)!important;
 }
-
-form[name="notif_list"] > .panel {
-  overflow: hidden;
-  border-radius: 9px;
+form[name="notif_list"]>h1.page-title{
+  margin:12px 0 18px!important;
+  text-align:center!important;
 }
-
-form[name="notif_list"] > .panel > .inner {
-  padding: 18px 20px 20px;
+form[name="notif_list"]>.panel{
+  overflow:hidden!important;
+  border-radius:8px!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.14)!important;
 }
-
-form[name="notif_list"] fieldset:not(.submit-buttons) {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+form[name="notif_list"]>.panel>.inner{
+  box-sizing:border-box!important;
+  padding:16px 18px 18px!important;
 }
-
-form[name="notif_list"] table.table1 {
-  width: 100%;
-  max-width: 100%;
-  table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0 7px;
-  margin: 0;
+form[name="notif_list"] fieldset:not(.submit-buttons){
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
 }
-
-form[name="notif_list"] table.table1 thead th {
-  padding: 11px 14px;
-  font-weight: 700;
-  text-align: left;
-  border: 0;
+form[name="notif_list"] table.table1{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  table-layout:fixed!important;
+  border-collapse:separate!important;
+  border-spacing:0 6px!important;
+  background:transparent!important;
 }
-
-form[name="notif_list"] table.table1 thead th:first-child {
-  width: 67%;
-  border-radius: 6px 0 0 6px;
+form[name="notif_list"] table.table1 thead th{
+  box-sizing:border-box!important;
+  padding:10px 13px!important;
+  border:0!important;
+  font-family:var(--font,Georgia,serif)!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  letter-spacing:.06em!important;
+  text-align:left!important;
+  text-transform:uppercase!important;
 }
-
-form[name="notif_list"] table.table1 thead th:nth-child(2) {
-  width: 25%;
-  text-align: center;
+form[name="notif_list"] table.table1 thead th:first-child{
+  width:66%!important;
+  border-radius:5px 0 0 5px!important;
 }
-
-form[name="notif_list"] table.table1 thead th:last-child {
-  width: 8%;
-  text-align: center;
-  border-radius: 0 6px 6px 0;
+form[name="notif_list"] table.table1 thead th:nth-child(2){
+  width:26%!important;
+  text-align:center!important;
 }
-
-form[name="notif_list"] table.table1 tbody td {
-  padding: 13px 14px;
-  vertical-align: middle;
-  overflow-wrap: anywhere;
-  border-top: 1px solid;
-  border-bottom: 1px solid;
+form[name="notif_list"] table.table1 thead th:last-child{
+  width:8%!important;
+  text-align:center!important;
+  border-radius:0 5px 5px 0!important;
 }
-
-form[name="notif_list"] table.table1 tbody td:first-child {
-  border-left: 1px solid;
-  border-radius: 6px 0 0 6px;
-  line-height: 1.65;
+form[name="notif_list"] table.table1 tbody td{
+  box-sizing:border-box!important;
+  padding:12px 13px!important;
+  border-top:1px solid!important;
+  border-bottom:1px solid!important;
+  font-family:var(--font,Georgia,serif)!important;
+  font-size:13px!important;
+  line-height:1.55!important;
+  vertical-align:middle!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
 }
-
-form[name="notif_list"] table.table1 tbody td:nth-child(2) {
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.55;
+form[name="notif_list"] table.table1 tbody td:first-child{
+  border-left:1px solid!important;
+  border-radius:5px 0 0 5px!important;
 }
-
-form[name="notif_list"] table.table1 tbody td:last-child {
-  border-right: 1px solid;
-  border-radius: 0 6px 6px 0;
-  text-align: center;
+form[name="notif_list"] table.table1 tbody td:nth-child(2){
+  text-align:center!important;
+  font-size:12px!important;
+  font-variant-numeric:tabular-nums!important;
 }
-
-form[name="notif_list"] table.table1 input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
-  accent-color: #8A5A9B;
-  cursor: pointer;
+form[name="notif_list"] table.table1 tbody td:last-child{
+  border-right:1px solid!important;
+  border-radius:0 5px 5px 0!important;
+  text-align:center!important;
 }
-
-form[name="notif_list"] p.right-box {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 8px;
-  margin: 12px 0 0;
+form[name="notif_list"] table.table1 tbody td a{
+  font-weight:600!important;
+  text-decoration:none!important;
 }
-
-form[name="notif_list"] .ttc-notification-bulk-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 34px;
-  padding: 7px 13px;
-  border: 1px solid;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none !important;
-  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+form[name="notif_list"] table.table1 tbody td a:hover{
+  text-decoration:underline!important;
 }
-
-form[name="notif_list"] fieldset.submit-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 16px 0 0;
-  padding: 0;
-  border: 0;
+form[name="notif_list"] table.table1 input[type="checkbox"]{
+  width:16px!important;
+  height:16px!important;
+  margin:0!important;
+  vertical-align:middle!important;
+  cursor:pointer!important;
 }
-
-form[name="notif_list"] fieldset.submit-buttons input.button1 {
-  min-height: 38px;
-  padding: 8px 18px;
-  border: 1px solid;
-  border-radius: 6px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: filter .18s ease, transform .18s ease, box-shadow .18s ease;
+form[name="notif_list"] p.right-box{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin:10px 0 0!important;
+  padding-top:11px!important;
+  border-top:1px solid!important;
 }
-
+form[name="notif_list"] .ttc-notification-bulk-action,
+form[name="notif_list"] fieldset.submit-buttons input.button1{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  min-height:35px!important;
+  margin:0!important;
+  padding:7px 14px!important;
+  border:1px solid!important;
+  border-radius:4px!important;
+  font-family:var(--font,Georgia,serif)!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.2!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,filter .16s ease,transform .16s ease!important;
+}
+form[name="notif_list"] fieldset.submit-buttons{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  gap:9px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+  border:0!important;
+}
+form[name="notif_list"] fieldset.submit-buttons input.button1{
+  min-height:38px!important;
+  padding:8px 18px!important;
+}
 form[name="notif_list"] .ttc-notification-bulk-action:hover,
-form[name="notif_list"] fieldset.submit-buttons input.button1:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 2px 8px rgba(0,0,0,.16);
+form[name="notif_list"] fieldset.submit-buttons input.button1:hover{
+  filter:brightness(1.09)!important;
+  transform:translateY(-1px)!important;
+}
+form[name="notif_list"] .ttc-notification-bulk-action:active,
+form[name="notif_list"] fieldset.submit-buttons input.button1:active{
+  filter:brightness(.96)!important;
+  transform:translateY(0)!important;
 }
 
-form[name="notif_list"] fieldset.submit-buttons input.button1:active {
-  transform: translateY(1px);
+/* CLAIR — fond mauve, contenus lilas très pâles, bronze et commandes mauves. */
+html:not([data-color-scheme="dark"]) form[name="notif_list"]{
+  color:#312B36!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"]>h1.page-title{
+  color:#8B6544!important;
+  -webkit-text-fill-color:#8B6544!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"]>.panel{
+  background:#E1BBF2!important;
+  border:1px solid #A87945!important;
+  box-shadow:0 5px 18px rgba(73,43,91,.14),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"] table.table1 thead th{
+  color:#5A3D2B!important;
+  background:#D6A9E8!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"] table.table1 tbody td{
+  color:#312B36!important;
+  background:#F3E5FA!important;
+  border-color:#C6A36B!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"] table.table1 tbody tr:nth-child(even) td{
+  background:#FCF5FF!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"] table.table1 tbody td a{
+  color:#68427A!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"] table.table1 input[type="checkbox"]{
+  accent-color:#8957A1!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"] p.right-box{
+  color:#49304F!important;
+  border-color:rgba(168,121,69,.62)!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"] .ttc-notification-bulk-action,
+html:not([data-color-scheme="dark"]) form[name="notif_list"] fieldset.submit-buttons input.button1{
+  color:#FFF9F2!important;
+  -webkit-text-fill-color:#FFF9F2!important;
+  background:linear-gradient(180deg,#A77ABD 0%,#76558A 52%,#624575 100%)!important;
+  border-color:#A87945!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(54,34,65,.35),0 2px 5px rgba(49,31,57,.20)!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.22)!important;
+}
+html:not([data-color-scheme="dark"]) form[name="notif_list"] .ttc-notification-bulk-action:hover,
+html:not([data-color-scheme="dark"]) form[name="notif_list"] fieldset.submit-buttons input.button1:hover{
+  color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;
+  background:linear-gradient(180deg,#C49ADD 0%,#A77ABD 52%,#8957A1 100%)!important;
+  border-color:#D0A66B!important;
 }
 
-/* Thème clair : surfaces mauves et accents bronze, assortis au profil. */
-html:root:not([data-color-scheme="dark"]) form[name="notif_list"] > .panel {
-  background: #E1BBF2;
-  border: 1px solid #A87945;
-  box-shadow: 0 5px 18px rgba(73,43,91,.12);
+/* SOMBRE — surfaces rouge profond/aubergine, texte clair, or et accents rouges.
+   Les boutons restent dans la gamme grenat : aucun bleu acier étranger à la palette. */
+html[data-color-scheme="dark"] form[name="notif_list"]{
+  color:#E8DADA!important;
 }
-
-html:root:not([data-color-scheme="dark"]) form[name="notif_list"] table.table1 thead th {
-  color: #603F22;
-  background: #D6A9E8;
+html[data-color-scheme="dark"] form[name="notif_list"]>h1.page-title{
+  color:#C6A36B!important;
+  -webkit-text-fill-color:#C6A36B!important;
 }
-
-html:root:not([data-color-scheme="dark"]) form[name="notif_list"] table.table1 tbody td {
-  color: #312B36;
-  background: #F3E5FA;
-  border-color: #C6A36B;
+html[data-color-scheme="dark"] form[name="notif_list"]>.panel{
+  background:#1A0000!important;
+  border:1px solid #6B2020!important;
+  box-shadow:0 5px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.04)!important;
 }
-
-html:root:not([data-color-scheme="dark"]) form[name="notif_list"] table.table1 tbody tr:nth-child(even) td {
-  background: #FCF5FF;
+html[data-color-scheme="dark"] form[name="notif_list"] table.table1 thead th{
+  color:#C6A36B!important;
+  background:#241A36!important;
 }
-
-html:root:not([data-color-scheme="dark"]) form[name="notif_list"] table.table1 tbody td a {
-  color: #68427A;
-  font-weight: 600;
+html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody td{
+  color:#E8DADA!important;
+  background:#1A0000!important;
+  border-color:#6B2020!important;
 }
-
-html:root:not([data-color-scheme="dark"]) form[name="notif_list"] .ttc-notification-bulk-action,
-html:root:not([data-color-scheme="dark"]) form[name="notif_list"] fieldset.submit-buttons input.button1 {
-  color: #49304F;
-  background: linear-gradient(180deg, #F8EEFC, #E8D3F2);
-  border-color: #A87945;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 2px 5px rgba(73,43,91,.12);
+html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody tr:nth-child(even) td{
+  background:#260505!important;
 }
-
-/* Thème sombre : surfaces grenat profond et accents or. */
-html[data-color-scheme="dark"] form[name="notif_list"] > .panel {
-  background: #1A0000;
-  border: 1px solid #6B2020;
-  box-shadow: 0 5px 20px rgba(0,0,0,.3);
+html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody td a{
+  color:#E07A7A!important;
 }
-
-html[data-color-scheme="dark"] form[name="notif_list"] table.table1 thead th {
-  color: #C6A36B;
-  background: #241A36;
+html[data-color-scheme="dark"] form[name="notif_list"] table.table1 input[type="checkbox"]{
+  accent-color:#E07A7A!important;
 }
-
-html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody td {
-  color: #E8DADA;
-  background: #1A0000;
-  border-color: #6B2020;
+html[data-color-scheme="dark"] form[name="notif_list"] p.right-box{
+  color:#E8DADA!important;
+  border-color:rgba(224,122,122,.48)!important;
 }
-
-html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody tr:nth-child(even) td {
-  background: #260505;
-}
-
-html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody td a {
-  color: #D7B77F;
-  font-weight: 600;
-}
-
 html[data-color-scheme="dark"] form[name="notif_list"] .ttc-notification-bulk-action,
-html[data-color-scheme="dark"] form[name="notif_list"] fieldset.submit-buttons input.button1 {
-  color: #F1E8DF;
-  background: linear-gradient(180deg, #426F8D, #315B78);
-  border-color: #6386A0;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 6px rgba(0,0,0,.28);
+html[data-color-scheme="dark"] form[name="notif_list"] fieldset.submit-buttons input.button1{
+  color:#F4E9D7!important;
+  -webkit-text-fill-color:#F4E9D7!important;
+  background:linear-gradient(180deg,#4A1016 0%,#26070B 52%,#160306 100%)!important;
+  border-color:#C6A36B!important;
+  box-shadow:inset 0 1px 0 rgba(255,226,183,.16),inset 0 -1px 0 rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.34)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.42)!important;
+}
+html[data-color-scheme="dark"] form[name="notif_list"] .ttc-notification-bulk-action:hover,
+html[data-color-scheme="dark"] form[name="notif_list"] fieldset.submit-buttons input.button1:hover{
+  color:#FFF5E7!important;
+  -webkit-text-fill-color:#FFF5E7!important;
+  background:linear-gradient(180deg,#70202A 0%,#431019 52%,#26070B 100%)!important;
+  border-color:#E2C58E!important;
 }
 
-/* Petits écrans : la date passe sous le texte sans provoquer de débordement. */
-@media (max-width: 680px) {
-  form[name="notif_list"] > .panel > .inner {
-    padding: 12px 10px 14px;
-  }
-
-  form[name="notif_list"] table.table1 thead th:first-child {
-    width: 62%;
-  }
-
-  form[name="notif_list"] table.table1 thead th:nth-child(2) {
-    width: 30%;
-  }
-
-  form[name="notif_list"] table.table1 thead th:last-child {
-    width: 8%;
-  }
-
+/* Écrans étroits : garder les trois colonnes et éviter tout débordement. */
+@media(max-width:680px){
+  form[name="notif_list"]>.panel>.inner{padding:11px 9px 13px!important}
+  form[name="notif_list"] table.table1 thead th:first-child{width:61%!important}
+  form[name="notif_list"] table.table1 thead th:nth-child(2){width:31%!important}
+  form[name="notif_list"] table.table1 thead th:last-child{width:8%!important}
   form[name="notif_list"] table.table1 thead th,
-  form[name="notif_list"] table.table1 tbody td {
-    padding: 9px 7px;
-    font-size: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+  form[name="notif_list"] table.table1 tbody td{padding:8px 6px!important;font-size:11px!important}
+  form[name="notif_list"] table.table1 tbody td:nth-child(2){font-size:10px!important}
   form[name="notif_list"] .ttc-notification-bulk-action,
-  form[name="notif_list"] fieldset.submit-buttons input.button1 {
-    transition: none;
-  }
+  form[name="notif_list"] fieldset.submit-buttons input.button1{min-height:33px!important;padding:7px 10px!important;font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  form[name="notif_list"] .ttc-notification-bulk-action,
+  form[name="notif_list"] fieldset.submit-buttons input.button1{transition:none!important}
 }
