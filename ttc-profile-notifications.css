@@ -211,14 +211,8 @@ html[data-color-scheme="dark"] form[name="notif_list"]{
   color:#E8DADA!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"]>h1.page-title{
-  display:block!important;
-  box-sizing:border-box!important;
-  padding:12px 16px!important;
   color:#C6A36B!important;
   -webkit-text-fill-color:#C6A36B!important;
-  background:#330000!important;
-  border:1px solid #6B2020!important;
-  border-radius:7px!important;
 }
 /* Panneau parent contenant le formulaire : ne pas supposer un enfant direct de #main-content ni la classe row3. */
 html[data-color-scheme="dark"] body:has(form[name="notif_list"]) #main-content .panel:has(form[name="notif_list"]){
@@ -239,7 +233,7 @@ html[data-color-scheme="dark"] form[name="notif_list"]>.panel{
 }
 html[data-color-scheme="dark"] form[name="notif_list"] table.table1 thead th{
   color:#C6A36B!important;
-  background:#1A0000!important;
+  background:#330000!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody td{
   color:#E8DADA!important;
@@ -256,8 +250,8 @@ html[data-color-scheme="dark"] form[name="notif_list"] table.table1 input[type="
   accent-color:#E07A7A!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"] p.right-box{
-  color:#E8DADA!importa/* Les boutons conservent leurs couleurs natives : aucune recoloration sombre. */7 100%)!important;
-  border-color:#E2C58E!important;
+  color:#E8DADA!important;
+  border-color:rgba(224,122,122,.48)!important;
 }
 
 /* Centrage du bandeau d'options et du formulaire sur la page Notifications.
