@@ -615,3 +615,9 @@ html[data-color-scheme="dark"] #cp-main form[name="tag_list"] #checkboxes tbody 
   background: #1A0000 !important;
   background-color: #1A0000 !important;
 }
+
+/* Thème sombre — alternance des rangées de tags : seules les lignes paires changent. */
+html[data-color-scheme="dark"] #cp-main form[name="tag_list"] #checkboxes tbody > tr:nth-child(even) > td {
+  background: #260505 !important;
+  background-color: #260505 !important;
+}
