@@ -4008,3 +4008,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Conserver sans autre changement le dégradé rouge, le cadre intérieur bronze-or, les reflets, le relief, la typographie, les variantes de thème et le fonctionnement du compteur.
 - Seuls ttc-rumours.css, le présent Cahier des charges et overall_header (pin CDN CSS) sont modifiés. Aucun changement JavaScript, overall_footer_end, HTML, bouton, popup ou autre composant.
 - Contrôles : gauche du bouton = droite de l'insigne, aucun espace ; bord droit carré de l'insigne ; règle mobile cohérente ; CSS équilibré ; pin CDN exact. Validation visuelle réelle après publication par l'utilisateur.
+
+
+21. CADRE INTÉRIEUR DE L'INSIGNE — OUVERTURE CÔTÉ BOUTON (31/12/2026)
+- Le cadre doré intérieur autour du chiffre ne doit plus former un rectangle fermé. Il devient un cadre ouvert à droite : conserver la barre verticale gauche et les barres horizontales supérieure et inférieure, supprimer entièrement la barre verticale droite.
+- Les deux barres horizontales doivent courir jusqu'au bord droit de l'insigne, exactement à la jonction du bouton « Rumeurs », pour suggérer qu'elles se prolongent derrière lui et que le cadre est partiellement dissimulé par le bouton.
+- Ne pas dessiner de trait doré visible par-dessus la surface du bouton. Les barres s'arrêtent à la jonction nette entre l'insigne et le bouton.
+- Conserver les couleurs, le relief, les dimensions, le positionnement accolé, le compteur, les variantes clair/sombre et la règle mobile. Aucun changement de fonctionnalité ni de template HTML/JavaScript.
+- Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (pin CDN CSS). Contrôler que le cadre n'a plus de bord droit, que les deux barres atteignent la jonction, et que le CSS est équilibré.
