@@ -3662,3 +3662,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne modifier ni le template profile_edit_signature, ni les autres onglets, ni le CSS principal ou les scripts.
 - Mettre à jour le pin CDN exact de ttc-profile-settings.css dans overall_header.
 - Contrôles : ciblage limité à Signature et .panel.row2.sig ; fond/background-image/bordure/ombre du support neutralisés ; aucune règle ne cible les boutons eux-mêmes ; autres surfaces et styles de boutons inchangés ; accolades CSS équilibrées ; URL CDN concordante. Le rendu clair/sombre reste à valider sur le forum.
+
+423. SUJETS SURVEILLÉS — SUPPRESSION DU CONTOUR DORÉ DU BOUTON D'ARRÊT (31/12/2026)
+- Demande utilisateur : retirer le cadre doré autour du bouton natif « Arrêter de surveiller les sujets sélectionnés ».
+- Dans ttc-profile-watchlist.css, cibler uniquement le contrôle de soumission natif du fieldset .ttc-watchlist-submit, sur la page Sujets surveillés et en thème sombre.
+- Rendre sa couleur de bordure transparente, y compris au survol et au focus-visible. Conserver l'épaisseur de bordure afin de ne pas modifier les dimensions du bouton.
+- Préserver intégralement le fond/dégradé bleu, le texte, le relief/ombre, les états, la taille et l'action native du bouton. Les liens de sélection globale, le panneau de commandes, le thème clair et tous les autres onglets restent inchangés.
+- Mettre à jour le pin CDN de ttc-profile-watchlist.css dans overall_header vers le commit exact de la feuille.
+- Contrôles : sélecteurs limités au bouton submit de Sujets surveillés en thème sombre ; bordure transparente au repos/hover/focus ; styles des autres commandes inchangés ; accolades CSS équilibrées ; pin CDN exact. Le rendu réel reste à valider sur le forum.

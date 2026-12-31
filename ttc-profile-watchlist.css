@@ -421,3 +421,14 @@ html[data-color-scheme="dark"] #main-content > .ttc-watchlist-page .ttc-watchlis
   margin:12px auto 0 !important;
   text-align:center !important;
 }
+
+/* Sujets surveillés : retirer uniquement le contour doré du bouton d'arrêt.
+   La bordure transparente conserve ses dimensions et le relief bleu du bouton. */
+html[data-color-scheme="dark"] #main-content > .ttc-watchlist-page .ttc-watchlist-submit input[type="submit"],
+html[data-color-scheme="dark"] #main-content > .ttc-watchlist-page .ttc-watchlist-submit button[type="submit"] {
+  border-color: transparent !important;
+}
+html[data-color-scheme="dark"] #main-content > .ttc-watchlist-page .ttc-watchlist-submit input[type="submit"]:is(:hover, :focus-visible),
+html[data-color-scheme="dark"] #main-content > .ttc-watchlist-page .ttc-watchlist-submit button[type="submit"]:is(:hover, :focus-visible) {
+  border-color: transparent !important;
+}
