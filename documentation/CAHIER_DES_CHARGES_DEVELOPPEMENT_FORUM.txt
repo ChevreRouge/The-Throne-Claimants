@@ -4120,3 +4120,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - La position horizontale initiale reste ancrée à la fenêtre ; les redimensionnements ne doivent pas réutiliser la géométrie transformée de l'enfant pour déplacer progressivement le conteneur.
 - Le script ttc-rumours.js ne comporte donc plus de recalcul resize de right fondé sur #notiffi_button. Le placement initial, le déplacement des éléments, les panneaux et les styles des deux thèmes restent inchangés.
 - Vérification attendue sur le forum : ouvrir puis fermer F12 plusieurs fois ; les deux boutons doivent rester alignés et retrouver leur position sans dérive cumulative. Vérifier également un redimensionnement ordinaire de la fenêtre et le mode mobile.
+
+
+456. MENUS DÉROULANTS DE NAVIGATION — PRIORITÉ D'AFFICHAGE SUR LA BARRE UTILITAIRE (31/12/2026)
+- Les menus déroulants de la barre de navigation doivent s'afficher devant les boutons Notifications et Rumeurs de la barre utilitaire lorsqu'ils se chevauchent.
+- La cause est un conflit de contextes d'empilement : .navbar est positionnée avec z-index: 999, tandis que .ttc-utility-bar possède z-index: 1100. Le z-index: 1000 du menu déroulant est enfermé dans le contexte d'empilement de .navbar et ne peut donc pas passer devant la barre utilitaire.
+- Porter le z-index du contexte .navbar à 1200 dans ttc-navigation.css. Le menu déroulant conserve sa structure, son z-index local, ses couleurs, ses dimensions, ses interactions et ses états hover/focus. La barre utilitaire, ses boutons, compteurs et panneaux ne sont pas modifiés.
+- Mettre à jour le pin CDN de ttc-navigation.css dans overall_header vers le commit exact de la feuille modifiée. Ne pas modifier le CSS principal.
+- Contrôles attendus : .navbar au-dessus de .ttc-utility-bar (1100) et de son panneau (1101) ; menu déroulant visible au premier plan ; aucune modification des scripts, du HTML ou des comportements de navigation. Vérifier le chevauchement sur desktop et le responsive mobile ; le rendu réel reste à confirmer par l'utilisateur.
