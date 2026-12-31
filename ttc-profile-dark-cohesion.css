@@ -198,3 +198,13 @@ html[data-color-scheme="dark"] body:has(#tabs) #ucp .panel fieldset dd > textare
 html[data-color-scheme="dark"] body:has(#tabs) #ucp .panel fieldset dd input:is([type="radio"],[type="checkbox"]) {
   accent-color: #E07A7A !important;
 }
+
+
+/* La feuille Tags porte ses propres variables de boutons sur #cp-main ;
+   elles doivent donc être remplacées localement, en plus de --accent2. */
+html[data-color-scheme="dark"] #cp-main:has(form[name="addtag_form"]):has(form[name="tag_list"]) {
+  --ttc-tags-button: #7A1C24;
+  --ttc-tags-button-border: #6B2020;
+  --ttc-tags-button-text: #F4E9D7;
+  --ttc-tags-button-hover: #A32631;
+}
