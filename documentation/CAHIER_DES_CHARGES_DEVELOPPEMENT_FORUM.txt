@@ -3613,3 +3613,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Aucun changement sur l'onglet Tags, le thème clair, les autres pages ou le CSS principal.
 - overall_header charge ttc-profile-settings.css via une URL CDN épinglée sur le commit exact.
 - Contrôler les sélecteurs de chaque page, l'absence de background-image, la couleur #2D3D4C, le maintien des contenus intérieurs, l'équilibre CSS et la concordance du pin. Le rendu réel reste à valider sur le forum.
+
+
+417. CORRECTION DU CIBLAGE DES FONDS EXTÉRIEURS DES ONGLETS DU PROFIL (31/12/2026)
+- Le précédent correctif 416 ne ciblait pas les wrappers réels de plusieurs pages : dans profile_add_body, Informations, Préférences et Avatar sont dans .container > #cp-main > form#ucp, sans panneau externe .panel.row3. Le fond extérieur doit donc être appliqué au .container dédié au formulaire UCP ; les panneaux internes .panel gardent leurs couleurs.
+- Dans profile_edit_signature, le wrapper natif est .panel.row3 > .inner > #cp-main.ucp-main ; son fond sombre extérieur doit être #2D3D4C, sans image ni dégradé, bordure #6386A0. Le .inner reste transparent.
+- Pour Notifications, cibler le .panel.row3 qui contient table#checkboxes (hors form[name="tag_list"]), sans exiger une structure #cp-main imbriquée supplémentaire. Le panneau et sa surface .inner sont #2D3D4C, sans image ni dégradé ; les surfaces du tableau restent inchangées.
+- Pour la feuille RPG, #profile-advanced-details reste le wrapper extérieur ; appliquer également la bordure #6386A0. Les panneaux internes rendus transparents par ttc-profile-rpg-sheet.css ne doivent pas recevoir de recoloration.
+- Tous ces changements sont limités à html[data-color-scheme="dark"]. Le thème clair, l'onglet Tags, le CSS principal, les contenus intérieurs et les dispositions restent inchangés.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header vers le commit exact de la feuille.
+- Contrôler les wrappers à partir des templates, l'absence de :has() imbriqués, la syntaxe CSS, le ciblage dark-only, les couleurs et le pin. Le rendu réel reste à valider sur le forum après intégration.
