@@ -205,7 +205,7 @@ html:not([data-color-scheme="dark"]) form[name="notif_list"] fieldset.submit-but
   border-color:#D0A66B!important;
 }
 
-/* SOMBRE — surfaces rouge profond/aubergine, texte clair, or et accents rouges.
+/* SOMBRE — surfaces exclusivement rouges et très sombres, texte clair, or et accents rouges.
    Les boutons restent dans la gamme grenat : aucun bleu acier étranger à la palette. */
 html[data-color-scheme="dark"] form[name="notif_list"]{
   color:#E8DADA!important;
