@@ -3960,3 +3960,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Les transitions existantes assurent le passage progressif entre les couleurs au repos et les couleurs de survol. Le focus clavier, l'état pressé, les dimensions et le responsive restent inchangés.
 - Fichiers modifiés : ttc-rumours.css, présent Cahier des charges et overall_header (mise à jour du pin CDN de la feuille vers le commit exact). Aucun changement de overall_footer_end ni de JavaScript.
 - Contrôles : couleurs de survol clair/sombre explicitement séparées ; état de repos inchangé ; compteur inchangé ; sélecteurs limités au bouton et à son ornement ; CSS équilibré ; pin CDN unique et exact. Le rendu réel des deux thèmes reste à valider par l'utilisateur.
+
+
+16. BOUTON « RUMEURS » — RETOUR AU SURVOL PRÉCÉDENT (31/12/2026)
+- À la demande de l'utilisateur, annuler uniquement la dernière modification des couleurs de survol du bouton Rumeurs.
+- Restaurer exactement les règles CSS du bouton telles qu'elles existaient avant la modification demandée : thème clair avec le dégradé mauve clair au survol et texte blanc ; thème sombre avec le dégradé rouge profond au survol et texte ivoire.
+- Les états au repos, le compteur, la popup, le positionnement, les permissions et le JavaScript restent inchangés.
+- Le CSS complet est restauré depuis la version antérieure validée du fichier ; le pin CDN de overall_header est mis à jour vers le nouveau commit contenant cette restauration.
+- Aucun fichier fonctionnel n'est modifié. Rendu réel à confirmer par l'utilisateur.
