@@ -3715,3 +3715,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le tableau rouge, l'inventaire, les bandeaux, les boutons, les dimensions, le thème clair ou les autres onglets. Les wrappers intermédiaires restent transparents comme auparavant.
 - Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header.
 - Contrôles : wrapper extérieur restauré à ses valeurs d'origine ; panneau intérieur forcé à la même couleur et au même gradient ; sélecteurs limités à la feuille de personnage en thème sombre ; autres éléments inchangés ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à valider.
+
+430. FEUILLE DE PERSONNAGE — SUPPRESSION DU CADRE TRANSLUCIDE AUTOUR DU TABLEAU (31/12/2026)
+- Retirer le cadre/relief semi-transparent du panneau intérieur .panel.panel-right.ttc-rpg-editor-panel qui entoure visuellement le tableau dans l'éditeur de feuille de personnage en thème sombre.
+- Sur ce seul panneau, supprimer la bordure, le contour et l'ombre (border:0, outline:0, box-shadow:none). Conserver intégralement le fond bleu #192A43 et son dégradé diagonal harmonisé avec le fond extérieur.
+- Ne pas modifier le tableau lui-même, ses séparateurs de cellules, les jauges XP, l'inventaire, les boutons, les dimensions, le thème clair ou les autres pages.
+- Mettre à jour le pin CDN de ttc-profile-settings.css dans overall_header.
+- Contrôles : sélecteur limité au panneau intérieur de l'éditeur sombre ; bordure/contour/ombre supprimés ; fond et gradient conservés ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif réel reste à valider.

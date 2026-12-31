@@ -2869,3 +2869,11 @@ html[data-color-scheme="dark"] body .ttc-drafts-jumpbox-label {
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
 }
+
+/* Feuille de personnage — retirer le liseré/relief translucide du panneau
+   qui encadre visuellement le tableau. Le fond bleu et son dégradé restent. */
+html[data-color-scheme="dark"] body:has(form.ttc-rpg-editor-form) #main-content > .panel.row3:has(> .inner > #cp-main > form.ttc-rpg-editor-form) .panel.panel-right.ttc-rpg-editor-panel {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
