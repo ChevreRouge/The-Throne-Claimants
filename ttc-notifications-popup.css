@@ -4,13 +4,13 @@
 #notiffi_panel{
   box-sizing:border-box!important;
   position:fixed!important;
-  top:0!important;
+  top:calc(var(--ttc-notif-panel-top,49px) - var(--ttc-utility-top,0px))!important;
   right:0!important;
+  bottom:auto!important;
   width:min(460px,100vw)!important;
-  height:100vh!important;
-  height:100dvh!important;
-  max-height:100vh!important;
-  max-height:100dvh!important;
+  height:calc(100vh - var(--ttc-notif-panel-top,49px))!important;
+  height:calc(100dvh - var(--ttc-notif-panel-top,49px))!important;
+  max-height:none!important;
   display:flex!important;
   flex-direction:column!important;
   align-items:stretch!important;
@@ -131,6 +131,7 @@
   font-family:Georgia,serif;
   font-size:13px;
   line-height:1.5;
+  text-align:justify;
   overflow-wrap:anywhere;
 }
 #notiffi_panel .notif_text a{
