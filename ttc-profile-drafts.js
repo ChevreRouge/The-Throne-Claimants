@@ -507,8 +507,8 @@
     var node;
 
     while ((node = walker.nextNode())) {
-      var value = (node.nodeValue || "").replace(/\\s+/g, " ").trim();
-      if (/^Sauter\\s+vers\\s*:?[\\s]*$/i.test(value)) {
+      var value = (node.nodeValue || "").replace(/\s+/g, " ").trim();
+      if (/^Sauter\s+vers\s*:?\s*$/i.test(value)) {
         matches.push(node);
       }
     }

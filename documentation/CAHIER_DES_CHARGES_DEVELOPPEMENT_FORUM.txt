@@ -3694,3 +3694,9 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas recolorer le jumpbox complet, le select, ses options, le bouton, ni les autres textes. Thème clair et autres pages inchangés.
 - Mettre à jour les pins CDN CSS dans overall_header et JS dans overall_footer_end.
 - Contrôles : fonction limitée aux routes de brouillons ; nœud texte exact uniquement ; sélecteur CSS limité à la classe injectée et au thème sombre ; JS syntaxiquement équilibré ; CSS équilibré ; pins CDN exacts. Rendu réel à valider sur le forum.
+
+
+427. BROUILLONS — VALIDATION DU REPÉRAGE DU NŒUD « SAUTER VERS » (31/12/2026)
+- Ajustement technique du correctif 426 : les expressions régulières du script doivent utiliser les séquences d'espacement JavaScript \s (un seul antislash dans le fichier source), afin de reconnaître les espaces ordinaires et insécables normalisés.
+- Vérifier que le nœud texte isolé correspond exactement à « Sauter vers » avec ou sans deux-points, et qu'aucun contrôle voisin n'est inclus.
+- Conserver le ciblage de la route brouillons uniquement et la couleur blanche du seul span .ttc-drafts-jumpbox-label en thème sombre.
