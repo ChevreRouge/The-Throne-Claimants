@@ -365,8 +365,8 @@ html[data-color-scheme="dark"] #notiffi_panel .notif_content{
   border-radius:4px!important;
   background:#1A0000!important;
 }
-html[data-color-scheme="dark"] #notiffi_panel .notif_text a,
-html[data-color-scheme="dark"] #notiffi_panel .notiffi_see_all{color:#E07A7A!important}
+html[data-color-scheme="dark"] #notiffi_panel .notif_text a{color:#E07A7A!important}
+html[data-color-scheme="dark"] #notiffi_panel .notiffi_see_all{color:#C6A36B!important}
 html[data-color-scheme="dark"] #notiffi_panel .notif_time{color:#C6A36B!important}
 html[data-color-scheme="dark"] #notiffi_panel .notif_close{
   background:#1A0000!important;
