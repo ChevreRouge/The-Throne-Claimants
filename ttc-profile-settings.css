@@ -2766,19 +2766,34 @@ html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="ta
 html[data-color-scheme="dark"] body:has(table#checkboxes):not(:has(form[name="tag_list"])) table#checkboxes tr:nth-child(odd):not(:first-child) > td {
   background: #590606 !important;
 }
-/* TTC — Onglet Informations : le diagnostic DOM confirme que ModernBB
-   place le formulaire #ucp dans #cp-main, lui-même enfant direct de .container.
-   C'est donc .container qui porte réellement le fond bleu uni à remplacer.
-   Reproduction des valeurs calculées sur le panneau extérieur de l'onglet Tags. */
-html:root[data-color-scheme="dark"] body:has(.ttc-profile-information) .container:has(> #cp-main > form#ucp) {
-  background-color: rgb(25, 42, 67) !important;
-  background-image: linear-gradient(112deg,rgba(255,255,255,.106),rgba(255,255,255,.024) 24%,rgba(0,0,0,.086) 51%,rgba(255,255,255,.043) 76%,rgba(0,0,0,.075)) !important;
-  border: 1px solid rgb(47, 0, 0) !important;
-  border-radius: 8px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.20),var(--shadowBox) !important;
+/* TTC — Fonds extérieurs des onglets UCP.
+   Les diagnostics montrent que Préférences, Avatar et Informations utilisent
+   .container > #cp-main > form#ucp ; les panneaux rouges internes restent inchangés. */
+html[data-color-scheme="dark"] body:has(.ttc-profile-information) .container:has(> #cp-main > form#ucp),
+html[data-color-scheme="dark"] body:has(.profil_preferences) .container:has(> #cp-main > form#ucp),
+html[data-color-scheme="dark"] body:has(.profil_editavatar) .container:has(> #cp-main > form#ucp) {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+  border-color: #6386A0 !important;
 }
 html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > form#ucp) > #cp-main,
 html[data-color-scheme="dark"] body:has(form#ucp) .container:has(> #cp-main > form#ucp) > #cp-main > form#ucp {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Feuille de personnage — éditeur RPG : le wrapper ModernBB est le .panel.row3
+   direct de #main-content ; son .inner et #cp-main laissent voir le fond extérieur. */
+html[data-color-scheme="dark"] body:has(form.ttc-rpg-editor-form) #main-content > .panel.row3:has(> .inner > #cp-main > form.ttc-rpg-editor-form) {
+  background: #2D3D4C !important;
+  background-color: #2D3D4C !important;
+  background-image: none !important;
+  border-color: #6386A0 !important;
+}
+html[data-color-scheme="dark"] body:has(form.ttc-rpg-editor-form) #main-content > .panel.row3:has(> .inner > #cp-main > form.ttc-rpg-editor-form) > .inner,
+html[data-color-scheme="dark"] body:has(form.ttc-rpg-editor-form) #main-content > .panel.row3:has(> .inner > #cp-main > form.ttc-rpg-editor-form) > .inner > #cp-main {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
