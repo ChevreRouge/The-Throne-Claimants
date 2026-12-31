@@ -3538,3 +3538,10 @@ Complément section 327 — adaptation aux écrans étroits :
 - Dans ttc-rpg-editor.css, limiter #DCE8D8 au formulaire et à son enveloppe/panneau extérieur. Appliquer explicitement #F3E5FA au fond du tableau, à ses cellules de contenu et lignes XP, au corps de l'inventaire et au champ de saisie qui le compose.
 - Conserver les bandeaux d'en-tête métallisés/verts, les bordures, les jauges et les boutons. Ne pas modifier le thème sombre, les dimensions, ni les autres pages.
 - Mettre à jour le pin CDN exact dans overall_header. Contrôler le ciblage clair uniquement, la séparation des deux couleurs, les surfaces d'inventaire et du tableau, l'équilibre CSS et le pin.
+
+
+383. ÉDITEUR RPG — SUPPRESSION DU CONTOUR MAUVE AUTOUR DU TABLEAU (31/12/2026)
+- Demande distincte du fond intérieur : supprimer uniquement le contour/fond mauve sale qui encadre l'extérieur du tableau de statistiques en thème clair.
+- Ce pourtour extérieur doit se fondre dans le fond vert de l'enveloppe #DCE8D8 ; il ne doit pas recevoir la couleur intérieure #F3E5FA.
+- Conserver sans changement le fond intérieur #F3E5FA du tableau et de l'inventaire, leurs séparations internes, les en-têtes et les jauges.
+- Ne pas modifier le thème sombre ni les dimensions/espacements du tableau.
