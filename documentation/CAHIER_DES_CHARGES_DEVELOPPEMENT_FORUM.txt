@@ -4489,3 +4489,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Le déplacement positif sur l'axe X fait entrer le panneau depuis la droite et le fait repartir vers la droite. L'ouverture reste déclenchée par la classe native .open ; aucun changement JavaScript requis.
 - Fichiers modifiés : ttc-notifications-popup.css ; overall_header (pin CDN CSS exact) ; présent Cahier des charges.
 - Contrôles : vérifier les deux états transform, l'opacité, les délais de visibility, l'absence de clip-path dans les états du panneau, le pin CDN exact et le diff. Comparer le timing/courbe à Multi-comptes. Le rendu réel d'ouverture/fermeture reste à confirmer sur Forumactif.
+
+
+502. FERMETURE DE RUMEURS LORS DE L’OUVERTURE DE NOTIFICATIONS (31/12/2026)
+- Anomalie : si la fenêtre Rumeurs est ouverte puis que l’utilisateur clique sur Notifications, Rumeurs restait affichée et pouvait recouvrir le tiroir Notifications.
+- Cause identifiée dans ttc-rumours.js : le gestionnaire global des clics extérieurs considère toute la .ttc-utility-bar comme une zone intérieure à Rumeurs. Comme le bouton Notifications appartient à cette barre, son clic est ignoré par cette fermeture automatique.
+- Correction minimale : ajouter sur #notiffi_button un écouteur de clic qui appelle la fonction closePanel() existante. La fermeture réutilise donc l’état .is-closing et le délai d’animation déjà prévu (300 ms, ou immédiat si prefers-reduced-motion est actif). Aucun changement de la logique d’ouverture native Notiffi, du compteur, de la fenêtre Notifications, du panneau Multi-comptes, du CSS ou des autres interactions.
+- Fichiers modifiés : ttc-rumours.js ; overall_footer_end (pin CDN JS exact) ; présent Cahier des charges. overall_header et les CSS restent inchangés.
+- Contrôles : compilation syntaxique JavaScript ; vérifier l’écouteur explicite sur #notiffi_button, l’appel à closePanel(), le maintien du gestionnaire extérieur et du délai de fermeture ; vérifier le pin CDN exact et le diff. Le scénario réel « ouvrir Rumeurs puis Notifications » ainsi que les autres combinaisons de fenêtres restent à confirmer sur Forumactif.
