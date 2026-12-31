@@ -314,3 +314,29 @@ body:has(form[name="notif_list"]) form[name="notif_list"] p.right-box{
   justify-content:center!important;
   text-align:center!important;
 }
+
+
+/* Centrage des seuls éléments de structure de la page Notifications.
+   Les contenus internes (cellules, textes, cases à cocher) gardent leur alignement propre. */
+body:has(form[name="notif_list"]) form[name="notif_opts"] > h1.ttc-notifications-title,
+body:has(form[name="notif_list"]) form[name="notif_list"] > h1.page-title{
+  display:block!important;
+  width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+body:has(form[name="notif_list"]) form[name="notif_opts"] > .panel,
+body:has(form[name="notif_list"]) form[name="notif_list"] > .panel{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+body:has(form[name="notif_list"]) form[name="notif_opts"] table#checkboxes{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
