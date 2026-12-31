@@ -215,21 +215,21 @@ html[data-color-scheme="dark"] form[name="notif_list"]>h1.page-title{
   -webkit-text-fill-color:#C6A36B!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"]>.panel{
-  background:#1A0000!important;
+  background:#330000!important;
   border:1px solid #6B2020!important;
   box-shadow:0 5px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.04)!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"] table.table1 thead th{
   color:#C6A36B!important;
-  background:#241A36!important;
+  background:#1A0000!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody td{
   color:#E8DADA!important;
-  background:#1A0000!important;
+  background:#0A0610!important;
   border-color:#6B2020!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody tr:nth-child(even) td{
-  background:#260505!important;
+  background:#160000!important;
 }
 html[data-color-scheme="dark"] form[name="notif_list"] table.table1 tbody td a{
   color:#E07A7A!important;
@@ -256,6 +256,27 @@ html[data-color-scheme="dark"] form[name="notif_list"] fieldset.submit-buttons i
   -webkit-text-fill-color:#FFF5E7!important;
   background:linear-gradient(180deg,#70202A 0%,#431019 52%,#26070B 100%)!important;
   border-color:#E2C58E!important;
+}
+
+/* Centrage du bandeau d'options et du formulaire sur la page Notifications.
+   Forumactif peut leur appliquer un flottement ou un alignement hérité du wrapper. */
+body:has(form[name="notif_list"]) #tabs{
+  float:none!important;
+  width:min(100%,1100px)!important;
+  max-width:1100px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  left:auto!important;
+  right:auto!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+}
+body:has(form[name="notif_list"]) form[name="notif_list"]{
+  float:none!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  left:auto!important;
+  right:auto!important;
 }
 
 /* Écrans étroits : garder les trois colonnes et éviter tout débordement. */
