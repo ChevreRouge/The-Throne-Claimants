@@ -4102,3 +4102,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - Aucun changement au calcul, au stockage, aux interactions, au panneau Notiffi, au bouton Notifications, au bouton Rumeurs, à la barre utilitaire ou à la popup. Les seuls changements fonctionnels DOM consistent à déplacer le nœud compteur existant dans le wrapper dédié.
 - Fichiers modifiés : ttc-rumours.js, ttc-rumours.css, présent Cahier des charges, overall_footer_end (pin JS) et overall_header (pin CSS).
 - Contrôles : compteur frère du bouton dans .ttc-notif-control ; bouton z-index supérieur ; compteur à droite avec chevauchement ; aucun positionnement sous le bouton ; mobile adapté ; nœud compteur original conservé ; pins CDN exacts ; JavaScript syntaxiquement valide ; CSS équilibré. Le rendu réel reste à confirmer sur le forum après publication.
+
+
+
+454. BARRE DES UTILITAIRES — CORRECTION DE L'INSERTION DOM (31/12/2026)
+- Corriger la fonction positionBar() de ttc-rumours.js : la barre .ttc-utility-bar doit être insérée dans le parent initial de #notiffi_button avant de déplacer les boutons et le panneau dans leurs conteneurs définitifs.
+- Ne jamais insérer la barre à l'intérieur de .ttc-notif-control avant de déplacer ce dernier dans la barre : cette séquence crée une relation parent/enfant circulaire, rejetée par le navigateur, et détache les boutons du DOM.
+- Conserver les nœuds originaux #notiffi_button, #ttc-rumours-button, #ttc-rumours-count, .unread_count et #ttc-rumours-panel. Le compteur Notiffi reste déplacé comme élément frère et son clic continue de relayer l'action au bouton natif.
+- Ne modifier ni le HTML du template, ni le CSS, ni les fonctionnalités, les données, les événements ou les permissions de Notiffi et Rumeurs.
+- Fichiers modifiés : ttc-rumours.js, overall_footer_end (pin CDN JavaScript), présent Cahier des charges. Aucun changement de overall_header ou de feuille CSS.
+- Contrôles : ordre d'insertion vérifié pour exclure tout cycle DOM ; présence attendue des quatre éléments après initialisation ; conservation du compteur natif et de son clic ; syntaxe JavaScript ; pin CDN pointant vers le commit exact du script. Le rendu et le fonctionnement réels restent à confirmer par l'utilisateur sur le forum après publication du template.
