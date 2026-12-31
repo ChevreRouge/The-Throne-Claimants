@@ -4336,3 +4336,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Ne pas modifier le formulaire Options, le tableau et ses lignes, les boutons, les bordures internes existantes, la disposition, le thème clair ou les autres onglets. La nouvelle règle ne concerne que le thème sombre et le wrapper .cp_notifs.
 - Fichiers modifiés : ttc-profile-notifications.css et overall_header (pin CDN actualisé), ainsi que le présent Cahier. ttc-profile-settings.css et les templates HTML/JS restent inchangés.
 - Contrôles : ancien sélecteur global absent de la feuille Notifications ; nouveau sélecteur limité à .cp_notifs ; #3a0000 et #1a0000 présents ; accolades CSS équilibrées ; pin CDN unique et exact. Le rendu Forumactif doit être confirmé après publication par l'utilisateur.
+
+
+484. PROFIL > NOTIFICATIONS — SUPPRESSION DU CADRE .cp_notifs ET NOUVELLE PALETTE DES SURFACES (31/12/2026)
+- Demande explicite : supprimer entièrement le cadre/fond ajouté sur le wrapper .cp_notifs derrière le titre « X notification(s) » ; ce wrapper ne doit plus créer de panneau coloré ou bordé englobant le titre, le tableau et les actions.
+- Nouvelle correspondance de couleurs dans la feuille de notifications : chaque #1a0000 devient #3a0000 ; chaque #260505 devient #1a0000. Cela concerne le panneau intérieur du formulaire et les fonds des lignes sombres selon les occurrences présentes. L'en-tête du tableau #330000 reste inchangé.
+- Ne pas modifier le grand conteneur global de la page, les boutons, les bordures des cellules, les dimensions, les espacements, le thème clair ou les autres pages.
+- Fichiers modifiés : ttc-profile-notifications.css (suppression du bloc de style .cp_notifs et remplacement exact des deux couleurs) ; overall_header (mise à jour du pin CDN) ; présent Cahier des charges. Aucun changement de ttc-profile-settings.css, template HTML ou JavaScript.
+- Contrôles : suppression de la règle de fond/bordure .cp_notifs ; deux occurrences de #1A0000 remplacées par #3a0000 ; une occurrence de #260505 remplacée par #1a0000 ; #330000 conservé ; CSS équilibré ; pin CDN unique et exact. Le rendu Forumactif doit être confirmé après intégration.
