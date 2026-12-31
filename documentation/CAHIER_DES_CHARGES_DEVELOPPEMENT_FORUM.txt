@@ -4145,3 +4145,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Un clic commencé à l'extérieur continue de fermer la popup. Les clics internes, les actions des boutons, le bouton inférieur « Fermer » et la touche Échap conservent leurs comportements. Aucun changement de données, permissions, rendu des messages ou logique métier.
 - Fichiers modifiés : ttc-rumours.css, ttc-rumours.js, overall_header, overall_footer_end et présent Cahier des charges. Mettre à jour les pins CDN CSS/JS vers les commits exacts. Aucun changement au template HTML de la popup ni au CSS principal.
 - Contrôles : cursor:text explicite sur les deux titres ; origine du pointeur suivie avant le click ; sélection démarrée dans la popup ne ferme pas la fenêtre en finissant à l'extérieur ; clic extérieur commencé dehors ferme toujours ; boutons internes et fermeture explicite/Échap inchangés ; syntaxe JS valide, accolades CSS équilibrées et pins CDN exacts. Validation réelle à confirmer par l'utilisateur dans les deux thèmes.
+
+
+459. BARRE DES UTILITAIRES — RESTAURATION DU CHARGEMENT CSS RUMEURS (31/12/2026)
+- Corriger la balise link de ttc-rumours.css dans overall_header : le guillemet fermant de l'attribut href avait disparu. La balise doit se terminer par .css\">.
+- Cette erreur de syntaxe HTML empêchait le navigateur d'interpréter correctement le lien de la feuille de style Rumeurs et pouvait perturber le parsing du balisage suivant, dont les boutons Rumeurs et Notifications. Elle explique la disparition du bouton Rumeurs et le retour de Notifications à son style natif.
+- Ne modifier ni le contenu CSS, ni le JavaScript, ni le balisage des boutons, ni les interactions. Le pin CDN reste identique ; seul le guillemet manquant est rétabli.
+- Fichier directement intégrable modifié : overall_header. Aucun autre fichier ne doit être remplacé.
+- Contrôles : vérifier que l'attribut href est correctement fermé, que le lien CDN conserve son URL exacte, que le bouton Rumeurs et le bouton Notifications sont toujours présents dans le template et que les autres liens CSS ne sont pas altérés. Le rendu réel des deux boutons dans les thèmes clair et sombre reste à confirmer par l'utilisateur après publication.
