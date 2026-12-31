@@ -1,3 +1,10 @@
+/* Le contexte d'empilement réel de Switcheroo est .sidebar, pas #switcheroo.
+   La colonne est étroite (width:max-content) : on l'élève juste au-dessus de la navbar
+   pour que la bannière puisse réellement passer devant celle-ci. */
+.sidebar {
+  z-index: 1302 !important;
+}
+
 /* TTC — Priorité de la bannière Switcheroo sur la barre de navigation.
    Le parent est élevé lui aussi pour franchir son éventuel contexte d'empilement. */
 #switcheroo {
