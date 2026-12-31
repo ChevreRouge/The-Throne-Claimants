@@ -49,7 +49,7 @@ html[data-color-scheme="dark"] #ttc-rumours-count{
   box-shadow:inset 0 1px 0 rgba(255,231,195,.24),inset 0 -2px 0 rgba(0,0,0,.62),0 2px 0 rgba(0,0,0,.4),0 3px 9px rgba(0,0,0,.52)
 }
 #ttc-rumours-count[hidden],#ttc-rumours-panel[hidden],#ttc-rumours-editor[hidden],#ttc-rumours-status[hidden],#ttc-rumours-mark-read[hidden],#ttc-rumours-admin-tools[hidden]{display:none!important}
-#ttc-rumours-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:1101;display:flex;flex-direction:column;width:min(410px,calc(100vw - 24px));max-height:min(72vh,650px);overflow:hidden;border:1px solid var(--accent3);border-radius:8px;background:var(--fond);color:var(--textColor);box-shadow:0 12px 32px rgba(0,0,0,.3);animation:ttcRumoursReveal .22s ease-out both}
+#ttc-rumours-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:1101;display:flex;flex-direction:column;width:min(410px,calc(100vw - 24px));max-height:min(72vh,650px);overflow:hidden;border:1px solid var(--accent3);border-radius:8px;background:var(--fond);color:var(--textColor);box-shadow:0 12px 32px rgba(0,0,0,.3);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-5px);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.75,.25,1),visibility 0s linear .28s}
 .ttc-rumours-panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--accent3);background:var(--mutedDark)}
 .ttc-rumours-panel-header h2{margin:0;color:var(--accent3);font-family:var(--titlefont,Georgia,serif);font-size:22px;line-height:1.1;cursor:text}
 
@@ -215,8 +215,7 @@ html[data-color-scheme="dark"] .ttc-notif-control > #notiffi_button.active{
 }
 
 
-/* Ouverture de la fenêtre : apparition nette, légère et maîtrisée. */
-@keyframes ttcRumoursReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
-@keyframes ttcRumoursHide{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-5px)}}
-#ttc-rumours-panel.is-closing{animation:ttcRumoursHide .18s ease-in both}
-@media(prefers-reduced-motion:reduce){#ttc-rumours-panel,#ttc-rumours-panel.is-closing{animation:none}}
+/* Ouverture et fermeture : transition d’état identique au principe Multi-comptes. */
+#ttc-rumours-panel.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition-delay:0s}
+#ttc-rumours-panel.is-closing{opacity:0;visibility:visible;pointer-events:none;transform:translateY(-5px);transition-delay:0s}
+@media(prefers-reduced-motion:reduce){#ttc-rumours-panel{transition:none!important}}
