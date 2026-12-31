@@ -4128,3 +4128,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Porter le z-index du contexte .navbar à 1200 dans ttc-navigation.css. Le menu déroulant conserve sa structure, son z-index local, ses couleurs, ses dimensions, ses interactions et ses états hover/focus. La barre utilitaire, ses boutons, compteurs et panneaux ne sont pas modifiés.
 - Mettre à jour le pin CDN de ttc-navigation.css dans overall_header vers le commit exact de la feuille modifiée. Ne pas modifier le CSS principal.
 - Contrôles attendus : .navbar au-dessus de .ttc-utility-bar (1100) et de son panneau (1101) ; menu déroulant visible au premier plan ; aucune modification des scripts, du HTML ou des comportements de navigation. Vérifier le chevauchement sur desktop et le responsive mobile ; le rendu réel reste à confirmer par l'utilisateur.
+
+
+457. FENÊTRE RUMEURS — SUPPRESSION DE LA CROIX ET TYPOGRAPHIE DES SUJETS (31/12/2026)
+- Supprimer le bouton en forme de croix entourée d'un cercle dans l'en-tête de la fenêtre Rumeurs : le bouton « Fermer » situé dans le pied de fenêtre est l'unique commande de fermeture visible demandée.
+- Retirer le bouton #ttc-rumours-close du template overall_header, son écouteur JavaScript dans bind() et sa règle CSS .ttc-rumours-close. Conserver le bouton inférieur #ttc-rumours-fermer, la fermeture par Échap et la fermeture par clic extérieur.
+- Distinguer la typographie du titre de fenêtre « Rumeurs du royaume » de celle des titres des sujets : .ttc-rumour-heading h3 utilise la police standard var(--font, Georgia, serif), tandis que le titre de fenêtre conserve var(--titlefont, Georgia, serif).
+- Conserver les tailles, couleurs, espacements, badges « Nouvelle », contenus, boutons d'administration, interactions, dimensions et responsive dans les thèmes clair et sombre.
+- Fichiers modifiés : ttc-rumours.css, ttc-rumours.js, overall_header, overall_footer_end et présent Cahier des charges. Les pins CDN CSS et JavaScript sont mis à jour vers les commits exacts des fichiers correspondants. Aucun changement au CSS principal.
+- Contrôles : absence du bouton/croix dans le template ; absence de l'écouteur et de la règle CSS devenus inutiles ; bouton inférieur toujours présent et relié à closePanel() ; fermeture par Échap et clic extérieur conservées ; titre de fenêtre toujours en police de titre ; titres de sujets en police standard ; syntaxe JS et CSS vérifiée ; pins CDN uniques et exacts. Le rendu réel dans les deux thèmes reste à valider par l'utilisateur sur le forum après publication.
