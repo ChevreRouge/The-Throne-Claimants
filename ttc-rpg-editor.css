@@ -1013,3 +1013,10 @@ html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form .submit
   }
 }
 
+/* Thème clair : supprimer uniquement le liseré mauve extérieur du tableau.
+   Les cellules conservent leur fond intérieur #F3E5FA et leurs séparations. */
+html:not([data-color-scheme="dark"]) #cp-main > form.ttc-rpg-editor-form table.ttc-rpg-stats {
+  border-color: #DCE8D8 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
