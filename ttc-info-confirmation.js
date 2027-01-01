@@ -837,15 +837,52 @@
 
   function decorateLoginFlow() {
     var path = (window.location.pathname || "").toLocaleLowerCase("fr");
-    if (path !== "/login" && path.indexOf("/login/") !== 0) return;
+    var query = new URLSearchParams(window.location.search || "");
+    var mode = (query.get("mode") || "").toLocaleLowerCase("fr");
+    var isLoginRoute = path === "/login" || path.indexOf("/login/") === 0;
+    var isPasswordRecoveryRoute = path === "/profile" &&
+      ["sendpassword", "reset", "resetpassword", "resetpass"].indexOf(mode) !== -1;
+
+    if (!isLoginRoute && !isPasswordRecoveryRoute) return;
 
     document.body.classList.add("ttc-login-flow");
 
-    var loginPanel = document.querySelector(".login-tabbed");
-    if (loginPanel) {
-      loginPanel.classList.add("ttc-login-panel");
-      Array.from(loginPanel.querySelectorAll(".login-body > form")).forEach(function (form) {
-        form.classList.add("ttc-login-method");
+    if (isLoginRoute) {
+      var loginPanel = document.querySelector(".login-tabbed");
+      if (loginPanel) {
+        loginPanel.classList.add("ttc-login-panel");
+        Array.from(loginPanel.querySelectorAll(".login-body > form")).forEach(function (form) {
+          form.classList.add("ttc-login-method");
+        });
+      }
+    }
+
+    if (isPasswordRecoveryRoute) {
+      document.body.classList.add("ttc-password-recovery-flow");
+
+      var recoveryForm = Array.from(document.forms).find(function (form) {
+        return !!form.querySelector('input:not([type="hidden"]), select, textarea');
+      });
+      if (recoveryForm) {
+        recoveryForm.classList.add("ttc-password-recovery-form");
+        var recoveryCard = recoveryForm.closest(".panel, #cp-main, #ucp") || recoveryForm.parentElement;
+        if (recoveryCard && recoveryCard !== document.body && recoveryCard !== document.documentElement) {
+          recoveryCard.classList.add("ttc-password-recovery-card");
+          var recoveryTitle = recoveryCard.querySelector("h1, h2, h3, .h3, .page-title");
+          if (recoveryTitle) recoveryTitle.classList.add("ttc-password-recovery-title");
+        }
+      }
+
+      var feedbackNodes = Array.from(document.querySelectorAll("#preview:not(.error), .message, .info"));
+      feedbackNodes.forEach(function (element) {
+        var content = normalizeForMatch(element.textContent);
+        if (/email|e-mail|courriel/.test(content) &&
+            /envoye|transmis|instruction|demande|mot de passe/.test(content)) {
+          element.classList.add("ttc-password-recovery-status");
+          element.setAttribute("role", "status");
+          var feedbackCard = element.closest(".panel");
+          if (feedbackCard) feedbackCard.classList.add("ttc-password-recovery-card");
+        }
       });
     }
 
@@ -859,7 +896,7 @@
 
       var card = element.closest(".panel");
       if (card && !card.classList.contains("login-tabbed")) {
-        card.classList.add("ttc-login-error-card");
+        card.classList.add(isPasswordRecoveryRoute ? "ttc-password-recovery-card" : "ttc-login-error-card");
       }
     });
   }
