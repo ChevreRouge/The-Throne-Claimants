@@ -813,6 +813,7 @@
     decorateNotificationBulkActions();
     decorateSearchNativeBulkActions();
     decorateNotificationsTitle();
+    decorateRegistrationFlow();
     decorateConfirmationPage();
   }
 
