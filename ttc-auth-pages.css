@@ -1,0 +1,528 @@
+/* THE THRONE CLAIMANTS — Connexion, inscription et fenêtre d'association Multi-comptes.
+   Palette reprise des panneaux Notifications / confirmations et des variables du thème.
+   Aucun formulaire ni mécanisme natif Forumactif / Switcheroo n'est reconstruit. */
+
+:root {
+  --ttc-auth-shell: #E1BBF2;
+  --ttc-auth-surface: #F3E5FA;
+  --ttc-auth-field: #FCF5FF;
+  --ttc-auth-text: #312B36;
+  --ttc-auth-muted: #725F78;
+  --ttc-auth-border: #A87945;
+  --ttc-auth-link: #68427A;
+  --ttc-auth-primary: linear-gradient(180deg, #A77ABD 0%, #76558A 52%, #624575 100%);
+  --ttc-auth-primary-hover: linear-gradient(180deg, #C49ADD 0%, #A77ABD 52%, #8957A1 100%);
+  --ttc-auth-shadow: 0 8px 24px rgba(73, 43, 91, .16);
+}
+
+html[data-color-scheme="dark"] {
+  --ttc-auth-shell: #192A43;
+  --ttc-auth-surface: #330000;
+  --ttc-auth-field: #1A0000;
+  --ttc-auth-text: #E8DADA;
+  --ttc-auth-muted: #C6A36B;
+  --ttc-auth-border: #C6A36B;
+  --ttc-auth-link: #E07A7A;
+  --ttc-auth-primary: linear-gradient(180deg, #7A1C24 0%, #590D16 55%, #330000 100%);
+  --ttc-auth-primary-hover: linear-gradient(180deg, #A32631 0%, #70131D 55%, #4A0D17 100%);
+  --ttc-auth-shadow: 0 12px 30px rgba(0, 0, 0, .38);
+}
+
+/* Base commune : titres métallisés, textes lisibles et contrôles cohérents. */
+body:has(.fld_connexion) .fld_connexion,
+body:has(#frmAgreement) #frmAgreement,
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information,
+.monomer-modal:has(.switcheroo__form) {
+  box-sizing: border-box !important;
+  color: var(--ttc-auth-text) !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 9px !important;
+  box-shadow: var(--ttc-auth-shadow) !important;
+}
+
+body:has(.fld_connexion) .fld_connexion,
+body:has(#frmAgreement) #frmAgreement,
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information {
+  width: min(100% - 32px, 900px) !important;
+  max-width: 900px !important;
+  margin: 28px auto 36px !important;
+  padding: clamp(18px, 3.2vw, 32px) !important;
+  background: var(--ttc-auth-shell) !important;
+  background-image:
+    linear-gradient(112deg, rgba(255,255,255,.16), rgba(255,255,255,.025) 28%, rgba(0,0,0,.07) 55%, rgba(255,255,255,.04) 78%, rgba(0,0,0,.06)) !important;
+}
+
+/* Connexion Forumactif — le formulaire et ses onglets restent natifs. */
+body:has(.fld_connexion) form[name="form_login"] {
+  box-sizing: border-box !important;
+  width: min(100%, 900px) !important;
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  color: var(--ttc-auth-text) !important;
+}
+
+body:has(.fld_connexion) .fld_connexion {
+  display: block !important;
+  text-align: left !important;
+}
+
+body:has(.fld_connexion) .fld_connexion dl {
+  display: grid !important;
+  grid-template-columns: minmax(130px, 28%) minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 9px 18px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 13px 0 !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--ttc-auth-border) 52%, transparent) !important;
+}
+
+body:has(.fld_connexion) .fld_connexion dl:last-child {
+  border-bottom: 0 !important;
+}
+
+body:has(.fld_connexion) .fld_connexion dt,
+body:has(.fld_connexion) .fld_connexion dt *,
+body:has(.fld_connexion) .fld_connexion dd,
+body:has(.fld_connexion) .fld_connexion dd label {
+  min-width: 0 !important;
+  color: var(--ttc-auth-text) !important;
+  -webkit-text-fill-color: var(--ttc-auth-text) !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+}
+
+body:has(.fld_connexion) .fld_connexion input:is([type="text"], [type="password"], [type="email"], .inputbox),
+body:has(.fld_connexion) .fld_connexion select,
+body:has(.fld_connexion) .fld_connexion textarea {
+  box-sizing: border-box !important;
+  width: min(100%, 520px) !important;
+  min-height: 40px !important;
+  padding: 9px 12px !important;
+  color: var(--ttc-auth-text) !important;
+  -webkit-text-fill-color: var(--ttc-auth-text) !important;
+  background: var(--ttc-auth-field) !important;
+  border: 1px solid color-mix(in srgb, var(--ttc-auth-border) 72%, transparent) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.06) !important;
+  cursor: text !important;
+}
+
+body:has(.fld_connexion) .fld_connexion input:focus,
+body:has(.fld_connexion) .fld_connexion select:focus,
+body:has(.fld_connexion) .fld_connexion textarea:focus {
+  outline: 2px solid var(--ttc-auth-border) !important;
+  outline-offset: 2px !important;
+}
+
+body:has(.fld_connexion) .fld_connexion input:is([type="checkbox"], [type="radio"]) {
+  width: auto !important;
+  min-height: 0 !important;
+  accent-color: var(--ttc-auth-border) !important;
+  cursor: pointer !important;
+}
+
+body:has(.fld_connexion) .fld_connexion a,
+body:has(.fld_connexion) .fld_connexion a:link,
+body:has(.fld_connexion) .fld_connexion a:visited,
+body:has(.fld_connexion) form[name="form_login"] ~ .panel a {
+  color: var(--ttc-auth-link) !important;
+  -webkit-text-fill-color: var(--ttc-auth-link) !important;
+  font-weight: 700 !important;
+  text-decoration-color: color-mix(in srgb, var(--ttc-auth-link) 65%, transparent) !important;
+  text-underline-offset: 3px !important;
+}
+
+body:has(.fld_connexion) .fld_connexion a:hover,
+body:has(.fld_connexion) .fld_connexion a:focus-visible,
+body:has(.fld_connexion) form[name="form_login"] ~ .panel a:hover {
+  filter: brightness(1.16) !important;
+  text-decoration: underline !important;
+}
+
+body:has(.fld_connexion) .fld_connexion input:is([type="submit"], [type="button"], .button1),
+body:has(.fld_connexion) .fld_connexion button,
+body:has(.fld_connexion) form[name="form_login"] ~ .panel a:is(.button1, .button2) {
+  box-sizing: border-box !important;
+  min-height: 42px !important;
+  padding: 9px 20px !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 5px !important;
+  background: var(--ttc-auth-primary) !important;
+  color: #FFF9F2 !important;
+  -webkit-text-fill-color: #FFF9F2 !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px rgba(0,0,0,.20) !important;
+  cursor: pointer !important;
+  transition: filter .18s ease, transform .18s ease, box-shadow .18s ease !important;
+}
+
+body:has(.fld_connexion) .fld_connexion input:is([type="submit"], [type="button"], .button1):hover,
+body:has(.fld_connexion) .fld_connexion button:hover,
+body:has(.fld_connexion) form[name="form_login"] ~ .panel a:is(.button1, .button2):hover {
+  background: var(--ttc-auth-primary-hover) !important;
+  filter: brightness(1.04) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Onglets Connexion / Mot de passe / Lien par e-mail, si présents sur la page native. */
+body:has(.fld_connexion) #tabs {
+  width: min(100% - 32px, 900px) !important;
+  max-width: 900px !important;
+  margin: 26px auto 0 !important;
+}
+
+body:has(.fld_connexion) #tabs ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body:has(.fld_connexion) #tabs li {
+  display: flex !important;
+  flex: 1 1 140px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 42px !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 6px 6px 0 0 !important;
+  background: var(--ttc-auth-surface) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body:has(.fld_connexion) #tabs li a,
+body:has(.fld_connexion) #tabs li a:visited,
+body:has(.fld_connexion) #tabs li:hover a,
+body:has(.fld_connexion) #tabs li.activetab a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  padding: 8px 12px !important;
+  color: var(--ttc-auth-link) !important;
+  -webkit-text-fill-color: var(--ttc-auth-link) !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+}
+
+body:has(.fld_connexion) #tabs li:hover,
+body:has(.fld_connexion) #tabs li:focus-within,
+body:has(.fld_connexion) #tabs li.activetab {
+  background: var(--ttc-auth-primary) !important;
+  border-color: var(--ttc-auth-border) !important;
+}
+
+body:has(.fld_connexion) #tabs li:hover a,
+body:has(.fld_connexion) #tabs li:focus-within a,
+body:has(.fld_connexion) #tabs li.activetab a {
+  color: #FFF9F2 !important;
+  -webkit-text-fill-color: #FFF9F2 !important;
+}
+
+/* Le bloc « Vous n'avez pas encore de compte ? » reste distinct du formulaire. */
+body:has(.fld_connexion) form[name="form_login"] ~ .panel {
+  box-sizing: border-box !important;
+  width: min(100% - 32px, 900px) !important;
+  max-width: 900px !important;
+  margin: 14px auto 32px !important;
+  padding: 18px 22px !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 7px !important;
+  background: var(--ttc-auth-surface) !important;
+  color: var(--ttc-auth-text) !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.08) !important;
+  text-align: center !important;
+}
+
+/* Inscription — écran d'acceptation des conditions. */
+body:has(#frmAgreement) #frmAgreement > .panel {
+  margin: 0 0 14px !important;
+  padding: 16px !important;
+  border: 1px solid color-mix(in srgb, var(--ttc-auth-border) 72%, transparent) !important;
+  border-radius: 7px !important;
+  background: var(--ttc-auth-surface) !important;
+  color: var(--ttc-auth-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.30) !important;
+}
+
+body:has(#frmAgreement) #frmAgreement > .panel .inner {
+  padding: 8px !important;
+  color: var(--ttc-auth-text) !important;
+  line-height: 1.6 !important;
+}
+
+body:has(#frmAgreement) #frmAgreement label,
+body:has(#frmAgreement) #frmAgreement p,
+body:has(#frmAgreement) #frmAgreement a {
+  color: var(--ttc-auth-text) !important;
+  -webkit-text-fill-color: var(--ttc-auth-text) !important;
+}
+
+body:has(#frmAgreement) #frmAgreement input[type="checkbox"] {
+  accent-color: var(--ttc-auth-border) !important;
+}
+
+body:has(#frmAgreement) #frmAgreement input[type="submit"] {
+  min-height: 42px !important;
+  padding: 9px 22px !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 5px !important;
+  background: var(--ttc-auth-primary) !important;
+  color: #FFF9F2 !important;
+  -webkit-text-fill-color: #FFF9F2 !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px rgba(0,0,0,.20) !important;
+}
+
+/* Inscription — formulaire natif de profile_add_body, sans toucher aux pages UCP avec onglets. */
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .page-title {
+  margin: 4px 0 18px !important;
+  text-align: center !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel {
+  margin: 0 0 18px !important;
+  padding: 18px 20px !important;
+  border: 1px solid color-mix(in srgb, var(--ttc-auth-border) 72%, transparent) !important;
+  border-radius: 7px !important;
+  background: var(--ttc-auth-surface) !important;
+  color: var(--ttc-auth-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 3px 9px rgba(0,0,0,.08) !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel p,
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel label,
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel dt,
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel dd {
+  color: var(--ttc-auth-text) !important;
+  -webkit-text-fill-color: var(--ttc-auth-text) !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl {
+  border-bottom-color: color-mix(in srgb, var(--ttc-auth-border) 48%, transparent) !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel input:is([type="text"], [type="email"], [type="password"], .inputbox),
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel select,
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel textarea {
+  background: var(--ttc-auth-field) !important;
+  color: var(--ttc-auth-text) !important;
+  -webkit-text-fill-color: var(--ttc-auth-text) !important;
+  border: 1px solid color-mix(in srgb, var(--ttc-auth-border) 72%, transparent) !important;
+  border-radius: 6px !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel input:focus,
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel select:focus,
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel textarea:focus {
+  outline: 2px solid var(--ttc-auth-border) !important;
+  outline-offset: 2px !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .submit-buttons {
+  margin: 22px 0 8px !important;
+  text-align: center !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .submit-buttons input:is([type="submit"], [type="reset"]) {
+  min-height: 42px !important;
+  margin: 4px !important;
+  padding: 9px 20px !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 5px !important;
+  background: var(--ttc-auth-primary) !important;
+  color: #FFF9F2 !important;
+  -webkit-text-fill-color: #FFF9F2 !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .submit-buttons input[type="reset"] {
+  background: var(--ttc-auth-surface) !important;
+  color: var(--ttc-auth-link) !important;
+  -webkit-text-fill-color: var(--ttc-auth-link) !important;
+}
+
+/* Fenêtre de connexion ouverte depuis le + de Multi-comptes.
+   Les classes Monomer/Switcheroo et le formulaire natif restent inchangés. */
+.monomer-overlay {
+  background: rgba(5, 3, 10, .72) !important;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.monomer-modal:has(.switcheroo__form) {
+  width: min(94vw, 420px) !important;
+  max-width: 420px !important;
+  max-height: calc(100dvh - 28px) !important;
+  overflow: auto !important;
+  padding: 34px 30px 28px !important;
+  background: var(--ttc-auth-shell) !important;
+  background-image:
+    linear-gradient(112deg, rgba(255,255,255,.16), rgba(255,255,255,.025) 28%, rgba(0,0,0,.07) 55%, rgba(255,255,255,.04) 78%, rgba(0,0,0,.06)) !important;
+  color: var(--ttc-auth-text) !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 9px !important;
+  box-shadow: var(--ttc-auth-shadow) !important;
+}
+
+.monomer-modal .switcheroo__form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  color: var(--ttc-auth-text) !important;
+}
+
+.monomer-modal .switcheroo__form-row {
+  width: 100% !important;
+  margin: 0 0 16px !important;
+}
+
+.monomer-modal .switcheroo__form-label {
+  margin: 0 0 7px !important;
+  color: var(--ttc-auth-text) !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+  text-transform: none !important;
+}
+
+.monomer-modal .switcheroo__form-input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  padding: 9px 12px !important;
+  color: var(--ttc-auth-text) !important;
+  -webkit-text-fill-color: var(--ttc-auth-text) !important;
+  background: var(--ttc-auth-field) !important;
+  border: 1px solid color-mix(in srgb, var(--ttc-auth-border) 72%, transparent) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.08) !important;
+}
+
+.monomer-modal .switcheroo__form-input:focus {
+  outline: 2px solid var(--ttc-auth-border) !important;
+  outline-offset: 2px !important;
+}
+
+.monomer-modal .switcheroo__form-button {
+  min-height: 42px !important;
+  margin: 8px 0 0 !important;
+  padding: 9px 22px !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 5px !important;
+  background: var(--ttc-auth-primary) !important;
+  color: #FFF9F2 !important;
+  -webkit-text-fill-color: #FFF9F2 !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px rgba(0,0,0,.20) !important;
+  transition: background .18s ease, filter .18s ease, transform .18s ease !important;
+}
+
+.monomer-modal .switcheroo__form-button:hover,
+.monomer-modal .switcheroo__form-button:focus-visible {
+  background: var(--ttc-auth-primary-hover) !important;
+  filter: brightness(1.04) !important;
+  transform: translateY(-1px) !important;
+}
+
+.monomer-modal .monomer-close {
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 5px !important;
+  background: var(--ttc-auth-surface) !important;
+  color: var(--ttc-auth-link) !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+}
+
+.monomer-modal .monomer-close:hover,
+.monomer-modal .monomer-close:focus-visible {
+  filter: brightness(1.14) !important;
+  outline: 2px solid var(--ttc-auth-border) !important;
+  outline-offset: 2px !important;
+}
+
+/* Sombre : l'écrin conserve le bleu métallisé du panneau Notifications,
+   les surfaces restent grenat et les champs #1A0000. */
+html[data-color-scheme="dark"] .monomer-modal:has(.switcheroo__form),
+html[data-color-scheme="dark"] body:has(.fld_connexion) .fld_connexion,
+html[data-color-scheme="dark"] body:has(#frmAgreement) #frmAgreement,
+html[data-color-scheme="dark"] body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information {
+  border-color: #C6A36B !important;
+}
+
+/* Responsive : les champs et onglets passent en une colonne sans débordement. */
+@media (max-width: 620px) {
+  body:has(.fld_connexion) .fld_connexion,
+  body:has(#frmAgreement) #frmAgreement,
+  body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information {
+    width: calc(100% - 20px) !important;
+    margin: 16px auto 24px !important;
+    padding: 16px 12px !important;
+  }
+
+  body:has(.fld_connexion) .fld_connexion dl {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 5px !important;
+  }
+
+  body:has(.fld_connexion) .fld_connexion input:is([type="text"], [type="password"], [type="email"], .inputbox),
+  body:has(.fld_connexion) .fld_connexion select,
+  body:has(.fld_connexion) .fld_connexion textarea {
+    width: 100% !important;
+  }
+
+  body:has(.fld_connexion) #tabs {
+    width: calc(100% - 20px) !important;
+    margin-top: 16px !important;
+  }
+
+  body:has(.fld_connexion) #tabs li {
+    flex-basis: calc(50% - 6px) !important;
+  }
+
+  body:has(.fld_connexion) form[name="form_login"] ~ .panel {
+    width: calc(100% - 20px) !important;
+    padding: 14px !important;
+  }
+
+  .monomer-modal:has(.switcheroo__form) {
+    padding: 30px 18px 20px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.fld_connexion) *,
+  body:has(#frmAgreement) *,
+  body:has(#ucp):not(:has(#tabs)) #ucp *,
+  .monomer-modal:has(.switcheroo__form) * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
