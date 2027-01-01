@@ -754,6 +754,20 @@ html[data-color-scheme="dark"] body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile
 }
 
 
+/* Inscription — priorité explicite au rouge intérieur des champs du formulaire
+   réellement détecté sur la route d'inscription, sans dépendre de #tabs/.panel. */
+html[data-color-scheme="dark"] body.ttc-registration-flow #ucp .ttc-profile-information input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="button"]):not([type="file"]),
+html[data-color-scheme="dark"] body.ttc-registration-flow #ucp .ttc-profile-information select,
+html[data-color-scheme="dark"] body.ttc-registration-flow #ucp .ttc-profile-information textarea {
+  background: #1A0000 !important;
+  background-color: #1A0000 !important;
+  background-image: none !important;
+  color: #E8DADA !important;
+  -webkit-text-fill-color: #E8DADA !important;
+  border-color: #C6A36B !important;
+}
+
+
 /* Confirmation du mot de passe — étape native /register?step=2.
    Ciblage strict du formulaire #form_confirm, sans modifier sa validation. */
 body.ttc-registration-flow #form_confirm {
