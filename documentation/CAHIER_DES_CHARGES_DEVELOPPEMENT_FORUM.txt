@@ -4796,3 +4796,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Réutilisation de ttc-info-confirmation.css : palette mauve/bronze en thème clair et palette sombre bleu/grenat/or. Aucun formulaire, champ, authentification, redirection ou traitement Forumactif n'est modifié.
 - overall_header met à jour le pin unique de ttc-info-confirmation.js vers le commit exact b23d686c1afb787a873d4b0278a8491f57702c6d. Le CSS existant n'est pas modifié.
 - Contrôles : détection bornée aux quatre éléments attendus ; syntaxe JavaScript à vérifier après commit ; pin CDN unique et exact. Le rendu et le déclenchement effectif doivent être vérifiés sur le forum réel après remplacement du template.
+
+
+536. RÉCUPÉRATION DU MOT DE PASSE — E-MAIL NON CORRESPONDANT (01/01/2027)
+- Couverture de la page d'information Forumactif affichée lorsque l'adresse e-mail fournie ne correspond pas à celle enregistrée pour le nom d'utilisateur. Détection sur la phrase native normalisée, avec exigence du titre « Informations » et du message correspondant.
+- Application de la carte d'information, du titre métallique et du statut d'erreur avec les classes communes déjà utilisées par les autres confirmations. Les éventuels liens d'action présents dans la carte sont stylés dans leur ordre d'origine ; libellés et destinations ne sont pas modifiés.
+- Réutilisation de ttc-info-confirmation.css pour conserver la palette mauve/bronze du thème clair et la palette bleu/grenat/or du thème sombre. Aucun champ, formulaire, envoi d'e-mail, validation ou flux natif Forumactif n'est modifié.
+- overall_header met à jour le pin unique de ttc-info-confirmation.js vers le commit exact 6389f5fa28af4fa904250adce66db388763ff96a.
+- Contrôles statiques à effectuer : syntaxe JavaScript, présence unique du détecteur et de son appel, pin CDN exact et entrée de documentation. Le rendu réel doit être vérifié après remplacement du template.
