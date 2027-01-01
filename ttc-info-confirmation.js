@@ -719,7 +719,7 @@
     card.classList.add("ttc-registration-result-card", "ttc-info-confirmation-card");
     document.body.classList.add("ttc-info-confirmation-page");
     status.classList.add("ttc-info-confirmation-status");
-    status.setAttribute("role", /echec|echoue|interdit|fermee|pas autorisee|invalide|incorrect|impossible|pas pu|expire/.test(normalizeForMatch(status.textContent)) ? "alert" : "status");
+    status.setAttribute("role", /echec|echoue|interdit|fermee|pas autorisee|refus|rejete|invalide|incorrect|impossible|pas pu|expire/.test(normalizeForMatch(status.textContent)) ? "alert" : "status");
 
     if (title) {
       title.classList.add("ttc-info-confirmation-title");
