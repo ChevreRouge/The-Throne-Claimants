@@ -556,7 +556,7 @@
     var path = (window.location.pathname || "").toLocaleLowerCase("fr");
     var query = (window.location.search || "").toLocaleLowerCase("fr");
     return /(?:^|\/)register(?:\/|$)/.test(path) ||
-      /(?:^|[?&])mode=(?:register|registration)(?:&|$)/.test(query);
+      /(?:^|[?&])mode=(?:register|registration|activate|activation)(?:&|$)/.test(query);
   }
 
   function registrationMessagePhrases() {
@@ -566,6 +566,11 @@
       "votre compte a bien ete cree",
       "votre compte vient d'etre cree",
       "votre compte est maintenant cree",
+      "votre compte a ete active",
+      "compte a ete active",
+      "votre compte vient d'etre active",
+      "votre compte est maintenant actif",
+      "votre compte est actif",
       "votre inscription est validee",
       "inscription reussie",
       "enregistrement reussi",
@@ -596,7 +601,17 @@
       "l'inscription a ete refusee",
       "votre inscription a ete refusee",
       "l'inscription est impossible",
-      "impossible de creer votre compte"
+      "impossible de creer votre compte",
+      "cle d'activation invalide",
+      "cle d'activation incorrecte",
+      "lien d'activation invalide",
+      "lien d'activation incorrect",
+      "lien d'activation a expire",
+      "activation de votre compte a echoue",
+      "impossible d'activer votre compte",
+      "votre compte n'a pas pu etre active",
+      "ce compte est deja actif",
+      "ce compte a deja ete active"
     ];
   }
 
@@ -699,7 +714,7 @@
     card.classList.add("ttc-registration-result-card", "ttc-info-confirmation-card");
     document.body.classList.add("ttc-info-confirmation-page");
     status.classList.add("ttc-info-confirmation-status");
-    status.setAttribute("role", /echec|echoue|interdit|fermee|pas autorisee/.test(normalizeForMatch(status.textContent)) ? "alert" : "status");
+    status.setAttribute("role", /echec|echoue|interdit|fermee|pas autorisee|invalide|incorrect|impossible|pas pu|expire/.test(normalizeForMatch(status.textContent)) ? "alert" : "status");
 
     if (title) {
       title.classList.add("ttc-info-confirmation-title");
