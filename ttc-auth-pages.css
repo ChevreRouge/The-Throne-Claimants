@@ -319,7 +319,7 @@ body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset 
 /* Inscription — libellés lisibles, sur une ligne ou deux au maximum. */
 body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl {
   display: grid !important;
-  grid-template-columns: minmax(0, 38%) minmax(0, 1fr) !important;
+  grid-template-columns: minmax(210px, 42%) minmax(0, 1fr) !important;
   align-items: center !important;
   column-gap: 18px !important;
   row-gap: 9px !important;
@@ -348,11 +348,13 @@ body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset 
 
 body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl > dt label {
   display: block !important;
-  max-width: 100% !important;
+  max-width: 38ch !important;
   margin: 0 !important;
   font-size: inherit !important;
   font-weight: inherit !important;
   line-height: inherit !important;
+  text-wrap: pretty !important;
+  white-space: normal !important;
   overflow-wrap: normal !important;
   word-break: normal !important;
   hyphens: none !important;
@@ -738,3 +740,15 @@ body.ttc-registration-flow .panel button:hover {
 }
 
 
+
+
+/* Inscription sombre : champs de saisie sur la surface intérieure officielle. */
+html[data-color-scheme="dark"] body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel input:is([type="text"], [type="email"], [type="password"], [type="url"], [type="number"], .inputbox),
+html[data-color-scheme="dark"] body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel select,
+html[data-color-scheme="dark"] body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel textarea {
+  background-color: #1A0000 !important;
+  background-image: none !important;
+  color: #E8DADA !important;
+  -webkit-text-fill-color: #E8DADA !important;
+  border-color: #C6A36B !important;
+}
