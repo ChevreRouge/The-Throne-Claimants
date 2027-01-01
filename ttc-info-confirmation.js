@@ -738,7 +738,58 @@
     });
   }
 
+  function decorateLoginFailureConfirmation() {
+    var failurePhrase = "vous avez specifie un nom d'utilisateur incorrect ou inactif ou un mot de passe invalide";
+    var bodyText = normalizeForMatch(document.body ? document.body.textContent : "");
+    if (bodyText.indexOf(failurePhrase) === -1) return false;
+
+    var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
+      .find(function (element) {
+        return normalizeForMatch(element.textContent) === "informations";
+      });
+    var status = Array.from(document.querySelectorAll("p, div, span"))
+      .filter(function (element) {
+        var content = normalizeForMatch(element.textContent);
+        var childAlreadyMatches = Array.from(element.children).some(function (child) {
+          return normalizeForMatch(child.textContent).indexOf(failurePhrase) !== -1;
+        });
+        return content.indexOf(failurePhrase) !== -1 && !childAlreadyMatches;
+      })
+      .sort(function (a, b) {
+        return a.textContent.length - b.textContent.length;
+      })[0];
+
+    var links = Array.from(document.querySelectorAll("a"));
+    var retryLink = links.find(function (link) {
+      return normalizeForMatch(link.textContent).indexOf("cliquez ici pour reessayer") === 0;
+    });
+    var indexLink = links.find(function (link) {
+      return normalizeForMatch(link.textContent).indexOf("cliquez ici pour retourner a l'index") === 0;
+    });
+
+    if (!title || !status || !retryLink || !indexLink) return false;
+
+    var card = status;
+    while (card && card !== document.body &&
+      (!card.contains(title) || !card.contains(retryLink) || !card.contains(indexLink))) {
+      card = card.parentElement;
+    }
+    if (!card || card === document.body || card === document.documentElement) return false;
+
+    document.body.classList.add("ttc-info-confirmation-page", "ttc-login-failure-confirmation");
+    card.classList.add("ttc-info-confirmation-card", "ttc-login-failure-card");
+    title.classList.add("ttc-info-confirmation-title");
+    wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
+    status.classList.add("ttc-info-confirmation-status", "ttc-login-failure-status");
+    retryLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--primary");
+    indexLink.classList.add("ttc-info-confirmation-action", "ttc-info-confirmation-action--secondary");
+
+    card.setAttribute("role", "alert");
+    return true;
+  }
+
   function decorateConfirmationPage() {
+    if (decorateLoginFailureConfirmation()) return;
     if (decorateTopicWatchConfirmation()) return;
     if (decorateMessageDeletionSuccess()) return;
     if (decorateMessageDeletionConfirmation()) return;
