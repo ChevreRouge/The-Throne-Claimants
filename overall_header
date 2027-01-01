@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@a350c0f5379bc7082fbfdd526608609ccb816c13/ttc-forum-controls.css">
  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@669da3bf1f2e860120ccb329c95ad8b292888c2f/ttc-group-usernames.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@f91ae542665c966c62c009a379c7a8982902b0a1/ttc-info-confirmation.css">
-<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@00df26377e4a1f6ca395f038f7b957bdf200d085/ttc-info-confirmation.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@d8c819cde8cda033cb848ce3324cfc1e40a91795/ttc-info-confirmation.js" defer></script>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@1894a8a42853fc126132b6ef09ca69d0b11d409f/ttc-username-finder-popup.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@8b5ea6d69f708d0d27a41c90b014b0990daf906b/ttc-advanced-search.css">
@@ -532,7 +532,7 @@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@80777a3d72fa500d208473c5536f3e424dece924/ttc-rumours.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@39fa95a92198122d16a12832e9c8808226a7dc11/ttc-notifications-popup.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@34fa3c884b8b422ea737d596fe70c4860b19383b/ttc-auth-pages.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ChevreRouge/The-Throne-Claimants@fa38dd093f9f7a3324d0565f88e644031ab36607/ttc-auth-pages.css">
 </head>
 
 <body id="blanktheme">
