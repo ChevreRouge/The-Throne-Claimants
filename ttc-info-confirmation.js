@@ -552,6 +552,151 @@
     return true;
   }
 
+  function isRegistrationRoute() {
+    var path = (window.location.pathname || "").toLocaleLowerCase("fr");
+    var query = (window.location.search || "").toLocaleLowerCase("fr");
+    return /(?:^|\\/)register(?:\\/|$)/.test(path) ||
+      /(?:^|[?&])mode=(?:register|registration)(?:&|$)/.test(query);
+  }
+
+  function registrationMessagePhrases() {
+    return [
+      "votre compte a ete cree",
+      "votre inscription a ete enregistree",
+      "votre inscription a ete prise en compte",
+      "un email contenant les instructions d'activation",
+      "un e-mail contenant les instructions d'activation",
+      "un courriel contenant les instructions d'activation",
+      "vous devez activer votre compte",
+      "votre compte doit etre active",
+      "votre compte est en attente de validation",
+      "attendre l'approbation d'un administrateur",
+      "attendre l'approbation de l'administrateur",
+      "l'administrateur doit activer votre compte",
+      "les administrateurs ont interdit l'inscription",
+      "l'administrateur a interdit l'inscription",
+      "inscription est interdite",
+      "inscription est fermee",
+      "vous ne pouvez pas vous inscrire",
+      "inscription n'est pas autorisee",
+      "echec de l'inscription",
+      "l'inscription a echoue",
+      "enregistrement a echoue"
+    ];
+  }
+
+  function matchingRegistrationPhrase(value) {
+    var content = normalizeForMatch(value);
+    return registrationMessagePhrases().some(function (phrase) {
+      return content.indexOf(phrase) !== -1;
+    });
+  }
+
+  function decorateRegistrationFlow() {
+    var agreement = document.querySelector("#frmAgreement");
+    var registrationForm = document.querySelector("#ucp");
+    var registrationRoute = isRegistrationRoute();
+    var bodyText = normalizeForMatch(document.body && document.body.textContent);
+    var hasRegistrationNotice = matchingRegistrationPhrase(bodyText);
+    var hasRegistrationContext = !!agreement ||
+      (registrationRoute && !!registrationForm) ||
+      (registrationRoute && !!document.querySelector("#preview.error, .errorbox, #error_box")) ||
+      hasRegistrationNotice;
+
+    if (!hasRegistrationContext) return;
+
+    document.body.classList.add("ttc-registration-flow");
+
+    if (agreement) {
+      var explanation = document.querySelector("#fb_explain");
+      var explanationPanel = explanation && explanation.closest(".panel");
+      if (explanationPanel) explanationPanel.classList.add("ttc-registration-explain");
+    }
+
+    if (registrationForm && registrationRoute) {
+      registrationForm.classList.add("ttc-registration-form");
+      var informationPanel = registrationForm.querySelector(".ttc-profile-information");
+      if (informationPanel) informationPanel.classList.add("ttc-registration-information");
+
+      /* {ERROR_BOX} est placé avant .container dans profile_add_body.
+         On décore uniquement le message précédent qui ressemble à une erreur de formulaire. */
+      var formContainer = registrationForm.closest(".container");
+      var previous = formContainer && formContainer.previousElementSibling;
+      var checked = 0;
+      while (previous && checked < 3) {
+        var previousText = normalizeForMatch(previous.textContent);
+        var previousClasses = (previous.className || "").toString().toLowerCase();
+        var looksLikeError = /error|erreur|alert/.test(previousClasses) ||
+          /erreur|incorrect|invalide|obligatoire|doit etre|deja utilise|non autorise|veuillez/.test(previousText);
+        if (previousText && looksLikeError) {
+          previous.classList.add("ttc-registration-error");
+          previous.setAttribute("role", "alert");
+        }
+        previous = previous.previousElementSibling;
+        checked += 1;
+      }
+    }
+
+    var errorNodes = Array.from(document.querySelectorAll("#preview.error, .errorbox, #error_box"));
+    errorNodes.forEach(function (element) {
+      if (registrationRoute || matchingRegistrationPhrase(element.textContent)) {
+        element.classList.add("ttc-registration-error");
+        element.setAttribute("role", "alert");
+      }
+    });
+
+    if (registrationRoute && document.querySelector("#preview.error")) {
+      document.body.classList.add("ttc-registration-error-page");
+    }
+
+    if (!hasRegistrationNotice) return;
+
+    var status = Array.from(document.querySelectorAll("p, div, span, td, strong"))
+      .filter(function (element) {
+        if (!matchingRegistrationPhrase(element.textContent)) return false;
+        return !Array.from(element.children).some(function (child) {
+          return matchingRegistrationPhrase(child.textContent);
+        });
+      })
+      .sort(function (a, b) {
+        return a.textContent.length - b.textContent.length;
+      })[0];
+
+    if (!status) return;
+
+    var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
+      .find(function (element) {
+        return /^(informations|inscription|enregistrement)$/.test(normalizeForMatch(element.textContent));
+      });
+
+    var card = status.closest(".panel") || status.parentElement;
+    while (card && card !== document.body && title && !card.contains(title)) {
+      card = card.parentElement;
+    }
+    if (!card || card === document.body || card === document.documentElement) return;
+
+    card.classList.add("ttc-registration-result-card", "ttc-info-confirmation-card");
+    document.body.classList.add("ttc-info-confirmation-page");
+    status.classList.add("ttc-info-confirmation-status");
+    status.setAttribute("role", /echec|echoue|interdit|fermee|pas autorisee/.test(normalizeForMatch(status.textContent)) ? "alert" : "status");
+
+    if (title) {
+      title.classList.add("ttc-info-confirmation-title");
+      wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
+    }
+
+    Array.from(card.querySelectorAll("a")).forEach(function (link, index) {
+      var label = normalizeForMatch(link.textContent);
+      if (/connecter|activer|validation|confirmer/.test(label)) {
+        link.classList.add("ttc-registration-result-action");
+      } else if (/retour|forum|accueil/.test(label)) {
+        link.classList.add("ttc-registration-result-action");
+      } else {
+        link.classList.add("ttc-registration-result-link");
+      }
+    });
+  }
+
   function decorateConfirmationPage() {
     if (decorateTopicWatchConfirmation()) return;
     if (decorateMessageDeletionSuccess()) return;
