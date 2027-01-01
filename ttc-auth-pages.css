@@ -925,3 +925,202 @@ body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl > dd > :is(i
     grid-column: 1 / -1 !important;
   }
 }
+
+/* Page Connexion ModernBB — panneau à onglets réellement utilisé sur /login.
+   Le panneau extérieur porte l'écrin ; les fieldsets natifs restent des surfaces internes.
+   Les formulaires et les boutons d'onglet conservent leurs comportements natifs. */
+body:has(.login-tabbed) .login-tabbed {
+  box-sizing: border-box !important;
+  width: min(calc(100% - 32px), 900px) !important;
+  max-width: 900px !important;
+  margin: 28px auto 36px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 9px !important;
+  background: var(--ttc-auth-shell) !important;
+  background-image: linear-gradient(112deg, rgba(255,255,255,.16), rgba(255,255,255,.025) 28%, rgba(0,0,0,.07) 55%, rgba(255,255,255,.04) 78%, rgba(0,0,0,.06)) !important;
+  color: var(--ttc-auth-text) !important;
+  box-shadow: var(--ttc-auth-shadow) !important;
+}
+
+body:has(.login-tabbed) .login-tabbed > .inner {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+body:has(.login-tabbed) .login-tabbed > .inner > .content {
+  box-sizing: border-box !important;
+  padding: clamp(18px, 3vw, 30px) !important;
+  background: transparent !important;
+  color: var(--ttc-auth-text) !important;
+}
+
+body:has(.login-tabbed) .login-tabbed > .inner > .content > .h3 {
+  margin: 0 0 20px !important;
+  color: var(--ttc-auth-text) !important;
+  text-align: center !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: clamp(24px, 3vw, 32px) !important;
+  font-weight: 700 !important;
+}
+
+body:has(.login-tabbed) .login-tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+}
+
+body:has(.login-tabbed) .login-tabs .login-tab {
+  display: inline-flex !important;
+  flex: 1 1 180px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 9px 16px !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 6px !important;
+  background: var(--ttc-auth-surface) !important;
+  color: var(--ttc-auth-link) !important;
+  -webkit-text-fill-color: var(--ttc-auth-link) !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  cursor: pointer !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px rgba(0,0,0,.12) !important;
+  transition: background .18s ease, color .18s ease, filter .18s ease, transform .18s ease !important;
+}
+
+body:has(.login-tabbed) .login-tabs .login-tab[aria-selected="true"] {
+  background: var(--ttc-auth-primary) !important;
+  color: #FFF9F2 !important;
+  -webkit-text-fill-color: #FFF9F2 !important;
+}
+
+body:has(.login-tabbed) .login-tabs .login-tab:hover,
+body:has(.login-tabbed) .login-tabs .login-tab:focus-visible {
+  background: var(--ttc-auth-primary-hover) !important;
+  color: #FFF9F2 !important;
+  -webkit-text-fill-color: #FFF9F2 !important;
+  filter: brightness(1.04) !important;
+  transform: translateY(-1px) !important;
+}
+
+body:has(.login-tabbed) .login-tabs .login-tab:focus-visible {
+  outline: 2px solid var(--ttc-auth-border) !important;
+  outline-offset: 2px !important;
+}
+
+body:has(.login-tabbed) .login-body {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+body:has(.login-tabbed) .login-body > form {
+  box-sizing: border-box !important;
+  flex: 1 1 560px !important;
+  width: min(100%, 560px) !important;
+  max-width: 560px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  color: var(--ttc-auth-text) !important;
+}
+
+body:has(.login-tabbed) .login-body > form[hidden] {
+  display: none !important;
+}
+
+body:has(.login-tabbed) .login-body .fld_connexion {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(16px, 2.5vw, 24px) !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 7px !important;
+  background: var(--ttc-auth-surface) !important;
+  color: var(--ttc-auth-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 3px 10px rgba(0,0,0,.10) !important;
+  text-align: left !important;
+}
+
+body:has(.login-tabbed) .login-body .fld_connexion dl {
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr) !important;
+}
+
+body:has(.login-tabbed) .login-body .fld_connexion dd {
+  min-width: 0 !important;
+}
+
+body:has(.login-tabbed) .login-body .fld_connexion .password-container,
+body:has(.login-tabbed) .login-body .fld_connexion .password-container > div {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 520px !important;
+}
+
+body:has(.login-tabbed) .login-body .fld_connexion input:is([type="text"], [type="password"], [type="email"], .inputbox),
+body:has(.login-tabbed) .login-body .fld_connexion select,
+body:has(.login-tabbed) .login-body .fld_connexion textarea {
+  width: 100% !important;
+  max-width: 520px !important;
+}
+
+body:has(.login-tabbed) .login-body .fld_connexion input:is([type="submit"], [type="button"], .button1) {
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+body:has(.login-tabbed) .login-body .login-hint {
+  margin: 0 0 12px !important;
+  color: var(--ttc-auth-text) !important;
+  line-height: 1.5 !important;
+}
+
+html[data-color-scheme="dark"] body:has(.login-tabbed) .login-tabbed {
+  border-color: #C6A36B !important;
+}
+
+@media (max-width: 620px) {
+  body:has(.login-tabbed) .login-tabbed {
+    width: calc(100% - 20px) !important;
+    margin: 16px auto 24px !important;
+  }
+
+  body:has(.login-tabbed) .login-tabbed > .inner > .content {
+    padding: 16px 12px !important;
+  }
+
+  body:has(.login-tabbed) .login-body > form {
+    flex-basis: 100% !important;
+    width: 100% !important;
+  }
+
+  body:has(.login-tabbed) .login-body .fld_connexion {
+    padding: 14px 12px !important;
+  }
+
+  body:has(.login-tabbed) .login-body .fld_connexion dl {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 5px !important;
+  }
+
+  body:has(.login-tabbed) .login-tabs .login-tab {
+    flex-basis: 100% !important;
+  }
+}
+
