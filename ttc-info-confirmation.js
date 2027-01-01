@@ -613,7 +613,9 @@
     var registrationRoute = isRegistrationRoute();
     var bodyText = normalizeForMatch(document.body && document.body.textContent);
     var hasRegistrationNotice = matchingRegistrationPhrase(bodyText);
+    var registrationConfirmForm = document.querySelector("#form_confirm");
     var hasRegistrationContext = !!agreement ||
+      (registrationRoute && !!registrationConfirmForm) ||
       (registrationRoute && !!registrationForm) ||
       (registrationRoute && !!document.querySelector("#preview.error, .errorbox, #error_box")) ||
       hasRegistrationNotice;
@@ -621,6 +623,10 @@
     if (!hasRegistrationContext) return;
 
     document.body.classList.add("ttc-registration-flow");
+
+    if (registrationConfirmForm && registrationRoute) {
+      registrationConfirmForm.classList.add("ttc-registration-confirm-form");
+    }
 
     if (agreement) {
       var explanation = document.querySelector("#fb_explain");
