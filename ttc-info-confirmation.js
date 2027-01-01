@@ -788,7 +788,54 @@
     return true;
   }
 
+  function decoratePasswordRecoveryEmailError() {
+    var phrase = "l'adresse e-mail que vous avez fournie ne correspond pas avec celle qui a ete utilisee pour ce nom d'utilisateur";
+    var bodyText = normalizeForMatch(document.body ? document.body.textContent : "");
+    if (bodyText.indexOf(phrase) === -1) return false;
+
+    var title = Array.from(document.querySelectorAll("h1, h2, h3, .h3, .page-title"))
+      .find(function (element) {
+        return normalizeForMatch(element.textContent) === "informations";
+      });
+    var status = Array.from(document.querySelectorAll("p, div, span, td, strong"))
+      .filter(function (element) {
+        var content = normalizeForMatch(element.textContent);
+        var childAlreadyMatches = Array.from(element.children).some(function (child) {
+          return normalizeForMatch(child.textContent).indexOf(phrase) !== -1;
+        });
+        return content.indexOf(phrase) !== -1 && !childAlreadyMatches;
+      })
+      .sort(function (a, b) {
+        return a.textContent.length - b.textContent.length;
+      })[0];
+    if (!title || !status) return false;
+
+    var card = status;
+    while (card && card !== document.body && (!card.contains(title) || !card.contains(status))) {
+      card = card.parentElement;
+    }
+    if (!card || card === document.body || card === document.documentElement) return false;
+
+    document.body.classList.add("ttc-info-confirmation-page", "ttc-password-recovery-error-confirmation");
+    card.classList.add("ttc-info-confirmation-card", "ttc-password-recovery-error-card");
+    title.classList.add("ttc-info-confirmation-title");
+    wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
+    status.classList.add("ttc-info-confirmation-status", "ttc-password-recovery-error-status");
+
+    /* Si Forumactif affiche des liens d'action sur cette variante, les conserver
+       et les habiller sans réécrire leurs destinations ni leurs libellés. */
+    var actionLinks = Array.from(card.querySelectorAll("a"));
+    actionLinks.forEach(function (link, index) {
+      link.classList.add("ttc-info-confirmation-action");
+      link.classList.add(index === 0 ? "ttc-info-confirmation-action--primary" : "ttc-info-confirmation-action--secondary");
+    });
+
+    card.setAttribute("role", "alert");
+    return true;
+  }
+
   function decorateConfirmationPage() {
+    if (decoratePasswordRecoveryEmailError()) return;
     if (decorateLoginFailureConfirmation()) return;
     if (decorateTopicWatchConfirmation()) return;
     if (decorateMessageDeletionSuccess()) return;
