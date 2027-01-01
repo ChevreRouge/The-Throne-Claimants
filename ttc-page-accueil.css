@@ -2953,3 +2953,20 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
     box-sizing: border-box !important;
   }
 }
+
+
+/* TTC — Fonds personnalisés des trois cases Staff demandées.
+   Sélecteurs par identité de membre : indépendants de l'ordre des boutons.
+   Les deux calques (noir et blanc / couleur au survol) utilisent le même visuel. */
+#ttc-pa .ttc-staff-member[data-name="Edwin, le Brasier Cendré"]::after,
+#ttc-pa .ttc-staff-member[data-name="Edwin, le Brasier Cendré"]::before {
+  background-image: url("https://i.postimg.cc/DZxbgMsG/fondedwin3bis.png") !important;
+}
+#ttc-pa .ttc-staff-member[data-name="Fluo"]::after,
+#ttc-pa .ttc-staff-member[data-name="Fluo"]::before {
+  background-image: url("https://i.postimg.cc/XJsy8zFd/fondsaerysbis2.png") !important;
+}
+#ttc-pa .ttc-staff-member[data-name="Elyriana Elyriax"]::after,
+#ttc-pa .ttc-staff-member[data-name="Elyriana Elyriax"]::before {
+  background-image: url("https://i.postimg.cc/FRTJZBcc/fondelyrianabis.png") !important;
+}
