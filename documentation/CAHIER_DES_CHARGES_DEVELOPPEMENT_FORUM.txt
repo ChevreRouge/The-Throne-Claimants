@@ -4614,3 +4614,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - `Html_Page_d'Accueil` : seul le pin CDN de `ttc-page-accueil.css` est actualisé vers le commit CSS exact `59d642c9468b9daf7b93771915f1d8c8f6e25fae`. Aucun changement de `overall_header` ou de JavaScript.
 - Fichiers modifiés : `ttc-page-accueil.css` ; `Html_Page_d'Accueil` (pin CDN) ; présent Cahier des charges.
 - Contrôles : vérifier les trois URL exactes sur les deux pseudo-éléments, la correspondance des trois `data-name`, l'unicité du pin CDN et l'équilibre des accolades CSS. Le rendu visuel réel des trois images reste à valider sur la page d'accueil du forum.
+
+
+516. PAGE D'ACCUEIL — CORRECTION DU LISERÉ SUR LE BANDEAU STAFF DE FLUO (01/01/2027)
+- Retour utilisateur : une fine ligne de pixels apparaissait à l'extrémité gauche du bandeau Fluo, y compris au survol, juste avant la zone où la couleur se révèle.
+- Diagnostic : le calque couleur `::before` est révélé par `clip-path` et utilise le même masque dégradé que le calque noir et blanc. Le test navigateur confirme que le survol est bien reconnu et que le clip-path atteint `inset(0px)) à la fin de l'animation. La frontière fixe du clip-path constitue donc une piste plausible pour un artefact d'antialiasing ; le rendu exact reste à confirmer après correction.
+- Correction ciblée dans `ttc-page-accueil.css` : uniquement lorsque la case Fluo est survolée, focalisée ou active, le clip-path du calque couleur déborde d'un pixel sur ses quatre côtés (`inset(0 -1px 0 -1px)`). Le bouton conserve son `overflow:hidden`, ce qui contient ce débordement dans ses limites. Le bord gauche n'est ainsi plus aligné exactement sur la frontière de découpe.
+- Aucun changement de l'image source, du cadrage, du masque dégradé, de l'opacité, de la durée ou de la fonction d'animation, des autres cases Staff, des thèmes ou du JavaScript.
+- `Html_Page_d'Accueil` : seul le pin CDN de `ttc-page-accueil.css` est actualisé vers le commit CSS exact. Le script `Javascript-de-la-PA` reste inchangé.
+- Fichiers modifiés : `ttc-page-accueil.css` ; `Html_Page_d'Accueil` (pin CDN) ; présent Cahier des charges.
+- Contrôles : vérifier le sélecteur limité à `data-name="Fluo"` et aux états survol/focus/actif, le débordement d'un pixel, le maintien de `overflow:hidden`, l'unicité du nouveau pin CDN, l'équilibre des accolades CSS et le diff limité. Le rendu réel, notamment la disparition de la ligne au repos et pendant toute la révélation couleur, reste à valider sur Forumactif.
