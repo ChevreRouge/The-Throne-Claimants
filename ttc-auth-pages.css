@@ -856,3 +856,72 @@ body.ttc-registration-flow #form_confirm input[type="reset"]:focus-visible {
     width: 100% !important;
   }
 }
+
+
+/* Inscription — grille réelle des champs, indépendante des wrappers visuels. */
+body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl {
+  display: grid !important;
+  grid-template-columns: minmax(min(220px, 38%), min(38%, 280px)) minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: clamp(12px, 2vw, 22px) !important;
+  row-gap: 7px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 12px 0 !important;
+}
+
+body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl > dt,
+body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl > dd {
+  float: none !important;
+  clear: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl > dt {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+
+body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl > dt > label {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  white-space: normal !important;
+  text-wrap: pretty !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+
+body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl > dd {
+  text-align: left !important;
+}
+
+body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl > dd > :is(input, select, textarea) {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 700px) {
+  body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 5px !important;
+    align-items: start !important;
+  }
+
+  body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl > dt,
+  body.ttc-registration-flow #ucp.ttc-registration-form fieldset > dl > dd {
+    grid-column: 1 / -1 !important;
+  }
+}
