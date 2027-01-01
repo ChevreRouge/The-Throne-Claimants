@@ -4689,3 +4689,12 @@ Complément section 327 — adaptation aux écrans étroits :
 - Les autres étapes d'inscription, la connexion, la modale Multi-comptes et les formulaires de profil restent hors de ce ciblage. Le traitement natif de Forumactif est conservé.
 - Fichiers modifiés : `ttc-info-confirmation.js`, `ttc-auth-pages.css`, `overall_header` (pins CDN) et présent cahier des charges. Les deux ressources externes sont chargées automatiquement ; seul `overall_header` est à remplacer manuellement dans Forumactif.
 - Contrôles automatisés : vérifier les deux conditions de détection sur la route d'inscription, les sélecteurs stricts `#form_confirm`, les styles des deux thèmes, les pins CDN exacts et uniques, la syntaxe JavaScript, l'équilibre des accolades CSS et le diff limité. La validation visuelle et fonctionnelle réelle reste à effectuer sur le forum dans les deux thèmes, sur ordinateur et mobile.
+
+
+523. INSCRIPTION — STABILITÉ DU CHAMP LORS DE L’AFFICHAGE DU MOT DE PASSE (01/01/2027)
+- Retour utilisateur : sur l’étape de confirmation du mot de passe, l’activation du bouton œil qui révèle temporairement le texte réduisait la largeur du champ et tronquait son contenu.
+- Cause identifiée dans `ttc-auth-pages.css` : les dimensions du champ étaient appliquées uniquement au sélecteur `input[type="password"]`. Lorsque le mécanisme d’affichage bascule le type du champ en `text`, ces règles ne correspondaient plus et le navigateur reprenait une largeur différente.
+- Correction minimale : appliquer les mêmes règles de boîte, largeur, hauteur, marges, remplissage, couleurs et focus aux champs `type="password"` et `type="text"` dans le seul formulaire natif `#form_confirm`. La règle responsive mobile couvre également les deux types. Le bouton œil et le mécanisme natif ne sont pas modifiés.
+- `overall_header` actualise le pin CDN de `ttc-auth-pages.css` vers le commit exact c1de578cfd66a3c29faccd35f8a384c42a9c606c. Aucun JavaScript ni traitement du mot de passe n’est modifié.
+- Fichiers modifiés : `ttc-auth-pages.css`, `overall_header` (pin CDN) et présent cahier des charges. Seul `overall_header` est à remplacer manuellement dans Forumactif ; la feuille CSS est chargée automatiquement.
+- Contrôles : vérifier les deux sélecteurs password/text, la règle responsive, les deux thèmes via les variables existantes, l’équilibre CSS, l’unicité du pin et le diff limité. Le basculement réel par le bouton œil reste à retester sur le forum, en clair et sombre, sur ordinateur et mobile.
