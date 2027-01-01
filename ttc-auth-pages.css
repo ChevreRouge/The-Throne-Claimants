@@ -316,6 +316,58 @@ body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset 
   border-bottom-color: color-mix(in srgb, var(--ttc-auth-border) 48%, transparent) !important;
 }
 
+/* Inscription — libellés lisibles, sur une ligne ou deux au maximum. */
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl {
+  display: grid !important;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 18px !important;
+  row-gap: 9px !important;
+  padding: 11px 0 !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl > dt,
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl > dd {
+  float: none !important;
+  clear: none !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl > dt {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl > dt label {
+  display: block !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl > dd {
+  text-align: left !important;
+}
+
+body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel fieldset dl > dd > * {
+  max-width: 100% !important;
+}
+
+
+
 body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel input:is([type="text"], [type="email"], [type="password"], .inputbox),
 body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel select,
 body:has(#ucp):not(:has(#tabs)) #ucp .ttc-profile-information > .panel textarea {
