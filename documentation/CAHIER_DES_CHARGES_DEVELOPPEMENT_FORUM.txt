@@ -4669,3 +4669,13 @@ Complément section 327 — adaptation aux écrans étroits :
 - overall_header actualise uniquement le pin CDN de ttc-auth-pages.css vers le commit exact 39e1c267b0b04d4e84e1cb81f826ce42e9eda483.
 - Fichiers modifiés : ttc-auth-pages.css ; overall_header (pin CDN) ; présent Cahier des charges.
 - Contrôles : vérifier la grille dt/dd, l'absence de float/largeur héritée, la règle de césure, le pin CDN unique et exact, l'équilibre des accolades CSS et le diff limité. La lisibilité réelle des libellés les plus longs reste à confirmer sur Forumactif en desktop, mobile et dans les deux thèmes.
+
+
+521. INSCRIPTION — LISIBILITÉ RENFORCÉE DES LIBELLÉS ET CHAMPS SOMBRES (01/01/2027)
+- Retour utilisateur : les libellés de champs du formulaire d'inscription restent difficiles à lire à cause de retours à la ligne trop nombreux ; les zones de saisie du thème sombre doivent reprendre exactement le rouge intérieur #1A0000 du forum.
+- Dans `ttc-auth-pages.css`, la grille des lignes de formulaire d'inscription passe à une colonne de libellé plus large (minimum 210 px, cible 42 %) et une colonne de contrôle flexible. Les libellés sont limités à une largeur de lecture de 38ch, avec césure naturelle, sans coupure arbitraire des mots ; le formulaire passe en colonne unique sur petit écran.
+- Les champs texte, e-mail, mot de passe, URL, nombre, listes déroulantes et zones de texte du formulaire d'inscription reçoivent explicitement, en thème sombre, `background-color: #1A0000`, sans image de fond résiduelle. Texte clair et bordure dorée conservés. Les règles sont limitées au formulaire d'inscription et n'affectent ni la connexion ni la modale Multi-comptes.
+- Aucun champ, libellé, ordre, validation, action ou traitement natif n'est modifié.
+- `overall_header` actualise uniquement le pin CDN de `ttc-auth-pages.css` vers le commit exact `bcd2266f57e2e205c8f0c77f20fb907e806b2fd7`.
+- Fichiers modifiés : `ttc-auth-pages.css`, `overall_header` (pin CDN) et présent Cahier des charges.
+- Contrôles : grille et sélecteurs limités au formulaire d'inscription vérifiés ; couleurs sombre explicites ; accolades et parenthèses CSS équilibrées ; pin CDN unique et exact ; diff limité aux trois fichiers. Rendu des libellés longs et des champs à confirmer sur le forum réel dans les deux thèmes, sur desktop et mobile.
