@@ -776,7 +776,7 @@ body.ttc-registration-flow #form_confirm label {
   line-height: 1.45 !important;
 }
 
-body.ttc-registration-flow #form_confirm input[type="password"] {
+body.ttc-registration-flow #form_confirm input:is([type="password"], [type="text"]) {
   box-sizing: border-box !important;
   display: block !important;
   width: min(100%, 520px) !important;
@@ -791,7 +791,7 @@ body.ttc-registration-flow #form_confirm input[type="password"] {
   box-shadow: inset 0 1px 3px rgba(0,0,0,.12) !important;
 }
 
-body.ttc-registration-flow #form_confirm input[type="password"]:focus {
+body.ttc-registration-flow #form_confirm input:is([type="password"], [type="text"]):focus {
   outline: 2px solid var(--ttc-auth-border) !important;
   outline-offset: 2px !important;
 }
@@ -838,7 +838,7 @@ body.ttc-registration-flow #form_confirm input[type="reset"]:focus-visible {
   body.ttc-registration-flow #form_confirm {
     width: calc(100% - 20px) !important;
   }
-  body.ttc-registration-flow #form_confirm input[type="password"] {
+  body.ttc-registration-flow #form_confirm input:is([type="password"], [type="text"]) {
     width: 100% !important;
   }
 }
