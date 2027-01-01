@@ -860,9 +860,24 @@
     if (isPasswordRecoveryRoute) {
       document.body.classList.add("ttc-password-recovery-flow");
 
-      var recoveryForm = Array.from(document.forms).find(function (form) {
-        return !!form.querySelector('input:not([type="hidden"]), select, textarea');
-      });
+      /* Ne jamais prendre un formulaire global (recherche, connexion, etc.).
+         La récupération est recherchée uniquement dans le contenu principal, avec
+         un indice explicite dans son action, ses libellés ou ses champs. */
+      var recoveryRoot = document.querySelector("#main-content") || document.querySelector("#page-body");
+      var recoveryForm = recoveryRoot ? Array.from(recoveryRoot.querySelectorAll("form")).find(function (form) {
+        var action = (form.getAttribute("action") || "").toLocaleLowerCase("fr");
+        var formText = normalizeForMatch(form.textContent);
+        var fieldHints = Array.from(form.querySelectorAll("input, select, textarea")).map(function (field) {
+          return [
+            field.getAttribute("name") || "",
+            field.getAttribute("id") || "",
+            field.getAttribute("placeholder") || "",
+            field.getAttribute("type") || ""
+          ].join(" ");
+        }).join(" ").toLocaleLowerCase("fr");
+        return /sendpassword|resetpassword|resetpass/.test(action) ||
+          /e-?mail|courriel|adresse electronique|nom d'utilisateur|pseudo|identifiant/.test(formText + " " + fieldHints);
+      }) : null;
       if (recoveryForm) {
         recoveryForm.classList.add("ttc-password-recovery-form");
         var recoveryCard = recoveryForm.closest(".panel, #cp-main, #ucp") || recoveryForm.parentElement;
