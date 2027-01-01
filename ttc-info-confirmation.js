@@ -563,7 +563,7 @@
     return [
       "votre compte a ete cree",
       "votre compte a bien ete cree",
-      "votre compte vient d etre cree",
+      "votre compte vient d'etre cree",
       "votre compte est maintenant cree",
       "votre inscription est validee",
       "votre inscription a ete enregistree",
@@ -586,9 +586,9 @@
       "echec de l'inscription",
       "l'inscription a echoue",
       "enregistrement a echoue",
-      "l inscription a ete refusee",
+      "l'inscription a ete refusee",
       "votre inscription a ete refusee",
-      "l inscription est impossible",
+      "l'inscription est impossible",
       "impossible de creer votre compte"
     ];
   }
