@@ -2972,9 +2972,10 @@ html:root:not([data-color-scheme="dark"]) #ttc-pa .ttc-actor-group h3 small {
 }
 
 
-/* TTC — Fluo : léger débordement du calque couleur pour supprimer
+/* TTC — Fluo : léger débordement horizontal du calque couleur pour supprimer
    l'éventuel liseré d'antialiasing au bord fixe du clip-path.
-   Le débordement reste contenu par overflow:hidden du bouton. */
+   La case conserve overflow:visible afin de ne pas couper le portrait ; le
+   débordement d'un pixel est limité au calque couleur pendant sa révélation. */
 #ttc-pa .ttc-staff-member[data-name="Fluo"]:not(.reverse):hover::before,
 #ttc-pa .ttc-staff-member[data-name="Fluo"]:not(.reverse):focus-visible::before,
 #ttc-pa .ttc-staff-member[data-name="Fluo"]:not(.reverse).is-active::before {
