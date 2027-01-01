@@ -1124,3 +1124,142 @@ html[data-color-scheme="dark"] body:has(.login-tabbed) .login-tabbed {
   }
 }
 
+/* /login — neutraliser les marges ModernBB sur les DD et remettre
+   les lignes sans DT (connexion automatique / validation) en pleine largeur. */
+body:has(.login-tabbed) #panel-password .fld_connexion > dl > dt,
+body:has(.login-tabbed) #panel-password .fld_connexion > dl > dd {
+  box-sizing: border-box !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+}
+
+body:has(.login-tabbed) #panel-password .fld_connexion > dl:nth-of-type(n+3) {
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: center !important;
+}
+
+body:has(.login-tabbed) #panel-password .fld_connexion > dl:nth-of-type(n+3) > dd {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+
+body:has(.login-tabbed) #panel-password .fld_connexion > dl:nth-of-type(3) > dd {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 28px !important;
+}
+
+body:has(.login-tabbed) #panel-password .fld_connexion > dl:nth-of-type(3) > dd > label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+body:has(.login-tabbed) #panel-password .fld_connexion > dl:nth-of-type(4) > dd {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+}
+
+/* Le panneau d'inscription est frère du panneau à onglets,
+   et non plus frère du formulaire imbriqué dans celui-ci. */
+body:has(.login-tabbed) .login-tabbed + .panel {
+  box-sizing: border-box !important;
+  width: min(calc(100% - 32px), 900px) !important;
+  max-width: 900px !important;
+  margin: 14px auto 32px !important;
+  padding: 0 !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 9px !important;
+  background: var(--ttc-auth-shell) !important;
+  background-image: linear-gradient(112deg, rgba(255,255,255,.16), rgba(255,255,255,.025) 28%, rgba(0,0,0,.07) 55%, rgba(255,255,255,.04) 78%, rgba(0,0,0,.06)) !important;
+  color: var(--ttc-auth-text) !important;
+  box-shadow: var(--ttc-auth-shadow) !important;
+  text-align: center !important;
+}
+
+body:has(.login-tabbed) .login-tabbed + .panel > .inner {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+body:has(.login-tabbed) .login-tabbed + .panel > .inner > .content {
+  box-sizing: border-box !important;
+  padding: 20px clamp(16px, 3vw, 28px) !important;
+  background: transparent !important;
+  color: var(--ttc-auth-text) !important;
+}
+
+body:has(.login-tabbed) .login-tabbed + .panel .h3 {
+  margin: 0 0 10px !important;
+  color: var(--ttc-auth-text) !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: clamp(21px, 2.5vw, 27px) !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+}
+
+body:has(.login-tabbed) .login-tabbed + .panel p {
+  margin: 8px 0 !important;
+  color: var(--ttc-auth-text) !important;
+  line-height: 1.5 !important;
+}
+
+body:has(.login-tabbed) .login-tabbed + .panel hr.dashed {
+  border-color: color-mix(in srgb, var(--ttc-auth-border) 55%, transparent) !important;
+}
+
+body:has(.login-tabbed) .login-tabbed + .panel a,
+body:has(.login-tabbed) .login-tabbed + .panel a:link,
+body:has(.login-tabbed) .login-tabbed + .panel a:visited {
+  color: #FFF9F2 !important;
+  -webkit-text-fill-color: #FFF9F2 !important;
+}
+
+body:has(.login-tabbed) .login-tabbed + .panel a.button2 {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  min-height: 42px !important;
+  margin: 4px 0 0 !important;
+  padding: 9px 22px !important;
+  border: 1px solid var(--ttc-auth-border) !important;
+  border-radius: 5px !important;
+  background: var(--ttc-auth-primary) !important;
+  color: #FFF9F2 !important;
+  -webkit-text-fill-color: #FFF9F2 !important;
+  font-family: var(--font, "Crimson Text", serif) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 6px rgba(0,0,0,.20) !important;
+  transition: filter .18s ease, transform .18s ease !important;
+}
+
+body:has(.login-tabbed) .login-tabbed + .panel a.button2:hover,
+body:has(.login-tabbed) .login-tabbed + .panel a.button2:focus-visible {
+  background: var(--ttc-auth-primary-hover) !important;
+  filter: brightness(1.04) !important;
+  transform: translateY(-1px) !important;
+}
+
+@media (max-width: 620px) {
+  body:has(.login-tabbed) .login-tabbed + .panel {
+    width: calc(100% - 20px) !important;
+    margin: 12px auto 24px !important;
+  }
+
+  body:has(.login-tabbed) #panel-password .fld_connexion > dl > dt,
+  body:has(.login-tabbed) #panel-password .fld_connexion > dl > dd {
+    grid-column: 1 / -1 !important;
+  }
+}
+
