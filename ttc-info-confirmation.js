@@ -555,13 +555,17 @@
   function isRegistrationRoute() {
     var path = (window.location.pathname || "").toLocaleLowerCase("fr");
     var query = (window.location.search || "").toLocaleLowerCase("fr");
-    return /(?:^|\\/)register(?:\\/|$)/.test(path) ||
+    return /(?:^|\/)register(?:\/|$)/.test(path) ||
       /(?:^|[?&])mode=(?:register|registration)(?:&|$)/.test(query);
   }
 
   function registrationMessagePhrases() {
     return [
       "votre compte a ete cree",
+      "votre compte a bien ete cree",
+      "votre compte vient d etre cree",
+      "votre compte est maintenant cree",
+      "votre inscription est validee",
       "votre inscription a ete enregistree",
       "votre inscription a ete prise en compte",
       "un email contenant les instructions d'activation",
@@ -581,7 +585,11 @@
       "inscription n'est pas autorisee",
       "echec de l'inscription",
       "l'inscription a echoue",
-      "enregistrement a echoue"
+      "enregistrement a echoue",
+      "l inscription a ete refusee",
+      "votre inscription a ete refusee",
+      "l inscription est impossible",
+      "impossible de creer votre compte"
     ];
   }
 
@@ -685,7 +693,7 @@
       wrapMetallicTitle(title, "ttc-info-confirmation-title--wrapped");
     }
 
-    Array.from(card.querySelectorAll("a")).forEach(function (link, index) {
+    Array.from(card.querySelectorAll("a")).forEach(function (link) {
       var label = normalizeForMatch(link.textContent);
       if (/connecter|activer|validation|confirmer/.test(label)) {
         link.classList.add("ttc-registration-result-action");
