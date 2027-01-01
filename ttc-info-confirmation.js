@@ -835,10 +835,40 @@
     card.setAttribute("role", "status");
   }
 
+  function decorateLoginFlow() {
+    var path = (window.location.pathname || "").toLocaleLowerCase("fr");
+    if (path !== "/login" && path.indexOf("/login/") !== 0) return;
+
+    document.body.classList.add("ttc-login-flow");
+
+    var loginPanel = document.querySelector(".login-tabbed");
+    if (loginPanel) {
+      loginPanel.classList.add("ttc-login-panel");
+      Array.from(loginPanel.querySelectorAll(".login-body > form")).forEach(function (form) {
+        form.classList.add("ttc-login-method");
+      });
+    }
+
+    var errors = Array.from(document.querySelectorAll("#preview.error, .errorbox, #error_box"));
+    if (!errors.length) return;
+
+    document.body.classList.add("ttc-login-error-page");
+    errors.forEach(function (element) {
+      element.classList.add("ttc-login-error");
+      element.setAttribute("role", "alert");
+
+      var card = element.closest(".panel");
+      if (card && !card.classList.contains("login-tabbed")) {
+        card.classList.add("ttc-login-error-card");
+      }
+    });
+  }
+
   function init() {
     decorateNotificationBulkActions();
     decorateSearchNativeBulkActions();
     decorateNotificationsTitle();
+    decorateLoginFlow();
     decorateRegistrationFlow();
     decorateConfirmationPage();
   }
