@@ -4658,3 +4658,14 @@ Complément section 327 — adaptation aux écrans étroits :
 - `overall_header` actualise uniquement le pin CDN de `ttc-info-confirmation.js` vers le commit exact `0ab794b4eb0897d129ce31772846c6e1b93f3078`. Le script est chargé automatiquement ; aucun collage manuel du JavaScript ou du CSS n'est requis.
 - Fichiers modifiés : `ttc-info-confirmation.js` ; `overall_header` (pin CDN) ; présent Cahier des charges.
 - Contrôles : vérifier la présence unique de l'appel dans `init()`, la syntaxe JavaScript, l'unicité et l'exactitude du pin CDN, le maintien inchangé du CSS et le diff limité aux trois fichiers. Les différentes pages de réponse générées par Forumactif et les deux thèmes doivent être retestés sur le forum réel ; la reconnaissance de formulations ou routes non couvertes devra être étendue à partir des cas effectivement observés.
+
+
+520. INSCRIPTION — LISIBILITÉ ET MISE EN LIGNE DES LIBELLÉS DE CHAMPS (01/01/2027)
+- Retour utilisateur : sur les pages du formulaire d'inscription, certains libellés de champs étaient cassés en trop nombreuses lignes et devenaient difficiles à lire.
+- Correction limitée au formulaire natif de profile_add_body, sous #ucp .ttc-profile-information, sans toucher aux pages UCP de profil qui comportent des onglets.
+- Les lignes fieldset dl utilisent désormais une grille à deux colonnes : libellé à gauche (38 % de la largeur disponible) et champ à droite. Les dt/dd natifs sont remis dans le flux de grille, sans flottement ni largeur héritée ; les marges et paddings parasites sont neutralisés.
+- Les libellés utilisent une graisse 700, une taille de 15 px, une interligne de 1,3, et une césure naturelle (pas de coupure forcée des mots). La colonne de champ reste flexible et les contrôles conservent leurs styles et dimensions natifs autant que possible.
+- Le comportement s'applique aux deux thèmes via les variables d'authentification existantes. Aucun texte, champ, validation, ordre, action, lien ou traitement Forumactif n'est modifié. La page de connexion et la fenêtre Multi-comptes ne sont pas concernées.
+- overall_header actualise uniquement le pin CDN de ttc-auth-pages.css vers le commit exact 39e1c267b0b04d4e84e1cb81f826ce42e9eda483.
+- Fichiers modifiés : ttc-auth-pages.css ; overall_header (pin CDN) ; présent Cahier des charges.
+- Contrôles : vérifier la grille dt/dd, l'absence de float/largeur héritée, la règle de césure, le pin CDN unique et exact, l'équilibre des accolades CSS et le diff limité. La lisibilité réelle des libellés les plus longs reste à confirmer sur Forumactif en desktop, mobile et dans les deux thèmes.
