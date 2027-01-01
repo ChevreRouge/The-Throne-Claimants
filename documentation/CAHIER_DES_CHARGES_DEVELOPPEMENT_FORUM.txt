@@ -4788,3 +4788,11 @@ Complément section 327 — adaptation aux écrans étroits :
 - Aucun champ, formulaire, action, méthode, validation, donnée, envoi ou traitement natif n'est modifié. Le changement concerne uniquement le choix de l'élément auquel appliquer les classes CSS.
 - overall_header met à jour le pin unique de ttc-info-confirmation.js vers le commit exact `bfcb3a6a3ee5ca0c352e7d9f70590f29ebf6e8bb`. Le pin CSS reste inchangé.
 - Contrôles : cahier des charges complet relu (888k caractères environ) ; syntaxe JavaScript analysée par V8 ; ancien sélecteur global absent ; ciblage limité au contenu principal ; pin unique et exact. La structure DOM effective de la page de récupération et le rendu réel ne peuvent être confirmés que depuis le navigateur du forum.
+
+
+535. ÉCHEC DE CONNEXION — PAGE D'INFORMATION NATIVE (01/01/2027)
+- Couverture de la page Forumactif distincte affichée après un identifiant incorrect/inactif ou un mot de passe invalide. Détection textuelle stricte du message natif, du titre « Informations », du lien « Cliquez ici pour réessayer » et du lien « Cliquez ici pour retourner à l'Index ».
+- Le décorateur applique les classes de la carte, du titre métallique, du message d'erreur et des deux actions. Le lien de nouvelle tentative est l'action principale ; le retour à l'Index est l'action secondaire. Les deux destinations et libellés natifs restent intacts.
+- Réutilisation de ttc-info-confirmation.css : palette mauve/bronze en thème clair et palette sombre bleu/grenat/or. Aucun formulaire, champ, authentification, redirection ou traitement Forumactif n'est modifié.
+- overall_header met à jour le pin unique de ttc-info-confirmation.js vers le commit exact b23d686c1afb787a873d4b0278a8491f57702c6d. Le CSS existant n'est pas modifié.
+- Contrôles : détection bornée aux quatre éléments attendus ; syntaxe JavaScript à vérifier après commit ; pin CDN unique et exact. Le rendu et le déclenchement effectif doivent être vérifiés sur le forum réel après remplacement du template.
